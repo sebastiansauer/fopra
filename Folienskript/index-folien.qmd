@@ -158,7 +158,7 @@ Prüfungsformat: *Projektarbeit*
 
 Sebastian Sauer
 
-Nähere Hinweise: [sebastiansauer-academic.netlify.app](https://sebastiansauer-academic.netlify.app/)
+Nähere Hinweise: [sebastiansauer-academic.netlify.app](https://sebastiansauer.github.io/sebastiansaueracademic/)
 
 ## Danke
 

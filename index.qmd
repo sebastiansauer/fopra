@@ -309,7 +309,7 @@ Das Prüfungsformat ist: *Projektarbeit*.
 ## Zum Autor
 
 
-Nähere Hinweise zum Autor, Sebastian Sauer, finden Sie [hier](https://sebastiansauer-academic.netlify.app/).
+Nähere Hinweise zum Autor, Sebastian Sauer, finden Sie [hier](https://sebastiansauer.github.io/sebastiansaueracademic/).
 
 
 

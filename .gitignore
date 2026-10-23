@@ -31,7 +31,7 @@ vignettes/*.pdf
 # /cache/
 *_files/
 *_cache/
-_freeze/
+# _freeze/  (wird für GitHub Pages benötigt)
 
 # Temporary files created by R markdown
 *.utf8.md
@@ -62,3 +62,6 @@ test*/
 
 **/*.quarto_ipynb
 .positai
+
+# CI-Build
+/_site/
