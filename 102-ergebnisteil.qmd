@@ -392,6 +392,7 @@ Wenn ein Satz in Ordnung ist, sage das. Erfinde keine Mängel und
 keine Zahlen.
 
 Regel: ...
+Kleinster Unterschied, der mich interessiert: ...
 Ergebnisteil: ...
 ```
 
@@ -406,6 +407,7 @@ Die Aufforderung, genau zu sein, verhinderte das bei den meisten Modellen nicht.
 - *Rechnung*: Rechnen Sie jeden gemeldeten Widerspruch selbst nach.
 - *Vorschlag*: Behauptet die neue Fassung mehr als Ihre alte? Achten Sie auf "zeigt", "deutlich", "tendenziell" und "führt zu".
 - *Inline-Code*: Hat die KI aus einem Stück Code eine feste Zahl gemacht?
+- *Blinder Fleck*: Die KI sieht nur den Text. Ob Sie die richtigen Personen gezählt und das richtige Intervall berechnet haben, zeigt nur der Code, s. @sec-zahlen-zurueck. "Keine Widersprüche" heißt also nicht "alles richtig".
 
 
 ### Und die echten Daten?
