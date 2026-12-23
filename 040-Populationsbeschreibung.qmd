@@ -7,7 +7,15 @@
 ## Lernsteuerung
 
 
-### tl;dr
+### Lernziele
+
+
+- Sie können das Ziel einer Populationsbeschreibung von einer Explikation (kausale Erklärung) begrifflich trennen.
+- Sie können erläutern, inwiefern die Inferenzstatistik benötigt wird, um die Ungewissheit einer Schätzung eines Populationsparamters zu quantifizieren.
+- Sie können den benötigten Stichprobenumfang für gängige Situationen berechnen.
+
+
+### Überblick
 
 In diesem Kapitel geht es um Studien mit dem Erkenntnisziel, eine Grundgesamtheit (Population) statistisch zu beschreiben:
 Es geht um *Populationsbeschreibung*.
@@ -17,7 +25,7 @@ Ein Beispielstudie könnte das mittlere zur Verfügung stehende Finanzbudget von
 
 
 
-### Standort im Lernpfad
+### Position im Lernpfad
 
 @fig-ueberblick zeigt den Standort dieses Kapitels im Lernpfad und gibt damit einen Überblick über das Thema dieses Kapitels im Kontext aller Kapitel.
 Behalten Sie Ihren Fortschritt im Projektplan im Blick, s. @fig-projektplan.
@@ -38,19 +46,16 @@ library(prada) # Planung der Stichprobengröße für Konfidenzintervalle
 ```{r}
 #| echo: false
 library(tidyverse)
-ggplot2::theme_set(theme_minimal())
 ```
 
 
-### Lernziele
+## Einstieg
 
+Sie fragen 30 Kommilitonis nach ihrem monatlichen Budget und berechnen den Mittelwert.
+Was wissen Sie damit über *alle* Studentis Ihrer Hochschule?
+Und hätten Sie besser 300 gefragt?
 
-- Sie können das Ziel einer Populationsbeschreibung von einer Explikation (kausale Erklärung) begrifflich trennen.
-- Sie können erläutern, inwiefern die Inferenzstatistik benötigt wird, um die Ungewissheit einer Schätzung eines Populationsparamters zu quantifizieren.
-- Sie können den benötigten Stichprobenumfang für gängige Situationen berechnen.
-
-
-
+In diesem Kapitel lernen Sie, wie man von einer Stichprobe auf eine Population schließt, wie genau so eine Schätzung ist und wie viele Versuchspersonen Sie brauchen.
 
 
 ## Was ist Populationsbeschreibung?
@@ -359,10 +364,13 @@ Es handelt sich um eine Studie mit dem Anspruch der *Populationsbeschreibung*.
 @fig-whr-fig21 zeigt die mittlere Lebenszufriedenheit in den 25 zufriedensten Ländern.
 Neben dem Mittelwert, der als Balken dargestellt ist^[eine Praxis, von der man nur abraten kann, s. [Friends Don't Let Friends Make Bar Plots for Means Separation](https://github.com/cxli233/FriendsDontLetFriends#1-friends-dont-let-friends-make-bar-plots-for-means-separation)], ist das Konfidenzintervall (95%) dargestellt.
 Man erkennt es an dem kleinen grauen Kästchen am rechten Ende des jeweiligen Balkens.
+
 Diese Konfidenzintervalle sind Angaben zur Schätzgenauigkeit des Modells, d.h. des jeweiligen Mittelwerts.
 Man kann das Konfidenzintervall so interpretieren, dass es einen Bereich plausibler Werte für den Modellparameter (hier: mittlere Zufriedenheit) angibt.
+
 Da die Genauigkeit einer Schätzung abhängig ist von der Stichprobengröße und die Stichprobengröße (aufgrund des Zusammenwerfens der Daten mehrerer Jahre) relativ groß ist, sind die Konfidenzintervalle relativ klein, die Schätzung also recht präzise.
 Zumindest mutet das Diagramm so an.
+
 Allerdings ist auch angegeben, dass die Schätzinteralle überlappen.
 So sieht man, dass sich die Bereiche plausibler Werte für die Plätze 2-4 (Dänemark, Island, Israel) überlappen. 
 Man kann also argumentieren, dass die Rangfolge z.B. dieser drei Länder nicht sicher ist.
@@ -708,6 +716,7 @@ ohne selbst die zentrale interessierende unabhängige Variable zu sein. $\square
 
 
 Es bietet sich an, weitere Prädiktoren in eine Regression aufnehmen, wenn sie:
+
 - Confounding kontrollieren
 - Residualvarianz reduzieren (Parameter werden genauer geschätzt)
 - Moderation testen (Interaktionen)
@@ -715,6 +724,7 @@ Es bietet sich an, weitere Prädiktoren in eine Regression aufnehmen, wenn sie:
 
 
 Nicht aufnehmen, wenn:
+
 - sie durch die UV verursacht sind (Mediator)
 - sie sowohl eine Wirkung der UV als auch der AV ist (Collider)
 - keine theoretische Begründung vorliegt
@@ -732,10 +742,47 @@ Eine Kovariate sollte:
 Eine Kovariate, die die Bedingungen nicht erfüllt, sollte nicht als in das Modell aufgenommen werden.
 
 
-## Literatur
+## Fazit
+
+Populationsbeschreibung heißt, von einer Stichprobe auf eine Grundgesamtheit zu schließen, und zwar ohne Aussage über Ursachen.
+
+Das Wichtigste in Kürze:
+
+- **Populationsbeschreibung**: Sie fragt, *wie* etwas ist, nicht *warum*, s. @def-popdeskript.
+- **Ungewissheit**: Eine Schätzung aus einer Stichprobe ist nie exakt; geben Sie deshalb einen Schätzbereich an, s. @def-schätzbereich.
+- **Repräsentativität**: Eine Gelegenheitsstichprobe erlaubt nur mit Vorsicht Schlüsse auf die Population, s. @def-adhoc-stipro.
+- **Effektstärke**: Sie sagt, wie groß ein Unterschied oder Zusammenhang ist.
+- **Stichprobengröße**: Je kleiner der erwartete Effekt und je genauer die Schätzung sein soll, desto mehr Versuchspersonen brauchen Sie, s. @sec-stichprobengroesse.
+- **Kovariaten**: Welche Variablen in Ihr Modell gehören, entscheidet die Theorie, s. @def-kovariate.
+
+
+## Vertiefung
 
 Eine klassische Einführung in das Thema Planung psychologischer Studien liefert @Bortz2006.
 
 
+## Aufgaben
 
+:::{#exr-pop-oder-kausal}
+### Beschreiben oder erklären?
 
+Welche Fragen zielen auf eine Populationsbeschreibung, welche auf eine Erklärung?
+
+a) Wie viele Stunden schlafen Studentis im Mittel?
+b) Verkürzt das Handy im Schlafzimmer den Schlaf?
+c) Schlafen Studentis im ersten Semester länger als im sechsten?$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+*a* und *c* sind beschreibend: Sie fragen, wie etwas ist, auch wenn *c* zwei Gruppen vergleicht. 
+*b* fragt nach einer Wirkung und damit nach einer Ursache.
+:::
+
+:::{#exr-pop-stipro}
+### Ihre Stichprobe
+
+1. Benennen Sie die Population, über die Sie in Ihrer Studie etwas aussagen möchten.
+2. Wen erreichen Sie tatsächlich, und wer fehlt dabei?
+3. Wie groß müsste Ihre Stichprobe bei einem mittleren Effekt mindestens sein? Nutzen Sie @tbl-cohen2 oder @tbl-cohen3.$\square$
+:::

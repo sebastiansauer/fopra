@@ -1,7 +1,9 @@
 # Papers kritisch beurteilen {#sec-paper-pruefen}
 
 
-## Ihr Auftrag
+## Lernsteuerung
+
+### Ihr Auftrag
 
 Nach diesem Kapitel haben Sie
 
@@ -10,7 +12,7 @@ Nach diesem Kapitel haben Sie
 3. das Urteil einer KI mit Ihrem eigenen verglichen.
 
 
-## Zwei Fragen, nicht eine
+## Einstieg: Zwei Fragen, nicht eine
 
 Stellen Sie sich ein Kochrezept vor, in dem jeder Schritt genau beschrieben ist.
 Sie könnten das Gericht perfekt nachkochen.
@@ -215,6 +217,26 @@ Du kennst das Paper nicht. Vermute nichts darüber.
 - *Unterschiede*: Wo weichen Sie und die KI voneinander ab? Lesen Sie dort nach, und entscheiden *Sie*.
 
 
+## Fazit
+
+Kritisch lesen heißt, Bericht und Studie getrennt zu beurteilen.
+
+Das Wichtigste in Kürze:
+
+- **Zwei Fragen**: Ist es gut berichtet? Ist es gut gemacht? S. @tbl-bericht-studie.
+- **Design zuerst**: Erst wenn Sie das Design kennen, wissen Sie, welche Prüffragen passen.
+- **Begründen statt zählen**: Ein Urteil braucht eine Begründung und eine Fundstelle, keine Summe von Häkchen.
+- **KI als zweite Gutachterin**: Wo Sie und die KI voneinander abweichen, lesen Sie nach, und Sie entscheiden.
+
+
+## Vertiefung
+
+- Weitere Leitfragen entlang von CONSORT finden Sie in @sec-consort.
+- Warum das Experiment als Königsweg gilt, steht in @sec-exp.
+- Ob eine Messung etwas taugt, ist ein Thema für sich, s. @sec-messguete.
+- Die Originalwerkzeuge RoB 2, ROBINS-I und ROBINS-E finden Sie auf [riskofbias.info](https://www.riskofbias.info/).
+
+
 ## Aufgaben
 
 :::{#exr-bericht-oder-studie}
@@ -300,11 +322,3 @@ Solche Fehler passieren, auch in begutachteten Zeitschriften, und deshalb lohnt 
 
 Der Satz zu Ihrer eigenen Studie ist der wertvollste. 
 Heben Sie den Prüfbogen auf: Dieselben Fragen wird man auch an *Ihr* Poster stellen.
-
-
-## Vertiefung
-
-- Weitere Leitfragen entlang von CONSORT finden Sie in @sec-consort.
-- Warum das Experiment als Königsweg gilt, steht in @sec-exp.
-- Ob eine Messung etwas taugt, ist ein Thema für sich, s. @sec-messguete.
-- Die Originalwerkzeuge RoB 2, ROBINS-I und ROBINS-E finden Sie auf [riskofbias.info](https://www.riskofbias.info/).

@@ -1,7 +1,9 @@
 # Second Brain mit Obsidian und KI {#sec-second-brain}
 
 
-## Ihr Auftrag
+## Lernsteuerung
+
+### Ihr Auftrag
 
 Nach diesem Kapitel haben Sie
 
@@ -10,7 +12,7 @@ Nach diesem Kapitel haben Sie
 3. eine erste Fassung Ihrer Forschungsfrage.
 
 
-## Wozu ein Second Brain?
+## Einstieg: Wozu ein Second Brain?
 
 Sie lesen heute ein Paper und brauchen es in elf Wochen für Ihr Poster. 
 Was wissen Sie dann noch davon?
@@ -190,6 +192,25 @@ Prüfen Sie Ihre Frage mit vier weiteren:
 Mehr zu Forschungsfragen finden Sie in @sec-forschungsfrage.
 
 
+## Fazit
+
+Ihre Notizsammlung denkt nicht für Sie, aber sie hilft Ihnen, nichts Wichtiges zu vergessen.
+
+Das Wichtigste in Kürze:
+
+- **Verknüpfen**: Der Nutzen einer Notiz liegt in ihren Verbindungen zu anderen, s. @fig-notiznetz.
+- **Selbst lesen**: Die drei Papers lesen und fassen *Sie* zusammen, nicht die KI.
+- **Gedanken statt Themen**: Ein guter Notiztitel ist eine Aussage.
+- **KI als Gesprächspartnerin**: Lassen Sie sich Fragen stellen, und prüfen Sie jede Antwort am Text.
+
+
+## Vertiefung
+
+- @ahrens2017 führt in das Arbeiten mit dem Zettelkasten ein.
+- Techniken zum Lesen von Fachartikeln finden Sie in @sec-lesen.
+- Nächste Woche beurteilen Sie eines Ihrer drei Papers genauer, s. @sec-paper-pruefen.
+
+
 ## Aufgaben
 
 :::{#exr-titel-aussage}
@@ -241,10 +262,3 @@ Ihre *eigene Notiz* zum Artikel dürfen Sie dagegen verwenden.
 - [ ] Mindestens zwei Gedanken-Notizen, die mehrere Papers verlinken
 - [ ] `forschungsfrage.md` mit mindestens zwei Fassungen
 - [ ] Eintrag in `ki-protokoll.md`, falls Sie KI genutzt haben
-
-
-## Vertiefung
-
-- @ahrens2017 führt in das Arbeiten mit dem Zettelkasten ein.
-- Techniken zum Lesen von Fachartikeln finden Sie in @sec-lesen.
-- Nächste Woche beurteilen Sie eines Ihrer drei Papers genauer, s. @sec-paper-pruefen.

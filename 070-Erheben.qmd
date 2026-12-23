@@ -5,7 +5,15 @@
 
 ## Lernsteuerung
 
-### Standort im Lernpfad
+### Lernziele
+
+
+- Sie können die berufsethischen Richtlinien der Psychologie auf den Umgang mit wissenschaftlichen Studien anwenden.
+- Sie wissen, wie man eine Umfrage anlegt.
+- Sie kennen Checklisten zur Prüfung, ob eine Studie vollständig berichtet ist.
+
+
+### Position im Lernpfad
 
 @fig-ueberblick zeigt den Standort dieses Kapitels im Lernpfad und gibt damit einen Überblick über das Thema dieses Kapitels im Kontext aller Kapitel.
 Behalten Sie Ihren Fortschritt im Projektplan im Blick, s. @fig-projektplan.
@@ -15,16 +23,16 @@ Behalten Sie Ihren Fortschritt im Projektplan im Blick, s. @fig-projektplan.
 ```{r}
 #| echo: false
 library(tidyverse)
-ggplot2::theme_set(theme_minimal())
 ```
 
 
-### Lernziele
+## Einstieg
 
+Ihr Fragebogen ist fertig, der Link liegt bereit, die Kommilitonis warten.
+Dürfen Sie jetzt auf "Senden" drücken?
 
-- Sie können die berufsethischen Richtlinien der Psychologie auf den Umgang mit wissenschaftlichen Studien anwenden.
-- Sie wissen, wie man eine Umfrage anlegt.
-- Sie kennen Checklisten zur Prüfung, ob eine Studie vollständig berichtet ist.
+Noch nicht ganz.
+In diesem Kapitel klären Sie, was Sie Ihren Versuchspersonen schulden, was der Datenschutz verlangt und mit welchem Werkzeug Sie Ihre Umfrage anlegen.
 
 
 ## Ethik
@@ -159,7 +167,11 @@ Die Nachweis- und Dokumentationspflicht liegt beim Projektverantwortlichen.
 
 Es liegt eine Informationsbringschuld seitens der Forschenden vor; Informationen müssen transparent, verständlich und umfassend sein – auch im Hinblick auf Rechte und Pflichte der Teilnehmenden (DSGVO Art. 12, 13).
 
-Personenbezogene Daten dürfen nur unter besonderen Bedingungen in Länder außerhalb der EU und des EWR übermittelt werden. Zulässig ist es vor allem, wenn die EU-Kommission dem Land ein [angemessenes Datenschutzniveau](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en) bescheinigt hat (Stand Dezember 2026 z. B. Schweiz, Japan und Vereinigtes Königreich; nicht z. B. China, Indien und Australien). Für die USA gilt das nur bei Unternehmen, die am *EU-US Data Privacy Framework* teilnehmen; gegen diesen Beschluss ist ein Rechtsmittel beim Europäischen Gerichtshof eingelegt worden, prüfen Sie also den aktuellen Stand. Ansonsten braucht es geeignete Garantien, z. B. Standardvertragsklauseln, oder in Ausnahmefällen die ausdrückliche Einwilligung der Betroffenen.
+Personenbezogene Daten dürfen nur unter besonderen Bedingungen in Länder außerhalb der EU und des EWR übermittelt werden. Zulässig ist es vor allem, wenn die EU-Kommission dem Land ein [angemessenes Datenschutzniveau](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en) bescheinigt hat (Stand Dezember 2026 z. B. Schweiz, Japan und Vereinigtes Königreich; nicht z. B. China, Indien und Australien).
+
+Für die USA gilt das nur bei Unternehmen, die am *EU-US Data Privacy Framework* teilnehmen; gegen diesen Beschluss ist ein Rechtsmittel beim Europäischen Gerichtshof eingelegt worden, prüfen Sie also den aktuellen Stand.
+
+Ansonsten braucht es geeignete Garantien, z. B. Standardvertragsklauseln, oder in Ausnahmefällen die ausdrückliche Einwilligung der Betroffenen.
 
 *Anonyme* Daten fallen nicht unter die DSGVO. *Pseudonymisierte* Daten dagegen bleiben in der Regel personenbezogen, denn mit Zusatzwissen lässt sich die Person wieder bestimmen ([Erwägungsgrund 26](https://gdpr-info.eu/recitals/no-26/)), s. @sec-anonym.
 
@@ -351,10 +363,35 @@ Es gibt einige Checklisten, mit denen Sie prüfen, ob eine Studie vollständig b
 
 
 
-## Weiterführende Literatur
+## Fazit
+
+Vor der ersten Antwort im Fragebogen steht die Sorge um die Menschen, die ihn ausfüllen.
+
+Das Wichtigste in Kürze:
+
+- **Ethik**: Schützen Sie Ihre Versuchspersonen; die Teilnahme ist freiwillig, und man darf jederzeit abbrechen.
+- **Einwilligung**: In diesem Kurs holen Sie immer eine Einwilligung ein, s. @sec-einwilligung.
+- **Datenschutz**: Am einfachsten ist es, von vornherein anonyme Daten zu erheben; mehr dazu in @sec-recht-ethik.
+- **Umfragetools**: Mit SoSci-Survey legen Sie Umfragen an und können Versuchspersonen zufällig zuteilen.
+- **Checklisten**: STROBE und CONSORT helfen zu prüfen, ob eine Studie vollständig berichtet ist.
+
+
+## Vertiefung
 
 Praktische Hinweise zur Durchführung einer Fragebogen basierten Erhebung finden sich z.B. bei @porst_fragebogen_2014.
 
 
+## Aufgaben
 
+Eine Aufgabe zu den ethischen Richtlinien finden Sie im Kapitel, s. @exr-ethikbdp.
 
+:::{#exr-einwilligung-pruefen}
+### Einwilligung prüfen
+
+Tauschen Sie Ihre Einwilligungsseite mit einem anderen Team.
+Lesen Sie sie wie eine Versuchsperson, die zum ersten Mal an einer Studie teilnimmt.
+
+1. Wissen Sie danach, worum es geht, wie lange es dauert und was mit Ihren Daten passiert?
+2. Steht dort, dass Sie jederzeit abbrechen dürfen?
+3. Was fehlt im Vergleich zur Vorlage in @sec-einwilligung?$\square$
+:::

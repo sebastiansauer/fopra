@@ -19,7 +19,7 @@ Sie befinden sich im Abschnitt "Auswertung" in @fig-ueberblick.
 Behalten Sie Ihren Fortschritt im Projektplan im Blick, s. @fig-projektplan.
 
 
-### tl;dr
+### Überblick
 
 In diesem Kapitel wird folgende Frage beantwortet: "Wie man die Ergebnisse einer Bayes-Analyse berichtet"
 
@@ -36,6 +36,14 @@ library(gtsummary)  # optional
 ```
 
 
+
+
+## Einstieg
+
+Ihr Modell ist berechnet, und R spuckt eine Tabelle mit zwei Dutzend Zahlen aus.
+Welche davon gehören in Ihren Bericht, und wie formuliert man sie in einem Satz?
+
+In diesem Kapitel lernen Sie Prinzipien und Formulierungsvorschläge kennen, mit denen andere Ihre Ergebnisse verstehen und nachprüfen können.
 
 
 ## Warum das Berichten (Ihrer Analyse) wichtig ist
@@ -480,7 +488,6 @@ plot(hdi(m1)) +
        y = "",
        y = "",
        x = "Parameterwert") +
-  theme_minimal() +
   theme(axis.text.y = element_blank())  # keine Achsenlabels auf Y ("am" weg)
 ```
 
@@ -705,13 +712,32 @@ aber ein *bestimmter*  Seed-Wert wird immer die gleichen Zufallszahlen zielen un
 (leider können sich die Werte zwischen verschiedenen Computern unterscheiden).
 
 
+## Fazit
+
+Ein guter Ergebnisbericht nennt das Nötige am richtigen Ort und so, dass andere es nachprüfen können.
+
+Das Wichtigste in Kürze:
+
+- **Fünf Prinzipien**: Prägnanz, Ordnung, Priorisierung, Konsistenz und Transparenz.
+- **Aussage zuerst**: Schreiben Sie das Ergebnis als Satz, und setzen Sie die Zahlen in Klammern dahinter.
+- **Bayes-Analysen**: Orientieren Sie sich an den BARG-Richtlinien [@kruschke_bayesian_2021].
+- **Kein Aufhübschen**: Auch unklare oder unerwartete Ergebnisse sind wertvoll und gehören in den Bericht.
+- **Reproduzierbarkeit**: Reichen Sie Daten, Codebook und Syntax ein, und fixieren Sie die Zufallszahlen.
 
 
+## Vertiefung
+
+Einen breiten Überblick über Forschungsmethoden und das Berichten bieten @jhangiani_research_2019.
+Formulierungshilfen finden Sie bei @peters_planen_2019.
+Wie Sie Ihren Bericht gliedern, zeigt @sec-schreiben.
 
 
+## Aufgaben
 
+:::{#exr-bericht-satz}
+### Von der Tabelle zum Satz
 
-
-
-
-
+1. Berechnen Sie ein einfaches Regressionsmodell mit einem Datensatz Ihrer Wahl.
+2. Berichten Sie das Ergebnis in höchstens drei Sätzen: Richtung des Effekts, Punktschätzer und Schätzbereich.
+3. Tauschen Sie die Texte mit Ihrer Nachbarin oder Ihrem Nachbarn. Lässt sich die Aussage ohne Blick in die R-Ausgabe verstehen?$\square$
+:::

@@ -9,11 +9,12 @@ execute:
 ```{r}
 #| include: false
 library(tidyverse)
-theme_set(theme_minimal())
 ```
 
 
-## Ihr Auftrag
+## Lernsteuerung
+
+### Ihr Auftrag
 
 Nach diesem Kapitel haben Sie
 
@@ -25,7 +26,7 @@ Punkt 3 ist der wichtigste. Code erzeugen kann die KI schneller als Sie.
 Ob er stimmt, müssen Sie beurteilen.
 
 
-## Chatbot oder Agent?
+## Einstieg: Chatbot oder Agent?
 
 Ein *Chatbot* antwortet Ihnen. 
 Ein *KI-Agent* handelt: Er bekommt ein Ziel, wählt den nächsten Schritt selbst, benutzt Werkzeuge und schaut sich das Ergebnis an, bis er das Ziel für erreicht hält.
@@ -327,6 +328,24 @@ Auch bei der Posterpräsentation kann nach jedem Schritt gefragt werden.$\square
 :::
 
 
+## Fazit
+
+Die KI schreibt Code schneller als Sie; ob er stimmt, müssen Sie beurteilen.
+
+Das Wichtigste in Kürze:
+
+- **Agent**: Anders als ein Chatbot arbeitet ein Agent in einer Schleife selbst an Ihren Dateien, s. @fig-agent-schleife.
+- **Guter Auftrag**: Er nennt Ziel, Kontext, Grenzen und Prüfung, s. @tbl-ki-auftrag.
+- **Stille Fehler**: Code kann fehlerfrei laufen und trotzdem falsch rechnen, s. @sec-ki-pruefen.
+- **Erklärtest**: Was Sie nicht erklären können, gehört noch nicht in Ihre Studie.
+
+
+## Vertiefung
+
+- Recht: Was darf in die KI? S. @sec-ki-ampel
+- Weitere Prüfungen für Ihre Daten finden Sie in @sec-checkdaten
+
+
 ## Aufgaben
 
 :::{#exr-ki-auftrag}
@@ -396,9 +415,3 @@ Ob man Fälle ausschließt, ist eine inhaltliche Entscheidung. Sie sollte im Met
 - [ ] `KI-REGELN.md` ist angelegt
 - [ ] `ki-protokoll.md` enthält einen ersten Eintrag
 - [ ] Sie haben mindestens einen stillen Fehler gefunden
-
-
-## Vertiefung
-
-- Recht: Was darf in die KI? S. @sec-ki-ampel
-- Weitere Prüfungen für Ihre Daten finden Sie in @sec-checkdaten
