@@ -21,7 +21,7 @@ Die Prüfungsleistung ist ein *Poster* zu Ihrer eigenen Studie.$\square$
 | 2 | Second Brain mit Obsidian und KI | Notizsammlung mit drei Papers, Forschungsfrage | [Second Brain](022-second-brain.qmd), [Einlesen](020-themawahl.qmd) |
 | 3 | Papers kritisch beurteilen | Ein geprüftes Paper | [Papers beurteilen](024-papers-pruefen.qmd), [Leitfragen nach CONSORT](010-rahmen.qmd#sec-consort) |
 | 4 | Kausalinferenz I: Konfundierung | DAG Ihrer Forschungsfrage | [Konfundierung](https://sebastiansauer.github.io/start-bayes/1150-konfundierung.html), [Kausalinferenz](075-kausal.qmd) |
-| 5 | Versuchsplanung | Design und Hypothese | [Erklären](050-Explikation.qmd) |
+| 5 | Versuchsplanung | Design und Hypothese | [Versuchsplanung](052-versuchsplanung.qmd), [Erklären](050-Explikation.qmd) |
 | 6 | Messen und Fragebogen mit SoSci Survey | Lauffähiger Fragebogen | [Messen](060-Messen.qmd), [Erheben](070-Erheben.qmd) |
 | 7 | Wie groß muss die Stichprobe sein? | Begründete Stichprobengröße | [Planung der Stichprobengröße](040-Populationsbeschreibung.qmd#sec-stichprobengroesse) |
 | 8 | Recht und Ethik; Generalprobe mit simulierten Daten | Freigegebener Kurzantrag, Auswertungsskript, Präregistrierung; *Start der Erhebung* | [Recht und Ethik](072-recht-ethik.qmd) |
