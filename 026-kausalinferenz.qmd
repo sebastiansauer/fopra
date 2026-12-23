@@ -46,10 +46,24 @@ zeichne_dag <- function(knoten, kanten, groesse = 5, kuerzen = 0.2, wort = TRUE)
   if (length(schluessel)) p <- p + facet_wrap(~bild, ncol = 2)
   p
 }
+
+zwei <- function(x) sprintf("%.2f", x)
 ```
 
 
-## Ihr Auftrag
+## Lernsteuerung
+
+### Lernziele
+
+Nach diesem Kapitel können Sie
+
+- erklären, warum ein Zusammenhang allein keine Ursache belegt,
+- die vier Atome der Kausalität in einem DAG erkennen,
+- begründen, welche Variablen man kontrolliert und welche nicht,
+- erklären, warum Losen Hintertüren schließt.
+
+
+### Ihr Auftrag
 
 Nach diesem Kapitel haben Sie
 
@@ -58,35 +72,43 @@ Nach diesem Kapitel haben Sie
 3. für jede Variable entschieden, ob Sie sie kontrollieren oder gerade nicht.
 
 
-## Wer ans Handy denkt, erinnert sich schlechter. Na und?
+### Benötigte R-Pakete
 
-Letzte Woche ging es in @exr-tanil-kausal um zwei Befunde von @tanil_mobile_2020.
-Der zweite lautet: Wer während der Aufgabe öfter ans Handy dachte, erinnerte sich schlechter, $r_S = -.25$.
+```{r}
+#| eval: false
+#| echo: true
+library(tidyverse)
+```
 
-Heißt das, dass die Gedanken dem Gedächtnis *schaden*?
-Vielleicht.
-Es gibt aber noch andere Erklärungen:
 
+## Einstieg
+
+Wer während einer Aufgabe öfter ans Handy dachte, erinnerte sich schlechter, $r_S = -.25$ [@tanil_mobile_2020].
+Den Befund kennen Sie aus @exr-tanil-kausal.
+
+*Zu zweit*: Schaden die Gedanken ans Handy dem Gedächtnis?
+Finden Sie *drei andere* Erklärungen für diesen Zusammenhang, und schreiben Sie sie auf.
+Klappen Sie erst danach den Kasten auf.
+
+:::{.callout-tip collapse="true"}
+### Drei mögliche Erklärungen
 - *Gemeinsame Ursache*: Wer müde ist, schweift eher ab *und* merkt sich weniger.
 - *Umgekehrte Richtung*: Wem die Aufgabe schwerfällt, der denkt irgendwann ans Handy.
+- *Zufall*: In einer anderen Stichprobe fiele der Zusammenhang vielleicht schwächer aus oder verschwände.
 
-Jede dieser Erklärungen könnte denselben Zusammenhang erzeugen.
-Der Unterschied wird wichtig, wenn Sie *handeln* wollen: Lohnt es sich, Gedanken ans Handy zu vertreiben?
-Steckt allein die Müdigkeit dahinter, bringt es nichts. Dann hilft Schlaf.
-
-:::{.callout-important}
-### Daten allein reichen nicht
-Aus einem Zusammenhang allein können Sie die Ursache nicht ablesen, auch nicht mit einer größeren Stichprobe.
-Sie brauchen zusätzlich ein *Kausalmodell*, also eine Annahme darüber, was was verursacht.$\square$
+Der Unterschied wird wichtig, wenn Sie *handeln* wollen.
+Steckt allein die Müdigkeit dahinter, bringt es nichts, die Gedanken ans Handy zu vertreiben. Dann hilft Schlaf.
 :::
 
+Aus den Daten allein können Sie nicht ablesen, welche Ursache dahintersteckt.
+Sie brauchen zusätzlich ein *Kausalmodell*, also eine Annahme darüber, was was verursacht.
+Ihres zeichnen Sie jetzt.
 
-## Einen DAG lesen
+
+## Schritt 1: Ihren DAG zeichnen
 
 Ein *DAG* (*directed acyclic graph*) ist ein gezeichnetes Kausalmodell.
-Er besteht aus Variablen und Pfeilen.
-Ein Pfeil zeigt immer von der Ursache zur Wirkung.
-Im Kreis führen dürfen die Pfeile nicht.
+Pfeile zeigen von der Ursache zur Wirkung und dürfen nicht im Kreis führen.
 
 ```{r}
 #| echo: false
@@ -102,28 +124,41 @@ zeichne_dag(
 )
 ```
 
-- Die *UV* ist die vermutete Ursache, hier die Gedanken ans Handy.
-- Die *AV* ist die vermutete Wirkung, hier die Erinnerung.
-- Ein *Pfad* ist ein Weg durch den DAG, egal in welche Richtung die Pfeile zeigen.
+So lesen Sie @fig-dag-muedigkeit:
 
-Von der UV zur AV führen hier zwei Pfade:
+- Links steht die *UV*, die vermutete Ursache, rechts die *AV*, die vermutete Wirkung.
+- Gedanken → Erinnerung ist der *kausale* Pfad, der Sie interessiert.
+- Gedanken ← Müdigkeit → Erinnerung ist eine *Hintertür*. Sie beginnt mit einem Pfeil, der *in* die UV führt. In den Daten sehen Sie beide Pfade *vermischt*.
+- Auch ein *fehlender* Pfeil ist eine Behauptung: "Hier gibt es keinen direkten Einfluss."
 
-- Gedanken → Erinnerung: Das ist der *kausale* Pfad, der Sie interessiert.
-- Gedanken ← Müdigkeit → Erinnerung: Das ist eine *Hintertür*. Sie beginnt mit einem Pfeil, der *in* die UV führt.
+### Auf Papier zeichnen
 
-Beide Pfade erzeugen einen Zusammenhang, und in den Daten sehen Sie beide *vermischt*.
+1. Schreiben Sie links Ihre *UV* und rechts Ihre *AV* hin. Zeichnen Sie den Pfeil dazwischen, und setzen Sie ein Fragezeichen daran.
+2. *Was beeinflusst die AV sonst noch?* Schreiben Sie drei bis fünf Dinge auf. Beeinflusst eines davon auch die UV, ist es ein *Konfundierer*.
+3. *Was liegt auf dem Weg von der UV zur AV?* Das sind *Mediatoren*.
+4. *Was ist eine Folge von beiden?* Denken Sie auch daran, wer mitmacht, wer abbricht und wen Sie ausschließen. Das sind *Kollisionen*.
+5. Wenn Sie zulosen: Zeichnen Sie eine zweite Fassung, in der nur noch der Zufall in die UV führt.
 
-Achten Sie auch auf Pfeile, die *fehlen*.
-Kein Pfeil heißt: "Hier gibt es keinen direkten Einfluss."
-Das ist eine starke Behauptung.
+Fünf bis sieben Variablen genügen. Ein DAG, der alles enthält, erklärt nichts mehr.
+
+### Jeden Pfeil begründen
+
+Prüfen Sie jeden Pfeil mit drei Fragen:
+
+| Frage | Beispiel: Müdigkeit → Konzentration |
+|:---------------|:---------------|
+| *Eingriff*: Würde sich B ändern, wenn man nur A veränderte? | Ja: Wer schlecht schläft, ist am nächsten Tag vermutlich unkonzentrierter. |
+| *Zeit*: Kommt A vor B? | Ja, müde ist man schon vor der Aufgabe. |
+| *Beleg*: Worauf stützen Sie sich? | Quelle, Theorie oder eigene Vermutung. Schreiben Sie dazu, was davon. |
+
+: Drei Fragen an jeden Pfeil von A nach B {#tbl-pfeil-fragen tbl-colwidths="[48,52]"}
+
+Eine Vermutung ist erlaubt, solange sie als Vermutung dasteht.
 
 
-## Die vier Atome der Kausalität {#sec-atome}
+## Schritt 2: Rollen vergeben {#sec-atome}
 
 Jeder DAG lässt sich aus vier Grundbausteinen zusammensetzen, den *Atomen*.
-Wenn Sie diese vier kennen, wissen Sie, welche Variablen Sie kontrollieren sollten.
-*Kontrollieren* heißt: Sie vergleichen nur noch Personen, die sich in dieser Variable gleichen.
-Dazu teilen Sie die Daten in Gruppen auf oder nehmen die Variable als weiteren Prädiktor ins Modell auf.
 
 ```{r}
 #| echo: false
@@ -152,6 +187,11 @@ zeichne_dag(
 )
 ```
 
+Gehen Sie Ihren DAG durch, und schreiben Sie an jede Variable außer UV und AV:
+
+1. *Rolle*: Welches Atom aus @fig-atome passt? Passt keines, notieren Sie "keine".
+2. *Kontrollieren*: ja oder nein? Die Antwort steht in @tbl-atome.
+
 | Atom | Was ist die Variable in der Mitte? | Pfad ohne Kontrolle | Kontrollieren? |
 |:------|:-----------|:-----------|:-----------|
 | *Konfundierung* | Gemeinsame *Ursache* von x und y | offen: Scheinkorrelation | *Ja*. Das schließt die Hintertür. |
@@ -161,12 +201,312 @@ zeichne_dag(
 
 : Wann kontrollieren und wann nicht? {#tbl-atome tbl-colwidths="[18,28,24,30]"}
 
+*Kontrollieren* heißt: Sie vergleichen nur noch Personen, die sich in dieser Variable gleichen.
+Dazu teilen Sie die Daten in Gruppen auf oder nehmen die Variable als weiteren Prädiktor ins Modell auf.
+
 Eine *Scheinkorrelation* ist ein Zusammenhang, der nicht auf einem kausalen Einfluss beruht.
 Sie kann durch *zu wenig* Kontrolle entstehen (Konfundierung) und durch *zu viel* (Kollision).
 "Sicherheitshalber alles kontrollieren" ist deshalb keine gute Idee [@wysocki_statistical_2022; @rohrer_thinking_2018].
 
 
-### Konfundierung: kontrollieren!
+## Schritt 3: Ausprobieren, was eine Kollision anrichtet {#sec-kollision-handy}
+
+Ein ausgedachtes Beispiel: Eine Hochschule öffnet einen handyfreien Lernraum.
+Dorthin gehen vor allem Personen, die *viel am Handy* sind, und Personen, die sich *schlecht konzentrieren* können.
+Sie befragen *nur die Personen im Lernraum*.
+
+*Tippen Sie zuerst*, und schreiben Sie Ihren Tipp auf: Unter allen Personen haben Handyzeit und Konzentration *nichts* miteinander zu tun. Welchen Zusammenhang finden Sie im Lernraum?
+
+a) keinen
+b) mehr Handy, *schlechtere* Konzentration
+c) mehr Handy, *bessere* Konzentration
+
+Führen Sie dann diesen Code in R aus:
+
+```{r}
+#| label: lernraum
+#| echo: true
+#| eval: false
+library(tidyverse)
+set.seed(42)
+n <- 400
+d_raum <-
+  tibble(
+    handyzeit = rnorm(n, mean = 4, sd = 1),   # Stunden pro Tag
+    konz = rnorm(n, mean = 4, sd = 1),        # unabhängig von der Handyzeit!
+    bedarf = handyzeit - konz + rnorm(n, sd = 0.5),
+    besuch = ifelse(bedarf > 1, "ja", "nein")
+  )
+
+d_raum |> summarise(r_alle = cor(handyzeit, konz))
+d_raum |> filter(besuch == "ja") |> summarise(r_besuch = cor(handyzeit, konz))
+```
+
+```{r}
+#| include: false
+#| ref.label: lernraum
+#| eval: true
+```
+
+```{r}
+#| include: false
+r_alle <- cor(d_raum$handyzeit, d_raum$konz)
+r_besuch <- with(filter(d_raum, besuch == "ja"), cor(handyzeit, konz))
+n_besuch <- sum(d_raum$besuch == "ja")
+locker <- filter(d_raum, bedarf > -1)
+n_locker <- nrow(locker)
+r_locker <- cor(locker$handyzeit, locker$konz)
+```
+
+Vergleichen Sie das Ergebnis mit Ihrem Tipp, und erklären Sie es zu zweit.
+Ändern Sie danach `bedarf > 1` in `bedarf > -1`: Jetzt kommen auch viele Personen mit wenig Bedarf. Was passiert mit dem Zusammenhang?
+
+:::{.callout-tip collapse="true"}
+### Auflösung
+Richtig ist c).
+Unter allen `r n` Personen gibt es praktisch keinen Zusammenhang ($r = `r zwei(r_alle)`$).
+Befragen Sie aber nur die `r n_besuch` Personen *im Lernraum*, finden Sie einen deutlichen positiven ($r = `r zwei(r_besuch)`$).
+Die Schlagzeile wäre: "Viel Handy macht konzentriert!"
+
+```{r}
+#| echo: false
+#| label: fig-kollision
+#| fig-cap: "Kollision: Unter allen Personen hängen Handyzeit und Konzentration nicht zusammen. Betrachtet man nur die Personen im Lernraum, entsteht eine Scheinkorrelation. Simulierte Daten."
+#| fig-height: 3.8
+#| fig-alt: "Zwei Streudiagramme. Links alle Personen: runde Punktwolke mit fast waagerechter Linie. Rechts nur die Personen im Lernraum: Punkte unten rechts, die Linie steigt deutlich an."
+bind_rows(
+  d_raum |> mutate(bild = "Alle Personen"),
+  d_raum |> filter(besuch == "ja") |> mutate(bild = "Nur Personen im Lernraum")
+) |>
+  ggplot(aes(x = handyzeit, y = konz)) +
+  geom_point(color = "#4D4D4D", alpha = 0.35) +
+  geom_smooth(method = "lm", se = FALSE, formula = y ~ x, color = "#0072B2", linewidth = 1.3) +
+  facet_wrap(~bild) +
+  labs(x = "Handyzeit (Stunden pro Tag)", y = "Konzentration") +
+  theme(panel.grid = element_blank(), text = element_text(size = 13),
+        strip.text = element_text(face = "bold"), panel.spacing = unit(1.5, "lines"))
+```
+
+Wie kommt das?
+Der Besuch ist eine gemeinsame *Wirkung*: Handyzeit → Besuch ← Konzentration.
+Treffen Sie im Lernraum jemanden, der *wenig* am Handy ist, muss es einen anderen Grund für den Besuch geben: vermutlich die schlechte Konzentration.
+Wer dagegen viel am Handy ist, kann sich gut konzentrieren und trotzdem da sein.
+
+Mit `bedarf > -1` sind `r n_locker` der `r n` Personen im Lernraum, und der Zusammenhang ist schwächer ($r = `r zwei(r_locker)`$).
+Je weniger Sie auswählen, desto kleiner die Scheinkorrelation.
+:::
+
+:::{.callout-important}
+### Auswählen heißt kontrollieren
+Hier hat niemand eine Variable ins Modell aufgenommen. Es genügte, nur einen Teil der Personen zu *betrachten*.
+Fragen Sie sich deshalb immer: Wer ist in meiner Stichprobe, wer fehlt, und warum?$\square$
+:::
+
+*Zurück zu Ihrem DAG*: Wer macht bei Ihrer Studie mit, wer bricht ab, wen schließen Sie aus? Ergänzen Sie, was fehlt.
+
+
+## Schritt 4: Den DAG prüfen
+
+### Mit dagitty
+
+[dagitty.net](https://dagitty.net/dags.html) findet die offenen Hintertüren für Sie.
+Es ist kostenlos, läuft im Browser und braucht kein Konto [@textor_robust_2017].
+So geht es (Stand Dezember 2026, Version 3.1):
+
+1. Wählen Sie *Model > New model*. Die Zeichenfläche ist dann leer.
+2. Klicken Sie auf eine freie Stelle, geben Sie einen Namen ein, und bestätigen Sie mit *OK*. So legen Sie jede Variable an.
+3. Für einen Pfeil klicken Sie erst auf die *Start*-Variable, dann auf die *Ziel*-Variable. Dieselben zwei Klicks löschen den Pfeil wieder.
+4. Zeigen Sie mit der Maus auf Ihre UV, und drücken Sie `e` (*exposure*). Zeigen Sie auf Ihre AV, und drücken Sie `o` (*outcome*).
+5. Lesen Sie rechts oben unter *Causal effect identification* das Ergebnis.
+6. Speichern Sie das Bild mit *Model > Export as PNG*. Kopieren Sie außerdem den Text aus dem Feld *Model code*, denn dagitty speichert Ihren DAG nicht für Sie. *Publish on dagitty.net* brauchen Sie nicht: Damit stellen Sie den DAG öffentlich ins Netz.
+
+Schneller geht es, wenn Sie den Code selbst schreiben.
+Fügen Sie ihn in das Feld *Model code* ein, und klicken Sie auf *Update DAG*:
+
+```
+dag {
+  Handy [exposure]
+  Konzentration [outcome]
+  Motivation -> Handy
+  Motivation -> Konzentration
+  "Müdigkeit" -> Konzentration
+  Handy -> Gedanken
+  Gedanken -> Konzentration
+  Handy -> Konzentration
+  Handy -> Abbruch
+  Konzentration -> Abbruch
+}
+```
+
+Namen mit Leerzeichen oder Umlauten gehören in gerade Anführungszeichen.
+
+Verstehen Sie eine Meldung nicht, klappen Sie die Übersicht auf.
+
+:::{.callout-tip collapse="true"}
+### Was dagitty meldet
+| dagitty meldet | Das heißt |
+|:-----------|:---------------|
+| *Biasing paths are open. Minimal sufficient adjustment sets: Motivation* | Eine Hintertür steht offen. Kontrollieren Sie die Motivation, ist sie zu. |
+| *Correctly adjusted* | Sie haben die richtige Variable als kontrolliert markiert (Taste `a`). |
+| *Incorrectly adjusted* | Sie haben eine falsche markiert, etwa den Mediator (Gedanken) oder die Kollision (Abbruch). |
+| *No open biasing paths. No adjustment is necessary* | Alle Hintertüren sind zu. Das sehen Sie, wenn Sie `Motivation -> Handy` durch `Zufall -> Handy` ersetzen. |
+| *No adjustment sets found* | So lässt sich der Effekt nicht schätzen, etwa weil Sie den Konfundierer nicht messen können (Taste `u`). |
+
+: Was dagitty zum Beispiel-DAG meldet (Texte gekürzt) {#tbl-dagitty-meldungen tbl-colwidths="[46,54]"}
+:::
+
+dagitty rechnet nur mit den Pfeilen, die Sie gezeichnet haben.
+Ob die Pfeile *stimmen*, weiß es nicht.
+
+### Mit KI
+
+Eine KI nennt Ihnen in Sekunden viele mögliche Konfundierer, auch solche, an die Sie nicht gedacht haben.
+Zeichnen Sie trotzdem *zuerst* Ihren eigenen DAG.
+Forschungsfrage und DAG sind Ihre eigenen Texte, also *grün* in der KI-Ampel, s. @sec-ki-ampel.
+
+*Prompt 1: Variablen vorschlagen lassen*
+
+```
+Meine Forschungsfrage: "Verringert ein Handy auf dem Schreibtisch die
+Konzentration, verglichen mit einem Handy im Nebenraum?"
+UV: Ort des Handys. AV: Konzentration.
+Nimm an, die Personen wählen selbst, wo ihr Handy liegt.
+
+Nenne je höchstens drei mögliche Konfundierer, Mediatoren und
+Kollisionen. Begründe jeden Pfeil einzeln: Was ist die Ursache,
+was die Wirkung, und was kommt zeitlich zuerst?
+Sag bei jedem Pfeil, ob er gut belegt oder nur plausibel ist.
+Erfinde keine Quellen.
+```
+
+*Prompt 2: Den eigenen DAG angreifen lassen*
+
+```
+Hier ist mein DAG als dagitty-Code: ...
+Ändere ihn nicht. Beantworte nur:
+1. Welcher Pfeil ist am schwächsten begründet?
+2. Welcher fehlende Pfeil ist am wenigsten glaubwürdig?
+3. Welche Variable sollte ich NICHT kontrollieren, und warum?
+```
+
+
+#### So prüfen Sie das Ergebnis
+
+Die KI schlägt vor, *Sie* zeichnen. Nehmen Sie eine Variable erst auf, wenn sie diese Prüfungen bestanden hat:
+
+- *Jeder Pfeil einzeln*: Ein Konfundierer braucht einen Pfeil zur UV *und* einen zur AV. Prüfen Sie beide mit @tbl-pfeil-fragen.
+- *Rolle*: Nennt die KI etwas "Konfundierer", das erst *nach* der UV kommt? Dann ist es keiner, und Kontrollieren kann schaden, s. @tbl-atome.
+- *Beleg*: Heißt es "gut belegt", suchen Sie selbst nach einer Quelle. Finden Sie keine, schreiben Sie "Vermutung" dazu.
+- *Kennzeichnung*: Markieren Sie übernommene Vorschläge mit `#ki`.
+
+
+## Schritt 5: Um Pfeile streiten
+
+:::{#exr-pfeil-streit}
+### Partnerübung: Streit um Pfeile
+
+1. Tauschen Sie Ihre DAGs. Erklären Sie Ihren *nicht*.
+2. Streichen Sie im fremden DAG den Pfeil, den Sie am wenigsten glauben, und zeichnen Sie einen ein, der fehlt.
+3. Ändert sich dadurch, was man kontrollieren sollte? Prüfen Sie es mit dagitty.
+4. Tauschen Sie zurück. Verteidigen Sie Ihren Pfeil, oder geben Sie ihn auf.$\square$
+:::
+
+
+## Schritt 6: Entscheiden und festhalten
+
+### Losen schließt Hintertüren {#sec-zufall-kappt}
+
+*Beobachten* Sie nur, wo die Leute ihr Handy hinlegen, steht vielleicht eine Hintertür offen: Motivierte legen es eher weg und konzentrieren sich ohnehin besser.
+Im *Experiment* entscheidet der Zufall.
+Er kappt *alle* Pfeile, die in die UV führen, auch die, an die Sie nicht gedacht haben.
+
+```{r}
+#| echo: false
+#| label: fig-zufall
+#| fig-cap: "Der Zufall ersetzt alle anderen Pfeile, die in die UV führen."
+#| fig-width: 9
+#| fig-height: 3
+#| fig-alt: "Zwei DAGs. Links, Beobachtung: Motivation zeigt auf Handy und auf Konzentration. Rechts, Experiment: Auf Handy zeigt nur noch der Zufall, Motivation zeigt nur noch auf Konzentration. In beiden führt ein Pfeil mit Fragezeichen von Handy zu Konzentration."
+b2 <- c("Beobachtung: Die Personen wählen", "Experiment: Der Zufall wählt")
+zeichne_dag(
+  tribble(
+    ~bild, ~name, ~x, ~y,
+    b2[1], "Motivation", 1.5, 1,  b2[1], "Handy", 0, 0,  b2[1], "Konzentration", 2, 0,
+    b2[2], "Motivation", 1.5, 1,  b2[2], "Handy", 0, 0,  b2[2], "Konzentration", 2, 0,
+    b2[2], "Zufall", 0, 1
+  ),
+  tribble(
+    ~bild, ~von, ~nach, ~label,
+    b2[1], "Motivation", "Handy", "",
+    b2[1], "Motivation", "Konzentration", "",
+    b2[1], "Handy", "Konzentration", "?",
+    b2[2], "Zufall", "Handy", "",
+    b2[2], "Motivation", "Konzentration", "",
+    b2[2], "Handy", "Konzentration", "?"
+  ),
+  groesse = 4.2, kuerzen = 0.25
+)
+```
+
+### Ein Mittel wählen
+
+Gegen einen Konfundierer gibt es drei Mittel:
+
+| Mittel | Beispiel | Hilft gegen |
+|:------|:-----------|:-----------|
+| *Losen* | Ein Los entscheidet, wo das Handy liegt | alle Konfundierer, auch unbekannte |
+| *Konstant halten* | Alle nehmen morgens teil | diesen einen; das Ergebnis gilt dann zunächst nur für den Morgen |
+| *Messen und kontrollieren* | Sie fragen *vor* der Aufgabe nach der Motivation | diesen einen, so gut Sie ihn gemessen haben |
+
+: Drei Mittel gegen Konfundierung {#tbl-drei-mittel tbl-colwidths="[24,36,40]"}
+
+Können Sie losen, dann losen Sie.
+Können Sie es nicht, muss jeder Konfundierer, den Sie kontrollieren wollen, in Ihren *Fragebogen*.
+Mediatoren und Kollisionen dürfen Sie auch erheben. Sie gehören nur nicht als Kontrollvariablen ins Modell.
+
+Legen Sie im Vault eine Notiz `dag.md` an und verlinken Sie sie mit Ihrer Forschungsfrage:
+
+```markdown
+# DAG zu meiner Forschungsfrage
+
+Frage: [[forschungsfrage]]
+
+![[dag.png]]
+
+| Pfeil                       | Begründung                         | Beleg     |
+|-----------------------------|------------------------------------|-----------|
+| Motivation -> Handy         | Wer motiviert ist, räumt es weg    | Vermutung |
+| Motivation -> Konzentration | Wer motiviert ist, strengt sich an | Vermutung |
+
+| Variable   | Rolle        | Kontrollieren? | Was tue ich?                      |
+|------------|--------------|----------------|-----------------------------------|
+| Motivation | Konfundierer | ja             | Losen, wo das Handy liegt         |
+| Gedanken   | Mediator     | nein           | Erheben, aber nicht kontrollieren |
+| Abbruch    | Kollision    | nein           | Abbrüche je Gruppe berichten      |
+
+## dagitty-Code
+(aus dem Feld "Model code" kopieren)
+```
+
+Für `dag.png` genügt auch ein Foto Ihrer Papierzeichnung. Legen Sie die Bilddatei in den Vault.
+
+
+## Fazit
+
+Das Wichtigste in Kürze:
+
+- Ein **Zusammenhang** allein verrät die Ursache nicht, auch nicht mit einer größeren Stichprobe. Sie brauchen zusätzlich ein **Kausalmodell**.
+- Ein **DAG** zeigt Ihr Kausalmodell: Variablen und Pfeile von der Ursache zur Wirkung. Auch ein *fehlender* Pfeil ist eine Behauptung.
+- **Konfundierer** sind gemeinsame Ursachen von UV und AV. Kontrollieren Sie sie.
+- **Mediatoren** und **Kollisionen** kontrollieren Sie *nicht*. Ein **Nachfahre** wirkt wie sein Vorfahre, nur schwächer.
+- **Auswählen heißt kontrollieren**: Auch wen Sie befragen oder ausschließen, kann eine Scheinkorrelation erzeugen.
+- Der **Zufall** kappt alle Pfeile in die UV. Können Sie losen, dann losen Sie.
+- **dagitty** und **KI** helfen beim Prüfen. Ob die Pfeile stimmen, entscheiden Sie.
+
+
+## Vertiefung
+
+### Konfundierung selbst simulieren
 
 Kann ein Konfundierer allein einen Zusammenhang erzeugen?
 Wir simulieren Daten, in denen die Gedanken ans Handy der Erinnerung *überhaupt nicht* schaden.
@@ -200,7 +540,6 @@ c(ohne = coef(m_ohne)[["gedanken"]], mit = coef(m_mit)[["gedanken"]]) |> round(2
 
 ```{r}
 #| include: false
-zwei <- function(x) sprintf("%.2f", x)
 b_ohne <- coef(m_ohne)[["gedanken"]]
 b_mit <- coef(m_mit)[["gedanken"]]
 ki_ohne <- zwei(confint(m_ohne)["gedanken", ])
@@ -254,7 +593,7 @@ So gut klappt das nur, weil wir den einzigen Konfundierer *kannten* und fehlerfr
 In echten Daten wissen Sie beides nicht.
 
 
-### Mediation: nicht kontrollieren!
+### Mediation: Warum nicht kontrollieren?
 
 Ein Handy auf dem Schreibtisch löst vielleicht Gedanken ans Handy aus, und die stören die Konzentration:
 Handy → Gedanken → Konzentration.
@@ -268,70 +607,6 @@ Dieselbe Variable kann also je nach Frage eine andere Rolle spielen:
 In @fig-dag-muedigkeit waren die Gedanken die UV, hier sind sie der Mediator.
 
 
-### Kollision: nicht kontrollieren! {#sec-kollision-handy}
-
-Ein ausgedachtes Beispiel: Eine Hochschule öffnet einen handyfreien Lernraum.
-Dorthin gehen vor allem Personen, die *viel am Handy* sind, und Personen, die sich *schlecht konzentrieren* können.
-Der Besuch ist also eine gemeinsame *Wirkung*: Handyzeit → Besuch ← Konzentration.
-
-In unserer Simulation haben Handyzeit und Konzentration *nichts* miteinander zu tun:
-
-```{r}
-#| echo: true
-set.seed(42)
-d_raum <-
-  tibble(
-    handyzeit = rnorm(n, mean = 4, sd = 1),   # Stunden pro Tag
-    konz = rnorm(n, mean = 4, sd = 1),        # unabhängig von der Handyzeit!
-    bedarf = handyzeit - konz + rnorm(n, sd = 0.5),
-    besuch = ifelse(bedarf > 1, "ja", "nein")
-  )
-
-d_raum |> summarise(r_alle = cor(handyzeit, konz))
-d_raum |> filter(besuch == "ja") |> summarise(r_besuch = cor(handyzeit, konz))
-```
-
-```{r}
-#| include: false
-r_alle <- cor(d_raum$handyzeit, d_raum$konz)
-r_besuch <- with(filter(d_raum, besuch == "ja"), cor(handyzeit, konz))
-n_besuch <- sum(d_raum$besuch == "ja")
-```
-
-Unter allen `r n` Personen gibt es praktisch keinen Zusammenhang ($r = `r zwei(r_alle)`$).
-Befragen Sie aber nur die `r n_besuch` Personen *im Lernraum*, finden Sie einen deutlichen positiven ($r = `r zwei(r_besuch)`$).
-Die Schlagzeile wäre: "Viel Handy macht konzentriert!"
-
-```{r}
-#| echo: false
-#| label: fig-kollision
-#| fig-cap: "Kollision: Unter allen Personen hängen Handyzeit und Konzentration nicht zusammen. Betrachtet man nur die Personen im Lernraum, entsteht eine Scheinkorrelation. Simulierte Daten."
-#| fig-height: 3.8
-#| fig-alt: "Zwei Streudiagramme. Links alle Personen: runde Punktwolke mit fast waagerechter Linie. Rechts nur die Personen im Lernraum: Punkte unten rechts, die Linie steigt deutlich an."
-bind_rows(
-  d_raum |> mutate(bild = "Alle Personen"),
-  d_raum |> filter(besuch == "ja") |> mutate(bild = "Nur Personen im Lernraum")
-) |>
-  ggplot(aes(x = handyzeit, y = konz)) +
-  geom_point(color = "#4D4D4D", alpha = 0.35) +
-  geom_smooth(method = "lm", se = FALSE, formula = y ~ x, color = "#0072B2", linewidth = 1.3) +
-  facet_wrap(~bild) +
-  labs(x = "Handyzeit (Stunden pro Tag)", y = "Konzentration") +
-  theme(panel.grid = element_blank(), text = element_text(size = 13),
-        strip.text = element_text(face = "bold"), panel.spacing = unit(1.5, "lines"))
-```
-
-Wie kommt das?
-Treffen Sie im Lernraum jemanden, der *wenig* am Handy ist, muss es einen anderen Grund für den Besuch geben: vermutlich die schlechte Konzentration.
-Wer dagegen viel am Handy ist, kann sich gut konzentrieren und trotzdem da sein.
-
-:::{.callout-important}
-### Auswählen heißt kontrollieren
-Hier hat niemand eine Variable ins Modell aufgenommen. Es genügte, nur einen Teil der Personen zu *betrachten*.
-Fragen Sie sich deshalb immer: Wer ist in meiner Stichprobe, wer fehlt, und warum?$\square$
-:::
-
-
 ### Nachfahre: wie sein Vorfahre
 
 Wer müde ist, trinkt vielleicht mehr Kaffee.
@@ -342,217 +617,29 @@ Das kann nützen oder schaden, je nachdem, wovon die Variable abstammt.
 Der Nachfahre einer Kollision ist genauso tabu wie die Kollision selbst.
 
 
-## Was der Zufall leistet {#sec-zufall-kappt}
+### Hintertüren von Hand schließen
 
-Zurück zu unserer Frage: Verringert ein Handy auf dem Schreibtisch die Konzentration, verglichen mit einem Handy im Nebenraum?
-
-Angenommen, Sie *beobachten* nur, wo die Leute ihr Handy hinlegen.
-Wer motiviert ist, legt es vielleicht eher in den Nebenraum und konzentriert sich ohnehin besser.
-Dann steht eine Hintertür offen.
-
-Im *Experiment* entscheidet der Zufall, wo das Handy liegt.
-Der Zufall weiß nicht, wer motiviert ist.
-Er kappt den Pfeil von der Motivation zum Handy, und nicht nur diesen: Er kappt *alle* Pfeile, die in die UV führen, auch die, an die Sie nicht gedacht haben.
-Damit sind die Hintertüren zu.
-
-```{r}
-#| echo: false
-#| label: fig-zufall
-#| fig-cap: "Der Zufall ersetzt alle anderen Pfeile, die in die UV führen."
-#| fig-width: 9
-#| fig-height: 3
-#| fig-alt: "Zwei DAGs. Links, Beobachtung: Motivation zeigt auf Handy und auf Konzentration. Rechts, Experiment: Auf Handy zeigt nur noch der Zufall, Motivation zeigt nur noch auf Konzentration. In beiden führt ein Pfeil mit Fragezeichen von Handy zu Konzentration."
-b2 <- c("Beobachtung: Die Personen wählen", "Experiment: Der Zufall wählt")
-zeichne_dag(
-  tribble(
-    ~bild, ~name, ~x, ~y,
-    b2[1], "Motivation", 1.5, 1,  b2[1], "Handy", 0, 0,  b2[1], "Konzentration", 2, 0,
-    b2[2], "Motivation", 1.5, 1,  b2[2], "Handy", 0, 0,  b2[2], "Konzentration", 2, 0,
-    b2[2], "Zufall", 0, 1
-  ),
-  tribble(
-    ~bild, ~von, ~nach, ~label,
-    b2[1], "Motivation", "Handy", "",
-    b2[1], "Motivation", "Konzentration", "",
-    b2[1], "Handy", "Konzentration", "?",
-    b2[2], "Zufall", "Handy", "",
-    b2[2], "Motivation", "Konzentration", "",
-    b2[2], "Handy", "Konzentration", "?"
-  ),
-  groesse = 4.2, kuerzen = 0.25
-)
-```
-
-Drei Grenzen sollten Sie kennen:
-
-1. Geschützt ist nur, was *zugelost* wurde. Bei @tanil_mobile_2020 war das der Ort des Handys, nicht die Gedanken daran.
-2. Der Zufall wirkt am Anfang. Werten Sie nur Personen aus, die bis zum Ende durchhalten, können Sie sich eine Kollision einhandeln.
-3. Kleine Gruppen können sich trotz Losen zufällig unterscheiden, und manches lässt sich gar nicht losen, etwa das Alter.
-
-
-## Schritt 1: DAG auf Papier zeichnen
-
-1. Schreiben Sie links Ihre *UV* und rechts Ihre *AV* hin. Zeichnen Sie den Pfeil dazwischen, und setzen Sie ein Fragezeichen daran.
-2. *Was beeinflusst die AV sonst noch?* Schreiben Sie drei bis fünf Dinge auf. Beeinflusst eines davon auch die UV, ist es ein *Konfundierer*.
-3. *Was liegt auf dem Weg von der UV zur AV?* Das sind *Mediatoren*.
-4. *Was ist eine Folge von beiden?* Denken Sie auch daran, wer mitmacht, wer abbricht und wen Sie ausschließen. Das sind *Kollisionen*.
-5. Wenn Sie zulosen: Zeichnen Sie eine zweite Fassung, in der nur noch der Zufall in die UV führt.
-
-Fünf bis sieben Variablen genügen. Ein DAG, der alles enthält, erklärt nichts mehr.
-
-
-## Schritt 2: Jeden Pfeil begründen
-
-Prüfen Sie jeden Pfeil mit drei Fragen:
-
-| Frage | Beispiel: Müdigkeit → Konzentration |
-|:---------------|:---------------|
-| *Eingriff*: Würde sich B ändern, wenn man nur A veränderte? | Ja: Wer schlecht schläft, ist am nächsten Tag vermutlich unkonzentrierter. |
-| *Zeit*: Kommt A vor B? | Ja, müde ist man schon vor der Aufgabe. |
-| *Beleg*: Worauf stützen Sie sich? | Quelle, Theorie oder eigene Vermutung. Schreiben Sie dazu, was davon. |
-
-: Drei Fragen an jeden Pfeil von A nach B {#tbl-pfeil-fragen tbl-colwidths="[48,52]"}
-
-Eine Vermutung ist erlaubt, solange sie als Vermutung dasteht.
-
-
-## Schritt 3: Hintertüren schließen, mit dagitty
-
-So entscheiden Sie, was Sie kontrollieren:
+Das geht auch ohne dagitty:
 
 1. Listen Sie alle Pfade von der UV zur AV auf.
 2. Welche davon sind *Hintertüren*, beginnen also mit einem Pfeil *in* die UV?
 3. Welche Hintertüren sind *offen*? Eine Kollision auf dem Pfad hält ihn geschlossen, solange Sie sie nicht kontrollieren.
 4. Schließen Sie jede offene Hintertür, indem Sie eine passende Variable kontrollieren.
 
-[dagitty.net](https://dagitty.net/dags.html) nimmt Ihnen das ab.
-Es ist kostenlos, läuft im Browser und braucht kein Konto [@textor_robust_2017].
-So geht es (Stand Dezember 2026, Version 3.1):
 
-1. Wählen Sie *Model > New model*. Die Zeichenfläche ist dann leer.
-2. Klicken Sie auf eine freie Stelle, geben Sie einen Namen ein, und bestätigen Sie mit *OK*. So legen Sie jede Variable an.
-3. Für einen Pfeil klicken Sie erst auf die *Start*-Variable, dann auf die *Ziel*-Variable. Dieselben zwei Klicks löschen den Pfeil wieder.
-4. Zeigen Sie mit der Maus auf Ihre UV, und drücken Sie `e` (*exposure*). Zeigen Sie auf Ihre AV, und drücken Sie `o` (*outcome*).
-5. Lesen Sie rechts oben unter *Causal effect identification* das Ergebnis.
-6. Speichern Sie das Bild mit *Model > Export as PNG*. Kopieren Sie außerdem den Text aus dem Feld *Model code*, denn dagitty speichert Ihren DAG nicht für Sie. *Publish on dagitty.net* brauchen Sie nicht: Damit stellen Sie den DAG öffentlich ins Netz.
+### Grenzen des Zufalls
 
-Schneller geht es, wenn Sie den Code selbst schreiben.
-Fügen Sie ihn in das Feld *Model code* ein, und klicken Sie auf *Update DAG*:
-
-```
-dag {
-  Handy [exposure]
-  Konzentration [outcome]
-  Motivation -> Handy
-  Motivation -> Konzentration
-  "Müdigkeit" -> Konzentration
-  Handy -> Gedanken
-  Gedanken -> Konzentration
-  Handy -> Konzentration
-  Handy -> Abbruch
-  Konzentration -> Abbruch
-}
-```
-
-Namen mit Leerzeichen oder Umlauten gehören in gerade Anführungszeichen.
-
-| dagitty meldet | Das heißt |
-|:-----------|:---------------|
-| *Biasing paths are open. Minimal sufficient adjustment sets: Motivation* | Eine Hintertür steht offen. Kontrollieren Sie die Motivation, ist sie zu. |
-| *Correctly adjusted* | Sie haben die richtige Variable als kontrolliert markiert (Taste `a`). |
-| *Incorrectly adjusted* | Sie haben eine falsche markiert, etwa den Mediator (Gedanken) oder die Kollision (Abbruch). |
-| *No open biasing paths. No adjustment is necessary* | Alle Hintertüren sind zu. Das sehen Sie, wenn Sie `Motivation -> Handy` durch `Zufall -> Handy` ersetzen. |
-| *No adjustment sets found* | So lässt sich der Effekt nicht schätzen, etwa weil Sie den Konfundierer nicht messen können (Taste `u`). |
-
-: Was dagitty zum Beispiel-DAG meldet (Texte gekürzt) {#tbl-dagitty-meldungen tbl-colwidths="[46,54]"}
-
-dagitty rechnet nur mit den Pfeilen, die Sie gezeichnet haben.
-Ob die Pfeile *stimmen*, weiß es nicht.
+1. Geschützt ist nur, was *zugelost* wurde. Bei @tanil_mobile_2020 war das der Ort des Handys, nicht die Gedanken daran.
+2. Der Zufall wirkt am Anfang. Werten Sie nur Personen aus, die bis zum Ende durchhalten, können Sie sich eine Kollision einhandeln.
+3. Kleine Gruppen können sich trotz Losen zufällig unterscheiden, und manches lässt sich gar nicht losen, etwa das Alter.
 
 
-## Schritt 4: KI nach Lücken fragen
+### Zum Weiterlesen
 
-Eine KI nennt Ihnen in Sekunden viele mögliche Konfundierer, auch solche, an die Sie nicht gedacht haben.
-Zeichnen Sie trotzdem *zuerst* Ihren eigenen DAG.
-Forschungsfrage und DAG sind Ihre eigenen Texte, also *grün* in der KI-Ampel, s. @sec-ki-ampel.
-
-*Prompt 1: Variablen vorschlagen lassen*
-
-```
-Meine Forschungsfrage: "Verringert ein Handy auf dem Schreibtisch die
-Konzentration, verglichen mit einem Handy im Nebenraum?"
-UV: Ort des Handys. AV: Konzentration.
-Nimm an, die Personen wählen selbst, wo ihr Handy liegt.
-
-Nenne je höchstens drei mögliche Konfundierer, Mediatoren und
-Kollisionen. Begründe jeden Pfeil einzeln: Was ist die Ursache,
-was die Wirkung, und was kommt zeitlich zuerst?
-Sag bei jedem Pfeil, ob er gut belegt oder nur plausibel ist.
-Erfinde keine Quellen.
-```
-
-*Prompt 2: Den eigenen DAG angreifen lassen*
-
-```
-Hier ist mein DAG als dagitty-Code: ...
-Ändere ihn nicht. Beantworte nur:
-1. Welcher Pfeil ist am schwächsten begründet?
-2. Welcher fehlende Pfeil ist am wenigsten glaubwürdig?
-3. Welche Variable sollte ich NICHT kontrollieren, und warum?
-```
-
-
-### So prüfen Sie das Ergebnis
-
-Die KI schlägt vor, *Sie* zeichnen. Nehmen Sie eine Variable erst auf, wenn sie diese Prüfungen bestanden hat:
-
-- *Jeder Pfeil einzeln*: Ein Konfundierer braucht einen Pfeil zur UV *und* einen zur AV. Prüfen Sie beide mit @tbl-pfeil-fragen.
-- *Rolle*: Nennt die KI etwas "Konfundierer", das erst *nach* der UV kommt? Dann ist es keiner, und Kontrollieren kann schaden, s. @tbl-atome.
-- *Beleg*: Heißt es "gut belegt", suchen Sie selbst nach einer Quelle. Finden Sie keine, schreiben Sie "Vermutung" dazu.
-- *Kennzeichnung*: Markieren Sie übernommene Vorschläge mit `#ki`.
-
-
-## Schritt 5: Entscheiden, was Sie tun
-
-Gegen einen Konfundierer gibt es drei Mittel:
-
-| Mittel | Beispiel | Hilft gegen |
-|:------|:-----------|:-----------|
-| *Losen* | Ein Los entscheidet, wo das Handy liegt | alle Konfundierer, auch unbekannte |
-| *Konstant halten* | Alle nehmen morgens teil | diesen einen; das Ergebnis gilt dann zunächst nur für den Morgen |
-| *Messen und kontrollieren* | Sie fragen *vor* der Aufgabe nach der Motivation | diesen einen, so gut Sie ihn gemessen haben |
-
-: Drei Mittel gegen Konfundierung {#tbl-drei-mittel tbl-colwidths="[24,36,40]"}
-
-Können Sie losen, dann losen Sie.
-Können Sie es nicht, muss jeder Konfundierer, den Sie kontrollieren wollen, in Ihren *Fragebogen*.
-Mediatoren und Kollisionen dürfen Sie auch erheben. Sie gehören nur nicht als Kontrollvariablen ins Modell.
-
-Legen Sie im Vault eine Notiz `dag.md` an und verlinken Sie sie mit Ihrer Forschungsfrage:
-
-```markdown
-# DAG zu meiner Forschungsfrage
-
-Frage: [[forschungsfrage]]
-
-![[dag.png]]
-
-| Pfeil                       | Begründung                         | Beleg     |
-|-----------------------------|------------------------------------|-----------|
-| Motivation -> Handy         | Wer motiviert ist, räumt es weg    | Vermutung |
-| Motivation -> Konzentration | Wer motiviert ist, strengt sich an | Vermutung |
-
-| Variable   | Rolle        | Kontrollieren? | Was tue ich?                      |
-|------------|--------------|----------------|-----------------------------------|
-| Motivation | Konfundierer | ja             | Losen, wo das Handy liegt         |
-| Gedanken   | Mediator     | nein           | Erheben, aber nicht kontrollieren |
-| Abbruch    | Kollision    | nein           | Abbrüche je Gruppe berichten      |
-
-## dagitty-Code
-(aus dem Feld "Model code" kopieren)
-```
-
-Für `dag.png` genügt auch ein Foto Ihrer Papierzeichnung. Legen Sie die Bilddatei in den Vault.
+- [Konfundierung](https://sebastiansauer.github.io/start-bayes/1150-konfundierung.html) im Buch *Start:Bayes*: Warum dieselben Daten je nach Kausalmodell zu entgegengesetzten Entscheidungen führen.
+- [Die Atome der Kausalität](https://sebastiansauer.github.io/start-bayes/1180-kausalatome.html), ebenfalls in *Start:Bayes*: Kollision, Mediation, Nachfahre und Hintertüren ausführlich, mit Quizaufgaben.
+- @rohrer_thinking_2018 führt in DAGs für Beobachtungsdaten ein.
+- Das [Kapitel zur Kausalinferenz](075-kausal.qmd) zum Nachschlagen nennt weitere Literatur, und warum das Experiment als Königsweg gilt, steht in @sec-exp.
 
 
 ## Aufgaben
@@ -580,24 +667,6 @@ d) *Nichts davon*: Sie beeinflusst die Stimmung, aber vermutlich nicht, ob jeman
 Andere Antworten sind möglich, wenn Sie die Pfeile gut begründen.
 :::
 
-:::{#exr-dag-tanil}
-### Noch eine Hintertür
-
-Sehen Sie sich noch einmal den Befund "mehr Gedanken ans Handy, schlechtere Erinnerung" an.
-In der Studie lag das Handy bei der einen Gruppe auf dem Tisch, bei der anderen außer Sicht.
-
-1. Zeichnen Sie den DAG mit drei Variablen: Ort des Handys, Gedanken (UV), Erinnerung (AV). Warum könnte der *Ort* ein Konfundierer sein?
-2. [Tanil und Yong](https://doi.org/10.1371/journal.pone.0219233) berichten den Zusammenhang auch für jede Gruppe einzeln: $r_S = -.49$ mit Handy und $r_S = -.27$ ohne Handy. Was folgt daraus?
-3. Ist damit gezeigt, dass die Gedanken der Erinnerung schaden?$\square$
-:::
-
-:::{.callout-tip collapse="true"}
-### Lösung
-1. Der Ort könnte beeinflussen, wie oft man ans Handy denkt, *und* auf einem anderen Weg auch die Erinnerung. Dann ist er eine gemeinsame Ursache.
-2. Innerhalb einer Gruppe ist der Ort für alle gleich, er ist also kontrolliert. Der Zusammenhang ist trotzdem da. Der Ort allein kann ihn daher nicht erklären.
-3. Nein. Müdigkeit könnte in jeder Gruppe für sich konfundieren, und auch die umgekehrte Richtung ist weiter möglich.
-:::
-
 :::{#exr-kollision-ausschluss}
 ### Gut gemeint: unaufmerksame Personen ausschließen
 
@@ -617,13 +686,22 @@ Das Beispiel ist ausgedacht.
 3. Die Kontrollfrage *vor* dem Losen stellen, alle zugelosten Personen auswerten und Ausschlüsse je Gruppe berichten. Ausschlussregeln legt man vor der Erhebung fest.
 :::
 
-:::{#exr-pfeil-streit}
-### Partnerübung: Streit um Pfeile
+:::{#exr-dag-tanil}
+### Zusatzaufgabe: Noch eine Hintertür
 
-1. Tauschen Sie Ihre DAGs. Erklären Sie Ihren *nicht*.
-2. Streichen Sie im fremden DAG den Pfeil, den Sie am wenigsten glauben, und zeichnen Sie einen ein, der fehlt.
-3. Ändert sich dadurch, was man kontrollieren sollte? Prüfen Sie es mit dagitty.
-4. Tauschen Sie zurück. Verteidigen Sie Ihren Pfeil, oder geben Sie ihn auf.$\square$
+Sehen Sie sich noch einmal den Befund "mehr Gedanken ans Handy, schlechtere Erinnerung" an.
+In der Studie lag das Handy bei der einen Gruppe auf dem Tisch, bei der anderen außer Sicht.
+
+1. Zeichnen Sie den DAG mit drei Variablen: Ort des Handys, Gedanken (UV), Erinnerung (AV). Warum könnte der *Ort* ein Konfundierer sein?
+2. [Tanil und Yong](https://doi.org/10.1371/journal.pone.0219233) berichten den Zusammenhang auch für jede Gruppe einzeln: $r_S = -.49$ mit Handy und $r_S = -.27$ ohne Handy. Was folgt daraus?
+3. Ist damit gezeigt, dass die Gedanken der Erinnerung schaden?$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+1. Der Ort könnte beeinflussen, wie oft man ans Handy denkt, *und* auf einem anderen Weg auch die Erinnerung. Dann ist er eine gemeinsame Ursache.
+2. Innerhalb einer Gruppe ist der Ort für alle gleich, er ist also kontrolliert. Der Zusammenhang ist trotzdem da. Der Ort allein kann ihn daher nicht erklären.
+3. Nein. Müdigkeit könnte in jeder Gruppe für sich konfundieren, und auch die umgekehrte Richtung ist weiter möglich.
 :::
 
 
@@ -638,11 +716,3 @@ Das Beispiel ist ausgedacht.
 
 Heben Sie den DAG auf.
 Nächste Woche planen Sie damit Ihr Design, und beim Auswerten zeigt er Ihnen, was in Ihr Modell gehört.
-
-
-## Vertiefung
-
-- [Konfundierung](https://sebastiansauer.github.io/start-bayes/1150-konfundierung.html) im Buch *Start:Bayes*: Warum dieselben Daten je nach Kausalmodell zu entgegengesetzten Entscheidungen führen.
-- [Die Atome der Kausalität](https://sebastiansauer.github.io/start-bayes/1180-kausalatome.html), ebenfalls in *Start:Bayes*: Kollision, Mediation, Nachfahre und Hintertüren ausführlich, mit Quizaufgaben.
-- @rohrer_thinking_2018 führt in DAGs für Beobachtungsdaten ein.
-- Das [Kapitel zur Kausalinferenz](075-kausal.qmd) zum Nachschlagen nennt weitere Literatur, und warum das Experiment als Königsweg gilt, steht in @sec-exp.
