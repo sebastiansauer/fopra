@@ -1,7 +1,16 @@
 # Vom Ergebnis zum Poster {#sec-poster}
 
 
-## Ihr Auftrag
+## Lernsteuerung
+
+### Lernziele
+
+- Sie können ein Ergebnis in einer Kernaussage zusammenfassen, die nicht mehr behauptet, als die Daten hergeben.
+- Sie können ein Poster lesbar gestalten und seine Zahlen gegen den Code prüfen.
+- Sie können Ihre Studie in drei Minuten vorstellen und Fragen dazu beantworten.
+
+
+### Ihr Auftrag
 
 Nach diesem Kapitel haben Sie
 
@@ -16,7 +25,7 @@ A1 und drei Minuten sind hier nur Vorschläge zum Üben.$\square$
 :::
 
 
-## Was ein Poster leisten soll
+## Einstieg
 
 Ein Poster ist kein Bericht, den man an die Wand hängt.
 Wer vorbeigeht, entscheidet in wenigen Sekunden, ob sich das Stehenbleiben lohnt [@erren_ten_2007].
@@ -149,6 +158,7 @@ Sie brauchen die R-Pakete `tidyverse` und `rstanarm`.
 - *Zwei Seiten im PDF*: Zu viel Text. Kürzen Sie, statt die Schrift zu verkleinern.
 - *"unknown font family"*: harmlos. Typst nimmt eine andere Schrift. Sehen Sie sich das Ergebnis trotzdem an.
 
+
 ### Weg B: Google Präsentationen
 
 1. Legen Sie eine leere Präsentation an, angemeldet mit Ihrem Hochschulkonto.
@@ -277,6 +287,22 @@ Dies sind Beispiele, keine Prüfungsliste.
 "Das wissen wir nicht" ist eine bessere Antwort als Raten.
 
 
+## Fazit
+
+Das Wichtigste in Kürze:
+
+- **Kernaussage**: Ein Satz mit dem Ergebnis steht groß oben. Auch "offen" ist ein Ergebnis.
+- **Gestaltung**: Wenig Text, große Schrift, starker Kontrast, Gruppen nie nur durch Farbe unterscheiden.
+- **Zahlenprüfung**: Jede Zahl stammt aus Ihrem Code, und jeder Satz passt zur Zahl.
+- **Probelauf**: Andere sehen, was Sie und die KI übersehen.
+
+
+## Vertiefung
+
+- @erren_ten_2007 geben zehn kurze Regeln für Poster und ihre Präsentation (frei zugänglich, englisch).
+- Mehr zur Textgestaltung steht in @sec-formatierung, mehr zum Berichten von Statistiken in @sec-reportstats.
+
+
 ## Aufgaben
 
 :::{#exr-kernaussage}
@@ -314,6 +340,7 @@ Im Code steht als obere Grenze 0.46. Finden Sie zwei Fehler.$\square$
 2. *Gerundet, dann geschlossen*: Das Intervall reicht nur bis 0.46 und enthält 0.5 *nicht*. Nach @tbl-ausgaenge spricht das *gegen* die Hypothese. Entscheiden Sie mit den ungerundeten Zahlen, und runden Sie erst fürs Poster.
 :::
 
+
 ## Ihr Produkt
 
 *Woche 13: Posterentwurf*
@@ -332,9 +359,3 @@ Im Code steht als obere Grenze 0.46. Finden Sie zwei Fehler.$\square$
 - [ ] Mindestens zwei ausgefüllte Feedback-Bögen
 - [ ] Zu jedem Vorschlag notiert: "übernommen" oder "abgelehnt, weil ..."
 - [ ] Alle Zahlen noch einmal geprüft, Antworten auf @tbl-fragen vorbereitet
-
-
-## Vertiefung
-
-- @erren_ten_2007 geben zehn kurze Regeln für Poster und ihre Präsentation (frei zugänglich, englisch).
-- Mehr zur Textgestaltung steht in @sec-formatierung, mehr zum Berichten von Statistiken in @sec-reportstats.
