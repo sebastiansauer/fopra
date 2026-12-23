@@ -68,6 +68,7 @@ book:
         - 072-recht-ethik.qmd
         - 073-generalprobe.qmd
         - 086-aufbereiten-praktisch.qmd
+        - 091-modellieren-praktisch.qmd
 
     - part: "Nachschlagen: Theorie"
       chapters:
