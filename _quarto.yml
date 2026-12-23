@@ -58,6 +58,7 @@ book:
     - part: "Theorie"
       chapters:
         - 010-rahmen.qmd
+        - 015-ki-agenten.qmd
         - 020-themawahl.qmd
         - 030-Schreiben.qmd
     - part: "Empirie"
