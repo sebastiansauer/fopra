@@ -1,0 +1,609 @@
+---
+execute:
+  cache: false
+---
+
+# Generalprobe mit simulierten Daten {#sec-generalprobe}
+
+
+```{r}
+#| include: false
+library(tidyverse)
+zahl <- function(x, stellen = 2) formatC(x, digits = stellen, format = "f")
+knitr::read_chunk("Material/daten-simulieren.R")
+```
+
+
+## Lernsteuerung
+
+
+### Lernziele
+
+- Sie können aus einem Codebook einen Datensatz simulieren, der aussieht wie der echte Export, samt typischer Makel.
+- Sie können mit eingebauter Wahrheit prüfen, ob ein Auswertungsskript richtig rechnet.
+- Sie können erklären, wozu eine Präregistrierung dient, und eine schreiben, die eindeutig ist.
+- Sie können entscheiden, ob Ihre Studie startklar ist.
+
+
+### Ihr Auftrag
+
+Nach diesem Kapitel haben Sie
+
+1. einen *simulierten Datensatz*, der aussieht wie Ihr späterer Export aus SoSci Survey,
+2. ein *Auswertungsskript*, das damit läuft und nachweislich findet, was es finden soll, und
+3. eine *Präregistrierung*: Ihren Plan, mit Datum, vor dem ersten Datenpunkt.
+
+Danach darf die Erhebung starten, sofern Ihr Kurzantrag freigegeben ist, s. @sec-recht-ethik.
+
+
+### Position im Lernpfad
+
+Sie sind in Woche 8 des Kursplans, s. @sec-werkstatt.
+Sie brauchen Ihren Versuchsplan (Woche 5), Ihr Codebook (Woche 6) und Ihre Stichprobengröße (Woche 7).
+
+
+### Benötigte R-Pakete
+
+```{r}
+#| eval: false
+#| echo: true
+library(tidyverse)
+library(rstanarm)
+```
+
+
+## Einstieg
+
+Stellen Sie sich vor, die Erhebung ist vorbei, und Sie sitzen vor den Ergebnissen.
+Schließe ich diese Person aus? Nehme ich zwei Items oder drei?
+Sie probieren beides, und eine Fassung gefällt Ihnen besser.
+
+Solche Entscheidungen haben Forschende an vielen Stellen [@wicherts_degrees_2016].
+Wer sie erst beim Auswerten trifft, findet leicht Effekte, die es nicht gibt [@simmons_false-positive_2011].
+Und eine vergessene Frage lässt sich jetzt auch nicht mehr stellen.
+
+Die *Generalprobe* löst beide Probleme:
+Sie spielen die Auswertung einmal ganz durch, solange noch keine echten Daten da sind.
+
+
+## Schritt 1: Den Export simulieren
+
+Grundlage ist Ihr Codebook aus @sec-fragebogen-praktisch.
+Der simulierte Datensatz braucht *dieselben Spaltennamen und Codes* wie der echte.
+Sonst läuft Ihr Skript später nicht.
+
+
+### Fehlt eine Variable? {#sec-variable-fehlt}
+
+Legen Sie Versuchsplan und Codebook nebeneinander, *bevor* Sie simulieren.
+Gehen Sie jeden Satz im Plan durch, und fragen Sie: Welche Spalte brauche ich dafür?
+
+| Im Versuchsplan (@exm-versuchsplan und folgende) | Spalte im Codebook |
+|:---------------|:-------|
+| Vergleich der Gruppen | `ZG01` |
+| Konzentration | `KO01_01` bis `KO01_03` |
+| Kontrollfrage: Wo lag das Handy? | `KF01` |
+| Kontrollfrage: Unterbrechungen? | `KF02` |
+| Je Gruppe zählen, wer bis zum Ende kam | `FINISHED` |
+
+: Versuchsplan und Codebook im Vergleich {#tbl-abgleich tbl-colwidths="[60,40]"}
+
+Hier passt alles zusammen. Das war nicht immer so:
+In einer früheren Fassung dieses Buchs fehlten die beiden letzten Zeilen im Codebook, und das fiel erst bei diesem Abgleich auf.
+
+- *Die Frage nach Unterbrechungen* stand im Plan, aber nicht im Fragebogen. Nach der Erhebung wäre das nicht mehr zu retten gewesen.
+- *`FINISHED`* legt SoSci Survey von selbst an ([Anleitung](https://manual.soscisurvey.de/doku.php/de:results:variables)). Die Spalte musste nur ins Codebook.
+
+Prüfen Sie auch umgekehrt: Welche Spalte kommt in keinem Satz des Plans vor? Streichen Sie die Frage, oder begründen Sie sie.
+
+
+### Wahrheit und Makel festlegen
+
+Echte Daten sind nie sauber.
+Ein Skript, das nur saubere Daten kennt, scheitert am ersten Tag.
+Bauen Sie deshalb die typischen Makel ein:
+
+| Was? | In unserem Beispiel |
+|:-----|:--------------|
+| *Größe* | 40 Personen, die fertig werden (wie in Woche 7 geplant), dazu 5 Abbrüche |
+| *Wahrheit* | Mit Handy auf dem Schreibtisch ist die Konzentration *0.5 Punkte niedriger* |
+| *Abbruch* | Zwei Personen gehen vor der Zuteilung, zwei vor den Items, eine danach. Ihre restlichen Felder sind leer. |
+| *Nicht beantwortet* | -9 bei einzelnen Items; eine Person beantwortet gar kein Item |
+| *Umgepolt* | `KO01_02` ist nicht gedreht, wie im echten Export |
+| *Handy doch woanders* | Bei vier Personen passt `KF01` nicht zu `ZG01` |
+
+: Was im simulierten Datensatz steckt {#tbl-makel tbl-colwidths="[24,76]"}
+
+Alle Zahlen in der Tabelle sind ausgedacht.
+Ob in Ihrer Studie mehr Personen abbrechen, wissen Sie erst hinterher.
+Die 0.5 Punkte sind der kleinste Unterschied, der uns interessiert (@sec-versuchsplanung-praktisch).
+Sie sind *keine* Vorhersage: Nach den Metaanalysen in @sec-welcher-effekt ist der Effekt eher kleiner.
+
+Laden Sie den [Datensatz](Material/daten-simuliert.csv){download="daten-simuliert.csv"} und das [Skript, das ihn erzeugt](Material/daten-simulieren.R){download="daten-simulieren.R"}, herunter.
+Der Kern des Skripts ist eine Funktion mit zwei Stellschrauben: `n` (Personen pro Gruppe, die fertig werden) und `effekt`.
+
+:::{.callout-note collapse="true"}
+### Die Funktion `simuliere_export()`
+```{r simulieren}
+#| echo: true
+#| message: false
+```
+:::
+
+So sehen die ersten Zeilen aus:
+
+```{r}
+#| echo: true
+#| message: false
+# In Ihrem Projektordner ohne "Material/"
+export <- read_csv("Material/daten-simuliert.csv")
+head(export, 10)
+```
+
+```{r}
+#| include: false
+# Datei und Skript müssen zusammenpassen
+set.seed(42)
+stopifnot(isTRUE(all.equal(
+  as.data.frame(simuliere_export()), as.data.frame(export), check.attributes = FALSE
+)))
+```
+
+
+### Der Prompt für Ihre Studie
+
+Codebook und simulierte Daten sind in der KI-Ampel grün, s. @sec-ki-ampel.
+
+```
+Ziel: Schreibe R-Code, der einen Export aus SoSci Survey zu meinem
+Codebook simuliert und als CSV speichert.
+
+Kontext: Zwei Gruppen, 20 Personen pro Gruppe werden fertig.
+Eingebauter Effekt: Gruppe 2 liegt 0.5 Punkte unter Gruppe 1.
+Streuung in jeder Gruppe rund 1 Punkt.
+Makel: 5 Abbrüche (Felder danach leer, FINISHED = 0), einzelne
+Antworten -9, KF01 bei vier Personen anders als ZG01.
+Umgepolte Items bleiben umgepolt.
+
+Grenzen: Nur tidyverse. Setze einen Seed. Spaltennamen und Codes genau
+wie im Codebook. Schreibe eine Funktion mit den Argumenten n und effekt.
+
+Prüfung: Zähle am Ende, wie oft jeder Makel vorkommt.
+
+Wenn dir eine Angabe fehlt, frage nach, statt zu raten.
+
+Codebook: [hier einfügen]
+```
+
+
+## Schritt 2: Das Auswertungsskript schreiben
+
+Auch dabei darf die KI helfen, mit den vier Bausteinen aus @sec-ki-auftrag.
+Vorher treffen Sie aber *selbst* die Entscheidungen, die sonst der Code nebenbei trifft:
+
+- *Wer wird ausgewertet?* Alle, die zugeteilt wurden und mindestens zwei der drei Items beantwortet haben, auch wenn sie später abbrechen.
+- *In welcher Gruppe?* In der zugeteilten (`ZG01`), egal, wo das Handy lag.
+- *Welches Modell?* `stan_glm(konz ~ handy)`, s. @sec-modellieren.
+
+```
+Ziel: Schreibe ein R-Skript, das meinen Export auswertet.
+
+Kontext: Codebook und die ersten Zeilen simulierter Daten stehen unten.
+Ausgewertet wird, wer zugeteilt wurde (ZG01 nicht leer) und mindestens
+zwei der drei Items beantwortet hat. Gruppe = ZG01, nicht KF01.
+Modell: stan_glm(konz ~ handy) aus rstanarm, 95%-Intervall.
+
+Grenzen: Nur tidyverse und rstanarm. Schließe niemanden aus, den ich
+nicht genannt habe. Schreibe das Aufbereiten als Funktion.
+
+Prüfung: Zähle je Gruppe: zugeteilt, beendet, ausgewertet. Zeige, dass
+konz zwischen 1 und 7 liegt.
+
+Wenn dir eine Angabe fehlt, frage nach, statt zu raten.
+```
+
+Das geprüfte Ergebnis für unser Beispiel:
+
+```{r}
+#| echo: true
+#| message: false
+library(tidyverse)
+library(rstanarm)
+
+aufbereiten <- function(export) {
+  export |>
+    rename(id = CASE, handy = ZG01, k1 = KO01_01, k2 = KO01_02, k3 = KO01_03,
+           ort = KF01, unterbrochen = KF02, alter = SD01) |>
+    filter(!is.na(handy)) |>                          # nur wer zugeteilt wurde
+    mutate(
+      handy = factor(handy, levels = 1:2, labels = c("Nebenraum", "Schreibtisch")),
+      across(k1:alter, \(x) if_else(x < 0, NA, x)),   # negative Codes: keine Antwort
+      k2 = 8 - k2,                                    # genau einmal umpolen
+      beantwortet = rowSums(!is.na(pick(k1:k3))),
+      konz = if_else(beantwortet >= 2,
+                     rowMeans(pick(k1:k3), na.rm = TRUE), NA)
+    )
+}
+
+d <- aufbereiten(export)
+```
+
+Zuerst wird gezählt, noch ohne jedes Ergebnis:
+
+```{r}
+#| echo: true
+d |>
+  summarise(
+    zugeteilt = n(),
+    beendet = sum(FINISHED),
+    ausgewertet = sum(!is.na(konz)),
+    kleinster = min(konz, na.rm = TRUE),
+    groesster = max(konz, na.rm = TRUE),
+    .by = handy
+  )
+```
+
+```{r}
+#| include: false
+zaehl <- summarise(d, zu = n(), fertig = sum(FINISHED), aus = sum(!is.na(konz)), .by = handy)
+stopifnot(sum(zaehl$zu) == 43, sum(zaehl$fertig) == 40, sum(zaehl$aus) == 40)
+```
+
+"Beendet" und "ausgewertet" sind nicht dasselbe:
+Eine Person brach erst nach den Items ab und zählt mit. Eine andere kam bis zum Ende, ließ aber alle Items aus.
+
+Dann das Modell.
+`stan_glm()` schätzt *Schreibtisch minus Nebenraum*. Im Versuchsplan steht der Unterschied andersherum, also drehen wir das Vorzeichen:
+
+```{r}
+#| echo: true
+unterschied <- function(d) {
+  modell <- stan_glm(konz ~ handy, data = d, refresh = 0, seed = 42)
+  # Nebenraum minus Schreibtisch
+  vorteil <- -as.matrix(modell)[, "handySchreibtisch"]
+  tibble(
+    schaetzung = median(vorteil),
+    unten = quantile(vorteil, 0.025),
+    oben = quantile(vorteil, 0.975)
+  )
+}
+
+probe_klein <- unterschied(d)
+probe_klein
+```
+
+```{r}
+#| include: false
+stopifnot(probe_klein$unten < 0, probe_klein$oben > 0.5)
+```
+
+Das Intervall enthält die 0 *und* die 0.5.
+Nach @tbl-ausgaenge ist das Ergebnis *offen*, obwohl wir den Effekt selbst eingebaut haben.
+Liegt das am Skript oder an der kleinen Stichprobe? Das klärt der nächste Schritt.
+
+
+## Schritt 3: Das Skript auf die Probe stellen {#sec-skript-probe}
+
+Um das *Skript* zu prüfen, darf der Zufall kaum eine Rolle spielen.
+Wir simulieren deshalb eine riesige Studie mit denselben Makeln, einmal *mit* und einmal *ohne* Effekt:
+
+```{r}
+#| echo: true
+set.seed(42)
+probe_effekt <- simuliere_export(n = 2000, effekt = -0.5) |>
+  aufbereiten() |>
+  unterschied()
+
+set.seed(42)
+probe_null <- simuliere_export(n = 2000, effekt = 0) |>
+  aufbereiten() |>
+  unterschied()
+
+bind_rows(`mit Effekt` = probe_effekt, `ohne Effekt` = probe_null, .id = "probe")
+```
+
+```{r}
+#| include: false
+stopifnot(
+  probe_effekt$unten > 0, probe_effekt$unten < 0.5, probe_effekt$oben > 0.5,
+  probe_null$unten < 0, probe_null$oben > 0, probe_null$oben < 0.1
+)
+```
+
+```{r}
+#| echo: false
+#| label: fig-proben
+#| fig-cap: "Das Skript findet den eingebauten Effekt und bei null keinen; die geplante Studie ist nur zu klein für eine klare Antwort. Punkte: Schätzung, Linien: 95%-Intervall, Rauten: eingebaute Wahrheit."
+#| fig-width: 8
+#| fig-height: 2.8
+#| fig-alt: "Drei waagerechte Intervalle. Die große Probe mit Effekt liegt eng um 0.5 Punkte, die große Probe ohne Effekt eng um 0. Das Intervall der geplanten Studie mit 40 Personen ist breit und enthält sowohl 0 als auch 0.5."
+bind_rows(
+  "Große Probe, Effekt 0.5" = probe_effekt,
+  "Große Probe, Effekt 0" = probe_null,
+  "Geplante Studie, Effekt 0.5" = probe_klein,
+  .id = "probe"
+) |>
+  mutate(probe = fct_rev(fct_inorder(probe)), wahrheit = c(0.5, 0, 0.5)) |>
+  ggplot(aes(y = probe)) +
+  geom_vline(xintercept = 0, color = "grey40") +
+  geom_segment(aes(x = unten, xend = oben, yend = probe), color = "#0072B2", linewidth = 1) +
+  geom_point(aes(x = schaetzung), color = "#0072B2", size = 3) +
+  geom_point(aes(x = wahrheit), shape = 18, color = "#E69F00", size = 4,
+             position = position_nudge(y = 0.28)) +
+  labs(x = "Nebenraum minus Schreibtisch (Punkte)", y = NULL)
+```
+
+- *Mit Effekt* schätzt das Skript `r zahl(probe_effekt$schaetzung)` Punkte, und die eingebauten 0.5 liegen im Intervall. Kleine Abweichungen kommen vom Zufall und vom Runden auf ganze Antworten.
+- *Ohne Effekt* liegt die Schätzung mit `r zahl(probe_null$schaetzung)` Punkten nahe bei null, und das Intervall enthält die Null.
+
+Das Skript hat bestanden.
+Das offene Ergebnis oben liegt also an der Größe der Studie.
+Überraschend ist das nicht, s. @sec-erreichbar.
+
+:::{.callout-tip}
+### Wenn eine Probe scheitert
+Verfehlt das Intervall die Wahrheit nur knapp, wiederholen Sie die Probe mit einem anderen Seed: Auch bei einem richtigen Skript passiert das etwa jedes zwanzigste Mal.
+Liegt es weit daneben oder jedes Mal, steckt ein Fehler im Skript. Beginnen Sie mit den vier Prüfungen aus @sec-ki-pruefen.$\square$
+:::
+
+
+### So prüfen Sie das Ergebnis
+
+- *Personen*: Stimmen die Zahlen für zugeteilt, beendet und ausgewertet mit dem überein, was Sie eingebaut haben?
+- *Ein schwieriger Fall von Hand*: Rechnen Sie `konz` für eine Person mit -9 nach.
+- *Vorzeichen*: Bedeutet eine positive Zahl das, was Sie denken?
+- *Echter Export*: Laden Sie Ihre *Testdaten* aus Woche 6 als CSV herunter, und lassen Sie das Skript *selbst*, ohne KI, damit laufen. In einer `.rds`-Datei können Antworten als Text statt als Zahl ankommen; dann passt das Skript nicht.
+- *Abbrüche*: Enthält der Export auch Testläufe, die Sie abgebrochen haben? Wenn nicht, sehen Sie unter *Erhobene Daten > Auswahlkriterien für gültige Fälle* nach ([Anleitung](https://manual.soscisurvey.de/doku.php/de:results:download)). Sonst können Sie Ausfälle nicht zählen.
+
+
+## Schritt 4: Präregistrieren {#sec-praeregistrierung}
+
+:::{#def-praeregistrierung}
+### Präregistrierung
+Eine Präregistrierung ist ein Studienplan mit Zeitstempel, der vor der Erhebung an einer unabhängigen Stelle abgelegt und danach nicht mehr verändert wird.$\square$
+:::
+
+Später können alle sehen, was Sie *vorhergesagt* und was Sie *hinterher entdeckt* haben [@nosek_preregistration_2018].
+Beides ist erlaubt. Man darf es nur nicht verwechseln.
+
+Eine Präregistrierung macht eine Studie nicht automatisch gut.
+Auch ein schlechter Plan lässt sich registrieren.
+
+
+### Was gehört hinein?
+
+Unsere Vorlage folgt den acht Fragen von AsPredicted, die es auch als [Formular bei OSF](https://help.osf.io/article/229-select-a-registration-template) gibt.
+Fast alles steht schon in Ihren Unterlagen:
+
+| Frage | Woher? |
+|:------|:-------------|
+| 1. Gibt es schon Daten? | Nein, nur Testdaten |
+| 2. Hypothese | Versuchsplan, Woche 5 |
+| 3. Zielvariable und wie sie gemessen wird | Codebook, Woche 6 |
+| 4. Gruppen und Zuteilung | Versuchsplan |
+| 5. Auswertung | Skript von heute |
+| 6. Ausschlüsse und fehlende Werte | Funktion `aufbereiten()` |
+| 7. Stichprobengröße und Ende der Erhebung | Begründung, Woche 7 |
+| 8. Sonstiges, z. B. Nebenfragen | Versuchsplan |
+
+: Acht Fragen und wo Ihre Antworten schon stehen {#tbl-acht-fragen tbl-colwidths="[52,48]"}
+
+Der Maßstab: Könnte ein anderes Team *nur* mit Ihrem Text dieselbe Auswertung schreiben?
+
+:::{#exm-praeregistrierung}
+### Zwei Antworten aus unserer Präregistrierung
+
+Das Beispiel ist ausgedacht.
+
+> *5. Auswertung.* Bayes-Regression `konz ~ handy` mit `stan_glm()` und voreingestellten Priors.
+> Wir berichten den Unterschied Nebenraum minus Schreibtisch mit 95%-Intervall (2.5%- bis 97.5%-Quantil).
+> Liegt es ganz über 0, spricht das für die Hypothese. Reicht es bis 0 oder darunter und bleibt unter 0.5, spricht das dagegen. Enthält es 0 und 0.5, ist das Ergebnis offen.
+>
+> *6. Ausschlüsse.* Ausgewertet werden alle Zugeteilten mit mindestens zwei beantworteten Items, in der zugeteilten Gruppe.
+> `konz` ist der Mittelwert der beantworteten Items. Ausreißer schließen wir nicht aus.
+> Zusätzlich berichten wir das Ergebnis ohne Personen, die einen anderen als den zugeteilten Ort angeben. Zugeteilte, beendete und ausgewertete Fälle zählen wir je Gruppe.$\square$
+:::
+
+In Woche 5 stand in unserer Regel noch "95%-Konfidenzintervall".
+Jetzt legen wir uns auf das Intervall aus `stan_glm()` fest.
+Solche Unklarheiten fallen beim Präregistrieren auf, und genau dafür ist es da.
+
+
+### Wann?
+
+*Vor* dem ersten Datenpunkt und *nach* der Generalprobe, denn erst dann steht das Skript fest.
+Die Reihenfolge: Kurzantrag freigegeben, präregistriert, Befragungszeitraum eingetragen.
+
+
+### Wo?
+
+| | [OSF](https://osf.io/) | [AsPredicted](https://aspredicted.org/) |
+|:----|:-------------|:-------------|
+| *Umfang* | Mehrere Formulare, vom ausführlichen bis zum kurzen mit acht Fragen | Nur das kurze Formular |
+| *Konto* | [Kostenlos](https://www.cos.io/products/osf) | [Kostenlos, mit institutioneller E-Mail-Adresse](https://aspredicted.org/help) |
+| *Team* | Admins stimmen zu oder lehnen ab; nach 48 Stunden gilt es automatisch als genehmigt | Alle werden per E-Mail gefragt; wer nicht zustimmt, wird als Autorin oder Autor entfernt |
+| *Sichtbar* | Sofort oder nach einer Sperrfrist (*Embargo*) von höchstens vier Jahren | Privat, bis jemand aus dem Team sie veröffentlicht |
+| *Zurücknehmen* | Inhalt wird entfernt; Titel, Namen und Begründung bleiben | Nach der Veröffentlichung nicht möglich |
+
+: Zwei Plattformen im Vergleich (Stand Dezember 2026) {#tbl-plattformen tbl-colwidths="[16,42,42]"}
+
+Bei OSF gehen Sie so vor ([Anleitung](https://help.osf.io/article/158-create-a-preregistration)):
+
+1. Wählen Sie *My OSF > My Registrations* und dann *Add a Registration*.
+2. Auf die Frage nach einem vorhandenen OSF-Projekt wählen Sie *No*. Bei *Yes* würden alle Dateien aus dem Projekt mitregistriert.
+3. Wählen Sie das Formular *Preregistration Template from AsPredicted.org* und dann *Create Draft*.
+4. Übertragen Sie Ihre Antworten aus der Vorlage.
+5. Lesen Sie auf der Seite *Review* alles noch einmal, und klicken Sie auf *Register*.
+6. Entscheiden Sie: sofort öffentlich oder Embargo?
+
+:::{.callout-important}
+### Öffentlich heißt: mit Ihren Namen
+Eine Registrierung bei OSF wird spätestens nach vier Jahren öffentlich.
+Selbst wenn Sie sie zurückziehen, bleiben Titel und Namen sichtbar.
+Das muss das ganze Team wollen.
+
+Möchte jemand das nicht, geben Sie die ausgefüllte Vorlage *vor* dem Start mit Datum bei Ihrer Lehrperson ab.
+Das ist keine öffentliche Präregistrierung, erfüllt in diesem Kurs aber denselben Zweck. Schreiben Sie auf dem Poster, welchen Weg Sie gewählt haben.$\square$
+:::
+
+
+### Und wenn es anders kommt?
+
+Ein Plan ist kein Gefängnis. Abweichen dürfen Sie, aber *offen*:
+Was haben Sie geändert, wann, und kannten Sie da schon die Daten?
+Bei OSF reichen Sie dafür ein *Update* mit Begründung ein.
+
+
+### KI als pingelige Leserin
+
+```
+Unten steht meine Präregistrierung. Schreibe sie NICHT um.
+
+1. Nenne jede Stelle, an der zwei Teams mit denselben Daten
+   verschieden rechnen könnten. Zitiere die Stelle.
+2. Vergleiche sie mit meinem R-Skript: Wo tut der Code etwas, das
+   nicht im Text steht, oder umgekehrt?
+3. Wenn eine Angabe eindeutig ist, sage das. Erfinde keine Mängel.
+
+Präregistrierung: ...
+Skript: ...
+```
+
+*So prüfen Sie das Ergebnis*: Suchen Sie jedes Zitat in Ihrem Text und jede genannte Zeile im Skript.
+Fragen Sie bei jedem Einwand: Käme wirklich eine andere Zahl heraus? Wenn nicht, dürfen Sie ihn ablehnen.
+
+
+## Schritt 5: Die Startfreigabe {#sec-startfreigabe}
+
+Gehen Sie die Liste im Team laut durch.
+Bleibt *ein* Kästchen leer, starten Sie nicht.
+
+- [ ] Die Lehrperson hat den Kurzantrag freigegeben
+- [ ] Infoseite, Einwilligung und Abbruch bei "Nein" funktionieren
+- [ ] Jede Variable aus Plan und Skript steht im Fragebogen; das Codebook ist auf demselben Stand
+- [ ] Nach der letzten Änderung wurde der Fragebogen noch einmal getestet
+- [ ] Das Skript hat beide Proben bestanden, mit Effekt und ohne
+- [ ] Das Skript läuft mit einem *echten* Test-Export
+- [ ] Präregistrierung abgeschickt oder mit Datum abgegeben
+- [ ] Testdaten sind gelöscht oder eindeutig von echten Daten zu trennen
+- [ ] Es steht fest, wann die Erhebung endet und wer die Ausfälle zählt
+
+Erst jetzt tragen Sie in SoSci Survey den *Befragungszeitraum* ein und verschicken den Link.
+Während der Erhebung wird nur gezählt, nicht ausgewertet, s. @tbl-zeitplan.
+
+
+## Fazit
+
+Das Wichtigste in Kürze:
+
+- **Generalprobe**: Spielen Sie die Auswertung mit simulierten Daten durch, bevor die erste Versuchsperson antwortet.
+- **Abgleich**: Zu jedem Satz im Versuchsplan gehört eine Spalte im Codebook. Was jetzt fehlt, können Sie noch ergänzen.
+- **Makel**: Simulieren Sie auch Abbrüche, fehlende Antworten und nicht befolgte Anweisungen.
+- **Bekannte Wahrheit**: Ein gutes Skript findet in einer großen Probe den eingebauten Effekt und bei einem Effekt von null keinen.
+- **Offenes Ergebnis**: Findet das Skript in der geplanten Studie nichts Klares, kann das an der kleinen Stichprobe liegen.
+- **Präregistrierung**: Sie halten Ihren Plan vor der Erhebung fest, so eindeutig, dass andere damit dieselbe Auswertung schreiben könnten.
+- **Abweichungen**: Sie sind erlaubt, wenn Sie sie offen berichten.
+- **Startfreigabe**: Erst wenn jedes Kästchen abgehakt ist, beginnt die Erhebung.
+
+
+## Vertiefung
+
+- @nosek_preregistration_2018 erklären, warum man Vorhersage und nachträgliche Entdeckung trennen sollte, und was bei typischen Schwierigkeiten hilft.
+- @wicherts_degrees_2016 listen 34 Entscheidungen auf, die man vorher festlegen kann.
+- Speziell für die Psychologie bietet das Leibniz-Institut für Psychologie [PreReg in Psychology](https://prereg-psych.org/) an, mit Ablage im Archiv PsychArchives.
+- Weitere Prüfungen für Ihre Daten finden Sie in @sec-checkdaten.
+
+
+## Aufgaben
+
+:::{#exr-drop-na}
+### Finden Sie den stillen Fehler
+
+Eine KI schlägt diese "Bereinigung" vor (ausgedacht):
+
+```r
+d_ki <- d |> drop_na()
+```
+
+1. Wie viele Personen bleiben übrig? Schätzen Sie erst, und zählen Sie dann.
+2. Wer wurde zu Unrecht entfernt?
+3. Welche der Prüfungen aus @sec-skript-probe hätte den Fehler gezeigt?$\square$
+:::
+
+```{r}
+#| include: false
+n_aus <- sum(!is.na(d$konz))
+n_drop <- nrow(drop_na(d))
+zu_unrecht <- d |> filter(!is.na(konz), !complete.cases(d))
+```
+
+:::{.callout-tip collapse="true"}
+### Lösung
+```{r}
+#| echo: true
+d |> summarise(auswertbar = sum(!is.na(konz)))
+d |> drop_na() |> nrow()
+```
+
+1. Es bleiben `r n_drop` statt `r n_aus` Personen.
+2. Alle, bei denen *irgendeine* Spalte leer ist, zum Beispiel die Altersgruppe. Für den Vergleich der Gruppen braucht man sie gar nicht.
+3. Das Zählen der Personen. Die Probe mit bekannter Wahrheit hätte hier *nicht* geholfen: In unseren Daten fehlen die Antworten rein zufällig, und die Schätzung bleibt im Mittel richtig. Keine Prüfung findet alles.
+:::
+
+:::{#exr-vage}
+### Eindeutig oder nicht?
+
+Diese Sätze stammen aus ausgedachten Präregistrierungen. Wo könnten zwei Teams verschieden rechnen?
+
+a) "Unaufmerksame Personen schließen wir aus."
+b) "Wir vergleichen die Gruppen mit einem geeigneten Verfahren."
+c) "Die Erhebung endet mit der 40. Person, die den Fragebogen beendet, spätestens nach 14 Tagen."$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+a) *Nicht eindeutig*. Wer ist unaufmerksam? Besser wäre eine Regel mit einer Zahl, die der Datensatz auch hergibt.
+b) *Nicht eindeutig*. "Geeignet" lässt sich hinterher passend wählen. Nennen Sie Modell, Formel und Intervall.
+c) *Eindeutig*. Zählbar, mit einer zweiten Grenze, falls zu wenige kommen.
+:::
+
+:::{#exr-abweichung}
+### Drei Überraschungen
+
+Die Erhebung läuft. Was tun Sie, und was schreiben Sie auf?
+
+a) Nach 14 Tagen haben Sie 31 statt 40 Personen.
+b) Beim Auswerten stellen Sie fest: Ohne die drei Ältesten wäre das Ergebnis klarer.
+c) Am zweiten Tag entdecken Sie einen Tippfehler in Item `k3`.$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösungsskizze
+a) Schluss machen, denn so steht es im Plan. Berichten Sie 31; das Intervall wird breiter.
+b) Die drei bleiben drin. Die Idee stammt aus den Daten. Sie dürfen das zweite Ergebnis nennen, aber ausdrücklich als nachträglich.
+c) Korrigieren, Zeitpunkt notieren und berichten. Verändert der Fehler den Sinn, haben die ersten Personen ein anderes Item beantwortet. Entscheiden Sie dann, *bevor* Sie Ergebnisse ansehen, wie Sie damit umgehen, und reichen Sie ein Update ein.
+:::
+
+:::{#exr-nachbauen}
+### Partnerübung: Auswerten nach Vorschrift
+
+1. Tauschen Sie Präregistrierung, Codebook und simulierten Datensatz, aber *nicht* das Skript.
+2. Werten Sie die Daten des anderen Teams aus, nur nach dem Text.
+3. Kommen Sie auf dieselbe Zahl ausgewerteter Personen und fast denselben Unterschied? Wenn nicht: Welcher Satz war unklar?$\square$
+:::
+
+
+## Ihr Produkt
+
+Laden Sie die [Vorlage für die Präregistrierung](Material/praeregistrierung.md){download="praeregistrierung.md"} herunter und legen Sie sie in Ihren Projektordner.
+
+- [ ] Versuchsplan und Codebook abgeglichen, fehlende Variablen ergänzt
+- [ ] `daten-simuliert.csv` und das Skript dazu, mit Seed
+- [ ] Auswertungsskript, das beide Proben bestanden hat
+- [ ] Präregistrierung: alle acht Fragen beantwortet, vom Team gelesen
+- [ ] Startfreigabe vollständig abgehakt
+- [ ] Eintrag in `ki-protokoll.md`
+
+Heben Sie Datensatz und Skript auf.
+Nach der Erhebung tauschen Sie im Skript nur noch die Datei aus.
+Bis dahin üben Sie das Auswerten ab Woche 10 mit den simulierten Daten.
