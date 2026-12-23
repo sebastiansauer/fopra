@@ -62,6 +62,7 @@ book:
         - 022-second-brain.qmd
         - 024-papers-pruefen.qmd
         - 026-kausalinferenz.qmd
+        - 052-versuchsplanung.qmd
         - 072-recht-ethik.qmd
 
     - part: "Nachschlagen: Theorie"
