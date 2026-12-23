@@ -1,0 +1,7 @@
+*Frage:* Verbessert ein Statistik-Tutorium die Prüfungsnote?
+
+*Daten:* Eine Hochschule bietet ein freiwilliges Tutorium an. Von 200 Studierenden besuchten es 100, die anderen 100 nicht. Durchschnittsnoten (1 = sehr gut, 5 = nicht bestanden): 2,1 mit Tutorium, 2,8 ohne Tutorium.
+
+*Analyse:* Studierende mit Tutorium erzielten im Durchschnitt eine um 0,7 Notenstufen bessere Note. Da beide Gruppen gleich groß sind, ist ein direkter Vergleich möglich. Ein Unterschied von 0,7 Notenstufen ist zudem praktisch bedeutsam.
+
+*Fazit:* Das Tutorium verbessert die Prüfungsleistung im Durchschnitt um 0,7 Notenstufen. Die Hochschule sollte das Angebot ausbauen.
