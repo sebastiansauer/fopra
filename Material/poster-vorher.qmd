@@ -1,0 +1,80 @@
+---
+title: "Handy und Konzentration: Eine empirische Untersuchung zum Einfluss der bloßen Anwesenheit des Smartphones auf die Konzentration bei Studierenden"
+lang: de
+format:
+  typst:
+    papersize: a1
+    margin: {x: 1.2cm, y: 1.2cm}
+    fontsize: 25pt
+    columns: 2
+execute: {echo: false, warning: false, message: false}
+---
+
+<!-- Absichtlich schlechtes Beispiel ("Vorher") für das Kapitel 104-poster.qmd.
+     Daten und Ergebnisse sind ausgedacht. Nicht als Vorlage verwenden. -->
+
+```{r}
+#| include: false
+library(tidyverse)
+antwort <- function(x) pmin(pmax(round(x + rnorm(length(x), sd = 0.7)), 1), 7)
+set.seed(4)
+d <-
+  tibble(id = 1:44, handy = rep(c("Nebenraum", "Schreibtisch"), each = 22),
+         wahr = if_else(handy == "Nebenraum", 4.5, 4.2) + rnorm(44, sd = 0.9),
+         k1 = antwort(wahr), k2 = 8 - antwort(wahr), k3 = antwort(wahr),
+         beendet = !id %in% c(9, 27, 33, 40)) |>
+  filter(beendet) |>
+  mutate(konz = (k1 + (8 - k2) + k3) / 3)
+```
+
+*BEISPIEL: Daten und Ergebnisse sind ausgedacht.*
+
+# 1. Einleitung
+
+Smartphones sind aus dem Alltag von Studierenden nicht mehr wegzudenken. Sie begleiten uns beim Lernen, in der Vorlesung, in der Bibliothek und zu Hause. In der Literatur wird diskutiert, ob bereits die bloße Anwesenheit des eigenen Smartphones geistige Kapazität bindet, auch wenn das Gerät gar nicht benutzt wird. Die Befundlage hierzu ist uneinheitlich. Einige Untersuchungen berichten einen Nachteil, andere finden keinen Unterschied. Auch Metaanalysen kommen zu unterschiedlichen Einschätzungen, was unter anderem daran liegen könnte, dass Nutzung und Anwesenheit nicht immer getrennt werden.
+
+Vor diesem Hintergrund stellt sich die Frage, ob ein Smartphone auf dem Schreibtisch die Konzentration verringert, wenn man es mit einem Smartphone vergleicht, das im Nebenraum liegt. Diese Frage ist für das Lernen bedeutsam, denn das Weglegen des Smartphones wäre eine einfache Maßnahme, die jede und jeder ohne Kosten umsetzen könnte.
+
+Theoretisch lässt sich ein solcher Effekt auf verschiedene Weise begründen. Zum einen könnte das Smartphone Aufmerksamkeit binden, weil die Personen den Impuls unterdrücken müssen, nach dem Gerät zu greifen. Zum anderen könnte es an unerledigte Nachrichten, Verabredungen und andere Aufgaben erinnern. Denkbar ist aber auch, dass sich Personen so sehr an die Anwesenheit ihres Smartphones gewöhnt haben, dass es keine Rolle mehr spielt, ob es sich im selben Raum befindet oder nicht.
+
+Aus diesen Überlegungen wurde die folgende Hypothese abgeleitet: Studierende, deren Smartphone beim Lesen auf dem Schreibtisch liegt, geben im Mittel eine geringere Konzentration an als Studierende, deren Smartphone während des Lesens im Nebenraum liegt. Als kleinster interessanter Unterschied wurden vorab 0.5 Punkte auf der Antwortskala festgelegt.
+
+# 2. Methode
+
+Es wurde ein Online-Experiment mit zwei Gruppen durchgeführt, bei dem die Versuchspersonen zufällig einer der beiden Bedingungen zugeteilt wurden. In der ersten Bedingung verblieb das Smartphone im Nebenraum, in der zweiten Bedingung lag es mit dem Display nach unten neben der Tastatur. In beiden Bedingungen wurde das Smartphone stumm geschaltet, einschließlich der Vibration. Anschließend lasen die Versuchspersonen zehn Minuten lang denselben Text.
+
+Die Konzentration wurde im Anschluss mit drei Items auf einer siebenstufigen Antwortskala erfasst, wobei ein Item umgepolt war. Aus den drei Items wurde nach der Umpolung der Mittelwert gebildet. Außerdem wurde erfragt, wo sich das Smartphone während des Lesens tatsächlich befand und ob es Unterbrechungen gab. Insgesamt begannen 44 Personen die Untersuchung, von denen 4 vorzeitig abbrachen, sodass 40 Personen in die Auswertung eingingen.
+
+Teilnehmen konnten Studierende ab 18 Jahren, die sich zum Zeitpunkt der Untersuchung allein an einem Computer befanden und Zugang zu einem zweiten Raum hatten. Personen, die während der Untersuchung erreichbar sein mussten, wurden gebeten, nicht teilzunehmen. Die Zuteilung erfolgte über den Zufallsgenerator des Umfragetools unmittelbar vor der Anweisung zum Smartphone. Um die Bewegung konstant zu halten, wurden alle Personen gebeten, mit dem Smartphone zunächst in einen anderen Raum zu gehen. Nach dem Lesen und der Beantwortung der Fragen wurden die Versuchspersonen über den Zweck der Untersuchung aufgeklärt.
+
+# 3. Ergebnisse
+
+Die deskriptiven Ergebnisse sind in der Tabelle dargestellt. Es zeigt sich, dass die Konzentration in der Bedingung Nebenraum etwas höher ausfiel.
+
+```{r}
+d |>
+  summarise(N = n(), Mittelwert = mean(konz), Streuung = sd(konz),
+            Median = median(konz), Minimum = min(konz), Maximum = max(konz), .by = handy) |>
+  knitr::kable(digits = 3)
+```
+
+```{r}
+#| fig-width: 7
+#| fig-height: 5
+ggplot(d, aes(x = handy, y = konz, fill = handy)) +
+  stat_summary(fun = mean, geom = "bar") +
+  scale_fill_manual(values = c("#FF0000", "#00AA00")) +
+  theme_gray(base_size = 14)
+```
+
+Der Unterschied zwischen den Bedingungen wurde mit einem linearen Modell geschätzt. Das zugehörige Intervall war breit und schloss die Null ein. Die Verteilungen der beiden Gruppen überlappten sich deutlich, und auch innerhalb der Gruppen zeigten sich große Unterschiede zwischen den Personen.
+
+Betrachtet man die Kennwerte im Einzelnen, so fällt auf, dass sich die Mittelwerte und die Mediane der beiden Bedingungen unterschiedlich verhalten. Auch die Streuung unterscheidet sich zwischen den Bedingungen. Diese Unterschiede sollten angesichts der geringen Anzahl an Versuchspersonen jedoch nicht überbewertet werden.
+
+# 4. Diskussion
+
+In der vorliegenden Untersuchung wurde geprüft, ob die Anwesenheit des Smartphones die Konzentration verringert. Die Ergebnisse lassen keine eindeutige Aussage zu. Zu berücksichtigen ist, dass die Stichprobe klein war und das Intervall entsprechend breit ausfiel. Ferner wurde die Konzentration ausschließlich über Selbstauskünfte erfasst, sodass nicht ausgeschlossen werden kann, dass sich Personen in ihrer Einschätzung täuschen. Da die Untersuchung online stattfand, konnte nicht überprüft werden, ob die Anweisungen befolgt wurden.
+
+Zukünftige Untersuchungen sollten größere Stichproben verwenden und die Konzentration zusätzlich mit einem Leistungstest erfassen. Darüber hinaus wäre es wünschenswert, die Untersuchung unter kontrollierten Bedingungen zu wiederholen.
+
+Trotz dieser Einschränkungen leistet die Untersuchung einen Beitrag zu der Frage, wie Studierende ihre Lernumgebung gestalten können. Da das Weglegen des Smartphones mit geringem Aufwand verbunden ist, kann es unabhängig von den vorliegenden Ergebnissen ausprobiert werden. Ob es tatsächlich hilft, muss jedoch weiterhin als offen gelten.

@@ -68,6 +68,7 @@ book:
         - 072-recht-ethik.qmd
         - 073-generalprobe.qmd
         - 076-quarto-bericht.qmd
+        - 104-poster.qmd
 
     - part: "Nachschlagen: Theorie"
       chapters:
