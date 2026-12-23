@@ -148,14 +148,14 @@ flowchart TD
   B -->|Ja| C[Zufällige Zuteilung<br>und Anweisung zum Handy]
   C --> D[Aufgabe]
   D --> E[Items k1 bis k3]
-  E --> F[Kontrollfrage:<br>Wo lag Ihr Handy?]
+  E --> F[Kontrollfragen:<br>Wo lag Ihr Handy?<br>Wurden Sie unterbrochen?]
   F --> G[Altersgruppe]
   G --> H[Dank und Kontakt]
 ```
 
 Zwei Stellen verdienen besondere Aufmerksamkeit:
 
-- *Kontrollfrage*: Online sehen Sie nicht, ob jemand das Handy wirklich weggelegt hat. Fragen Sie nach.
+- *Kontrollfragen*: Online sehen Sie nicht, ob jemand das Handy wirklich weggelegt hat oder beim Lesen unterbrochen wurde. Fragen Sie nach.
 - *Gerät*: Wer den Fragebogen *am Handy* ausfüllt, kann es nicht in den Nebenraum legen. Bitten Sie schon in der Einladung und auf der ersten Seite darum, am Computer teilzunehmen.
 
 Überlegen Sie bei jeder Frage: In welcher Auswertung brauche ich sie? 
@@ -184,7 +184,7 @@ Im *Fragenkatalog* sammeln Sie alle Bausteine, geordnet in *Rubriken* ([Anleitun
 1. Klicken Sie auf *Neue Rubrik*. Geben Sie eine kurze Kennung ein, z. B. `KO` für Konzentration.
 2. Legen Sie darin eine neue Frage an, Typ *Skala (Extrema beschriftet)*.
 3. Beschriften Sie Minimum und Maximum, und tragen Sie die Items über die *Schnell-Eingabe* ein.
-4. Legen Sie Kontrollfrage und Altersgruppe als *Auswahl* an und Begrüßung, Infotext und Anweisungen als *Text*.
+4. Legen Sie Kontrollfragen und Altersgruppe als *Auswahl* an und Begrüßung, Infotext und Anweisungen als *Text*.
 
 Aus der Kennung entstehen die Variablennamen: 
 Das erste Item der Frage `KO01` heißt im Datensatz `KO01_01`. 
@@ -323,18 +323,22 @@ Eine Ausnahme sind übernommene Items: Ihr *Wortlaut* ist gelb. Klären Sie die 
 Stand: 2027-04-26, Quelle: SoSci Survey
 Eine Zeile pro Versuchsperson
 
-| Name  | SoSci   | Inhalt                    | Werte   |
-|-------|---------|---------------------------|---------|
-| id    | CASE    | Laufende Nummer           | Zahl    |
-| handy | ZG01    | Zufällig zugeteilt        | siehe A |
-| k1    | KO01_01 | Gut konzentriert          | 1 bis 7 |
-| k2    | KO01_02 | Gedanken abgeschweift (-) | 1 bis 7 |
-| k3    | KO01_03 | Ganz bei der Sache        | 1 bis 7 |
-| ort   | KF01    | Wo lag das Handy?         | siehe A |
-| alter | SD01    | Altersgruppe              | siehe B |
+| Name         | SoSci    | Inhalt                    | Werte   |
+|--------------|----------|---------------------------|---------|
+| id           | CASE     | Laufende Nummer           | Zahl    |
+| handy        | ZG01     | Zufällig zugeteilt        | siehe A |
+| k1           | KO01_01  | Gut konzentriert          | 1 bis 7 |
+| k2           | KO01_02  | Gedanken abgeschweift (-) | 1 bis 7 |
+| k3           | KO01_03  | Ganz bei der Sache        | 1 bis 7 |
+| ort          | KF01     | Wo lag das Handy?         | siehe A |
+| unterbrochen | KF02     | Beim Lesen unterbrochen?  | siehe C |
+| alter        | SD01     | Altersgruppe              | siehe B |
+| FINISHED     | FINISHED | Bis zum Ende gekommen?    | siehe D |
 
 A: 1 = Nebenraum, 2 = Schreibtisch, 3 = woanders (nur ort)
 B: 1 = 18-24, 2 = 25-29, 3 = 30 oder älter
+C: 1 = nein, 2 = ja
+D: 1 = letzte Seite erreicht, 0 = nicht (legt SoSci Survey selbst an)
 k1 bis k3: 1 = trifft gar nicht zu, 7 = trifft völlig zu
 
 ## Fehlende Werte
@@ -358,7 +362,7 @@ Selbst formuliert, nicht geprüft
 ### Vom Codebook zum R-Code
 
 Ein gutes Codebook lässt sich fast wörtlich in R übertragen. 
-Wir *simulieren* dazu einen Export mit den Namen von SoSci Survey, der Kürze halber ohne `ort` und `alter`:
+Wir *simulieren* dazu einen Export mit den Namen von SoSci Survey, der Kürze halber nur mit Gruppe und Items:
 
 ```{r}
 #| echo: true

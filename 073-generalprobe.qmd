@@ -55,20 +55,21 @@ Sonst läuft Ihr Skript später nicht.
 Legen Sie Versuchsplan und Codebook nebeneinander, *bevor* Sie simulieren.
 Gehen Sie jeden Satz im Plan durch, und fragen Sie: Welche Spalte brauche ich dafür?
 
-| Im Versuchsplan (@exm-versuchsplan und folgende) | Spalte im Codebook | |
-|:---------------|:-------|:--|
-| Vergleich der Gruppen | `ZG01` | ✓ |
-| Konzentration | `KO01_01` bis `KO01_03` | ✓ |
-| Kontrollfrage: Wo lag das Handy? | `KF01` | ✓ |
-| Kontrollfrage: Unterbrechungen? | -- | *fehlt* |
-| Je Gruppe zählen, wer bis zum Ende kam | `FINISHED` | *fehlt im Codebook* |
+| Im Versuchsplan (@exm-versuchsplan und folgende) | Spalte im Codebook |
+|:---------------|:-------|
+| Vergleich der Gruppen | `ZG01` |
+| Konzentration | `KO01_01` bis `KO01_03` |
+| Kontrollfrage: Wo lag das Handy? | `KF01` |
+| Kontrollfrage: Unterbrechungen? | `KF02` |
+| Je Gruppe zählen, wer bis zum Ende kam | `FINISHED` |
 
-: Versuchsplan und Codebook im Vergleich {#tbl-abgleich tbl-colwidths="[50,32,18]"}
+: Versuchsplan und Codebook im Vergleich {#tbl-abgleich tbl-colwidths="[60,40]"}
 
-Zwei Treffer:
+Hier passt alles zusammen. Das war nicht immer so:
+In einer früheren Fassung dieses Buchs fehlten die beiden letzten Zeilen im Codebook, und das fiel erst bei diesem Abgleich auf.
 
-- *Die Frage nach Unterbrechungen* steht im Plan, aber nicht im Fragebogen. Wir ergänzen sie als `KF02`: "Wurden Sie beim Lesen unterbrochen?" (1 = nein, 2 = ja).
-- *`FINISHED`* liefert SoSci Survey von selbst: 1 heißt, die Person hat die letzte Seite erreicht, 0 heißt, sie hat sie nicht erreicht ([Anleitung](https://manual.soscisurvey.de/doku.php/de:results:variables)). Die Spalte muss nur ins Codebook.
+- *Die Frage nach Unterbrechungen* stand im Plan, aber nicht im Fragebogen. Nach der Erhebung wäre das nicht mehr zu retten gewesen.
+- *`FINISHED`* legt SoSci Survey von selbst an ([Anleitung](https://manual.soscisurvey.de/doku.php/de:results:variables)). Die Spalte musste nur ins Codebook.
 
 Prüfen Sie auch umgekehrt: Welche Spalte kommt in keinem Satz des Plans vor? Streichen Sie die Frage, oder begründen Sie sie.
 
