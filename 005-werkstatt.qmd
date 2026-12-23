@@ -25,7 +25,7 @@ Die Prüfungsleistung ist ein *Poster* zu Ihrer eigenen Studie.$\square$
 | 6 | Messen und Fragebogen mit SoSci Survey | Lauffähiger Fragebogen mit Codebook | [Fragebogen praktisch](062-fragebogen.qmd), [Messen](060-Messen.qmd), [Erheben](070-Erheben.qmd) |
 | 7 | Wie groß muss die Stichprobe sein? | Begründete Stichprobengröße | [Stichprobengröße](064-stichprobengroesse.qmd), [Planung der Stichprobengröße](040-Populationsbeschreibung.qmd#sec-stichprobengroesse) |
 | 8 | Recht und Ethik; Generalprobe mit simulierten Daten | Freigegebener Kurzantrag, Auswertungsskript, Präregistrierung; *Start der Erhebung* | [Recht und Ethik](072-recht-ethik.qmd) |
-| 9 | Berichte schreiben mit Quarto | Methodenteil in Quarto | [Schreiben](030-Schreiben.qmd) |
+| 9 | Berichte schreiben mit Quarto | Methodenteil in Quarto | [Berichte mit Quarto](076-quarto-bericht.qmd), [Schreiben](030-Schreiben.qmd) |
 | 10 | Auswerten I: Daten aufbereiten mit R und KI | Sauberer Datensatz | [Daten aufbereiten](085-aufbereiten.qmd) |
 | 11 | Auswerten II: Modellieren | Statistisches Modell | [Modellieren](090-Modellieren.qmd) |
 | 12 | Ergebnisteil mit KI-Agenten | Geprüfter Ergebnisteil | [Statistiken berichten](100-Statistiken-berichten.qmd) |
