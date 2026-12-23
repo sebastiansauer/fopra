@@ -200,9 +200,22 @@ y_label_nach_oben <- function(plot) {
   }, error = function(e) NULL)
 }
 
+.achse_leer <- function(plot) {
+  th <- tryCatch(ggplot2::theme_get() + plot@theme, error = function(e) NULL)
+  if (is.null(th)) return(FALSE)
+  leer <- function(el) {
+    e <- tryCatch(ggplot2::calc_element(el, th), error = function(e) NULL)
+    is.null(e) || inherits(e, c("ggplot2::element_blank", "element_blank"))
+  }
+  leer("axis.text.x.bottom") || leer("axis.text.y.left")
+}
+
 tufte_streu <- function(plot) {
   if (!isTRUE(getOption("tufte_streu", TRUE))) return(plot)
   if (inherits(plot@coordinates, "CoordFlip")) return(plot)
+  # Achse ohne Beschriftung (theme_void() bei DAGs und Schemazeichnungen,
+  # Intervall-Diagramm mit laufender Nummer): kein Streudiagramm
+  if (.achse_leer(plot)) return(plot)
   gtypes <- vapply(plot@layers, function(l) class(l$geom)[1], character(1))
   if (any(gtypes %in% c("GeomRug", "GeomRangeFrame"))) return(plot)
   # Heatmaps/Flaechen-Layer (Raster, Tile, Konturflaechen): kein Streudiagramm

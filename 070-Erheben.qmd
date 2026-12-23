@@ -187,6 +187,7 @@ Eine einfache Lösung lautet: Erheben Sie anonyme Daten.
 ### Vorlage einer Einverständniserklärung {#sec-einwilligung}
 
 Die folgende Vorlage basiert auf @Schönbrodt_Heene_Zehetleitner_Maier_Scheel_Zygar-Hoffmann_Schoedel_Sust_Schiestel_Ihle_2023.
+Sie gilt für *anonyme* Befragungen. Erheben Sie personenbezogene oder pseudonymisierte Daten, müssen Sie Widerruf und Löschung anders regeln, s. @sec-recht-ethik.
 
 #### Erklärung zur Studie
 
@@ -195,11 +196,11 @@ Es freut uns sehr, dass Sie sich bereit erklärt haben, an unserer Studie teilzu
 #### Freiwilligkeit
 
 
-Die Teilnahme an der Studie ist freiwillig. Sie können jederzeit und ohne Angabe von Gründen Ihre Einwilligung zur Teilnahme an dieser Studie widerrufen, ohne dass Ihnen daraus Nachteile entstehen. Sie können Ihr Einverständnis zur Speicherung Ihrer aus dem Versuch entstandenen Daten bis zum Ende der Datenerhebung widerrufen, ohne dass Ihnen daraus Nachteile entstehen.
+Die Teilnahme an der Studie ist freiwillig. Sie können die Teilnahme jederzeit und ohne Angabe von Gründen abbrechen, ohne dass Ihnen daraus Nachteile entstehen. Antworten, die Sie bis dahin abgeschickt haben, bleiben gespeichert.
 
 #### Datenschutz
 
-Da keine personenbezogenen Daten erhoben werden, ist nach Abschluss der Datenerhebung prinzipiell keine Zuordnung mehr zwischen den Daten im Datensatz und Ihrer Person mehr möglich – der Datensatz ist dann komplett anonymisiert. Entsprechend ist nach Abschluss dieser Datenerhebung auch keine gezielte Löschung Ihres Datensatzes mehr möglich.
+Wir erheben keine personenbezogenen Daten. Ihre Antworten sind von Anfang an anonym, und wir können sie Ihrer Person nicht zuordnen. Deshalb können wir abgeschickte Antworten auf Wunsch auch nicht mehr gezielt löschen.
 
 #### Verwendung der anonymisierten Daten
 
@@ -211,9 +212,19 @@ Betreuende/r Dozent/in: [Name der/des Dozenten/in]
 
 #### Zusammenfassung: Einverständniserklärung und Teilnahmebedingungen
 
-Die Teilnahme an dieser Studie erfolgt freiwillig und kann jederzeit ohne Angabe von Gründen zurückgezogen werden. Der Rücktritt bleibt für Studienteilnehmer/innen folgenlos. Da keine personenbezogenen Daten gespeichert wurden, sondern nur anonymisierte Daten, ist es nicht möglich, die von Ihnen erzeugten Daten im Nachgang zu löschen, da Ihre Daten nicht mehr zugeordnet werden können. Die anonymen Daten werden zur weiteren Nutzung als open data bereitgestellt.
+Die Teilnahme an dieser Studie erfolgt freiwillig und kann jederzeit ohne Angabe von Gründen abgebrochen werden. Der Abbruch bleibt für Studienteilnehmer/innen folgenlos. Da nur anonyme Daten gespeichert werden, können bereits abgeschickte Antworten nicht mehr zugeordnet und daher nicht nachträglich gelöscht werden. Die anonymen Daten können zur weiteren Nutzung als open data veröffentlicht werden.
 
-Durch einen Klick auf Weiter versichere ich, dass ich die oben beschriebenen Teilnehmerinformationen verstanden habe und mit den genannten Teilnahmebedingungen einverstanden bin.
+Ich habe die oben beschriebenen Teilnehmerinformationen verstanden und bin mit den genannten Teilnahmebedingungen einverstanden.
+
+- [ ] Nein, ich möchte an dieser Studie nicht teilnehmen.
+- [ ] Ja, ich möchte an dieser Studie teilnehmen.
+
+:::{.callout-note}
+### Aktiv zustimmen lassen
+Keine der beiden Antworten darf vorausgewählt sein, und bei "Nein" endet der Fragebogen.
+Ein Satz wie "Mit einem Klick auf Weiter stimmen Sie zu" genügt in der Regel nicht.
+Wie Sie die Frage in SoSci Survey anlegen, steht in @sec-fragebogen-praktisch.$\square$
+:::
 
 ### Steckbrief
 
