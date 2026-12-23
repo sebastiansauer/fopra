@@ -57,6 +57,7 @@ book:
       chapters:
         - index.qmd
         - 005-werkstatt.qmd
+        - 110-pruefung.qmd
 
     - part: "Werkstatt"
       chapters:

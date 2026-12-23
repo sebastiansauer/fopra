@@ -21,7 +21,7 @@ Nach diesem Kapitel haben Sie
 
 :::{.callout-note}
 ### Format und Regeln der Prüfung
-Das Poster hat das Format DIN A1.
+Das Poster hat das Format DIN A1; alle Regeln stehen in @sec-pruefung.
 Die Redezeit erfahren Sie im Unterricht; drei Minuten sind hier nur ein Vorschlag zum Üben.$\square$
 :::
 
