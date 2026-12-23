@@ -19,7 +19,18 @@ zahl <- function(x, stellen = 2) formatC(x, digits = stellen, format = "f")
 ```
 
 
-## Ihr Auftrag
+## Lernsteuerung
+
+
+### Lernziele
+
+- Sie können erklären, warum Ergebnisse kleiner Studien stark schwanken.
+- Sie können einen plausiblen von einem bedeutsamen Effekt unterscheiden.
+- Sie können eine Stichprobengröße über die Genauigkeit und über die Teststärke planen, per Simulation und per Formel.
+- Sie können begründen, was Ihre Studie mit der erreichbaren Stichprobe leisten kann und was nicht.
+
+
+### Ihr Auftrag
 
 Nach diesem Kapitel haben Sie
 
@@ -29,6 +40,35 @@ Nach diesem Kapitel haben Sie
 
 Vielleicht kommt dabei heraus, dass Sie nicht genug Versuchspersonen erreichen.
 Das ist kein Scheitern. Es gehört dann aber in Ihren Bericht.
+
+
+### Position im Lernpfad
+
+Sie sind in Woche 7 des Kursplans, s. @sec-werkstatt.
+Nächste Woche brauchen Sie die Stichprobengröße für Ihren Kurzantrag, danach beginnt die Erhebung.
+
+
+### Benötigte R-Pakete
+
+```{r}
+#| echo: true
+#| message: false
+library(tidyverse)
+```
+
+An einer Stelle kommt außerdem `rstanarm` vor. Es muss installiert sein, aber Sie brauchen es nicht zu laden.
+
+
+## Einstieg
+
+Stellen Sie sich vor, zwei Teams untersuchen dieselbe Frage mit je 40 Versuchspersonen.
+Das eine Team meldet: "Das Handy stört deutlich!"
+Das andere meldet: "Kein Unterschied."
+
+Hat ein Team schlecht gearbeitet?
+Nicht unbedingt.
+Beide können alles richtig gemacht haben, und trotzdem kommt Verschiedenes heraus.
+Wie das sein kann, sehen Sie jetzt.
 
 
 ## Warum kleine Stichproben täuschen
@@ -510,10 +550,32 @@ Das Beispiel ist ausgedacht, die Zahlen sind mit R berechnet.
 
 > Wir vergleichen die Konzentration zwischen zwei zufällig zugeteilten Gruppen (Handy auf dem Schreibtisch oder im Nebenraum).
 > Als kleinsten bedeutsamen Unterschied legen wir 0.5 Punkte fest, eine halbe Stufe der siebenstufigen Antwortskala; bei einer angenommenen Streuung von 1 Punkt wären dafür `r n_05` Versuchspersonen pro Gruppe nötig (Teststärke 80 %, 95%-Intervall).
+>
 > In der zweiwöchigen Erhebung erreichen wir voraussichtlich nur 20 pro Gruppe; die Erhebung endet mit der 40. Versuchsperson, spätestens aber nach zwei Wochen.
 > Damit beträgt die Teststärke nur `r prozent(ts_20)`, und das 95%-Intervall wird rund `r zahl(breite_20, 1)` Punkte breit.
 > Wir berichten deshalb die Schätzung mit Intervall und werten ein Intervall, das die Null enthält, nicht als Beleg gegen einen Effekt.$\square$
 :::
+
+
+## Fazit
+
+Das Wichtigste in Kürze:
+
+- **Schwankung**: Kleine Studien übersehen echte Effekte oft. Finden sie einen, überschätzen sie ihn meist.
+- **Bedeutsamer Effekt**: Den kleinsten Effekt, der für Sie zählt, legen *Sie* fest und begründen ihn. Er kommt nicht aus den Daten.
+- **Genauigkeit**: Sie planen, wie breit das Intervall sein darf. Halb so breit heißt viermal so viele Versuchspersonen.
+- **Teststärke**: Sie planen, wie oft Ihre Studie einen Effekt finden würde, wenn es ihn gibt. Üblich sind mindestens 80 %.
+- **Pro Gruppe**: Achten Sie darauf, ob $n$ pro Gruppe oder insgesamt gemeint ist.
+- **Ehrlichkeit**: Reicht die Stichprobe nicht, vereinfachen Sie das Design, messen Sie genauer, oder sagen Sie offen, was Ihre Studie nicht leisten kann.
+
+
+## Vertiefung
+
+- @lakens_sample_2022 stellt sechs Wege vor, eine Stichprobengröße zu begründen.
+- @gelman_beyond_2014 zeigen, wie man mögliche Übertreibungen und falsche Vorzeichen schon bei der Planung abschätzt.
+- Formeln und Tabellen, auch für Korrelationen und Regressionen, stehen in @sec-stichprobengroesse.
+- Wollen Sie nicht nur die Null, sondern einen ganzen Bereich vernachlässigbar kleiner Werte ausschließen (ROPE, s. @def-rope), brauchen Sie noch mehr Versuchspersonen. Sie können das simulieren: Ändern Sie in `teststaerke()` die Bedingung, wann ein Effekt als gefunden gilt.
+- Wer an der Studie teilnimmt, ist mindestens so wichtig wie die Anzahl: Eine große, aber einseitige Stichprobe liefert ein genaues und womöglich falsches Ergebnis, s. @sec-paper-pruefen.
 
 
 ## Aufgaben
@@ -633,12 +695,3 @@ c) *Ein guter Anfang*. Der Grund ist ehrlich, die Folge ist benannt. Es fehlen n
 
 Heben Sie die Simulation auf.
 Nächste Woche brauchen Sie die Stichprobengröße für den Kurzantrag, und für die Generalprobe simulieren Sie wieder Daten.
-
-
-## Vertiefung
-
-- @lakens_sample_2022 stellt sechs Wege vor, eine Stichprobengröße zu begründen.
-- @gelman_beyond_2014 zeigen, wie man mögliche Übertreibungen und falsche Vorzeichen schon bei der Planung abschätzt.
-- Formeln und Tabellen, auch für Korrelationen und Regressionen, stehen in @sec-stichprobengroesse.
-- Wollen Sie nicht nur die Null, sondern einen ganzen Bereich vernachlässigbar kleiner Werte ausschließen (ROPE, s. @def-rope), brauchen Sie noch mehr Versuchspersonen. Sie können das simulieren: Ändern Sie in `teststaerke()` die Bedingung, wann ein Effekt als gefunden gilt.
-- Wer an der Studie teilnimmt, ist mindestens so wichtig wie die Anzahl: Eine große, aber einseitige Stichprobe liefert ein genaues und womöglich falsches Ergebnis, s. @sec-paper-pruefen.

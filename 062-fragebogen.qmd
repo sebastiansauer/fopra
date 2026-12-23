@@ -12,7 +12,20 @@ library(tidyverse)
 ```
 
 
-## Ihr Auftrag
+## Lernsteuerung
+
+### Lernziele
+
+Nach diesem Kapitel können Sie
+
+- den Weg vom Konstrukt über Items zum Messwert beschreiben,
+- beurteilen, ob eine gefundene Skala zu Ihrer Frage passt und ob Sie sie nutzen dürfen,
+- typische Schwächen von Items erkennen und beheben,
+- in SoSci Survey einen Fragebogen mit Einwilligung und zufälliger Zuteilung bauen und testen,
+- ein Codebook schreiben und es in R-Code übersetzen.
+
+
+### Ihr Auftrag
 
 Nach diesem Kapitel haben Sie
 
@@ -25,6 +38,25 @@ Nach diesem Kapitel haben Sie
 Diese Woche bauen und testen Sie den Fragebogen.
 Die Erhebung startet erst, wenn Ihre Lehrperson in Woche 8 den Kurzantrag freigegeben hat, s. @sec-recht-ethik.$\square$
 :::
+
+
+### Benötigte R-Pakete
+
+```{r}
+#| eval: false
+#| echo: true
+library(tidyverse)
+```
+
+
+## Einstieg
+
+Stellen Sie sich vor, die Erhebung ist vorbei, und Sie öffnen zum ersten Mal Ihre Daten. 
+Eine Spalte heißt `KO01_02`, und darin steht mehrmals -9. 
+Was wurde da gefragt? Ist ein hoher Wert gut oder schlecht? Und was bedeutet -9?
+
+Jetzt lässt sich nichts mehr ändern: Was im Fragebogen fehlt, fehlt auch in den Daten. 
+Deshalb klären Sie diese Fragen, *bevor* die erste Versuchsperson antwortet.
 
 
 ## Schritt 1: Vom Konstrukt zum Item
@@ -475,6 +507,30 @@ Für Auswertungscode genügen das Codebook und simulierte Daten.$\square$
 :::
 
 
+## Fazit
+
+Das Wichtigste in Kürze:
+
+- **Konstrukt und Messung**: Konzentration sieht man nicht direkt. Legen Sie fest, welche beobachtbaren Antworten oder Leistungen für sie stehen.
+- **Geprüfte Skala**: Suchen Sie zuerst eine vorhandene Skala. Sie muss zu Ihrer Frage passen, und die Lizenz muss die Nutzung erlauben.
+- **Gute Items**: Ein gutes Item stellt *eine* Frage, ist leicht zu verstehen und hat passende Antworten.
+- **Umpolung**: Umgepolte Items werden genau einmal gedreht, in diesem Kurs in R.
+- **Einwilligung**: Versuchspersonen stimmen aktiv zu. Bei "Nein" endet der Fragebogen.
+- **Zufällige Zuteilung**: Der Zufallsgenerator teilt die Gruppen ein und speichert die Gruppe im Datensatz.
+- **Test**: Prüfen Sie erst die Technik, dann das Verständnis, dann die Dauer.
+- **Fehlende Werte**: Negative Codes wie -9 sind keine Antworten. Setzen Sie sie in R auf `NA`.
+- **Codebook**: Es übersetzt zwischen Fragebogen, R und KI. Antworten von Versuchspersonen gehören nicht in die KI.
+- **Freigabe**: Die Erhebung beginnt erst, wenn der Kurzantrag freigegeben ist.
+
+
+## Vertiefung
+
+- Messgüte, also Reliabilität und Validität: @sec-messguete
+- Weitere Skalen und Fundorte: @sec-bsp-skalen
+- Items formulieren, kurz und kostenlos: die GESIS-Richtlinie von @lenzner_frageformulierung_2015
+- Items formulieren, ausführlich: @porst_fragebogen_2014
+
+
 ## Aufgaben
 
 :::{#exr-items-reparieren}
@@ -537,11 +593,3 @@ Das Item hat eine Ausweichoption "weiß nicht".
 
 In Woche 8 simulieren Sie mit dem Codebook Daten und schreiben damit Ihr Auswertungsskript. 
 Fehlt im Fragebogen eine Variable, merken Sie es dann noch rechtzeitig.
-
-
-## Vertiefung
-
-- Messgüte, also Reliabilität und Validität: @sec-messguete
-- Weitere Skalen und Fundorte: @sec-bsp-skalen
-- Items formulieren, kurz und kostenlos: die GESIS-Richtlinie von @lenzner_frageformulierung_2015
-- Items formulieren, ausführlich: @porst_fragebogen_2014
