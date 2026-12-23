@@ -1030,7 +1030,7 @@ Umsetzung: Bei unbefriedigenden Ergebnissen sollte der Prompt angepasst werden, 
 Praktische Ratschläge:
 
 - Klare Begrenzer (z. B. dreifache Anführungszeichen oder Bindestriche) erleichtern die Trennung von Anweisungen und Kontext.
-- Komplexe Aufgaben sollten in kleinere Prompts unterteilt werden.
+- Komplexe Aufgaben können Sie in kleinere Prompts unterteilen, wenn Sie Zwischenergebnisse prüfen möchten. Aktuelle Modelle bewältigen auch größere Aufträge am Stück, s. @sec-ki-neue-modelle.
 - Experimentieren ist wichtig, da es keine allgemeingültige Methode gibt.
 - Sie können den Bot auch fragen, ob Sie alle nötigen Informationen in Ihrem Prompt übermittelt haben, die der Bot für ein gutes Ergebnis benötigt. 
 - In ähnlicher Form können Sie den Bot auch anweisen, Ihren Prompt zu verbessern.
