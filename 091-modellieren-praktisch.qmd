@@ -342,7 +342,7 @@ Lesen Sie außerdem die Warnungen von `stan_glm()`. Steht dort etwas von "not co
 ## Schritt 7: Geplant oder explorativ? {#sec-explorativ}
 
 Das Modell aus Schritt 3 ist unsere *Hauptauswertung*.
-In @exm-praeregistrierung haben wir eine zweite angekündigt: ohne Personen, die einen anderen als den zugeteilten Ort angeben.
+Angekündigt hatten wir in @exm-praeregistrierung noch eine zweite, ohne Personen, die einen anderen als den zugeteilten Ort angeben:
 
 ```{r}
 #| echo: true
@@ -362,20 +362,15 @@ ort_q <- quantile(-as.matrix(modell_ort)[, "handySchreibtisch"], c(0.5, 0.025, 0
 stopifnot(nrow(d_ort) == 36, ort_q[2] < 0, ort_q[3] > 0.5)
 ```
 
-Auch dieses Ergebnis ist offen, der Schluss ändert sich nicht.
-Es *ersetzt* die Hauptauswertung nicht, denn das Weglassen dieser Personen macht die Zuteilung weniger zufällig, s. @sec-versuchsplanung-praktisch.
+Auch dieses Ergebnis ist offen. Es *ersetzt* die Hauptauswertung nicht, denn ohne diese Personen ist die Zuteilung nicht mehr rein zufällig.
 
-Alles andere ist *explorativ*: Ideen, die Ihnen erst beim Blick auf die Daten kommen.
-Das ist erlaubt und oft spannend.
-Unredlich wird es, wenn Sie die Idee hinterher als Vorhersage ausgeben. Dafür gibt es sogar einen Namen: *HARKing* [@kerr_harking_1998].
+Kennzeichnen Sie im Text, was was ist:
 
-| Art | Woran erkennt man sie? | So schreiben Sie es |
-|:------|:-----------|:----------------|
-| *Hauptauswertung* | Steht als Haupthypothese in der Präregistrierung | "Wie geplant ..." |
-| *Geplanter Zusatz* | Steht ebenfalls darin, aber als Zusatz | "Zusätzlich hatten wir geplant ..." |
-| *Explorativ* | Steht nicht darin | "Beim Auswerten fiel uns auf ... Das müsste eine neue Studie prüfen." |
+- *Hauptauswertung*: "Wie geplant ..."
+- *Geplanter Zusatz*: "Zusätzlich hatten wir geplant ..."
+- *Explorativ*, also erst beim Blick auf die Daten entstanden: "Beim Auswerten fiel uns auf ... Das müsste eine neue Studie prüfen."
 
-: Drei Arten von Ergebnissen {#tbl-geplant-explorativ tbl-colwidths="[22,38,40]"}
+Explorieren ist erlaubt. Unredlich wird es, wenn Sie die Idee hinterher als Vorhersage ausgeben (*HARKing*) [@kerr_harking_1998].
 
 
 ## Beobachtungsstudie: Konfundierer ins Modell {#sec-beobachtung-modell}
@@ -585,9 +580,9 @@ modell_ki <- stan_glm(konz ~ handy + factor(unterbrochen) + factor(alter),
 nobs(modell_ki)
 ```
 
-1. Nur `r nobs(modell_ki)` statt `r nobs(modell)`. Wer das Alter nicht angegeben hat oder vor diesen Fragen abbrach, fällt ohne Meldung heraus.
-2. *Unterbrochen* wird man erst nach der Zuteilung. Vielleicht unterbricht ja gerade das Handy; dann ist es ein Mediator, und Sie rechnen einen Teil des Effekts weg. Das *Alter* schadet nach dem DAG nicht, war aber nicht geplant und kostet hier Personen.
-3. Das geplante Modell als Hauptergebnis. Das andere höchstens zusätzlich, als *explorativ* gekennzeichnet.
+1. Nur `r nobs(modell_ki)` statt `r nobs(modell)`. Wer eine der Angaben nicht gemacht hat, fällt ohne Meldung heraus.
+2. *Unterbrochen* wird man erst nach der Zuteilung, vielleicht gerade durch das Handy. Dann rechnen Sie einen Teil des Effekts weg. Das *Alter* schadet nach dem DAG nicht, war aber nicht geplant und kostet hier Personen.
+3. Das geplante Modell. Das andere höchstens zusätzlich, als *explorativ*.
 :::
 
 :::{#exr-saetze}
@@ -597,44 +592,21 @@ Welche Sätze sind durch unser Ergebnis gedeckt (Nebenraum minus Schreibtisch: `
 
 a) "Das Handy auf dem Schreibtisch schadet der Konzentration nicht."
 b) "Ein Vorteil des Nebenraums von 2 Punkten ist nach unserem Modell sehr unplausibel."
-c) "Unsere Ergebnisse deuten klar in die erwartete Richtung."
-d) "Der Koeffizient beträgt -0.22, der Nebenraum schneidet also schlechter ab."$\square$
+c) "Der Koeffizient beträgt -0.22, der Nebenraum schneidet also schlechter ab."$\square$
 :::
 
 :::{.callout-tip collapse="true"}
 ### Lösung
 a) *Nein*. Auch ein Schaden von mehr als 0.5 Punkten liegt im Intervall.
 b) *Ja*. 2 liegt weit außerhalb des Intervalls. Auch eine offene Studie schließt also etwas aus!
-c) *Nein*. Die Schätzung zeigt in die erwartete Richtung, aber "klar" ist daran nichts.
-d) *Nein*, die Zahl stimmt, die Deutung nicht. Der Koeffizient ist Schreibtisch *minus* Nebenraum. Der Nebenraum schneidet etwas besser ab.
-:::
-
-:::{#exr-beobachtung-modell}
-### Welche Formel?
-
-Eine Beobachtungsstudie fragt: Verbessert Sport (`sport`) die Stimmung (`stimmung`)?
-Erhoben wurden außerdem eine chronische Krankheit (`krank`), der Schlaf in der Nacht *nach* dem Sport (`schlaf`) und die Zahl der Schritte an diesem Tag (`schritte`).
-
-1. Welche Rolle spielt jede Variable? Den Anfang kennen Sie aus @exr-dag-rollen.
-2. Schreiben Sie die Modellformel für den totalen Effekt.
-3. Eine KI schlägt vor, alle Variablen aufzunehmen und die unwichtigen danach zu streichen. Was antworten Sie?$\square$
-:::
-
-:::{.callout-tip collapse="true"}
-### Lösung
-1. `krank` ist ein Konfundierer. `schlaf` ist ein Mediator. `schritte` sind vor allem eine Folge des Sports, liegen also ebenfalls hinter der UV.
-2. `stimmung ~ sport + krank`
-3. Ob eine Variable ins Modell gehört, entscheidet ihre Rolle im DAG, nicht ihr Koeffizient. Schlaf könnte stark mit der Stimmung zusammenhängen und gehört trotzdem nicht hinein.
-
-Andere Antworten sind möglich, wenn Sie die Pfeile gut begründen.
+c) *Nein*. Der Koeffizient ist Schreibtisch *minus* Nebenraum. Der Nebenraum schneidet also etwas besser ab.
 :::
 
 :::{#exr-deutung-tausch}
 ### Partnerübung: Nur das Bild
 
-1. Zeigen Sie Ihrer Nachbarin oder Ihrem Nachbarn nur Ihr Diagramm, ohne Erklärung. Was liest die Person heraus?
-2. Zeigen Sie dann Ihre Deutung. Passt sie zum Bild?
-3. Gehen Sie gemeinsam die Prüfliste in @tbl-fehldeutungen durch. Welcher Satz behauptet zu viel?$\square$
+1. Zeigen Sie Ihrer Nachbarin oder Ihrem Nachbarn nur Ihr Diagramm. Was liest die Person heraus?
+2. Zeigen Sie dann Ihre Deutung. Passt sie zum Bild, und welcher Satz behauptet nach @tbl-fehldeutungen zu viel?$\square$
 :::
 
 
