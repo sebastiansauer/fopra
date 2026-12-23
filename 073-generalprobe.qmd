@@ -352,7 +352,7 @@ Liegt es weit daneben oder jedes Mal, steckt ein Fehler im Skript. Beginnen Sie 
 - *Personen*: Stimmen die Zahlen für zugeteilt, beendet und ausgewertet mit dem überein, was Sie eingebaut haben?
 - *Ein schwieriger Fall von Hand*: Rechnen Sie `konz` für eine Person mit -9 nach.
 - *Vorzeichen*: Bedeutet eine positive Zahl das, was Sie denken?
-- *Echter Export*: Laden Sie Ihre *Testdaten* aus Woche 6 als CSV herunter, und lassen Sie das Skript *selbst*, ohne KI, damit laufen. In einer `.rds`-Datei können Antworten als Text statt als Zahl ankommen; dann passt das Skript nicht.
+- *Echter Export*: Laden Sie Ihre *Testdaten* aus Woche 6 als CSV herunter, und lassen Sie das Skript *selbst*, ohne KI, damit laufen. Stellen Sie vorher das *Variablen-Trennzeichen* auf Komma, und schalten Sie die *Unicode-Unterstützung (UTF-16 LE)* aus. Mit den Voreinstellungen von SoSci Survey kann `read_csv()` die Datei nicht richtig lesen, s. @tbl-export. In einer `.rds`-Datei können Antworten als Text statt als Zahl ankommen; dann passt das Skript nicht.
 - *Abbrüche*: Enthält der Export auch Testläufe, die Sie abgebrochen haben? Wenn nicht, sehen Sie unter *Erhobene Daten > Auswahlkriterien für gültige Fälle* nach ([Anleitung](https://manual.soscisurvey.de/doku.php/de:results:download)). Sonst können Sie Ausfälle nicht zählen.
 
 
@@ -489,7 +489,7 @@ Bleibt *ein* Kästchen leer, starten Sie nicht.
 - [ ] Es steht fest, wann die Erhebung endet und wer die Ausfälle zählt
 
 Erst jetzt tragen Sie in SoSci Survey den *Befragungszeitraum* ein und verschicken den Link.
-Während der Erhebung wird nur gezählt, nicht ausgewertet, s. @tbl-zeitplan.
+Während der Erhebung wird nur gezählt, nicht ausgewertet, s. @tbl-erhebungsplan.
 
 
 ## Fazit
