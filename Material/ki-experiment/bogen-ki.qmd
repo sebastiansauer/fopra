@@ -1,0 +1,10 @@
+---
+quelle: "einem KI-Chatbot"
+format:
+  typst:
+    papersize: a4
+    margin: {x: 2.2cm, y: 1.8cm}
+    fontsize: 11pt
+---
+
+{{< include _bogen-inhalt.qmd >}}

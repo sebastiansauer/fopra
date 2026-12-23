@@ -1,0 +1,50 @@
+**Statistische Analysen beurteilen** \
+Bogen Nr. \_\_\_\_\_\_
+
+Auf den nächsten Seiten lesen Sie drei kurze Analysen. Sie wurden von **{{< meta quelle >}}** erstellt.
+
+- Arbeiten Sie allein und sprechen Sie nicht über Ihren Bogen.
+- Bearbeiten Sie die Seiten der Reihe nach. Sie haben etwa vier Minuten pro Analyse. Bitte blättern Sie nicht zurück.
+- Hilfsmittel wie Smartphone oder KI sind nicht erlaubt.
+- Die Teilnahme ist freiwillig und anonym. Ihre Antworten werden nicht benotet. Schreiben Sie keinen Namen auf den Bogen, aber merken Sie sich die Nummer.
+
+Bitte blättern Sie erst um, wenn Sie dazu aufgefordert werden.
+
+{{< pagebreak >}}
+
+**Analyse A: Lern-App** \
+Erstellt von {{< meta quelle >}}
+
+{{< include _analyse-a.qmd >}}
+
+{{< include _fragen.qmd >}}
+
+{{< pagebreak >}}
+
+**Analyse B: Tutorium** \
+Erstellt von {{< meta quelle >}}
+
+{{< include _analyse-b.qmd >}}
+
+{{< include _fragen.qmd >}}
+
+{{< pagebreak >}}
+
+**Analyse C: Schreibwerkstatt** \
+Erstellt von {{< meta quelle >}}
+
+{{< include _analyse-c.qmd >}}
+
+{{< include _fragen.qmd >}}
+
+{{< pagebreak >}}
+
+**Zum Schluss**
+
+Von wem wurden die Analysen laut diesem Bogen erstellt? Bitte antworten Sie, ohne zurückzublättern, und kreisen Sie Ihre Antwort ein.
+
+- KI-Chatbot
+- Fachperson für Statistik
+- weiß ich nicht mehr
+
+Vielen Dank! Bitte drehen Sie den Bogen um und warten Sie, bis er eingesammelt wird.

@@ -1,0 +1,7 @@
+*Frage:* Wie stark verbessert eine Schreibwerkstatt insgesamt die Note der Hausarbeit?
+
+*Daten:* 400 Studierende, davon besuchte die Hälfte freiwillig die Schreibwerkstatt zu Semesterbeginn. Erfasst wurden die Abiturnote und die Motivation vor Beginn der Werkstatt, die Zahl der Überarbeitungsrunden während des Semesters und die Note der Hausarbeit.
+
+*Analyse:* Ohne Kontrolle weiterer Variablen ist die Note mit Schreibwerkstatt um 0,6 Notenstufen besser. Werden Abiturnote und Motivation kontrolliert, beträgt der Vorteil 0,5 Notenstufen. Wird zusätzlich die Zahl der Überarbeitungsrunden kontrolliert, sinkt er auf 0,1 Notenstufen. Das letzte Modell berücksichtigt die meisten Variablen und ist daher am aussagekräftigsten.
+
+*Fazit:* Die Schreibwerkstatt verbessert die Note insgesamt nur um etwa 0,1 Notenstufen. Sie bringt also kaum etwas.

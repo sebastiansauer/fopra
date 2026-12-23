@@ -99,7 +99,30 @@ sollten Sie Folgendes mitbringen:
 Das Diagramm hilft Ihnen zu verorten, wo welches Thema im Gesamtzusammenhang steht.
 
 
-![Ein ‘Fahrplan’ als ‘Big Picture’ dieses Buches](img/fig-ueberblick.png){#fig-ueberblick}
+```{mermaid}
+%%| label: fig-ueberblick
+%%| fig-cap: "Ein ‘Fahrplan’ als ‘Big Picture’ dieses Buches"
+flowchart LR
+  subgraph R[Rahmen]
+    direction LR
+    subgraph V[Theorie]
+      direction TB
+      E[Themawahl] --> Um[Schreiben]
+    end
+    subgraph M[Empirie]
+      direction TB
+      M1[Studiendesign] --> Vis[Messinstrumente]
+      Vis --> U[Stichprobe]
+      U --> G[Auswertung]
+    end
+    subgraph N[Fertigstellen]
+      direction TB
+      D[Diskutieren]
+    end
+    V --> M
+    M --> N
+  end
+```
 
 
 

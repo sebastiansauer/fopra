@@ -19,6 +19,7 @@
 ### Voraussetzungen
 
 Lesen Sie zuerst die Nutzungsregeln und die Grundlagen des Promptings in @sec-ki-arbeitsmittel.
+Wie ein LLM im Inneren arbeitet und warum es halluziniert, können Sie in @sec-llm nachschlagen; Pflicht ist das für dieses Kapitel nicht.
 
 
 ## Einstieg
