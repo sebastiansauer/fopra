@@ -245,7 +245,7 @@ Weitere Bausteine beschreibt die [Anleitung](https://github.com/chrischizinski/q
 #### Fertigstellen
 
 - Löschen Sie die Zeile `footer`, aber erst, wenn *alle* Beispielzahlen verschwunden sind.
-- Für den A4-Test entfernen Sie das `#` vor `handout: a4`. Dann entsteht dasselbe Poster in A4, auch praktisch zum Mitgeben. Danach setzen Sie das `#` wieder davor, sonst bekommt die Druckerei ein A4-Blatt.
+- Für den A4-Test entfernen Sie das `#` vor `handout: a4`. Dann entsteht dasselbe Poster in A4, auch praktisch zum Mitgeben. Danach setzen Sie das `#` wieder davor, sonst drucken Sie am Ende nur ein A4-Blatt statt des Posters.
 
 
 #### Typische Stolpersteine
@@ -284,6 +284,26 @@ Ist die Schrift im Diagramm zu klein, hilft `theme_minimal(base_size = 30)`.
 Screenshots werden auf A1 unscharf.
 
 Prüfen Sie bei beiden Wegen im fertigen PDF Seitenzahl und Papiergröße.
+
+
+### Drucken: A1 aus acht A4-Blättern {#sec-poster-drucken}
+
+Sie brauchen keinen Großdrucker: Acht A4-Blätter ergeben zusammen ein A1-Blatt.
+Der kostenlose *Adobe Acrobat Reader* verteilt das Poster auf die Blätter ([Anleitung](https://helpx.adobe.com/acrobat/kb/print-posters-banners-acrobat-reader.html)):
+
+1. Öffnen Sie das A1-PDF im Acrobat Reader, nicht im Browser, und wählen Sie *Drucken*.
+2. Wählen Sie bei der Seitengröße die Option *Poster*, dazu A4 im *Querformat*.
+3. Stellen Sie die Skalierung der Teile auf *92 %* und die Überlappung auf *3 mm*. Schalten Sie die Schnittmarken ein.
+4. Zeigt die Vorschau *zwei Blätter nebeneinander und vier untereinander*? Wenn es mehr sind, verkleinern Sie die Skalierung um ein paar Prozent.
+5. Drucken Sie *einseitig*. Schneiden Sie an den Stoßkanten den weißen Rand ab, und kleben Sie die Blätter von hinten zusammen.
+
+Warum nicht 100 %? Fast jeder Drucker lässt am Rand einige Millimeter frei.
+Bei voller Größe reichen acht Blätter deshalb nicht.
+Mit 92 % wird das Poster rund 55 × 77 cm groß.
+
+Die Namen der Optionen können je nach Version etwas anders lauten.
+Ist *Poster* ausgegraut, schalten Sie unter *Erweitert* die Option *Als Bild drucken* aus, falls sie aktiv ist.
+Planen Sie einen Probedruck ein, und kleben Sie nicht erst am Prüfungstag.
 
 
 ## Schritt 5: Jede Zahl gegen den Code prüfen {#sec-poster-zahlen}
@@ -464,6 +484,7 @@ Im Code steht als obere Grenze 0.46. Finden Sie zwei Fehler.$\square$
 
 *Woche 14: überarbeitetes Poster*
 
+- [ ] Poster gedruckt, bei acht A4-Blättern auch zusammengeklebt, s. @sec-poster-drucken
 - [ ] Vorstellung einmal laut und mit Stoppuhr geübt
 - [ ] Mindestens zwei ausgefüllte Feedback-Bögen
 - [ ] Zu jedem Vorschlag notiert: "übernommen" oder "abgelehnt, weil ..."
