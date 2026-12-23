@@ -12,7 +12,20 @@ library(tidyverse)
 ```
 
 
-## Ihr Auftrag
+## Lernsteuerung
+
+### Lernziele
+
+Nach diesem Kapitel können Sie
+
+- den Weg vom Konstrukt über Items zum Messwert beschreiben,
+- beurteilen, ob eine gefundene Skala zu Ihrer Frage passt und ob Sie sie nutzen dürfen,
+- typische Schwächen von Items erkennen und beheben,
+- in SoSci Survey einen Fragebogen mit Einwilligung und zufälliger Zuteilung bauen und testen,
+- ein Codebook schreiben und es in R-Code übersetzen.
+
+
+### Ihr Auftrag
 
 Nach diesem Kapitel haben Sie
 
@@ -25,6 +38,25 @@ Nach diesem Kapitel haben Sie
 Diese Woche bauen und testen Sie den Fragebogen.
 Die Erhebung startet erst, wenn Ihre Lehrperson in Woche 8 den Kurzantrag freigegeben hat, s. @sec-recht-ethik.$\square$
 :::
+
+
+### Benötigte R-Pakete
+
+```{r}
+#| eval: false
+#| echo: true
+library(tidyverse)
+```
+
+
+## Einstieg
+
+Stellen Sie sich vor, die Erhebung ist vorbei, und Sie öffnen zum ersten Mal Ihre Daten. 
+Eine Spalte heißt `KO01_02`, und darin steht mehrmals -9. 
+Was wurde da gefragt? Ist ein hoher Wert gut oder schlecht? Und was bedeutet -9?
+
+Jetzt lässt sich nichts mehr ändern: Was im Fragebogen fehlt, fehlt auch in den Daten. 
+Deshalb klären Sie diese Fragen, *bevor* die erste Versuchsperson antwortet.
 
 
 ## Schritt 1: Vom Konstrukt zum Item
@@ -148,14 +180,14 @@ flowchart TD
   B -->|Ja| C[Zufällige Zuteilung<br>und Anweisung zum Handy]
   C --> D[Aufgabe]
   D --> E[Items k1 bis k3]
-  E --> F[Kontrollfrage:<br>Wo lag Ihr Handy?]
+  E --> F[Kontrollfragen:<br>Wo lag Ihr Handy?<br>Wurden Sie unterbrochen?]
   F --> G[Altersgruppe]
   G --> H[Dank und Kontakt]
 ```
 
 Zwei Stellen verdienen besondere Aufmerksamkeit:
 
-- *Kontrollfrage*: Online sehen Sie nicht, ob jemand das Handy wirklich weggelegt hat. Fragen Sie nach.
+- *Kontrollfragen*: Online sehen Sie nicht, ob jemand das Handy wirklich weggelegt hat oder beim Lesen unterbrochen wurde. Fragen Sie nach.
 - *Gerät*: Wer den Fragebogen *am Handy* ausfüllt, kann es nicht in den Nebenraum legen. Bitten Sie schon in der Einladung und auf der ersten Seite darum, am Computer teilzunehmen.
 
 Überlegen Sie bei jeder Frage: In welcher Auswertung brauche ich sie? 
@@ -184,7 +216,7 @@ Im *Fragenkatalog* sammeln Sie alle Bausteine, geordnet in *Rubriken* ([Anleitun
 1. Klicken Sie auf *Neue Rubrik*. Geben Sie eine kurze Kennung ein, z. B. `KO` für Konzentration.
 2. Legen Sie darin eine neue Frage an, Typ *Skala (Extrema beschriftet)*.
 3. Beschriften Sie Minimum und Maximum, und tragen Sie die Items über die *Schnell-Eingabe* ein.
-4. Legen Sie Kontrollfrage und Altersgruppe als *Auswahl* an und Begrüßung, Infotext und Anweisungen als *Text*.
+4. Legen Sie Kontrollfragen und Altersgruppe als *Auswahl* an und Begrüßung, Infotext und Anweisungen als *Text*.
 
 Aus der Kennung entstehen die Variablennamen: 
 Das erste Item der Frage `KO01` heißt im Datensatz `KO01_01`. 
@@ -323,18 +355,22 @@ Eine Ausnahme sind übernommene Items: Ihr *Wortlaut* ist gelb. Klären Sie die 
 Stand: 2027-04-26, Quelle: SoSci Survey
 Eine Zeile pro Versuchsperson
 
-| Name  | SoSci   | Inhalt                    | Werte   |
-|-------|---------|---------------------------|---------|
-| id    | CASE    | Laufende Nummer           | Zahl    |
-| handy | ZG01    | Zufällig zugeteilt        | siehe A |
-| k1    | KO01_01 | Gut konzentriert          | 1 bis 7 |
-| k2    | KO01_02 | Gedanken abgeschweift (-) | 1 bis 7 |
-| k3    | KO01_03 | Ganz bei der Sache        | 1 bis 7 |
-| ort   | KF01    | Wo lag das Handy?         | siehe A |
-| alter | SD01    | Altersgruppe              | siehe B |
+| Name         | SoSci    | Inhalt                    | Werte   |
+|--------------|----------|---------------------------|---------|
+| id           | CASE     | Laufende Nummer           | Zahl    |
+| handy        | ZG01     | Zufällig zugeteilt        | siehe A |
+| k1           | KO01_01  | Gut konzentriert          | 1 bis 7 |
+| k2           | KO01_02  | Gedanken abgeschweift (-) | 1 bis 7 |
+| k3           | KO01_03  | Ganz bei der Sache        | 1 bis 7 |
+| ort          | KF01     | Wo lag das Handy?         | siehe A |
+| unterbrochen | KF02     | Beim Lesen unterbrochen?  | siehe C |
+| alter        | SD01     | Altersgruppe              | siehe B |
+| FINISHED     | FINISHED | Bis zum Ende gekommen?    | siehe D |
 
 A: 1 = Nebenraum, 2 = Schreibtisch, 3 = woanders (nur ort)
 B: 1 = 18-24, 2 = 25-29, 3 = 30 oder älter
+C: 1 = nein, 2 = ja
+D: 1 = letzte Seite erreicht, 0 = nicht (legt SoSci Survey selbst an)
 k1 bis k3: 1 = trifft gar nicht zu, 7 = trifft völlig zu
 
 ## Fehlende Werte
@@ -358,7 +394,7 @@ Selbst formuliert, nicht geprüft
 ### Vom Codebook zum R-Code
 
 Ein gutes Codebook lässt sich fast wörtlich in R übertragen. 
-Wir *simulieren* dazu einen Export mit den Namen von SoSci Survey, der Kürze halber ohne `ort` und `alter`:
+Wir *simulieren* dazu einen Export mit den Namen von SoSci Survey, der Kürze halber nur mit Gruppe und Items:
 
 ```{r}
 #| echo: true
@@ -471,6 +507,30 @@ Für Auswertungscode genügen das Codebook und simulierte Daten.$\square$
 :::
 
 
+## Fazit
+
+Das Wichtigste in Kürze:
+
+- **Konstrukt und Messung**: Konzentration sieht man nicht direkt. Legen Sie fest, welche beobachtbaren Antworten oder Leistungen für sie stehen.
+- **Geprüfte Skala**: Suchen Sie zuerst eine vorhandene Skala. Sie muss zu Ihrer Frage passen, und die Lizenz muss die Nutzung erlauben.
+- **Gute Items**: Ein gutes Item stellt *eine* Frage, ist leicht zu verstehen und hat passende Antworten.
+- **Umpolung**: Umgepolte Items werden genau einmal gedreht, in diesem Kurs in R.
+- **Einwilligung**: Versuchspersonen stimmen aktiv zu. Bei "Nein" endet der Fragebogen.
+- **Zufällige Zuteilung**: Der Zufallsgenerator teilt die Gruppen ein und speichert die Gruppe im Datensatz.
+- **Test**: Prüfen Sie erst die Technik, dann das Verständnis, dann die Dauer.
+- **Fehlende Werte**: Negative Codes wie -9 sind keine Antworten. Setzen Sie sie in R auf `NA`.
+- **Codebook**: Es übersetzt zwischen Fragebogen, R und KI. Antworten von Versuchspersonen gehören nicht in die KI.
+- **Freigabe**: Die Erhebung beginnt erst, wenn der Kurzantrag freigegeben ist.
+
+
+## Vertiefung
+
+- Messgüte, also Reliabilität und Validität: @sec-messguete
+- Weitere Skalen und Fundorte: @sec-bsp-skalen
+- Items formulieren, kurz und kostenlos: die GESIS-Richtlinie von @lenzner_frageformulierung_2015
+- Items formulieren, ausführlich: @porst_fragebogen_2014
+
+
 ## Aufgaben
 
 :::{#exr-items-reparieren}
@@ -533,11 +593,3 @@ Das Item hat eine Ausweichoption "weiß nicht".
 
 In Woche 8 simulieren Sie mit dem Codebook Daten und schreiben damit Ihr Auswertungsskript. 
 Fehlt im Fragebogen eine Variable, merken Sie es dann noch rechtzeitig.
-
-
-## Vertiefung
-
-- Messgüte, also Reliabilität und Validität: @sec-messguete
-- Weitere Skalen und Fundorte: @sec-bsp-skalen
-- Items formulieren, kurz und kostenlos: die GESIS-Richtlinie von @lenzner_frageformulierung_2015
-- Items formulieren, ausführlich: @porst_fragebogen_2014
