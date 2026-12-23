@@ -22,7 +22,7 @@ Wer nur einen Begriff braucht, springt ins Glossar in @sec-llm-glossar; von dort
 Sie brauchen keine Programmierkenntnisse.
 Es hilft, wenn Sie wissen, was ein *gewichteter Mittelwert*, eine *Korrelation* und eine *Regression* sind.
 
-Wie Sie KI im Studium einsetzen dürfen, steht in @sec-ki-arbeitsmittel, wie Sie mit Agenten arbeiten, in @sec-ki-agenten.
+Wie Sie KI im Studium einsetzen dürfen, steht in @sec-ki-arbeitsmittel, wie Sie mit Agenten arbeiten, in @sec-ki-agenten und @sec-ki-harness.
 
 
 :::{.callout-note}
@@ -38,33 +38,22 @@ Sie zeigen das Prinzip. Echte Modelle rechnen mit sehr viel mehr und sehr viel u
 #| message: false
 library(ggplot2)
 
-theme_llm <- function(gitter = c("beide", "x")) {
-  gitter <- match.arg(gitter)
-  linie <- element_line(color = "#D9D9D9", linewidth = 0.4)
-  theme_minimal(base_size = 13) +
-    theme(
-      plot.title.position = "plot",
-      plot.title = element_text(face = "bold"),
-      panel.grid.minor = element_blank(),
-      panel.grid.major.x = linie,
-      panel.grid.major.y = if (gitter == "beide") linie else element_blank(),
-      legend.position = "none"
-    )
-}
-
 prozent <- function(p) {
   ifelse(p > 0 & p < 0.01, "< 1 %", paste0(round(100 * p), " %"))
 }
 ```
 
 
-## Die Grundidee: das nächste Token vorhersagen {#sec-llm-vorhersage}
+## Einstieg
 
 Ergänzen Sie den Satz: "Die Versuchsperson drückte auf den ..."
 
 Vermutlich dachten Sie an "Knopf", vielleicht an "Schalter", kaum an "Mond".
 Sie haben aus Ihrer Erfahrung mit Sprache geschlossen, was wahrscheinlich folgt.
 Genau diese Aufgabe löst ein Sprachmodell.
+
+
+## Die Grundidee: das nächste Token vorhersagen {#sec-llm-vorhersage}
 
 :::{#def-llm}
 ### LLM
@@ -97,12 +86,12 @@ d <- data.frame(
 )
 
 ggplot(d, aes(x = p, y = token)) +
-  geom_col(fill = "#999999", width = 0.7) +
+  geom_col(fill = mittelgrau, width = 0.7) +
   geom_text(aes(label = prozent(p)), hjust = -0.2) +
   scale_x_continuous(labels = prozent, limits = c(0, 0.7)) +
   labs(title = "\"Knopf\" ist am wahrscheinlichsten, aber nicht sicher",
        x = "Wahrscheinlichkeit", y = NULL) +
-  theme_llm("x")
+  theme_med(plot_medium(), grid = "v")
 ```
 
 Intern vergibt das Modell zunächst Rohwerte, die *Logits*: je höher, desto passender das Token.
@@ -201,12 +190,13 @@ karte <- data.frame(
 ggplot(karte, aes(x, y, color = gruppe, shape = gruppe)) +
   geom_point(size = 3) +
   geom_text(aes(label = wort), hjust = -0.25, fontface = "bold") +
-  scale_color_manual(values = c("#B36B00", "#0072B2", "#007A59")) +
+  scale_color_manual(values = okabe_text[1:3]) +
   scale_x_continuous(limits = c(0, 10), breaks = c(0, 5, 10)) +
   scale_y_continuous(limits = c(0, 10), breaks = c(0, 5, 10)) +
   labs(title = "Verwandte Wörter liegen nahe beieinander",
        x = "Dimension 1", y = "Dimension 2") +
-  theme_llm()
+  theme_med(plot_medium()) +
+  theme(legend.position = "none")
 ```
 
 Das erinnert Sie vielleicht an die Faktorenanalyse, und der Vergleich trägt ein Stück weit: Auch dort beschreiben wenige Dimensionen, was viele Items gemeinsam haben.
@@ -410,14 +400,14 @@ d_temp <- do.call(rbind, lapply(temperaturen, function(t) {
 }))
 
 ggplot(d_temp, aes(x = p, y = token)) +
-  geom_col(fill = "#999999", width = 0.7) +
+  geom_col(fill = mittelgrau, width = 0.7) +
   geom_text(aes(label = prozent(p)), hjust = -0.15, size = 3.5) +
   facet_wrap(~ temperatur) +
   scale_x_continuous(labels = prozent, limits = c(0, 1.05),
                      breaks = c(0, 0.5, 1)) +
   labs(title = "Je höher die Temperatur, desto flacher die Verteilung",
        x = "Wahrscheinlichkeit", y = NULL) +
-  theme_llm("x") +
+  theme_med(plot_medium(), grid = "v") +
   theme(panel.spacing = unit(2, "lines"))
 ```
 
@@ -454,7 +444,7 @@ Ein großes Fenster wird nicht unbedingt gleichmäßig genutzt.
 In einer Untersuchung fanden Modelle Informationen am Anfang und am Ende eines langen Kontexts oft besser als in der Mitte [@liu2024lost].
 Das erinnert an den Primacy- und den Recency-Effekt beim Lernen von Wortlisten.
 Neuere Modelle sind hier besser geworden, das Grundproblem sollten Sie trotzdem kennen.
-Wie Sie den Kontext gezielt steuern, lesen Sie in @sec-ki-agenten.
+Wie Sie den Kontext gezielt steuern, lesen Sie in @sec-ki-harness.
 
 
 ### Reasoning-Modelle
@@ -584,7 +574,7 @@ Wörter wie "denkt", "weiß" oder "will" sind bei LLMs praktische Abkürzungen, 
 
 | Begriff | Kurz erklärt | Mehr dazu |
 |:----|:----------|:---|
-| *Agent* | LLM plus Software, die Werkzeuge ausführt | @sec-ki-agenten |
+| *Agent* | LLM plus Software, die Werkzeuge ausführt | @sec-ki-harness |
 | *Attention* | Rechenschritt, in dem Tokens relevante Information aus anderen Tokens aufnehmen | @sec-llm-attention |
 | *Autoregressiv* | Die eigene Ausgabe dient als Eingabe für den nächsten Schritt | @sec-llm-vorhersage |
 | *Basismodell* | Modell nach dem Vortraining, noch kein Assistent | @sec-llm-training |
@@ -611,6 +601,34 @@ Wörter wie "denkt", "weiß" oder "will" sind bei LLMs praktische Abkürzungen, 
 | *Wissensstichtag* | Zeitpunkt, bis zu dem die Trainingsdaten reichen | @sec-llm-training |
 
 : Die wichtigsten Begriffe von A bis Z {#tbl-llm-glossar .striped .hover}
+
+
+## Fazit
+
+Das Wichtigste in Kürze:
+
+- **Vorhersage**: Ein LLM berechnet, welches Token wahrscheinlich folgt, und erzeugt so Text, Stück für Stück, s. @def-llm.
+- **Attention**: Jedes Token nimmt Informationen aus dem Kontext auf. Rechnerisch ist das ein gewichteter Mittelwert, s. @def-attention.
+- **Wissen**: Die Parameter sind nach dem Training fest und bei Details ungenau. Verlässlicher ist, was im Kontextfenster steht.
+- **Halluzination**: Richtiges und Falsches entstehen durch denselben Vorgang und klingen gleich überzeugend, s. @def-halluzination.
+- **Schmeichelei**: Wer suggestiv fragt, bekommt die eigene Meinung zurück.
+
+>   👺 Der Chatbot klingt so sicher, das wird schon stimmen!
+
+>   🕺 Flüssig ist nicht gleich wahr. Ich prüfe, was ich zitiere.
+
+
+:::{.callout-important}
+Ein LLM sagt das nächste Token vorher, gestützt auf Muster aus dem Training und auf den Kontext, den Sie ihm geben.
+Das erklärt sein Können ebenso wie seine Fehler. $\square$
+:::
+
+
+## Vertiefung
+
+- Warum LLMs halluzinieren, als statistisches Argument: @kalai2025hallucinate (englisch)
+- Sprache und Denken bei LLMs aus Sicht der Kognitionswissenschaft: @mahowald2024dissociating (englisch)
+- Die Originalarbeit zum Transformer, technisch anspruchsvoll: @vaswani2017attention (englisch)
 
 
 ## Aufgaben
@@ -690,17 +708,4 @@ Bitten Sie einen Chatbot *ohne* Websuche um fünf Quellen zu Ihrem Projektthema,
 Prüfen Sie jede Angabe unter <https://doi.org> und in einer Literaturdatenbank.
 Wie viele gibt es, bei wie vielen stimmen Autoren, Jahr und Titel?
 Wiederholen Sie den Versuch mit eingeschalteter Websuche. $\square$
-:::
-
-
-## Fazit
-
->   👺 Der Chatbot klingt so sicher, das wird schon stimmen!
-
->   🕺 Flüssig ist nicht gleich wahr. Ich prüfe, was ich zitiere.
-
-
-:::{.callout-important}
-Ein LLM sagt das nächste Token vorher, gestützt auf Muster aus dem Training und auf den Kontext, den Sie ihm geben.
-Das erklärt sein Können ebenso wie seine Fehler. $\square$
 :::

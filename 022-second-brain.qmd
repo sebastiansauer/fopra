@@ -1,0 +1,264 @@
+# Second Brain mit Obsidian und KI {#sec-second-brain}
+
+
+## Lernsteuerung
+
+### Ihr Auftrag
+
+Nach diesem Kapitel haben Sie
+
+1. eine Notizsammlung in Obsidian,
+2. darin drei Papers zu Ihrem Thema, die Sie *selbst* gelesen und zusammengefasst haben, und
+3. eine erste Fassung Ihrer Forschungsfrage.
+
+
+## Einstieg: Wozu ein Second Brain?
+
+Sie lesen heute ein Paper und brauchen es in elf Wochen für Ihr Poster. 
+Was wissen Sie dann noch davon?
+
+Ein *Second Brain* ist eine Notizsammlung, in der Ihre Gedanken *miteinander verknüpft* sind. 
+Der Nutzen liegt in den Verknüpfungen: An ihnen sehen Sie, wo sich Studien widersprechen. 
+Und wo sie sich widersprechen, wartet oft eine Forschungsfrage.
+Die Idee dahinter ist der Zettelkasten, s. @sec-zettelkasten.
+
+:::{.callout-important}
+### Das zweite Gehirn ersetzt nicht das erste
+Eine KI kann Ihnen in Sekunden zwanzig Papers zusammenfassen. 
+Dann hat aber die KI gelesen, nicht Sie. 
+Was Sie nicht selbst durchdacht haben, können Sie bei der Posterpräsentation nicht erklären.$\square$
+:::
+
+
+## Schritt 1: Notizsammlung anlegen
+
+[Obsidian](https://obsidian.md/) ist kostenlos und speichert Ihre Notizen als Textdateien auf Ihrem Rechner. 
+Eine Notizsammlung heißt dort *Vault*; das ist einfach ein Ordner.
+
+1. Laden Sie die Vorlage herunter: [second-brain-vorlage.zip](Material/second-brain-vorlage.zip).
+2. Entpacken Sie sie in Ihren Projektordner aus @sec-ki-agenten. Dort liegt dann der Ordner `notizen`.
+3. Wählen Sie in Obsidian *Open folder as vault* und öffnen Sie `notizen`.
+4. Öffnen Sie die Notiz `00-start` und klicken Sie sich durch das Beispiel.
+5. Öffnen Sie die *Graph view*. Sie zeigt Ihre Notizen als Netz.
+
+```
+notizen/
+├── 00-start.md            <- Inhaltsverzeichnis
+├── forschungsfrage.md     <- aktuelle und frühere Fassungen
+├── papers/                <- eine Notiz pro Paper
+├── gedanken/              <- eine Notiz pro Gedanke
+└── vorlagen/
+```
+
+Damit Sie die Vorlagen nutzen können, schalten Sie unter *Settings > Core plugins* das Plugin *Templates* ein und tragen als *Template folder location* den Ordner `vorlagen` ein. 
+Mit dem Befehl *Templates: Insert template* fügen Sie dann eine Vorlage ein ([Anleitung](https://obsidian.md/help/plugins/templates)).
+
+Die PDFs selbst verwalten Sie in Zotero, nicht in Obsidian.
+
+:::{.callout-tip}
+### Drei Zeichen genügen
+`[[ward2017]]` verlinkt eine andere Notiz, `#` macht eine Überschrift, `- ` eine Liste. 
+Mehr müssen Sie für den Anfang nicht können.$\square$
+:::
+
+
+## Schritt 2: Drei Papers lesen und notieren
+
+Wählen Sie die drei Papers so, dass sie sich *aneinander reiben*, zum Beispiel:
+
+- eine Originalstudie,
+- eine Studie, die zu einem anderen Ergebnis kommt, und
+- eine Übersichtsarbeit oder Metaanalyse.
+
+Wie man sucht, steht in @sec-litrecherche, und an Volltexte kommen Sie mit @sec-volltext.
+
+Zu jedem Paper schreiben Sie eine *Paper-Notiz*. Sie beantwortet fünf Fragen:
+
+| Frage | Warum? |
+|:---------|:---------------|
+| Was ist die Kernaussage, in *einem* Satz? | Zwingt zum Verstehen |
+| Wie wurde es untersucht? | Experiment oder Beobachtung? Davon hängt ab, was man schließen darf |
+| Was kam heraus? | Mit Zahl, nicht nur "signifikant" |
+| Was überzeugt mich nicht? | Hier beginnt Ihr eigenes Denken |
+| Wofür brauche ich das? | Verbindet die Notiz mit Ihrer Studie |
+
+: Fünf Fragen an jedes Paper {#tbl-paper-notiz tbl-colwidths="[45,55]"}
+
+Schreiben Sie in eigenen Worten und schließen Sie das PDF dabei. 
+Wenn Sie nichts aufschreiben können, haben Sie es noch nicht verstanden, und auch das ist eine nützliche Erkenntnis.
+
+
+## Schritt 3: Verknüpfen
+
+Eine *Gedanken-Notiz* enthält genau einen Gedanken, und ihr Titel ist möglichst eine *Aussage*. 
+"Smartphones" ist ein Thema; "Anwesenheit ist nicht Nutzung" ist ein Gedanke.
+
+:::{#exm-brain-drain-netz}
+### Stört ein Handy, das nur daliegt?
+
+@ward_brain_2017 berichten, dass schon die bloße Anwesenheit des eigenen Handys geistige Kapazität kostet. 
+@ruizpardo_reexamining_2022 wiederholen eines der beiden Experimente und finden *keinen* Unterschied. 
+Eine Metaanalyse von @bottger_brain_2023 findet über 22 Studien einen kleinen negativen Effekt, $g = -0.14$, 95%-KI $[-0.24, -0.03]$. 
+Eine weitere von @hartanto_effect_2024 findet über 33 Studien praktisch nichts, $d = -0.02$, 95%-KI $[-0.06, 0.01]$.
+
+Wer hat recht? Erst beim Verknüpfen fällt etwas auf: 
+Die erste Metaanalyse wirft *Nutzung* und *Anwesenheit* des Handys zusammen, die zweite betrachtet nur die *Anwesenheit*. 
+Sie beantworten also nicht dieselbe Frage. 
+Das könnte einen Teil des Widerspruchs erklären.$\square$
+:::
+
+```{mermaid}
+%%| label: fig-notiznetz
+%%| fig-cap: "Vom Paper über den Gedanken zur Forschungsfrage. Die Notizen stammen aus der Vorlage."
+flowchart LR
+  W[ward2017] --> R(Eine Replikation kann<br>anders ausgehen)
+  P[ruizpardo2022] --> R
+  W --> A(Anwesenheit ist<br>nicht Nutzung)
+  P --> A
+  B[boettger2023] --> A
+  R --> F{{Forschungsfrage}}
+  A --> F
+```
+
+
+## Schritt 4: KI als Gesprächspartnerin
+
+Die Reihenfolge entscheidet: *erst selbst lesen und notieren, dann die KI fragen*. 
+Kopieren Sie dazu Ihre Notizen in den Chat, nicht die Papers. 
+Das ist auch rechtlich einfacher, denn es ist Ihr eigener Text, s. @sec-ki-ampel.
+
+*Widersprüche finden*
+
+```
+Hier sind meine Notizen zu drei Studien.
+Wo widersprechen sie sich, und woran könnte das liegen?
+Stütze dich nur auf meine Notizen und zitiere die Stelle.
+Wenn eine Angabe fehlt, sag mir, was ich im Paper nachlesen soll.
+```
+
+*Sich abfragen lassen*
+
+```
+Prüfe, ob ich diese Studie verstanden habe. Stelle mir nacheinander
+fünf Fragen und warte jeweils auf meine Antwort. Verrate die Lösung
+erst, nachdem ich geantwortet habe.
+```
+
+*Forschungsfrage schärfen*
+
+```
+Meine Forschungsfrage lautet: "..."
+Schlage KEINE neue Frage vor. Zeige mir stattdessen:
+1. Welche Wörter sind mehrdeutig?
+2. Was ist die Ursache, was die Wirkung?
+3. Könnte ich das in zwei Wochen mit Studierenden untersuchen?
+```
+
+:::{.callout-tip}
+### Wenn ein Agent mitliest
+Ihr Vault besteht aus Textdateien in einem Ordner. 
+Ein KI-Agent kann ihn deshalb direkt lesen, durchsuchen und ändern. 
+Das ist praktisch, aber legen Sie vorher eine Sicherungskopie an, und schreiben Sie keine Daten von Versuchspersonen in Ihre Notizen.$\square$
+:::
+
+
+### So prüfen Sie das Ergebnis
+
+- *Quelle*: Nennt die KI ein Paper, das nicht in Ihren Notizen steht? Suchen Sie es selbst, z. B. über die DOI. Existiert es nicht, ist es erfunden.
+- *Zahl*: Steht jede Zahl so im Paper? Schlagen Sie nach und notieren Sie die Seite.
+- *Kennzeichnung*: Übernehmen Sie einen Gedanken der KI, schreiben Sie `#ki` dazu. Später wissen Sie sonst nicht mehr, was von Ihnen stammt.
+
+
+## Schritt 5: Die Forschungsfrage
+
+In `forschungsfrage.md` stehen die aktuelle Fassung und alle früheren. 
+So sehen Sie, wie Ihre Frage besser wird:
+
+| Fassung | Problem |
+|:---------------|:---------------|
+| Sind Handys schlecht fürs Gehirn? | Was heißt "schlecht"? |
+| Stören Handys beim Lernen? | Nutzung oder Anwesenheit? Was wird gemessen? |
+| Verringert ein Handy, das sichtbar auf dem Schreibtisch liegt, die Konzentration bei Studierenden, verglichen mit einem Handy im Nebenraum? | Gut genug für den Anfang |
+
+: Eine Forschungsfrage reift {#tbl-ff-reift tbl-colwidths="[60,40]"}
+
+Prüfen Sie Ihre Frage mit vier weiteren:
+
+1. Nennt sie *Ursache*, *Wirkung* und *Vergleich*?
+2. Ist sie *offen*? Wenn Sie die Antwort sicher kennen, brauchen Sie keine Studie.
+3. Ist sie in diesem Semester *machbar*, mit den Menschen, die Sie erreichen?
+4. Ist sie *vertretbar*? Vergleichen Sie die roten Flaggen in @sec-ethikantrag.
+
+Mehr zu Forschungsfragen finden Sie in @sec-forschungsfrage.
+
+
+## Fazit
+
+Ihre Notizsammlung denkt nicht für Sie, aber sie hilft Ihnen, nichts Wichtiges zu vergessen.
+
+Das Wichtigste in Kürze:
+
+- **Verknüpfen**: Der Nutzen einer Notiz liegt in ihren Verbindungen zu anderen, s. @fig-notiznetz.
+- **Selbst lesen**: Die drei Papers lesen und fassen *Sie* zusammen, nicht die KI.
+- **Gedanken statt Themen**: Ein guter Notiztitel ist eine Aussage.
+- **KI als Gesprächspartnerin**: Lassen Sie sich Fragen stellen, und prüfen Sie jede Antwort am Text.
+
+
+## Vertiefung
+
+- @ahrens2017 führt in das Arbeiten mit dem Zettelkasten ein.
+- Techniken zum Lesen von Fachartikeln finden Sie in @sec-lesen.
+- Nächste Woche beurteilen Sie eines Ihrer drei Papers genauer, s. @sec-paper-pruefen.
+
+
+## Aufgaben
+
+:::{#exr-titel-aussage}
+### Thema oder Gedanke?
+
+Welche Titel taugen für eine Gedanken-Notiz? Verbessern Sie die übrigen.
+
+a) Achtsamkeit
+b) Selbst berichtete Bildschirmzeit ist ungenau
+c) Methodenkritik
+d) Wer müde ist, greift eher zum Handy: Das könnte konfundieren$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+*b* und *d* sind Aussagen und taugen. *a* und *c* sind Themen. 
+Besser wäre zum Beispiel "Achtsamkeit wird je nach Studie anders gemessen" und "Ohne Kontrollgruppe bleibt der Effekt der Zeit unklar".
+:::
+
+:::{#exr-ki-gegen-notiz}
+### KI gegen eigene Notiz
+
+1. Lesen Sie die Metaanalyse von [Böttger et al.](https://doi.org/10.3390/bs13090751) und schreiben Sie eine Paper-Notiz. Benutzen Sie *nicht* das Beispiel aus der Vorlage.
+2. Lassen Sie dann eine KI dieselben fünf Fragen beantworten. Das Paper steht unter CC-BY-Lizenz, Sie dürfen es also hochladen.
+3. Vergleichen Sie: Was haben Sie übersehen, was die KI? Ist der KI aufgefallen, dass Nutzung und Anwesenheit vermischt sind?
+4. Prüfen Sie alle Zahlen am Text.$\square$
+:::
+
+:::{#exr-lizenz-check}
+### Darf dieses Paper in die KI?
+
+Öffnen Sie den Artikel von [Hartanto et al.](https://doi.org/10.1037/tmb0000123) und suchen Sie die Angaben zur Lizenz. 
+Er ist frei im Netz lesbar. Dürfen Sie ihn deshalb in eine KI laden?$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+Das ist mindestens *gelb* in der KI-Ampel: 
+Der Artikel steht unter CC-BY-NC-ND, und der Verlag behält sich ausdrücklich Rechte für Text- und Data-Mining und KI-Training vor. 
+"Frei lesbar" heißt nicht "frei verwendbar". 
+Ihre *eigene Notiz* zum Artikel dürfen Sie dagegen verwenden.
+:::
+
+
+## Ihr Produkt
+
+- [ ] Vault liegt im Projektordner, Zotero enthält die PDFs
+- [ ] Drei Paper-Notizen, jede mit der Frage "Was überzeugt mich nicht?"
+- [ ] Mindestens zwei Gedanken-Notizen, die mehrere Papers verlinken
+- [ ] `forschungsfrage.md` mit mindestens zwei Fassungen
+- [ ] Eintrag in `ki-protokoll.md`, falls Sie KI genutzt haben

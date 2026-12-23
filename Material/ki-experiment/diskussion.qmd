@@ -1,0 +1,23 @@
+---
+format:
+  typst:
+    papersize: presentation-16-9
+    margin: {x: 2cm, y: 1.5cm}
+    fontsize: 19pt
+---
+
+**Analyse A: Lern-App**
+
+{{< include _analyse-a.qmd >}}
+
+{{< pagebreak >}}
+
+**Analyse B: Tutorium**
+
+{{< include _analyse-b.qmd >}}
+
+{{< pagebreak >}}
+
+**Analyse C: Schreibwerkstatt**
+
+{{< include _analyse-c.qmd >}}

@@ -32,7 +32,8 @@ book:
   author:
     - name: Sebastian Sauer
       orcid: 0000-0003-1515-8348
-  date: now
+  date: today
+  reader-mode: true
   doi: 10.5281/zenodo.6602668
   repo-url: https://github.com/sebastiansauer/fopra
   repo-actions: [source, issue]
@@ -55,15 +56,33 @@ book:
     - part: "Organisatorisches"
       chapters:
         - index.qmd
+        - 005-werkstatt.qmd
 
-    - part: "Theorie"
+    - part: "Werkstatt"
+      chapters:
+        - 006-ki-agenten.qmd
+        - 022-second-brain.qmd
+        - 024-papers-pruefen.qmd
+        - 026-kausalinferenz.qmd
+        - 052-versuchsplanung.qmd
+        - 062-fragebogen.qmd
+        - 064-stichprobengroesse.qmd
+        - 072-recht-ethik.qmd
+        - 073-generalprobe.qmd
+        - 076-quarto-bericht.qmd
+        - 086-aufbereiten-praktisch.qmd
+        - 091-modellieren-praktisch.qmd
+        - 102-ergebnisteil.qmd
+        - 104-poster.qmd
+
+    - part: "Nachschlagen: Theorie"
       chapters:
         - 010-rahmen.qmd
         - 012-llm-grundlagen.qmd
         - 015-ki-agenten.qmd
         - 020-themawahl.qmd
         - 030-Schreiben.qmd
-    - part: "Empirie"
+    - part: "Nachschlagen: Empirie"
       chapters:
         - 040-Populationsbeschreibung.qmd
         - 050-Explikation.qmd
@@ -72,12 +91,12 @@ book:
         - 075-kausal.qmd
         - 076-konfundierung.qmd
         - 077-kausalatome.qmd
-    - part: "Auswerten"
+    - part: "Nachschlagen: Auswerten"
       chapters:
         - 080-Auswerten.qmd
         - 085-aufbereiten.qmd
         - 090-Modellieren.qmd
-    - part: "Fertigstellen"
+    - part: "Nachschlagen: Fertigstellen"
       chapters:
         - 100-Statistiken-berichten.qmd
         - 120-abschluss.qmd
@@ -112,6 +131,8 @@ knitr:
     fig-align: center
   opts_chunk:
     collapse: true
+    out.width: "75%"
+    fig.align: center
     # comment: "#>"
     R.options:
       knitr.graphics.auto_pdf: false
@@ -119,7 +140,8 @@ knitr:
 format:
   html:
     toc: true
-    toc-expand: 2
+    toc-depth: 3
+    toc-expand: true
 #    toc-title: "Inhalt"
     theme:
       light: lumen

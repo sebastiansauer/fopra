@@ -1,0 +1,165 @@
+---
+title: "Titel Ihrer Studie: Ergebnisse"
+author: "Vorname Nachname, Vorname Nachname"
+date: today
+lang: de
+format:
+  html:
+    embed-resources: true
+    fig-cap-location: top
+  docx: default
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+<!--
+So benutzen Sie die Vorlage:
+- Rendern Sie sie zuerst unverändert. Sie läuft mit den simulierten Daten.
+- Passen Sie dann Modell, Regel und Sätze an Ihre Studie an.
+- [ERGÄNZEN: ...] füllen Sie aus.
+- Echte Daten: Kopieren Sie diese Datei in Ihren Rohdaten-Ordner, ändern
+  Sie dort die beiden Dateinamen und rendern Sie selbst, ohne KI.
+- Lesen Sie danach jeden Satz neu. R ändert die Zahlen, nicht die Wörter.
+-->
+
+```{r}
+#| include: false
+library(tidyverse)
+library(rstanarm)
+
+# ---- 1. Daten: nur diese zwei Zeilen ändern Sie für die echten Daten ----
+datei_roh    <- "daten-simuliert.csv"         # echt: "sosci-export.csv"
+datei_sauber <- "daten-simuliert-sauber.rds"  # echt: "daten-sauber.rds"
+
+export <- read_csv(datei_roh)    # nur, um alle Begonnenen zu zählen
+d <- read_rds(datei_sauber)      # sauberer Datensatz aus aufbereiten.R (Woche 10)
+
+# ---- 2. Gehören beide Dateien zusammen? ----
+stopifnot(nrow(d) == sum(!is.na(export$ZG01)), all(d$id %in% export$CASE))
+
+# ---- 3. Modell ----
+unterschied <- function(d) {
+  modell <- stan_glm(konz ~ handy, data = d, refresh = 0, seed = 42)
+  # Nebenraum minus Schreibtisch
+  vorteil <- -as.matrix(modell)[, "handySchreibtisch"]
+  tibble(
+    schaetzung = median(vorteil),
+    unten = quantile(vorteil, 0.025),
+    oben = quantile(vorteil, 0.975)
+  )
+}
+
+# ---- 4. Alle Zahlen für den Text ----
+gruppen <-
+  d |>
+  summarise(
+    zugeteilt = n(),
+    beendet = sum(FINISHED),
+    ausgewertet = sum(!is.na(konz)),
+    m = mean(konz, na.rm = TRUE),
+    sd = sd(konz, na.rm = TRUE),
+    .by = handy
+  ) |>
+  arrange(handy)
+
+haupt <- unterschied(d)
+
+# Angekündigt: ohne Personen, die einen ANDEREN Ort angeben
+d_ort <- d |> filter(is.na(ort) | as.character(ort) == as.character(handy))
+zusatz <- unterschied(d_ort)
+
+# Explorativ: nur Personen, die nicht unterbrochen wurden
+d_ruhe <- d |> filter(unterbrochen == "nein")
+explorativ <- unterschied(d_ruhe)
+
+# Wer fehlt in der explorativen Auswertung, obwohl er ausgewertet wurde?
+n_unterbrochen <- sum(d$unterbrochen == "ja" & !is.na(d$konz), na.rm = TRUE)
+n_ohne_angabe <- sum(is.na(d$unterbrochen) & !is.na(d$konz))
+
+# ---- 5. Schreibweise und Regel ----
+zahl <- function(x) formatC(x, digits = 2, format = "f")
+intervall <- function(x) paste0("[", zahl(x$unten), ", ", zahl(x$oben), "]")
+n_aus <- function(d) sum(!is.na(d$konz))
+
+kleinster_effekt <- 0.5   # aus der Präregistrierung
+entscheidung <- function(x) {
+  case_when(
+    x$unten > 0 ~ "spricht für die Hypothese",
+    x$oben < kleinster_effekt ~ "spricht gegen die Hypothese",
+    .default = "ist offen"
+  )
+}
+
+hinweis <- if (any(str_detect(c(datei_roh, datei_sauber), "simuliert"))) "**SIMULIERTE DATEN: nicht berichten!**" else ""
+```
+
+`{r} I(hinweis)`
+
+# Ergebnisse
+
+## Teilnahme
+
+`{r} nrow(export)` Personen begannen die Studie, `{r} sum(is.na(export$ZG01))` davon brachen vor der Zuteilung ab.
+Von den `{r} sum(gruppen$zugeteilt)` Zugeteilten wurden `{r} sum(gruppen$ausgewertet)` ausgewertet (@tbl-gruppen).
+[ERGÄNZEN: Warum fehlen Personen, je Gruppe?]
+
+```{r}
+#| label: tbl-gruppen
+#| tbl-cap: "Teilnahme und selbst eingeschätzte Konzentration je Gruppe (Skala 1 bis 7). M: Mittelwert, SD: Standardabweichung, beide für die Ausgewerteten."
+gruppen |>
+  mutate(m = zahl(m), sd = zahl(sd)) |>
+  knitr::kable(
+    align = "lrrrrr",
+    col.names = c("Handy", "Zugeteilt", "Beendet", "Ausgewertet", "M", "SD")
+  )
+```
+
+## Beschreibung
+
+Mittelwerte und Streuungen stehen in @tbl-gruppen, die einzelnen Werte zeigt @fig-gruppen.
+
+```{r}
+#| label: fig-gruppen
+#| fig-cap: "Konzentration je Gruppe. Jeder Punkt ist eine Person, die Querstriche sind die Mittelwerte."
+#| fig-alt: "[ERGÄNZEN: Beschreiben Sie, was zu sehen ist.]"
+#| fig-width: 7
+#| fig-height: 4
+d |>
+  filter(!is.na(konz)) |>
+  ggplot(aes(x = handy, y = konz, color = handy)) +
+  geom_point(position = position_jitter(width = 0.12, height = 0, seed = 42),
+             size = 2.5, alpha = 0.7) +
+  stat_summary(fun = mean, geom = "crossbar", width = 0.4, color = "black") +
+  scale_color_manual(values = c("#E69F00", "#0072B2"), guide = "none") +
+  scale_y_continuous(limits = c(1, 7), breaks = 1:7) +
+  labs(x = "Ort des Handys", y = "Konzentration (1 bis 7)") +
+  theme_minimal(base_size = 13)
+```
+
+## Hauptergebnis
+
+Der Unterschied (Nebenraum minus Schreibtisch) betrug `{r} zahl(haupt$schaetzung)` Punkte, 95%-Intervall `{r} intervall(haupt)` (Bayes-Regression, voreingestellte Prioris).
+
+## Entscheidung
+
+Nach der präregistrierten Regel gilt: Das Ergebnis `{r} entscheidung(haupt)`.
+[ERGÄNZEN: Welche der Werte 0 und `{r} kleinster_effekt` liegen im Intervall?]
+
+## Weitere Auswertungen
+
+*Angekündigt.* Ohne Personen, deren Handy nach eigener Angabe nicht am zugeteilten Ort lag, betrug der Unterschied `{r} zahl(zusatz$schaetzung)` Punkte, `{r} intervall(zusatz)`, *n* = `{r} n_aus(d_ort)`.
+
+*Explorativ, nicht präregistriert.* Unter den Personen ohne Unterbrechung betrug der Unterschied `{r} zahl(explorativ$schaetzung)` Punkte, `{r} intervall(explorativ)`, *n* = `{r} n_aus(d_ruhe)`.
+Von den `{r} sum(gruppen$ausgewertet)` Ausgewerteten fehlen hier alle mit Unterbrechung (*n* = `{r} n_unterbrochen`) und alle ohne Angabe dazu (*n* = `{r} n_ohne_angabe`).
+
+*Abweichungen von der Präregistrierung:* [ERGÄNZEN: keine, oder welche und warum]
+
+<!--
+Zahlenprotokoll (erscheint nicht im Dokument)
+
+| Zahl im Text | Codezeile | Geprüft mit |
+|---|---|---|
+| | | |
+-->

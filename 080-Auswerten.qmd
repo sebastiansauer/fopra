@@ -10,7 +10,6 @@ library(tidyverse)
 ```{r}
 #| echo: false
 library(ggplot2)
-theme_set(theme_minimal())
 ```
 
 ## Lernsteuerung
@@ -56,15 +55,18 @@ extra <- data_read(data_url)  # aus `{easystats}`
 Anstelle der Funktion `data_read` könnten Sie auch `read_csv` (Tidyverse) oder `read.csv` (Standard-R) verwenden.
 
 
-## Überblick zur Datenanalyse
-
+## Einstieg
 
 Mühsam haben Sie Ihre Studie geplant, minutiös den Versuchsplan ausgeheckt, pedantisch die Messinstrumente bestimmt.
 Dann! Die Datenerhebung! Versuchspersonen, manche nervig, manche freundlich.
 Ist Forschung denn so anstrengend?
+
 Endlich! Geschafft -- die Daten sind im Sack, sozusagen.
 Die Datenerhebung ist abgeschlossen.
 Was jetzt?
+
+
+## Überblick zur Datenanalyse
 
 
 ### Wozu ist das gut?
@@ -783,6 +785,26 @@ extra %>%
 
 
 
+## Fazit
+
+Eine gute Auswertung beginnt nicht mit einem Test, sondern mit sauberen Daten und einem Plan.
+
+Das Wichtigste in Kürze:
+
+- **Schritte**: Eine Datenanalyse folgt typischen Schritten, vom Einlesen bis zum Diskutieren, s. @fig-sieben-bruecken.
+- **Reproduzierbarkeit**: Legen Sie Daten, Codebook und Analyseskript offen.
+- **Tidy Data**: In jeder Zeile steht eine Beobachtung, in jeder Spalte eine Variable, in jeder Zelle ein Wert.
+- **Deskriptiv oder inferenziell**: Die Deskriptivstatistik beschreibt die Stichprobe, die Inferenzstatistik schließt auf die Population, s. @sec-overview-stats.
+- **Modell**: Ein Modell bildet einen Ausschnitt der Wirklichkeit vereinfacht ab, s. @def-model.
+- **Typische Fehler**: Prüfen Sie Ihre Auswertung vor der Abgabe anhand von @tbl-typ-fehler-statistik.
+
+
+## Vertiefung
+
+Wie Sie Ihre Daten in Form bringen, zeigt das nächste Kapitel.
+Mit welchem Modell Sie Ihre Hypothese prüfen, lesen Sie in @sec-modellieren.
+
+
 ## Aufgaben
 
 
@@ -793,7 +815,7 @@ Schauen Sie sich mal die folgenden Tags an:
 
 
 
-## Fallstudien
+### Fallstudien
 
 Fallstudien zur explorativen Datenanalyse (EDA; d.h. deskriptive Statistik und Datenvisualisierung) finden Sie z.B. im [Datenwerk](https://sebastiansauer.github.io/):
 

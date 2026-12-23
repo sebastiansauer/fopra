@@ -1,0 +1,605 @@
+---
+execute:
+  cache: false
+---
+
+# Der Ergebnisteil: Schreiben und prüfen mit KI {#sec-ergebnisteil-praktisch}
+
+
+## Lernsteuerung
+
+
+### Lernziele
+
+- Sie können einen Ergebnisteil in einer sinnvollen Reihenfolge aufbauen.
+- Sie können Zahlen im Text direkt aus dem R-Code holen, statt sie abzutippen.
+- Sie können Ergebnis und Deutung trennen und Sätze erkennen, die zu viel behaupten.
+- Sie können entscheiden, was aus Ihrem Ergebnisteil in eine KI darf.
+- Sie können jede Zahl auf ihre Codezeile zurückführen und stille Fehler finden.
+
+
+### Ihr Auftrag
+
+Nach diesem Kapitel haben Sie
+
+1. einen *Ergebnisteil* in Quarto, mit einer Abbildung und höchstens einer Tabelle,
+2. zu jeder Zahl darin die passende Codezeile geprüft und
+3. Ihren Prüfbogen aus Woche 3 auf Ihren eigenen Text angewendet.
+
+
+### Position im Lernpfad
+
+Sie sind in Woche 12 des Kursplans, s. @sec-werkstatt.
+Sie brauchen Ihre Präregistrierung (Woche 8), Ihren sauberen Datensatz (Woche 10) und Ihr Modell (Woche 11).
+Nächste Woche wird aus dem Ergebnisteil die Mitte Ihres Posters.
+
+
+### Benötigte R-Pakete
+
+```{r}
+#| echo: true
+#| message: false
+library(tidyverse)
+library(rstanarm)
+```
+
+
+## Einstieg
+
+Erinnern Sie sich an @exr-tanil-eta?
+In einem veröffentlichten Paper stand zweimal dieselbe Zahl: $d = .44$ und im nächsten Satz $\eta^2 = .44$.
+Der zweite Wert war falsch, und trotzdem ist er so erschienen.
+
+Das ist kein Einzelfall.
+@nuijten_prevalence_2016 prüften mit einem Programm Artikel aus acht großen psychologischen Fachzeitschriften.
+In der Hälfte der Artikel mit Signifikanztests passte mindestens ein $p$-Wert nicht zu den übrigen Zahlen.
+
+Rechnen kann der Computer.
+Fehler entstehen oft auf dem kurzen Weg von der Ausgabe in den Satz.
+Diesen Weg nehmen wir uns heute vor.
+
+
+## Schritt 1: Der Aufbau
+
+| Abschnitt | Frage | Form |
+|:------|:-----------|:-------|
+| *1. Teilnahme* | Wie viele wurden zugeteilt, wie viele ausgewertet, und warum fehlen welche? | Text, Tabelle |
+| *2. Beschreibung* | Wie sehen die Werte in jeder Gruppe aus? | Tabelle, Abbildung |
+| *3. Hauptergebnis* | Wie groß ist der Unterschied, und wie ungenau ist die Schätzung? | Text |
+| *4. Entscheidung* | Was folgt aus der präregistrierten Regel? | ein Satz |
+| *5. Weitere Auswertungen* | Was war zusätzlich angekündigt? Was haben Sie erst hinterher gerechnet (*explorativ*)? | Text, klar getrennt |
+
+: Fünf Abschnitte in fester Reihenfolge {#tbl-aufbau-ergebnis tbl-colwidths="[24,52,24]"}
+
+Auch die APA verlangt Teilnahmezahlen je Gruppe, Effektgrößen mit Intervall und eine klare Trennung von Haupthypothese und explorativen Auswertungen ([Checkliste](https://apastyle.apa.org/jars/quant-table-1.pdf)).
+Dazu drei Regeln:
+
+- *Vergangenheit*: "Der Unterschied betrug ..."
+- *Nicht doppelt*: Was in der Tabelle steht, wiederholt der Text nicht.
+- *Kein R-Code* und keine Variablennamen. Beides gehört ins Skript.
+
+Mehr zur Form finden Sie in @sec-ergebnisteil und @sec-statistik-ergebnisteil.
+
+
+## Schritt 2: Zahlen kommen aus dem Code
+
+Wir schreiben den Ergebnisteil zur Handy-Studie mit den *simulierten* Daten aus @sec-generalprobe.
+Aufbereitung und Modell stehen schon fest:
+
+:::{.callout-note collapse="true"}
+### Daten, Aufbereitung und Modell (aus Woche 8)
+```{r}
+#| echo: true
+#| message: false
+# In Ihrem Projektordner ohne "Material/"
+export <- read_csv("Material/daten-simuliert.csv")
+
+aufbereiten <- function(export) {
+  export |>
+    rename(id = CASE, handy = ZG01, k1 = KO01_01, k2 = KO01_02, k3 = KO01_03,
+           ort = KF01, unterbrochen = KF02, alter = SD01) |>
+    filter(!is.na(handy)) |>                          # nur wer zugeteilt wurde
+    mutate(
+      handy = factor(handy, levels = 1:2, labels = c("Nebenraum", "Schreibtisch")),
+      across(k1:alter, \(x) if_else(x < 0, NA, x)),   # negative Codes: keine Antwort
+      k2 = 8 - k2,                                    # genau einmal umpolen
+      beantwortet = rowSums(!is.na(pick(k1:k3))),
+      konz = if_else(beantwortet >= 2,
+                     rowMeans(pick(k1:k3), na.rm = TRUE), NA)
+    )
+}
+
+unterschied <- function(d) {
+  modell <- stan_glm(konz ~ handy, data = d, refresh = 0, seed = 42)
+  # Nebenraum minus Schreibtisch
+  vorteil <- -as.matrix(modell)[, "handySchreibtisch"]
+  tibble(
+    schaetzung = median(vorteil),
+    unten = quantile(vorteil, 0.025),
+    oben = quantile(vorteil, 0.975)
+  )
+}
+
+d <- aufbereiten(export)
+```
+:::
+
+Berechnen Sie alle Zahlen an *einer* Stelle, und geben Sie ihnen sprechende Namen:
+
+```{r}
+#| echo: true
+gruppen <-
+  d |>
+  summarise(
+    zugeteilt = n(),
+    beendet = sum(FINISHED),
+    ausgewertet = sum(!is.na(konz)),
+    m = mean(konz, na.rm = TRUE),
+    sd = sd(konz, na.rm = TRUE),
+    .by = handy
+  ) |>
+  arrange(handy)   # Nebenraum zuerst
+
+haupt <- unterschied(d)
+
+# Einheitlich runden: immer zwei Stellen, immer ein Punkt
+zahl <- function(x) formatC(x, digits = 2, format = "f")
+intervall <- function(x) paste0("[", zahl(x$unten), ", ", zahl(x$oben), "]")
+```
+
+Im Text steht dann keine Zahl, sondern ihr Name:
+
+```{.markdown}
+Der Unterschied (Nebenraum minus Schreibtisch) betrug `{{r}} zahl(haupt$schaetzung)`
+Punkte, 95%-Intervall `{{r}} intervall(haupt)`.
+```
+
+Daraus wird beim Rendern:
+
+> Der Unterschied (Nebenraum minus Schreibtisch) betrug `{r} zahl(haupt$schaetzung)` Punkte, 95%-Intervall `{r} intervall(haupt)`.
+
+Auch die Entscheidung kann R treffen, denn die Regel steht seit der Präregistrierung fest, s. @tbl-ausgaenge:
+
+```{r}
+#| echo: true
+entscheidung <- function(x) {
+  case_when(
+    x$unten > 0  ~ "spricht für die Hypothese",
+    x$oben < 0.5 ~ "spricht gegen die Hypothese",
+    .default = "ist offen"
+  )
+}
+
+# Probe mit den drei Beispielen aus Woche 5
+tibble(unten = c(0.2, -0.3, -0.2), oben = c(0.9, 0.2, 0.8)) |>
+  entscheidung()
+```
+
+:::{.callout-important}
+### Wörter rechnen nicht mit
+R aktualisiert die Zahlen, nicht die Sätze.
+Schreiben Sie "0.22 Punkte *höher*", kann mit den echten Daten "-0.10 Punkte höher" dastehen.
+Die neutrale Fassung "Unterschied (Nebenraum minus Schreibtisch)" stimmt immer.$\square$
+:::
+
+
+## Schritt 3: Eine Tabelle, eine Abbildung
+
+```{r}
+#| echo: true
+#| label: tbl-ergebnis-gruppen
+#| tbl-cap: "Teilnahme und selbst eingeschätzte Konzentration je Gruppe (Skala 1 bis 7, simulierte Daten). M: Mittelwert, SD: Standardabweichung, beide für die Ausgewerteten."
+gruppen |>
+  mutate(m = zahl(m), sd = zahl(sd)) |>
+  knitr::kable(
+    align = "lrrrrr",
+    col.names = c("Handy", "Zugeteilt", "Beendet", "Ausgewertet", "M", "SD")
+  )
+```
+
+Die Abbildung zeigt, was die Tabelle nicht zeigen kann: wie sich die einzelnen Werte verteilen.
+
+```{r}
+#| echo: true
+#| label: fig-ergebnis-gruppen
+#| fig-cap: "Die Werte beider Gruppen überlappen stark. Jeder Punkt ist eine Person, die Querstriche sind die Mittelwerte (simulierte Daten)."
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: "Zwei Punktwolken nebeneinander, Handy im Nebenraum und auf dem Schreibtisch. Sie liegen zwischen 2.5 und knapp 6 Punkten und überlappen stark. Der Mittelwert liegt im Nebenraum etwas höher."
+d |>
+  filter(!is.na(konz)) |>
+  ggplot(aes(x = handy, y = konz, color = handy)) +
+  geom_point(position = position_jitter(width = 0.12, height = 0, seed = 42),
+             size = 2.5, alpha = 0.7) +
+  stat_summary(fun = mean, geom = "crossbar", width = 0.4, color = "black") +
+  scale_color_manual(values = c("#E69F00", "#0072B2"), guide = "none") +
+  scale_y_continuous(limits = c(1, 7), breaks = 1:7) +
+  labs(x = "Ort des Handys", y = "Konzentration (1 bis 7)")
+```
+
+
+## Schritt 4: Alles zusammen
+
+Zwei Auswertungen fehlen noch: eine angekündigte und eine, die uns erst beim Ansehen der Daten eingefallen ist.
+
+```{r}
+#| echo: true
+# Angekündigt (Präregistrierung, Punkt 6):
+# ohne Personen, die einen ANDEREN Ort angeben.
+# Wer nichts angibt, bleibt drin (steht dort ausdrücklich).
+d_ort <- d |> filter(is.na(ort) | ort == as.integer(handy))
+zusatz <- unterschied(d_ort)
+
+# Explorativ: nur Personen, die nicht unterbrochen wurden
+d_ruhe <- d |> filter(unterbrochen == 1)
+explorativ <- unterschied(d_ruhe)
+
+n_aus <- function(d) sum(!is.na(d$konz))
+```
+
+```{r}
+#| include: false
+nr <- filter(gruppen, handy == "Nebenraum")
+st <- filter(gruppen, handy == "Schreibtisch")
+n_begonnen <- nrow(export)
+n_vorher <- sum(is.na(export$ZG01))
+n_nach_items <- sum(d$FINISHED == 0 & !is.na(d$konz))
+n_ohne_antwort <- sum(d$FINISHED == 1 & is.na(d$konz))
+n_vor_items <- sum(d$FINISHED == 0 & is.na(d$konz))
+n_anders <- sum(d$ort != as.integer(d$handy), na.rm = TRUE)
+
+# Für die Tabelle der stillen Fehler
+modell <- stan_glm(konz ~ handy, data = d, refresh = 0, seed = 42)
+roh95 <- posterior_interval(modell, prob = 0.95)["handySchreibtisch", ]
+vor90 <- posterior_interval(modell)["handySchreibtisch", ]
+paar <- function(x) paste0("[", zahl(x[1]), ", ", zahl(x[2]), "]")
+test <- t.test(konz ~ handy, data = d, var.equal = TRUE)
+t_wert <- unname(test$statistic)
+df_wert <- unname(test$parameter)
+eta2 <- t_wert^2 / (t_wert^2 + df_wert)
+sd_innen <- sqrt(((nr$ausgewertet - 1) * nr$sd^2 + (st$ausgewertet - 1) * st$sd^2) / df_wert)
+cohen_d <- (nr$m - st$m) / sd_innen
+
+# Sollwerte aus Woche 8
+stopifnot(
+  gruppen$zugeteilt == c(22, 21), gruppen$beendet == c(20, 20),
+  gruppen$ausgewertet == c(21, 19),
+  zahl(gruppen$m) == c("4.38", "4.15"), zahl(gruppen$sd) == c("0.73", "0.96"),
+  zahl(haupt$schaetzung) == "0.22", intervall(haupt) == "[-0.31, 0.76]",
+  entscheidung(haupt) == "ist offen", entscheidung(zusatz) == "ist offen",
+  # Diese Anzahlen stehen im Beispiel als Wörter
+  n_begonnen == 45, n_vorher == 2, n_vor_items == 2, n_nach_items == 1,
+  n_ohne_antwort == 1, n_anders == 4,
+  sum(d$unterbrochen == 2 & !is.na(d$konz), na.rm = TRUE) == 6,
+  sum(is.na(d$unterbrochen) & !is.na(d$konz) & d$FINISHED == 0) == 1,
+  n_aus(d_ruhe) == 40 - 6 - 1
+)
+```
+
+:::{#exm-ergebnisteil}
+### Ergebnisteil der Handy-Studie
+
+Die Daten sind simuliert, die Studie ist ausgedacht.
+
+> *Teilnahme.* `{r} n_begonnen` Personen begannen die Studie; zwei brachen vor der Zuteilung ab.
+> Von den `{r} sum(gruppen$zugeteilt)` Zugeteilten wurden `{r} sum(gruppen$ausgewertet)` ausgewertet (@tbl-ergebnis-gruppen).
+> Drei fehlen: Je Gruppe brach eine Person vor den Fragen zur Konzentration ab, und eine Person aus der Schreibtisch-Gruppe ließ alle drei Fragen aus.
+> Eine Person brach erst nach diesen Fragen ab und wurde deshalb mit ausgewertet.
+>
+> *Beschreibung.* Mittelwerte und Streuungen stehen in @tbl-ergebnis-gruppen, die einzelnen Werte zeigt @fig-ergebnis-gruppen.
+>
+> *Hauptergebnis.* Der Unterschied (Nebenraum minus Schreibtisch) betrug `{r} zahl(haupt$schaetzung)` Punkte, 95%-Intervall `{r} intervall(haupt)` (Bayes-Regression, voreingestellte Prioris).
+>
+> *Entscheidung.* Das Intervall enthält sowohl 0 als auch 0.5 Punkte, den kleinsten Unterschied, der uns interessiert. Nach der präregistrierten Regel gilt: Das Ergebnis `{r} entscheidung(haupt)`.
+>
+> *Angekündigte Zusatzauswertung.* Vier Personen gaben an, dass ihr Handy nicht am zugeteilten Ort lag. Ohne sie betrug der Unterschied `{r} zahl(zusatz$schaetzung)` Punkte, `{r} intervall(zusatz)`, *n* = `{r} n_aus(d_ort)`.
+>
+> *Explorativ, nicht präregistriert.* Unter den Personen ohne Unterbrechung betrug der Unterschied `{r} zahl(explorativ$schaetzung)` Punkte, `{r} intervall(explorativ)`, *n* = `{r} n_aus(d_ruhe)`. Von den `{r} sum(gruppen$ausgewertet)` Ausgewerteten fehlen hier sechs, die unterbrochen wurden, und eine Person, die vor dieser Frage abbrach.$\square$
+:::
+
+Haben Sie nachgerechnet? `{r} zahl(nr$m)` minus `{r} zahl(st$m)` ergibt `{r} zahl(nr$m - st$m)`, nicht `{r} zahl(haupt$schaetzung)`.
+Das ist kein Fehler: `stan_glm()` schätzt mit Zufallszügen und einer Priori-Verteilung, deshalb kann die zweite Stelle nach dem Punkt abweichen.
+Größere Abweichungen müssten Sie erklären können.
+
+
+## Schritt 5: Ergebnis oder Deutung?
+
+*Ergebnis* ist, was in den Daten steht.
+*Deutung* ist, was es bedeutet, woran es liegt und was man tun sollte. Sie gehört in die Diskussion.
+
+Und die Entscheidung?
+Die APA führt die Aussage, ob die Daten eine Hypothese stützen, unter *Diskussion* auf ([Checkliste](https://apastyle.apa.org/jars/quant-table-1.pdf)).
+In diesem Kurs steht sie schon im Ergebnisteil, aber nur als *ein* Satz: Sie wenden eine Regel an, die vorher feststand.
+Was das Ergebnis bedeutet, folgt auch bei uns erst in der Diskussion.
+
+| Zu viel behauptet | Problem | Besser |
+|:-----------|:-----------|:-----------|
+| Das Handy hatte keinen Einfluss. | Das Intervall enthält auch 0.5 Punkte. | Ob es einen Unterschied gibt, der uns interessiert, blieb offen. |
+| Ohne Handy war man tendenziell konzentrierter. | "Tendenziell" macht aus "offen" ein halbes Ja. | Der Unterschied betrug `{r} zahl(haupt$schaetzung)` Punkte, 95%-Intervall `{r} intervall(haupt)`. |
+| Studierende sollten das Handy weglegen. | Empfehlung statt Ergebnis | Streichen, allenfalls Diskussion |
+| Die Personen waren abgelenkt, weil das Handy Kapazität bindet. | Die Ursache wurde nicht gemessen. | Streichen, allenfalls als mögliche Erklärung in der Diskussion |
+| Die Leistung war im Nebenraum höher. | Gemessen wurde die Selbsteinschätzung. | Die selbst eingeschätzte Konzentration ... |
+
+: Sätze, die mehr behaupten, als die Daten hergeben (ausgedachte Beispiele) {#tbl-behauptungen tbl-colwidths="[32,32,36]"}
+
+Der erste Satz klingt besonders harmlos und ist doch falsch.
+Fehlende Belege für einen Effekt sind keine Belege gegen ihn [@altman_absence_1995].
+
+
+## Schritt 6: Die KI schreibt mit
+
+### Was darf hinein? {#sec-ergebnis-ampel}
+
+Ihre echten Daten geben Sie nicht in die KI.
+Aber sind Mittelwerte schon Daten Ihrer Versuchspersonen?
+Fragen Sie: *Steht die Zahl für eine Gruppe oder für eine Person?*
+
+| Was? | In den Chat? | Warum? |
+|:---------------|:---|:-------------|
+| R-Code und Text mit Inline-Code | 🟢 ja | Enthält keine Ergebnisse, nur ihre Namen |
+| Alles aus den *simulierten* Daten | 🟢 ja | Dahinter steht keine Person |
+| Ihr Text mit Gruppenwerten aus echten Daten: *n*, *M*, *SD*, Intervall | 🟢 ja | Eigener Text; Kennwerte einer Gruppe sind keine Rohdaten |
+| Abbildung aus echten Daten mit einem Punkt pro Person | nein | Jeder Punkt ist ein Einzelwert |
+| Echter Datensatz, auch nur die ersten Zeilen | nein | Einzelne Fälle, auch ohne Namen |
+| Zitat aus einer Freitextantwort | 🔴 nie | Kann verraten, wer es geschrieben hat |
+
+: Die KI-Ampel (@tbl-ki-ampel), angewendet auf den Ergebnisteil {#tbl-ampel-ergebnis tbl-colwidths="[44,16,40]"}
+
+*Vorsicht bei kleinen Gruppen*: Der "Mittelwert" der einzigen Person über 30 ist ein Einzelwert.
+Solche Zahlen gehören weder in den Chat noch aufs Poster.
+
+
+### Vorführung: Ein Agent schreibt den Entwurf
+
+Im Unterricht bekommt *Claude Code* einen Projektordner, in dem nur Codebook, Präregistrierung, Skript und *simulierte* Daten liegen.
+Der Auftrag:
+
+```
+Ziel: Schreibe ergebnisteil.qmd mit den Abschnitten Teilnahme,
+Beschreibung, Hauptergebnis, Entscheidung, Weitere Auswertungen.
+
+Kontext: Lies zuerst codebook.md, praeregistrierung.md und
+auswertung.R. Die Daten in daten-simuliert.csv sind simuliert.
+
+Grenzen: Jede Zahl im Text kommt aus Inline-Code. Ändere das Modell
+nicht. Höchstens eine Tabelle und eine Abbildung. Keine Deutung,
+keine Empfehlung. Was nicht präregistriert ist, heißt "explorativ".
+
+Prüfung: Rendere das Dokument. Liste dann jede Zahl im Text mit der
+Codezeile auf, aus der sie stammt.
+```
+
+Beobachten Sie:
+
+1. Welche Zahlen tippt der Agent doch ab?
+2. Bemerkt er, dass das Modell andersherum rechnet als die Präregistrierung?
+3. Wo schreibt er mehr, als die Daten hergeben?
+
+
+### Sie selbst: Der Chat als strenger Leser
+
+Schreiben Sie die Sätze selbst, und lassen Sie sie prüfen.
+Mit Ihrem Hochschulkonto geben Sie *nur Text* ein, ohne Abbildung und ohne Datensatz:
+
+```
+Unten stehen mein Ergebnisteil und meine präregistrierte Regel.
+Schreibe den Text NICHT um.
+
+1. Zitiere jeden Satz, der mehr behauptet, als seine Zahlen hergeben.
+2. Zitiere jeden Satz, der deutet, erklärt oder etwas empfiehlt.
+3. Passt die Entscheidung zur Regel? Begründe mit den Grenzen des
+   Intervalls.
+4. Widersprechen sich Zahlen im Text? Rechne vor.
+
+Wenn ein Satz in Ordnung ist, sage das. Erfinde keine Mängel und
+keine Zahlen.
+
+Regel: ...
+Kleinster Unterschied, der mich interessiert: ...
+Ergebnisteil: ...
+```
+
+Beim *Formulieren* ist mehr Vorsicht nötig.
+@peters_generalization_2025 verglichen Zusammenfassungen wissenschaftlicher Texte: Die von Sprachmodellen verallgemeinerten deutlich häufiger zu stark als die von Menschen.
+Die Aufforderung, genau zu sein, verhinderte das bei den meisten Modellen nicht.
+
+
+### So prüfen Sie das Ergebnis
+
+- *Zitat*: Steht der Satz wirklich so in Ihrem Text?
+- *Rechnung*: Rechnen Sie jeden gemeldeten Widerspruch selbst nach.
+- *Vorschlag*: Behauptet die neue Fassung mehr als Ihre alte? Achten Sie auf "zeigt", "deutlich", "tendenziell" und "führt zu".
+- *Inline-Code*: Hat die KI aus einem Stück Code eine feste Zahl gemacht?
+- *Blinder Fleck*: Die KI sieht nur den Text. Ob Sie die richtigen Personen gezählt und das richtige Intervall berechnet haben, zeigt nur der Code, s. @sec-zahlen-zurueck. "Keine Widersprüche" heißt also nicht "alles richtig".
+
+
+### Und die echten Daten?
+
+Steht der geprüfte Text, kopieren Sie `ergebnisteil.qmd` in Ihren Rohdaten-Ordner, s. @sec-ki-ampel.
+Tauschen Sie dort die beiden Dateinamen aus (Rohexport und sauberer Datensatz aus Woche 10), und rendern Sie *selbst*, ohne KI.
+So liegt auch das fertige Dokument, das einzelne Werte zeigt, nicht dort, wo ein Agent arbeitet.
+Lesen Sie danach *jeden Satz* neu: Passt er noch zu den Zahlen?
+
+
+## Schritt 7: Jede Zahl zurückverfolgen {#sec-zahlen-zurueck}
+
+Starten Sie R neu, rendern Sie, und füllen Sie für jede Zahl im fertigen Text eine Zeile aus:
+
+| Zahl im Text | Codezeile | Geprüft mit |
+|:--------|:---------------|:---------------|
+| `{r} sum(gruppen$ausgewertet)` ausgewertet | `sum(gruppen$ausgewertet)` | Personen mit `konz` gezählt |
+| `{r} zahl(haupt$schaetzung)` Punkte | `zahl(haupt$schaetzung)` | Mittelwerte voneinander abgezogen |
+| `{r} intervall(haupt)` | `intervall(haupt)` | `posterior_interval(modell, prob = 0.95)`, Vorzeichen gedreht |
+
+: Zahlenprotokoll (Ausschnitt) {#tbl-zahlenprotokoll tbl-colwidths="[26,34,40]"}
+
+Eine Codezeile zu *haben* genügt nicht, sie muss auch die *richtige* sein.
+Diese Fehler lösen keine Meldung aus:
+
+| Stiller Fehler | So sähe er hier aus | So fällt er auf |
+|:------|:-----------|:-----------|
+| *Vorzeichen* | `{r} paar(roh95)` statt `{r} intervall(haupt)`: Das Modell rechnet Schreibtisch minus Nebenraum. | Welcher Mittelwert ist größer? |
+| *Gruppen vertauscht* | Ohne `arrange()` steht in `gruppen` der Schreibtisch oben, weil er im Datensatz zuerst vorkommt. | Mit der Abbildung vergleichen |
+| *Falsches Intervall* | `{r} paar(-rev(vor90))`: `posterior_interval()` liefert ohne Angabe ein *90%*-Intervall ([Hilfe](https://mc-stan.org/rstanarm/reference/posterior_interval.stanreg.html)). | `prob = 0.95` im Code suchen |
+| *Falsches Maß* | Der Unterschied von `{r} zahl(haupt$schaetzung)` *Punkten* wird als $d$ oder $\eta^2$ ausgegeben. | Einheit dazuschreiben, nachrechnen |
+| *Zu früh gerundet* | Mit gerundeten Werten weitergerechnet | Erst im Text runden |
+| *Falsche Personen* | "Beendet" und "ausgewertet" verwechselt; hier sind es zufällig beide Male `{r} sum(gruppen$beendet)`. | Je Gruppe zählen |
+
+: Sechs stille Fehler im Ergebnisteil {#tbl-stille-fehler tbl-colwidths="[20,48,32]"}
+
+:::{.callout-tip}
+### Der Wechseltest
+Erzeugen Sie mit Ihrem Skript aus Woche 8 einen zweiten simulierten Datensatz, mit anderem Seed *und* anderer Größe, z. B. `simuliere_export(n = 40)`. Lassen Sie erst `aufbereiten.R` aus Woche 10 damit laufen, dann rendern Sie den Ergebnisteil.
+Sehen Sie sich jede Zahl an, die gleich geblieben ist: Ist sie festgelegt (0.5 Punkte, 95 %), zufällig gleich oder abgetippt?
+Zahlwörter wie "vier Personen" ändern sich auch nicht. Haken Sie sie von Hand ab.$\square$
+:::
+
+
+## Schritt 8: Der Prüfbogen, diesmal für Sie
+
+In Woche 3 haben Sie ein fremdes Paper beurteilt, s. @tbl-berichtsfragen und @tbl-rob-exp.
+Vier Zeilen des Prüfbogens treffen den Ergebnisteil:
+
+| Prüfbogen | Frage an Ihren Text | Handy-Studie |
+|:-------|:-----------|:-----------|
+| *Nr. 7* | Begonnen, zugeteilt, ausgewertet, Gründe? | Steht unter "Teilnahme" und in der Tabelle |
+| *Nr. 8* | Effektgröße mit Unsicherheit? | Unterschied in Punkten mit 95%-Intervall |
+| *Bereich C* | Fehlen Personen, und hängt das mit dem Ergebnis zusammen? | `{r} nr$zugeteilt - nr$ausgewertet` von `{r} nr$zugeteilt` und `{r} st$zugeteilt - st$ausgewertet` von `{r} st$zugeteilt` fehlen: wenige, in beiden Gruppen ähnlich viele. Unser Urteil: geringes Risiko |
+| *Bereich E* | Wurde die schönste Auswertung ausgesucht? | Regel präregistriert, Zusatz gekennzeichnet. Unser Urteil: geringes Risiko |
+
+: Der Prüfbogen für den eigenen Ergebnisteil {#tbl-pruefbogen-selbst tbl-colwidths="[16,38,46]"}
+
+Bei Experimenten nutzen Sie @tbl-rob-exp, bei Beobachtungsstudien zusätzlich @tbl-rob-beob.
+Am eigenen Text ist man selten streng. Lassen Sie deshalb ein anderes Team die Urteile vergeben.
+
+
+## Fazit
+
+Das Wichtigste in Kürze:
+
+- **Aufbau**: Teilnahme, Beschreibung, Hauptergebnis, Entscheidung, weitere Auswertungen.
+- **Inline-Code**: Zahlen kommen aus dem Code. Die Wörter drumherum prüfen Sie selbst.
+- **Intervall**: Zum Unterschied gehören immer Richtung, Einheit und 95%-Intervall.
+- **Entscheidung**: Es gilt die Regel aus der Präregistrierung, auch wenn das Ergebnis dann offen ist.
+- **Explorativ**: Was Ihnen erst nach dem Blick in die Daten einfiel, kennzeichnen Sie.
+- **Deutung**: Warum und wozu gehört in die Diskussion.
+- **KI-Ampel**: Kennwerte einer Gruppe im eigenen Text sind erlaubt, Einzelwerte nicht, auch nicht als Punkte in einer Abbildung.
+- **Zurückverfolgen**: Zu jeder Zahl gehört eine Codezeile, und zwar die richtige.
+
+
+## Vertiefung
+
+- @kruschke_bayesian_2021 beschreibt, was in einem ausführlichen Bericht über eine Bayes-Analyse steht, etwa die Priori-Verteilungen und ob die Zufallszüge zuverlässig waren.
+- Weitere Formulierungsvorschläge und Tabellen mit R finden Sie in @sec-reportstats.
+- Wie man Abbildungen und Tabellen nach APA beschriftet, steht in @sec-abbildungen und @sec-formatierung-tabellen.
+
+
+## Aufgaben
+
+:::{#exr-ki-entwurf}
+### Fünf Fehler in fünf Sätzen
+
+Eine KI liefert diesen Entwurf zur Handy-Studie (ausgedacht).
+Finden Sie in jedem Satz den Fehler. Vergleichen Sie mit @exm-ergebnisteil und @tbl-ergebnis-gruppen.
+
+> (1) 40 Personen beendeten die Studie, und diese 40 wurden ausgewertet.
+> (2) Im Nebenraum lag die Konzentration bei *M* = 4.15 (*SD* = 0.96), am Schreibtisch bei *M* = 4.38 (*SD* = 0.73).
+> (3) Der Unterschied (Nebenraum minus Schreibtisch) betrug 0.22 Punkte, 95%-Intervall [-0.21, 0.66].
+> (4) Die Effektgröße betrug $\eta^2 = .27$.
+> (5) Das Handy beeinflusst die Konzentration also nicht.$\square$
+:::
+
+```{r}
+#| include: false
+stopifnot(paar(-rev(vor90)) == "[-0.21, 0.66]", zahl(cohen_d) == "0.27", zahl(eta2) == "0.02")
+```
+
+:::{.callout-tip collapse="true"}
+### Lösung
+1. *Falsche Personen.* Es sind zweimal 40, aber nicht dieselben: Eine Person brach ab und zählt trotzdem, eine andere kam bis zum Ende und zählt nicht.
+2. *Gruppen vertauscht.* Der Nebenraum hat *M* = `{r} zahl(nr$m)`. Mit Satz 3 passt das auch nicht zusammen: Der Unterschied müsste negativ sein.
+3. *Falsches Intervall.* Das ist das 90%-Intervall. Das 95%-Intervall ist breiter: `{r} intervall(haupt)`.
+4. *Falsches Maß.* .27 ist Cohens $d$. Nachrechnen wie in @exr-tanil-eta, mit $t(`{r} I(df_wert)`) = `{r} I(zahl(t_wert))`$ aus einem *t*-Test: $\eta^2 = `{r} I(zahl(t_wert))`^2 / (`{r} I(zahl(t_wert))`^2 + `{r} I(df_wert)`) \approx `{r} I(zahl(eta2))`$.
+5. *Zu viel behauptet.* Das Intervall enthält auch 0.5 Punkte. Das Ergebnis ist offen.
+:::
+
+:::{#exr-ort-filter}
+### Finden Sie den stillen Fehler
+
+Für die angekündigte Zusatzauswertung schlägt eine KI vor (ausgedacht):
+
+```r
+d_ki <- d |> filter(ort == as.integer(handy))
+```
+
+1. Wie viele auswertbare Personen bleiben übrig, und wie viele sind es in @exm-ergebnisteil?
+2. Wer fehlt zu Unrecht?
+3. Wie stark ändert sich der geschätzte Unterschied?$\square$
+:::
+
+```{r}
+#| include: false
+d_ki <- d |> filter(ort == as.integer(handy))
+zusatz_ki <- unterschied(d_ki)
+zu_unrecht <- filter(d_ort, !is.na(konz), is.na(ort))
+stopifnot(nrow(zu_unrecht) == 2, all(zu_unrecht$handy == "Nebenraum"))
+```
+
+:::{.callout-tip collapse="true"}
+### Lösung
+```{r}
+#| echo: true
+d |>
+  filter(ort == as.integer(handy)) |>
+  summarise(auswertbar = sum(!is.na(konz)))
+```
+
+1. `{r} n_aus(d_ki)` statt `{r} n_aus(d_ort)`.
+2. Zwei Personen aus der Nebenraum-Gruppe, die die Frage nach dem Ort nicht beantwortet haben. `filter()` wirft Zeilen heraus, bei denen der Vergleich `NA` ergibt, ohne es zu melden. Nach der Präregistrierung bleibt aber in der Auswertung, wer keinen Ort angibt.
+3. Er sinkt von `{r} zahl(zusatz$schaetzung)` auf `{r} zahl(zusatz_ki$schaetzung)` Punkte, nur wegen zwei Personen. Auch das zeigt, wie ungenau eine kleine Studie ist.
+:::
+
+:::{#exr-ampel-ergebnis}
+### Darf das in den Chat?
+
+Die Beispiele stammen aus einer ausgedachten Studie mit *echten* Daten.
+
+a) "Im Nebenraum lag die Konzentration bei *M* = 4.6 (*SD* = 1.1, *n* = 18)."
+b) Ein Screenshot der Ausgabe von `head(d)`, ohne Namen
+c) "Die einzige Person über 30 erreichte 2.3 Punkte."
+d) Die Datei `ergebnisteil.qmd`, in der alle Zahlen Inline-Code sind$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+a) *Ja*. Eigener Text mit Kennwerten einer Gruppe.
+b) *Nein*. Das sind einzelne Fälle. Nehmen Sie die simulierten Daten.
+c) *Nein*. Der Satz beschreibt eine einzelne Person. Er gehört auch nicht in den Bericht.
+d) *Ja*, sofern in Kommentaren oder Notizen keine Einzelwerte stehen.
+:::
+
+:::{#exr-zahlen-tausch}
+### Partnerübung: Zahlenjagd
+
+1. Bauen Sie in eine Kopie Ihres *simulierten* Ergebnisteils einen Fehler aus @tbl-stille-fehler ein.
+2. Tauschen Sie Text und Code mit einem anderen Team.
+3. Wer findet den Fehler zuerst?
+4. Vergeben Sie danach füreinander die Urteile aus @tbl-pruefbogen-selbst, diesmal für den richtigen Text.$\square$
+:::
+
+
+## Ihr Produkt
+
+Laden Sie die [Vorlage](Material/ergebnisteil-vorlage.zip) herunter und entpacken Sie sie in Ihren Projektordner.
+Sie läuft sofort mit den simulierten Daten.
+Anders als im Kapitel liest sie den sauberen Datensatz ein, den Ihr Skript aus Woche 10 gespeichert hat, s. @sec-aufbereiten-praktisch. Darin stehen Beschriftungen statt Codes, z. B. `"nein"` statt `1`.
+
+- [ ] `ergebnisteil.qmd` mit allen fünf Abschnitten, höchstens einer Tabelle und einer Abbildung
+- [ ] Jede berechnete Zahl kommt aus Inline-Code; Wechseltest bestanden
+- [ ] Zahlenprotokoll ausgefüllt, sechs stille Fehler ausgeschlossen
+- [ ] Entscheidung nach der präregistrierten Regel; Abweichungen vom Plan genannt
+- [ ] Explorative Befunde gekennzeichnet, keine Deutung im Ergebnisteil
+- [ ] Prüfbogen von einem anderen Team ausgefüllt
+- [ ] Mit den echten Daten selbst gerendert, ohne KI, und jeden Satz neu gelesen
+- [ ] Kein Satz mit simulierten Zahlen mehr im fertigen Text
+- [ ] Eintrag in `ki-protokoll.md`

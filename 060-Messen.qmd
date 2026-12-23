@@ -10,7 +10,6 @@ library(tidyverse)
 ```{r}
 #| echo: false
 library(ggplot2)
-theme_set(theme_minimal())
 ```
 
 ## Lernsteuerung
@@ -52,6 +51,16 @@ data("penguins", package = "palmerpenguins")   # Animation, optional
 ```
 
 Vergessen Sie nicht, dass Sie ggf. die Pakete zuerst (einmalig) installieren müssen.
+
+## Einstieg
+
+Wie groß sind Sie?
+Das lässt sich mit dem Zollstock klären.
+Wie extravertiert sind Sie?
+Dafür gibt es keinen Zollstock.
+
+In diesem Kapitel lernen Sie, wie man Größen misst, die man nicht direkt sehen kann, wo Sie fertige Messinstrumente finden und woran Sie ein gutes erkennen.
+
 
 ## Was ist Messen?
 
@@ -422,6 +431,7 @@ Selbst gestrickte (psychologische) Fragebögen sind meist problematisch, man sol
 
 Verwenden Sie möglichst keine selbst gestrickten Fragebögen/Items für psychologische Persönlichkeitskonstrukte: Gütekriterien eines Tests aus selbst gestrickten Items sind unbekannt oder fragwürdig.
 Verwendet man eigene Messinstrumente (z. B. Fragebögen) so ist man für den Nachweise der Güte selber verantwortlich. Bei publizierten Verfahren kann man sich einfacher auf die Ergebnisse des publizierten Berichts berufen.
+
 Es ist z. B. fraglich, ob es sinnvoll/„erlaubt“ ist, einen Mittelwert von selbst gestrickten Items zu bilden: Item 1: „Meine Füße fühlen sich groß an“; Item 2: „Die letzten 10 Filme waren echt cool und die nächsten 10 Songs werden halb-cool sein oder spitze“. Was sagt der Mittelwert dieser beiden Items aus? Schwer zu sagen (nichts?!).
 
 Das Item „Ich glaube, ich habe zwei Arme“ wird sehr „leicht“ sein (d.h. hoher Mittelwert); daher wird die Streuung des Items gering sein. Daher wird die Korrelation mit einer anderen Skala gering sein. Das Item hat also kaum Informationswert und ist damit von geringem Wert.
@@ -485,6 +495,7 @@ Für die Zwecke einer Seminararbeit ist es ausreichend, Items (z.B. aus dem Engl
 
 Entnimmt man beispielsweise aus einem Extraversionstest ein einzelnen Item, etwa "Ich bin ein Team-Player", lässt man dabei wesentliche Facetten des Konstrukts außen vor.
 Denn die weiteren Facetten von Extraversion würden etwa mit den 10 Items wie "Ich kann schnell gute Stimmung verbreiten" oder " Wenn nichts los ist, langweile ich mich schnell" [@satow_b5t_2011].^[Quelle: <https://www.testarchiv.eu/de/test/9006357>]
+
 Daher ist es problematisch, aus einer Skala nur einen Teil der Items zu entnehmen, um das Konstrukt, auf das die komplette Skala abzielt, zu messen.
 Entnimmt man nur einen Teil der Items,
 so ist die Messgüte dieser Adhoc- oder Teilskala unbekannt.
@@ -1079,6 +1090,17 @@ Beispiele für solche Tests sind:
 
 ## Fazit
 
+Psychologische Größen sieht man nicht; man muss sie über Beobachtbares erschließen.
+
+Das Wichtigste in Kürze:
+
+- **Operationalisierung**: Sie legt fest, wie ein Konstrukt beobachtbar und damit messbar wird, s. @def-operat.
+- **Messen**: Beim Messen werden Merkmalen Zahlen so zugeordnet, dass die Zahlen die Verhältnisse der Merkmale abbilden, s. @def-messen.
+- **Skala**: Mehrere zusammengehörige Items messen ein Konstrukt besser als ein einzelnes Item, s. @def-skala.
+- **Übernehmen statt erfinden**: Greifen Sie möglichst auf geprüfte Instrumente zurück, und übernehmen Sie sie vollständig.
+- **Messgüte**: Prüfen Sie Objektivität, Reliabilität und Validität, s. @sec-messguete.
+- **Mehr als Fragebögen**: Auch Wissenstests und implizite Verfahren messen psychologische Merkmale, s. @def-implizit.
+
 
 >    🧑‍🎓 Puh, irgendwie habe ich das Gefühl, ich spring ins kalte Wasser!
 
@@ -1086,12 +1108,16 @@ Beispiele für solche Tests sind:
 [Du bist nicht allein!](https://pbs.twimg.com/media/CmupYniUEAEy8tp.jpg:large)
 
 
-## Weiterführende Literatur
+## Vertiefung
 
 
 @moosbrugger_testtheorie_2012 bieten einen für Einsteiger geeigneten, dennoch breiten Überblick in die Testtheorie und Fragebogenkonstruktion; ähnliches gilt für @Amelang2012.
 
 
+## Aufgaben
 
+Diese Aufgaben finden Sie im Kapitel an der passenden Stelle:
 
-
+- Implizites Messen: @exr-implizit
+- Stimuli: @exr-furhat
+- Messinstrumente sammeln: @exr-skalensammlung

@@ -8,7 +8,7 @@
 ### Lernziele
 
 
-- Sie wissen, ob in Ihrer der Kausaleffekt Ihrer Hypothese identifizierbar ist.
+- Sie wissen, ob der Kausaleffekt Ihrer Hypothese identifizierbar ist.
 - Sie wissen, wie man einen DAG erstellt und prüft, um die Identifizierbarkeit eines Kausaleffekts zu untersuchen.
 
 
@@ -30,7 +30,7 @@ library(rstanarm)
 
 
 
-### tl;dr
+## Einstieg
 
 In diesem Kapitel wird folgende Frage beantwortet: "Macht es überhaupt Sinn, Statistik zu bemühen und einen Effekt meiner UV auf die AV auszurechnen?".
 In der Regel untersucht Ihre Forschungsfrage eine Kausalfrage.
@@ -65,9 +65,6 @@ print(km1)
 ```
 
 
-
-
-
 ## Einführung in die Kausalanalyse
 
 
@@ -94,8 +91,6 @@ Fragt sich nur, ab wann ist schwach schwach?
 Eine Antwort darauf ist, wenn der entsprechende Regressionskoeffizient kleiner ist als 5% der Streuung (SD) der AV [@kruschke_rejecting_2018].
 
 
-
-
 :::{.callout-note}
 Nicht jede Forschungsfrage ist identifizierbar. 
 Es ist keine Schande, wenn man erkennt, dass der Kausaleffekt der eigenen Studie nicht identifizierbar ist.
@@ -111,7 +106,20 @@ Für Ihre Note zählt alleine, ob Sie sorgfältig gearbeitet haben.$\square$
 :::
 
 
-## Literaturempfehlung
+## Fazit
+
+Bevor Sie rechnen, klären Sie, ob Ihre Daten die Kausalfrage überhaupt beantworten können.
+
+Das Wichtigste in Kürze:
+
+- **Kausalfrage**: Sie fragt, ob X eine Auswirkung auf Y hat; die meisten Forschungsfragen sind von dieser Art.
+- **Identifiziert**: Ein Effekt ist identifiziert, wenn er laut DAG nicht von anderen Variablen überlagert wird.
+- **Scheinkorrelation**: Ein Zusammenhang kann ohne kausalen Einfluss entstehen, s. @exm-stoerche.
+- **DAG**: Zeichnen Sie Ihren DAG auf Basis der Literatur; Dagitty zeigt, welche Variablen Sie kontrollieren müssen.
+- **Nicht identifizierbar?** Auch das ist ein Ergebnis, und es schadet Ihrer Note nicht.
+
+
+## Vertiefung
 
 Einen guten und zugänglichen Einstieg in das Thema bietet @rohrer_thinking_2018.
 @huntington-klein_effect_2022 beschreibt auf anschauliche Weise die Praxis der Versuchsplanung mit einem Schwerpunkt auf die Kausalanalyse. 

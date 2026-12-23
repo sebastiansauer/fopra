@@ -28,7 +28,7 @@ This image and their code are taken from the [phantastic Spiro R package](https:
 
 
 
-### Blick zum Fahrplan und Projektplan
+### Position im Lernpfad
 
 Sie stehen am Anfang Ihrer Reise 😄.
 Wenn Sie es mir nicht glauben, werfen Sie einen Blick auf @fig-ueberblick und @fig-projektplan.
@@ -51,6 +51,16 @@ Wenn Sie es mir nicht glauben, werfen Sie einen Blick auf @fig-ueberblick und @f
 <!-- 🤔 ✅  ❓   Quiz! -->
 
 <!-- [Quiz: Prognosefähigkeit psychologischer Effekte](https://antworte.jetzt/quiz/Prognosef%C3%A4higkeit%20psychologischer%20Effekte%20%20%20%20(Projekt-Team:%20Dr.%20Stephanie%20Lichtenfeld,%20Dr.%20Vanessa%20B%C3%BCchner%20&%20M.Sc.%20Caroline%20Zygar%20mit%20gro%C3%9Fer%20Unterst%C3%BCtzung%20von%20B.Sc.%20Larissa%20Sust)) -->
+
+## Einstieg
+
+Ihre Tante schickt Ihnen einen Link: "Studie beweist: Handys machen dumm!"
+Stimmt das?
+Und woran würden Sie es erkennen?
+
+In diesem Kapitel lernen Sie, was Wissenschaft von Meinung unterscheidet, auf welchen Wegen man wissenschaftlich schließt und wie Sie eine Studie kritisch lesen.
+Los geht es aber mit dem Vergnügen: mit Beispielen spannender Forschung.
+
 
 ## Wissenschaft zum Anschauen
 
@@ -616,9 +626,9 @@ Wie fundiert ist obige Aussage zu "alle zwei Minuten" wohl?
 
 
 
-## Qualität von Studien: Orientierung an der CONSORT-Checkliste
+## Qualität von Studien: Orientierung an der CONSORT-Checkliste {#sec-consort}
 
-Eine hilfreiche Orientierung zur Bewertung von Studienqualität bietet die  
+Eine hilfreiche Orientierung beim kritischen Lesen von Studien bietet die  
 [CONSORT-Checkliste](https://www.consort-spirit.org/) (*Consolidated Standards of Reporting Trials*).  
 
 Sie wurde ursprünglich für randomisierte kontrollierte Studien entwickelt, 
@@ -627,7 +637,16 @@ eignet sich aber sehr gut als **allgemeines Raster**, um Studien systematisch zu
 Ziel ist nicht, „perfekte“ Studien zu finden – sondern **transparent zu machen, was berichtet wird (und was nicht)**.
 
 
-### Zentrale Qualitätskriterien entlang von CONSORT
+:::{.callout-important}
+### Gut berichtet ist nicht gleich gut gemacht
+CONSORT (und STROBE für Beobachtungsstudien) prüft, ob eine Studie *vollständig berichtet* wird, nicht, ob sie *gut* ist.
+Eine schlechte Studie kann vorbildlich berichtet sein.
+Ein vollständiger Bericht ist aber die Voraussetzung dafür, dass Sie die Qualität beurteilen können.
+Für das Risiko von Verzerrungen gibt es eigene Werkzeuge, z. B. [RoB 2](https://www.riskofbias.info/) für randomisierte Experimente.$\square$
+:::
+
+
+### Zentrale Leitfragen entlang von CONSORT
 
 #### 1. Titel & Abstract: Wird klar, worum es geht?
 - Ist das Studiendesign erkennbar (z. B. Experiment, RCT)?
@@ -748,7 +767,8 @@ Für die Analyse einer Studie kann man sich an folgenden Leitfragen orientieren:
 :::{#exr-quali-brain}
 ### Beurteilen Sie die Qualität des Brain-Drain-Artikels
 
-Beurteilen Sie die Qualität [dieses Artikels](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0219233) anhand der CONSORT-Checkliste!
+Prüfen Sie anhand der CONSORT-Checkliste, wie vollständig [dieser Artikel](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0219233) berichtet.
+Beurteilen Sie dann, getrennt davon, wo Verzerrungen drohen.
 Berichten Sie dann Ihre Ergebnisse im Plenum. $\square$
 :::
 
@@ -757,14 +777,14 @@ Berichten Sie dann Ihre Ergebnisse im Plenum. $\square$
 
 ### Fazit
 
-Die CONSORT-Checkliste hilft dabei, Studien nicht nur inhaltlich, sondern vor allem **methodisch und strukturell** zu bewerten.
+Die CONSORT-Checkliste hilft dabei zu erkennen, was eine Studie berichtet und was sie verschweigt. Das Urteil über die Qualität müssen Sie danach selbst fällen.
 
 > Eine Studie ist nicht nur dann gut, wenn ihre Ergebnisse überzeugend sind – sondern wenn ihr Aufbau so transparent ist, dass andere sie überprüfen können.
 
 
 ## KI-Arbeitsmittel {#sec-ki-arbeitsmittel}
 
-Wie Sie über den Chatbot hinaus mit KI-Agenten arbeiten, lesen Sie in @sec-ki-agenten.
+Wie Sie über den Chatbot hinaus mit KI-Agenten arbeiten, lesen Sie in @sec-ki-harness.
 
 
 :::{.callout-caution}
@@ -980,7 +1000,7 @@ Schauen Sie sich mal diesen Überblick über [KI-Arbeitsmittel für Forschung](h
 
 
 Bei vielen Diensten müssen Sie sich ein Konto anlegen, um den Dienst nutzen zu können.
-Mithilfe eines anonymen EMail-Kontos minimieren Sie die Daten, die Sie preisgeben.
+Nutzen Sie in diesem Kurs Gemini und Copilot mit Ihrem Hochschulkonto, s. @sec-ki-ampel.
 
 
 ### Grundlagen des Promptings
@@ -1038,6 +1058,18 @@ Praktische Ratschläge:
 
 ## Fazit
 
+In diesem Kapitel haben Sie Forschung von innen betrachtet: was sie ausmacht, wie sie schließt und wie man sie kritisch liest.
+
+Das Wichtigste in Kürze:
+
+- **Wissenschaft**: Sie geht systematisch vor und liefert testbare Erklärungen, s. @def-science.
+- **Ziele**: Eine empirische Wissenschaft kann beschreiben, vorhersagen und erklären, s. @fig-ziele.
+- **Reproduzierbarkeit**: Andere müssen Ihr Ergebnis nachvollziehen können, s. @def-repro.
+- **Schlussarten**: Deduktion, Induktion und Abduktion führen auf unterschiedlichen Wegen zu einer Aussage, s. @exm-schlussarten.
+- **Studien lesen**: Ein vollständiger Bericht ist die Voraussetzung dafür, die Qualität einer Studie zu beurteilen, aber noch kein Beleg für sie, s. @sec-consort.
+- **KI-Arbeitsmittel**: KI kann beim Lesen und Schreiben helfen; die Verantwortung für das Ergebnis bleibt bei Ihnen, s. @sec-ki-arbeitsmittel.
+
+
 >   👺 Wieso solltest du überhaupt noch irgendwas lernen müssen!? Das macht doch alles die KI für dich. Mach dich locker und chill dein Leben!
 
 
@@ -1065,11 +1097,17 @@ Wir alle müssen uns ständig bemühen, Dinge zu können, die die Maschine (z.B.
 Was ist Wissenschaft? -- Antworten auf diese Frage versucht u.a. @chalmers_wege_2007 zu geben.
 Einen breiteren Fokus auf die methodologischen Grundlagen der Psychologie liefert @walach_psychologie_2013. 
 Wer sich mit den Grundlagen der Logik befassen möchte - als Fundament vernünftiger Aussagen -, der findet etwa bei @suppes_introduction_1999 eine nützliche Einführung.
+
 Sie zweifeln, ob die Psychologie überhaupt eine Wissenschaft ist? Das ist keine Blasphemie, wie man @galliker_ist_2016 nachlesen kann.
 Dass Psychologie eine Wissenschaft ist, ist für @dienes_understanding_2008 klar. Übrigens ist dieses Buch weit rezipiert worden, mit positivem Echo.
 Wer Lust hat auf einen Klassiker der Wissenschaftstheorie, der kommt an @popper_logik_2013 nicht vorbei.
 
 
+## Aufgaben
 
+Diese Aufgaben finden Sie im Kapitel an der passenden Stelle:
 
-
+- Forschung kennenlernen: @exr-inmind, @exr-yourpop, @exr-iwp
+- Texte mit KI erschließen: @exr-summ-ai, @exr-text-extract
+- Wissenschaftlich denken: @exr-xkcd, @exr-einbruch
+- Eine Studie beurteilen: @exr-quali-brain

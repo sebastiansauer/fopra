@@ -14,7 +14,31 @@ source("funs/start-bayes-stil.R")
 \providecommand{\indep}{\perp \!\!\! \perp}
 
 
+### Lernziele
 
+Nach Absolvieren des jeweiligen Kapitels sollen folgende Lernziele erreicht sein.
+
+Sie können ... 
+
+- erklären, wann eine Kausalaussage gegeben einen DAG berechtigt ist
+- erklären, warum ein statistisches Modell ohne Kausalmodell zumeist keine Kausalaussagen treffen kann
+- die “Atome” der Kausalität eines DAGs benennen
+- “kausale Hintertüren” schließen
+
+
+### Überblick
+
+Dieses Kapitel vermittelt die Grundlagen der Kausalinferenz mittels graphischer Modelle. 
+Ähnliche Darstellungen wie in diesem Kapitel finden sich bei @rohrer_thinking_2018.
+
+::: {.content-visible when-format="html"}
+::: {.folien-buttons}
+[Folien (HTML)](slides/077-kausalatome.html){.btn .btn-primary .btn-sm role="button" target="_blank"}
+:::
+:::
+
+
+### Benötigte R-Pakete
 
 Für dieses Kapitel benötigen Sie folgende R-Pakete:
 
@@ -37,6 +61,32 @@ library(ggrepel)  # Labels direkt an Linien/Punkte setzen
 ```
 
 
+
+## Einstieg
+
+Ist Ihnen das auch schon aufgefallen? Die Menschen, die Sie daten, sind entweder schön oder schlau -- aber selten beides.
+Oder stellen Sie sich vor, eine Studie unter Studierenden findet: Je fleißiger, desto geringer der IQ.
+Die Schlagzeile ist schnell geschrieben: „Fleiß macht blöd!“
+Ist da was dran -- oder steckt hinter beiden Beobachtungen derselbe Trick?
+
+:::{#exr-einstieg-kausalatome-konfundierung}
+### Zeichnen Sie den DAG einer Konfundierung!
+Erinnern Sie sich an die Hauspreise aus dem letzten Kapitel: Anzahl der Schlafzimmer (`bedrooms`), Preis (`price`) und Wohnfläche (`livingArea`).
+Zeichnen Sie den DAG, bei dem die Wohnfläche der Konfundierer ist.
+Welche Variable müssen Sie kontrollieren, und was passiert dann mit dem Zusammenhang von Schlafzimmeranzahl und Preis? $\square$
+:::
+
+:::{#exr-einstieg-kausalatome-kontrollieren}
+### Je mehr kontrolliert, desto besser?
+Erklären Sie in eigenen Worten, was es heißt, eine Variable zu kontrollieren (adjustieren), etwa indem man sie als Prädiktor in eine Regression aufnimmt.
+Ist es demnach eine gute Idee, vorsichtshalber möglichst viele Variablen zu kontrollieren? $\square$
+:::
+
+In diesem Kapitel lernen Sie die übrigen Grundbausteine der Kausalinferenz kennen -- Kollision, Mediation und Nachfahre -- und erfahren, wie man kausale Hintertüren schließt.
+Zusammen mit der Konfundierung sind das die vier „Atome“, aus denen sich jeder DAG zusammensetzt.
+
+
+## Datensatz
 
 Wir nutzen wieder den Datensatz Saratoga County [@rdatasets2024saratoga]; s. @tbl-saratoga.
 Hier gibt es eine 
@@ -62,52 +112,6 @@ d <- SaratogaHouses  # kürzerer Name, das ist leichter zu tippen
 Alternativ können Sie ihn hier herunterladen: 
 
 {{< downloadthis data/SaratogaHouses.csv dname="SaratogaHouses" >}}
-
-
-
-Nach Absolvieren des jeweiligen Kapitels sollen folgende Lernziele erreicht sein.
-
-Sie können ... 
-
-- erklären, wann eine Kausalaussage gegeben einen DAG berechtigt ist
-- erklären, warum ein statistisches Modell ohne Kausalmodell zumeist keine Kausalaussagen treffen kann
-- die “Atome” der Kausalität eines DAGs benennen
-- “kausale Hintertüren” schließen
-
-
-
-Dieses Kapitel vermittelt die Grundlagen der Kausalinferenz mittels graphischer Modelle. 
-Ähnliche Darstellungen wie in diesem Kapitel finden sich bei @rohrer_thinking_2018.
-
-::: {.content-visible when-format="html"}
-::: {.folien-buttons}
-[Folien (HTML)](slides/077-kausalatome.html){.btn .btn-primary .btn-sm role="button" target="_blank"}
-:::
-:::
-
-
-## Einstieg
-
-Ist Ihnen das auch schon aufgefallen? Die Menschen, die Sie daten, sind entweder schön oder schlau -- aber selten beides.
-Oder stellen Sie sich vor, eine Studie unter Studierenden findet: Je fleißiger, desto geringer der IQ.
-Die Schlagzeile ist schnell geschrieben: „Fleiß macht blöd!“
-Ist da was dran -- oder steckt hinter beiden Beobachtungen derselbe Trick?
-
-:::{#exr-einstieg-kausalatome-konfundierung}
-### Zeichnen Sie den DAG einer Konfundierung!
-Erinnern Sie sich an die Hauspreise aus dem letzten Kapitel: Anzahl der Schlafzimmer (`bedrooms`), Preis (`price`) und Wohnfläche (`livingArea`).
-Zeichnen Sie den DAG, bei dem die Wohnfläche der Konfundierer ist.
-Welche Variable müssen Sie kontrollieren, und was passiert dann mit dem Zusammenhang von Schlafzimmeranzahl und Preis? $\square$
-:::
-
-:::{#exr-einstieg-kausalatome-kontrollieren}
-### Je mehr kontrolliert, desto besser?
-Erklären Sie in eigenen Worten, was es heißt, eine Variable zu kontrollieren (adjustieren), etwa indem man sie als Prädiktor in eine Regression aufnimmt.
-Ist es demnach eine gute Idee, vorsichtshalber möglichst viele Variablen zu kontrollieren? $\square$
-:::
-
-In diesem Kapitel lernen Sie die übrigen Grundbausteine der Kausalinferenz kennen -- Kollision, Mediation und Nachfahre -- und erfahren, wie man kausale Hintertüren schließt.
-Zusammen mit der Konfundierung sind das die vier „Atome“, aus denen sich jeder DAG zusammensetzt.
 
 
 ## Kollision {.zentral}
@@ -168,8 +172,6 @@ p_coll1
 ```
 
 
-
-
 ### Aber Ihre Dates sind entweder schlau oder schön
 
 Seltsamerweise beobachten Sie, dass die Menschen, die Sie daten (Ihre Dates),
@@ -210,13 +212,9 @@ p_coll2
 Wie kann das sein?
 
 
-
-
 ### DAG zur Rettung 
 
 Der DAG in @fig-coll1-dag bietet eine rettende Erklärung.
-
-
 
 
 ```{r}
@@ -259,8 +257,6 @@ p_coll_dag2
 ```
 
 
-
-
 ```{r}
 #| echo: false
 #| eval: false
@@ -294,8 +290,6 @@ Man kann also zu viele oder falsche Prädiktoren einer Regression hinzufügen, s
 :::
 
 
-
-
 ### Einfaches Beispiel zur Kollision
 
 
@@ -310,12 +304,7 @@ was lernen wir dann über seine finanzielle Situation?^[Don muss reich sein.] $\
 :::
 
 
-
-
 >   "Ich bin schön, unglaublich schön, und groß, großartig, tolle Gene!!!" 🧑
-
-
-
 
 
 ### Noch ein einfaches Beispiel zur Kollision
@@ -351,8 +340,6 @@ Korrelation kann "fließen" -- was sie hier nicht soll,
 denn es handelt sich um Scheinkorrelation.
 
 Das Kontrollieren von `date` erfolgt zumeist durch das Bilden einer Teilgruppe (Auswahl).
-
-
 
 
 ### IQ, Fleiss und Eignung fürs Studium
@@ -440,8 +427,6 @@ hdi(m_eignung) |> display()
 ```
 
 
-
-
 @fig-eignung zeigt das Modell und die Daten.
 
 ```{r}
@@ -465,9 +450,6 @@ Nichtwissenschaftliche Berichte, etwa in einigen Medien,
 greifen gerne Befunde über Zusammenhänge auf und interpretieren die Zusammenhänge
 -- oft vorschnell -- als kausal. 
 (Ehrlicherweise muss man zugeben, dass auch wissenschaftliche Berichte Daten über Zusammenhänge gerne kausal interpretieren, oft vorschnell.)
-
-
-
 
 
 ### Kollisionsverzerrung nur bei Stratifizierung
@@ -543,8 +525,6 @@ plots(p1, p2,
 ```
 
 
-
-
 Wildes Kontrollieren einer Variablen -- Aufnehmen in die Regression -- kann genauso gut schaden wie nützen.
 
 *Nur* Kenntnis des DAGs verrät die richtige Entscheidung: ob man eine Variable kontrollieren muss oder es nicht darf.
@@ -557,12 +537,7 @@ um den Einfluss des zweiten Prädiktors; insofern ist der zweite Prädiktor dann
 :::
 
 
-
-
 ### Einfluss von Großeltern und Eltern auf Kinder
-
-
-
 
 
 Wir wollen hier den (kausalen) Einfluss der Eltern `E` und Großeltern `G` auf den *Bildungserfolg* der Kinder `K` untersuchen.
@@ -575,9 +550,6 @@ Wir nehmen folgende Effekte an:
 
 
 Wir sind v. a. interessiert an $G \rightarrow K$, dem *direkten kausalen* Effekt von Großeltern auf ihre Enkel, s. @fig-dag-grannies [@kurz_statistical_2021].
-
-
-
 
 
 ```{r}
@@ -599,11 +571,6 @@ dagify(E ~ G,
 
 
 Aber was ist, wenn wir vielleicht eine *u*nbekannte Variable übersehen haben? (S. nächster Abschnitt). 
-
-
-
-
-
 
 
 ### Der Gespenster-DAG
@@ -659,22 +626,6 @@ Wenn wir `E` kontrollieren, wird es den Pfad $G \rightarrow K$ verzerren, auch w
 Die Sache ist in diesem Fall chancenlos. Wir müssen diesen DAG verloren geben, @mcelreath_statistical_2020, S. 180; ein Gespenster-DAG. 👻 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Die Hintertür schließen {.zentral}
 
 
@@ -690,9 +641,6 @@ Dieser Pfad verzerrt die Schätzwerte des kausalen Einflusses, wenn er nicht kon
 
 
 ### Zur Erinnerung: Konfundierung
-
-
-
 
 
 *Forschungsfrage*: Wie groß ist der (kausale) Einfluss der Schlafzimmerzahl auf den Verkaufspreis des Hauses?
@@ -812,8 +760,6 @@ Kennen Sie diese vier Grundbausteine,
 so können Sie jedes beliebige Kausalsystem (DAG) entschlüsseln.
 
 
-
-
 ```{r}
 #| echo: false
 p_conf <- confounder_triangle(x = NULL, y = NULL, z = NULL, x_y_associated = FALSE) |> 
@@ -862,9 +808,6 @@ p_desc <-
 ```
 
 
-
-
-
 ```{r}
 #| echo: false
 #| label: fig-four-atoms
@@ -873,9 +816,6 @@ p_desc <-
 #| fig-width: 9
 plots(p_conf, p_med, p_coll, p_desc, n_rows = 2)
 ```
-
-
-
 
 
 ### Mediation
@@ -996,9 +936,6 @@ p_desc
 ```
 
 
-
-
-
 ### Kochrezept zur Analyse von DAGs 👨🍳 
 
 Wie kompliziert ein DAG auch aussehen mag, er ist immer aus diesen vier Atomen aufgebaut.
@@ -1011,12 +948,7 @@ Hier ist ein Rezept, das Ihnen zeigt, welche Variablen Sie kontrollieren sollten
 4. Wenn es geöffnete Hintertürpfade gibt, prüfen Sie, welche Variablen man kontrollieren muss, um den Pfad zu schließen (falls möglich).
 
 
-
-
 ## Schließen Sie die Hintertür (wenn möglich)!
-
-
-
 
 
 ::: {.content-visible when-format="html"}
@@ -1047,10 +979,6 @@ Schließen Sie immer offene Hintertüren, um Verzerrungen der Kausaleffekte zu v
 ### Beispiel `bsp1`: DAG mit ungemessener Variable
 
 UV: $X$, AV: $Y$, drei Kovariaten (A, B, C) und ein ungemessene Variable, U
-
-
-
-
 
 
 ```{r out.width="50%"}
@@ -1084,9 +1012,6 @@ Kontrollieren von $A$ oder (auch) $C$ schließt die offene Hintertür.
 
 
 @mcelreath_statistical_2020, @kurz_statistical_2021, s. S. 186.
-
-
-
 
 
 ### Beispiel `bsp2`: Zwei Wege, die Hintertür zu schließen
@@ -1159,6 +1084,24 @@ impliedConditionalIndependencies(dag_6.2)
 
 ## Fazit
 
+### Zusammenfassung
+
+
+::: {.content-visible when-format="html"}
+📺 [Kausalmodelle überprüfen](https://www.youtube.com/watch?v=JEHgAJEdIa0)
+:::
+
+Wie (und sogar ob) Sie statistische Ergebnisse (z. B. eines Regressionsmodells) interpretieren können, hängt von der *epistemologischen Zielrichtung* der Forschungsfrage ab:
+
+- Bei *deskriptiven* Forschungsfragen können die Ergebnisse (z. B. Regressionskoeffizienten) direkt interpretiert werden. Z. B. "Der Unterschied zwischen beiden Gruppen beträgt etwa ...". Allerdings ist eine kausale Interpretation nicht zulässig.
+- Bei *prognostischen* Fragestellungen (Vorhersagen) spielen die Modellkoeffizienten keine Rolle, stattdessen geht es um vorhergesagten Werte, $\hat{y}_i$, z. B. auf Basis der PPV. Kausalaussagen sind zwar nicht möglich, aber auch nicht von Interesse.
+- Bei *kausalen* Forschungsfragen dürfen die Modellkoeffizienten nur auf Basis eines Kausalmodells (DAG) oder eines (gut gemachten) Experiments interpretiert werden.
+    
+Modellkoeffizienten ändern sich (oft), wenn man Prädiktoren zum Modell hinzufügt oder wegnimmt.
+Entgegen der verbreiteten Annahme ist es falsch, möglichst viele Prädiktoren in das Modell aufzunehmen, wenn das Ziel eine Kausalaussage ist.
+Kenntnis der "kausalen Atome" ist Voraussetzung zur Ableitung von Kausalschlüsse in Beobachtungsstudien.
+
+
 ### Ausstieg
 
 ::: {.content-visible when-format="html"}
@@ -1186,25 +1129,7 @@ Reichen Sie die Antworten an der von der Lehrkraft angezeigten Stelle ein! $\squ
 :::
 
 
-### Zusammenfassung
-
-
-::: {.content-visible when-format="html"}
-📺 [Kausalmodelle überprüfen](https://www.youtube.com/watch?v=JEHgAJEdIa0)
-:::
-
-Wie (und sogar ob) Sie statistische Ergebnisse (z. B. eines Regressionsmodells) interpretieren können, hängt von der *epistemologischen Zielrichtung* der Forschungsfrage ab:
-
-- Bei *deskriptiven* Forschungsfragen können die Ergebnisse (z. B. Regressionskoeffizienten) direkt interpretiert werden. Z. B. "Der Unterschied zwischen beiden Gruppen beträgt etwa ...". Allerdings ist eine kausale Interpretation nicht zulässig.
-- Bei *prognostischen* Fragestellungen (Vorhersagen) spielen die Modellkoeffizienten keine Rolle, stattdessen geht es um vorhergesagten Werte, $\hat{y}_i$, z. B. auf Basis der PPV. Kausalaussagen sind zwar nicht möglich, aber auch nicht von Interesse.
-- Bei *kausalen* Forschungsfragen dürfen die Modellkoeffizienten nur auf Basis eines Kausalmodells (DAG) oder eines (gut gemachten) Experiments interpretiert werden.
-    
-Modellkoeffizienten ändern sich (oft), wenn man Prädiktoren zum Modell hinzufügt oder wegnimmt.
-Entgegen der verbreiteten Annahme ist es falsch, möglichst viele Prädiktoren in das Modell aufzunehmen, wenn das Ziel eine Kausalaussage ist.
-Kenntnis der "kausalen Atome" ist Voraussetzung zur Ableitung von Kausalschlüsse in Beobachtungsstudien.
-
-
-### Vertiefung
+## Vertiefung
 
 An weiterführender Literatur sei z. B. @cummiskey_causal_2020, @lubke_why_2020,
 @pearl_causal_2016 und @dablander_introduction_2020 empfohlen.
@@ -1270,13 +1195,6 @@ exams2forms(quiz_kausalatome_files, n = 1)
 
 
 ![](img/outro-14.jpg){width=100% fig-alt="Nahaufnahme einer violetten Witwenblume vor unscharfem Hintergrund aus grünen Berghängen und einem wolkenverhangenen Tal."}
-
-
-
-
-
-
-
 
 
 :::

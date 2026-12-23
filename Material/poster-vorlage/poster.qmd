@@ -1,0 +1,177 @@
+---
+title: "Stört ein Handy, das nur auf dem Schreibtisch liegt?"
+kernaussage: "Mit 40 Personen bleibt offen, ob das Handy die Konzentration verringert."
+autoren: "Vorname Nachname, Vorname Nachname"
+einrichtung: "Hochschule, Forschungsprojekt, Semester"
+# Die nächste Zeile löschen, sobald Ihre eigenen Ergebnisse auf dem Poster stehen:
+hinweis: "BEISPIEL: Daten und Ergebnisse sind ausgedacht (mit R simuliert)."
+quellen: |
+  **Quellen.** Böttger, T., Poschik, M., & Zierer, K. (2023). *Behavioral Sciences, 13*(9), 751.
+
+  Hartanto, A., et al. (2024). *Technology, Mind, and Behavior, 5*(1).
+
+  **KI-Einsatz.** Hier steht, wofür Sie KI benutzt haben und wie Sie es geprüft haben.
+# Ersetzen Sie den Beispiel-Code durch Ihren eigenen QR-Code (png oder svg):
+qr: "qr-code.svg"
+qr-text: "Beispiel: Kursbuch"
+lang: de
+format:
+  typst:
+    papersize: a1
+    margin:
+      x: 3.5cm
+      y: 3.5cm
+    fontsize: 30pt
+    template-partials:
+      - typst-template.typ
+      - typst-show.typ
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(rstanarm)
+
+# ---- 1. Daten -------------------------------------------------------------
+# Ausgedachte Daten. Ersetzen Sie diesen Block durch Ihren sauberen Datensatz.
+# Er braucht die Spalten handy ("Nebenraum", "Schreibtisch") und konz (1 bis 7).
+# Eingebaute Wahrheit: 0.3 Punkte Vorteil für den Nebenraum. Den Seed haben wir so
+# gewählt, dass die Studie offen ausgeht. Mit echten Daten darf man das nicht!
+set.seed(4)
+antwort <- function(x) pmin(pmax(round(x + rnorm(length(x), sd = 0.7)), 1), 7)
+
+d_alle <-
+  tibble(
+    id = 1:44,
+    handy = rep(c("Nebenraum", "Schreibtisch"), each = 22),
+    wahr = if_else(handy == "Nebenraum", 4.5, 4.2) + rnorm(44, sd = 0.9),
+    k1 = antwort(wahr),
+    k2 = 8 - antwort(wahr),   # umgepolt
+    k3 = antwort(wahr),
+    beendet = !id %in% c(9, 27, 33, 40)
+  )
+
+d <-
+  d_alle |>
+  filter(beendet) |>
+  mutate(konz = (k1 + (8 - k2) + k3) / 3)
+
+# ---- 2. Modell ------------------------------------------------------------
+# Unterschied = Nebenraum minus Schreibtisch
+modell <- stan_glm(konz ~ handy, data = d, refresh = 0, seed = 2027)
+unterschied <- -as.matrix(modell)[, "handySchreibtisch"]
+
+# ---- 3. Zahlen für den Text -------------------------------------------------
+zahl <- function(x, stellen = 1) formatC(x, digits = stellen, format = "f")
+schaetzung <- median(unterschied)
+intervall <- quantile(unterschied, c(0.025, 0.975))
+gruppen <- d |> summarise(n = n(), mw = mean(konz), sd = sd(konz), .by = handy)
+
+# ---- 4. Aussehen der Diagramme ----------------------------------------------
+farben <- c(Nebenraum = "#0072B2", Schreibtisch = "#E69F00")
+theme_set(
+  theme_minimal(base_size = 30) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major.x = element_blank(),
+          panel.grid.major.y = element_line(color = "#D9D9D9", linewidth = 0.8),
+          axis.text = element_text(color = "#1A1A1A", size = 28),
+          plot.title.position = "plot",
+          plot.title = element_text(size = 30, face = "bold"))
+)
+```
+
+:::: {layout="[48,-4,48]"}
+
+::: {}
+# Frage
+
+Verringert ein Handy auf dem Schreibtisch die Konzentration, verglichen mit einem Handy im Nebenraum?
+
+Zwei Metaanalysen finden einen kleinen oder keinen Effekt: *g*\ =\ -0.14 (Böttger et al., 2023) und *d*\ =\ -0.02 (Hartanto et al., 2024).
+:::
+
+::: {}
+# Methode
+
+- Online-Experiment, `r nrow(d_alle)` Studierende, zufällig zugeteilt
+- Beide Gruppen: Handy stumm, 10 Minuten denselben Text lesen
+- Einziger Unterschied: der *Ort des Handys*
+- Konzentration: Mittelwert aus drei Fragen (Skala 1 bis 7)
+- Ausgewertet: `r nrow(d)` Personen; `r sum(!d_alle$beendet)` brachen ab
+:::
+
+::::
+
+# Ergebnis
+
+:::: {layout="[52,-3,45]"}
+
+```{r}
+#| fig-width: 11.4
+#| fig-height: 8.6
+#| fig-alt: "Einzelne Konzentrationswerte beider Gruppen mit Mittelwerten. Die Gruppen überlappen stark."
+set.seed(1)
+ggplot(d, aes(x = handy, y = konz)) +
+  geom_point(aes(color = handy, shape = handy), size = 7, alpha = 0.75,
+             position = position_jitter(width = 0.13, height = 0)) +
+  geom_segment(data = gruppen, linewidth = 2.5,
+               aes(x = as.integer(factor(handy)) - 0.28,
+                   xend = as.integer(factor(handy)) + 0.28, y = mw, yend = mw)) +
+  geom_text(data = gruppen, aes(y = mw, label = zahl(mw)), size = 12,
+            fontface = "bold", nudge_x = 0.38) +
+  scale_color_manual(values = farben, guide = "none") +
+  scale_shape_manual(values = c(16, 17), guide = "none") +
+  scale_y_continuous(limits = c(1, 7), breaks = 1:7) +
+  labs(title = "Die Gruppen überlappen stark",
+       subtitle = "Konzentration, 1 (niedrig) bis 7 (hoch)", x = NULL,
+       y = NULL)
+```
+
+```{r}
+#| fig-width: 9.9
+#| fig-height: 8.6
+#| fig-alt: "Geschätzter Unterschied mit 95-Prozent-Intervall."
+tibble(x = 1, mitte = schaetzung, unten = intervall[1], oben = intervall[2]) |>
+  ggplot(aes(x = mitte, y = x)) +
+  geom_vline(xintercept = 0, linewidth = 1.5) +
+  geom_vline(xintercept = 0.5, linewidth = 1.5, linetype = "dashed") +
+  geom_segment(aes(x = unten, xend = oben, yend = x), linewidth = 4, color = "#0072B2") +
+  geom_point(size = 13, color = "#0072B2") +
+  annotate("text", x = -0.05, y = 1.42, label = "kein\nUnterschied",
+           hjust = 1, size = 9.5, lineheight = 0.9) +
+  annotate("text", x = 0.55, y = 1.42, label = "für uns\nbedeutsam",
+           hjust = 0, size = 9.5, lineheight = 0.9) +
+  scale_y_continuous(limits = c(0.5, 1.55), breaks = NULL) +
+  scale_x_continuous(limits = c(-1.2, 1.5), breaks = seq(-1, 1.5, 0.5)) +
+  labs(title = "Beides ist noch möglich",
+       subtitle = "Nebenraum minus Schreibtisch, in Punkten", x = NULL, y = NULL)
+```
+
+::::
+
+**Unterschied (Nebenraum minus Schreibtisch): `r zahl(schaetzung)` Punkte**, 95%-Intervall von `r zahl(intervall[1])` bis `r zahl(intervall[2])`.
+
+:::: {layout="[48,-4,48]"}
+
+::: {}
+# Vorsichtiger Schluss
+
+<!-- Zahlen rechnet R neu aus, diese Sätze nicht. Passen sie noch zum Intervall? -->
+
+Das Intervall enthält 0 *und* 0.5 Punkte, den kleinsten Unterschied, der uns interessiert.
+Unsere Daten sprechen weder klar für noch klar gegen einen Effekt.
+:::
+
+::: {}
+# Grenzen
+
+- Wenige Personen, breites Intervall
+- Konzentration nur selbst eingeschätzt
+- Zu Hause nicht kontrollierbar, wo das Handy wirklich lag
+:::
+
+::::

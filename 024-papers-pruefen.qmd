@@ -1,0 +1,324 @@
+# Papers kritisch beurteilen {#sec-paper-pruefen}
+
+
+## Lernsteuerung
+
+### Ihr Auftrag
+
+Nach diesem Kapitel haben Sie
+
+1. eines Ihrer drei Papers mit einem Prüfbogen beurteilt,
+2. dabei zwei Fragen getrennt: *Ist es gut berichtet?* und *Ist es gut gemacht?*, und
+3. das Urteil einer KI mit Ihrem eigenen verglichen.
+
+
+## Einstieg: Zwei Fragen, nicht eine
+
+Stellen Sie sich ein Kochrezept vor, in dem jeder Schritt genau beschrieben ist.
+Sie könnten das Gericht perfekt nachkochen.
+Ob es schmeckt, wissen Sie damit noch nicht.
+
+Bei Studien ist es genauso:
+
+- *Berichtsqualität*: Steht alles im Paper, was man wissen muss?
+- *Studienqualität*: Wurde die Studie so durchgeführt, dass man dem Ergebnis trauen kann?
+
+| | gut gemacht | schlecht gemacht |
+|:-----|:-----------|:-----------|
+| *gut berichtet* | Sie können dem Ergebnis eher trauen | Sie *sehen* die Schwächen |
+| *schlecht berichtet* | Sie können es nicht erkennen | Sie können es nicht erkennen |
+
+: Berichtsqualität und Studienqualität sind zweierlei {#tbl-bericht-studie tbl-colwidths="[24,38,38]"}
+
+Die untere Zeile zeigt, warum ein guter Bericht wichtig ist: Ohne ihn können Sie die Studie nicht beurteilen.
+Er ist die Voraussetzung für ein Urteil, aber nicht das Urteil.
+
+
+### Für jede Frage ein eigenes Werkzeug
+
+| Design | Gut berichtet? | Gut gemacht? |
+|:-----|:-----------|:-----------|
+| *Experiment* mit Zufallszuteilung | [CONSORT 2025](https://www.consort-spirit.org/), 30 Punkte [@hopewell_consort_2025] | [RoB 2](https://www.riskofbias.info/), 5 Bereiche [@sterne_rob_2019] |
+| *Beobachtungsstudie* | [STROBE](https://www.strobe-statement.org/), 22 Punkte [@von_elm_strobe_2007], auch [auf Deutsch](https://www.strobe-statement.org/download/german-translation-of-strobe-statement) | z. B. [ROBINS-E](https://www.riskofbias.info/) |
+
+: Welches Werkzeug wofür? {#tbl-pruefwerkzeuge tbl-colwidths="[22,42,36]"}
+
+*RoB* steht für *risk of bias*, also das Risiko einer Verzerrung.
+Eine *Verzerrung* schiebt das Ergebnis systematisch in eine Richtung.
+Eine größere Stichprobe hilft dagegen nicht: Sie macht das falsche Ergebnis nur genauer.
+
+:::{.callout-important}
+### Zählen Sie keine Häkchen
+"24 von 30 Punkten erfüllt" ist kein Qualitätsurteil.
+Die Autorinnen und Autoren von STROBE schreiben ausdrücklich, dass ihre Checkliste kein Instrument ist, um die Qualität von Beobachtungsstudien zu bewerten [@von_elm_strobe_2007].$\square$
+:::
+
+Die Originalwerkzeuge sind für Fachleute gemacht und umfangreich.
+In diesem Kurs nutzen Sie einen Prüfbogen mit vereinfachten Fragen.
+Er lehnt sich an die Originale an, ersetzt sie aber nicht.
+
+
+## Schritt 1: Paper wählen und Design bestimmen
+
+1. Wählen Sie eines Ihrer drei Papers aus @sec-second-brain. Nehmen Sie eine *einzelne Studie*, keine Metaanalyse; dafür gibt es wieder andere Werkzeuge.
+2. Laden Sie den [Prüfbogen](Material/pruefbogen-paper.md){download="pruefbogen-paper.md"} herunter und legen Sie ihn in Ihren Vault, in den Ordner `papers`.
+3. Bestimmen Sie das Design mit einer einzigen Frage: *Hat der Zufall entschieden, wer in welche Gruppe kommt?* Wenn ja, ist es ein Experiment mit Zufallszuteilung. Wenn nein, behandeln Sie es in diesem Kurs wie eine Beobachtungsstudie.
+4. Wählen Sie *ein* Ergebnis aus, das Sie beurteilen, am besten das wichtigste.
+
+Warum nur ein Ergebnis?
+Dieselbe Studie kann ein Ergebnis gut absichern und ein anderes schlecht.
+Auch RoB 2 beurteilt deshalb ein bestimmtes Ergebnis und nicht die Studie als Ganzes.
+
+
+## Schritt 2: Ist es gut berichtet?
+
+Suchen Sie die folgenden Angaben im Paper.
+Notieren Sie zu jeder die *Fundstelle*, also Seite oder Abschnitt, oder schreiben Sie "nicht berichtet".
+
+| Nr. | Angabe | Experiment | Beobachtung |
+|--:|:-----------------|:--:|:--:|
+| 1 | Design in Titel oder Abstract genannt | ✓ | ✓ |
+| 2 | Wer nahm teil, wie angeworben, welche Ausschlusskriterien? | ✓ | ✓ |
+| 3 | Wie wurde die Stichprobengröße festgelegt? | ✓ | ✓ |
+| 4 | Ablauf und Messung so genau, dass man sie wiederholen könnte | ✓ | ✓ |
+| 5 | Wie genau wurde zufällig zugeteilt? | ✓ | |
+| 6 | Welche möglichen Konfundierer wurden erhoben? | | ✓ |
+| 7 | Wie viele begannen, wie viele wurden ausgewertet, und warum fehlen welche? | ✓ | ✓ |
+| 8 | Effektgröße mit Unsicherheit, z. B. 95%-KI | ✓ | ✓ |
+| 9 | Präregistrierung, Daten und Code zugänglich? | ✓ | ✓ |
+
+: Neun Angaben, die Sie im Paper suchen (vereinfachte Auswahl, angelehnt an CONSORT 2025 und STROBE; Zeile 9 geht über STROBE hinaus) {#tbl-berichtsfragen tbl-colwidths="[8,56,18,18]"}
+
+"Nicht berichtet" heißt nicht "nicht gemacht".
+Vielleicht wurde sauber zugeteilt und nur nicht beschrieben.
+Sie wissen es dann schlicht nicht, und genau das schreiben Sie auf.
+
+
+## Schritt 3: Ist es gut gemacht?
+
+Jetzt fragen Sie nicht mehr, *ob* etwas im Paper steht, sondern *was es für das Ergebnis bedeutet*.
+
+*Bei einem Experiment* (Bereiche angelehnt an RoB 2):
+
+| Bereich | Leitfrage |
+|:---------|:---------------|
+| *A. Zuteilung* | Waren die Gruppen am Anfang vergleichbar, weil wirklich der Zufall entschied? |
+| *B. Durchführung* | Unterschieden sich die Gruppen *nur* in dem, was untersucht werden sollte? |
+| *C. Fehlende Daten* | Fehlen Personen, und könnte das mit dem Ergebnis zusammenhängen? |
+| *D. Messung* | Wurde in beiden Gruppen gleich gemessen, und konnte Erwartung das Ergebnis färben? |
+| *E. Auswahl* | Wurde aus vielen Auswertungen vielleicht die schönste berichtet? |
+
+: Fünf Bereiche, in denen Experimente verzerrt sein können {#tbl-rob-exp tbl-colwidths="[26,74]"}
+
+*Bei einer Beobachtungsstudie* ersetzen Sie A und B:
+
+| Bereich | Leitfrage |
+|:---------|:---------------|
+| *A. Konfundierung* | Gibt es eine gemeinsame Ursache, die den Zusammenhang erklären könnte, und wurde sie berücksichtigt? |
+| *B. Auswahl der Personen* | Hängt es mit dem Thema zusammen, wer mitgemacht hat? |
+
+: Zwei andere Bereiche für Beobachtungsstudien; C bis E bleiben gleich {#tbl-rob-beob tbl-colwidths="[26,74]"}
+
+Was Konfundierung genau ist, sehen Sie nächste Woche.
+
+Geben Sie jedem Bereich eines von drei Urteilen und begründen Sie es in einem Satz:
+
+- *geringes Risiko*
+- *einige Bedenken*
+- *hohes Risiko*
+
+Für das *Gesamturteil* gilt wie bei RoB 2:
+Eine Kette ist so stark wie ihr schwächstes Glied.
+Das Gesamturteil ist nie besser als der schlechteste Bereich.
+Bedenken in mehreren Bereichen können zusammen auch ein hohes Risiko ergeben.
+
+
+:::{#exm-tanil}
+### Noch einmal das Handy
+
+@tanil_mobile_2020 lassen 119 Studierende eine Gedächtnisaufgabe am Computer lösen.
+Bei der einen Gruppe liegt das Handy auf dem Tisch, bei der anderen ist es abgegeben und außer Sicht.
+Ohne Handy ist die Leistung besser: 14.21 gegenüber 13.08 von 25 Punkten, $d = 0.44$.
+
+Wir beurteilen dieses eine Ergebnis:
+
+| Bereich | Was steht im Paper? | Urteil |
+|:-----|:-----------------|:-----|
+| *A. Zuteilung* | "Zufällig", aber *wie*, steht nicht da. Außerdem kamen jeweils drei bis sechs Personen gemeinsam in dieselbe Bedingung. | einige Bedenken |
+| *B. Durchführung* | Laut Ablaufbeschreibung hörte nur die Gruppe *mit* Handy, dass sie es nicht benutzen darf. Stört also das Handy oder das Verbot? | einige Bedenken |
+| *C. Fehlende Daten* | Zu Ausfällen oder Ausschlüssen steht nichts da. | einige Bedenken |
+| *D. Messung* | Der Computer zählt die richtigen Antworten, in beiden Gruppen gleich. | geringes Risiko |
+| *E. Auswahl* | Eine Präregistrierung wird nicht erwähnt. | einige Bedenken |
+
+: Beispiel für eine Beurteilung. Es ist unsere Einschätzung, keine amtliche. {#tbl-tanil-rob tbl-colwidths="[22,58,20]"}
+
+*Gesamturteil*: mindestens einige Bedenken.
+Das heißt nicht, dass das Ergebnis falsch ist.
+Es heißt, dass man sich nicht allein darauf stützen sollte.$\square$
+:::
+
+Sehen Sie sich Bereich A genauer an, denn dort stecken beide Fragen in einer Zeile.
+Dass die Methode der Zuteilung fehlt, ist eine Lücke im *Bericht*.
+Dass ganze Kleingruppen zugeteilt, aber einzelne Personen ausgewertet wurden, ist ein Problem der *Studie*:
+Wer im selben Raum sitzt, teilt auch Lärm, Uhrzeit und Stimmung.
+Das Ergebnis wirkt dadurch womöglich sicherer, als es ist.
+
+
+## Schritt 4: KI als zweite Gutachterin
+
+Forschende beurteilen Studien möglichst zu zweit und unabhängig voneinander, und danach vergleichen sie.
+Bei Ihnen übernimmt die KI die zweite Rolle.
+Füllen Sie deshalb *zuerst* Ihren Prüfbogen aus, sonst übernehmen Sie leicht das Urteil der KI.
+
+Verlassen sollten Sie sich auf sie nicht.
+@eisele_metzger_exploring_2025 ließen das Sprachmodell Claude 2 insgesamt 100 Experimente mit RoB 2 beurteilen.
+Beim Gesamturteil stimmte es nur in 41 % der Fälle mit den Fachleuten überein.
+Neuere Modelle können besser sein, aber auch das müsste man erst prüfen.
+
+:::{.callout-important}
+### Darf das Paper in die KI?
+Steht Ihr Paper unter CC-BY-Lizenz, dürfen Sie es hochladen.
+Sonst ist es *gelb* in der KI-Ampel, s. @sec-ki-ampel.
+Nutzen Sie dann Prompt 2: Er braucht nur Ihren eigenen Prüfbogen.$\square$
+:::
+
+*Prompt 1: Paper beurteilen (nur mit passender Lizenz)*
+
+```
+Beurteile in diesem Paper nur das folgende Ergebnis: "..."
+
+Trenne zwei Fragen:
+1. Bericht: Welche Angaben fehlen, die man zur Beurteilung braucht?
+2. Verzerrung: Wie hoch ist das Risiko bei Zuteilung, Durchführung,
+   fehlenden Daten, Messung und Auswahl der Ergebnisse?
+   Urteile: gering / einige Bedenken / hoch.
+
+Zitiere zu jedem Urteil die Stelle wörtlich und nenne den Abschnitt.
+Wenn etwas nicht im Paper steht, schreibe "nicht berichtet".
+Vergib keine Gesamtpunktzahl.
+```
+
+*Prompt 2: Den eigenen Prüfbogen angreifen lassen*
+
+```
+Hier ist mein ausgefüllter Prüfbogen zu einer Studie.
+Du kennst das Paper nicht. Vermute nichts darüber.
+1. Wo passt meine Begründung nicht zu meinem Urteil?
+2. Wo verwechsle ich "schlecht berichtet" mit "schlecht gemacht"?
+3. Welche drei Stellen soll ich im Paper noch einmal nachlesen?
+```
+
+
+### So prüfen Sie das Ergebnis
+
+- *Zitat*: Suchen Sie jedes Zitat mit der Suchfunktion im PDF. Finden Sie es nicht, zählt das Urteil nicht.
+- *"Nicht berichtet"*: Prüfen Sie es selbst. Angaben stehen auch in Fußnoten, Tabellen und im Online-Anhang.
+- *Zweiter Durchlauf*: Stellen Sie dieselbe Frage in einem neuen Chat. Ändert sich ein Urteil, ist es wackelig.
+- *Unterschiede*: Wo weichen Sie und die KI voneinander ab? Lesen Sie dort nach, und entscheiden *Sie*.
+
+
+## Fazit
+
+Kritisch lesen heißt, Bericht und Studie getrennt zu beurteilen.
+
+Das Wichtigste in Kürze:
+
+- **Zwei Fragen**: Ist es gut berichtet? Ist es gut gemacht? S. @tbl-bericht-studie.
+- **Design zuerst**: Erst wenn Sie das Design kennen, wissen Sie, welche Prüffragen passen.
+- **Begründen statt zählen**: Ein Urteil braucht eine Begründung und eine Fundstelle, keine Summe von Häkchen.
+- **KI als zweite Gutachterin**: Wo Sie und die KI voneinander abweichen, lesen Sie nach, und Sie entscheiden.
+
+
+## Vertiefung
+
+- Weitere Leitfragen entlang von CONSORT finden Sie in @sec-consort.
+- Warum das Experiment als Königsweg gilt, steht in @sec-exp.
+- Ob eine Messung etwas taugt, ist ein Thema für sich, s. @sec-messguete.
+- Die Originalwerkzeuge RoB 2, ROBINS-I und ROBINS-E finden Sie auf [riskofbias.info](https://www.riskofbias.info/).
+
+
+## Aufgaben
+
+:::{#exr-bericht-oder-studie}
+### Bericht oder Studie?
+
+Ist das ein Problem des *Berichts*, der *Studie* oder von beidem? Die Beispiele sind ausgedacht.
+
+a) Im Paper steht: "Die Versuchspersonen wurden zufällig zugeteilt." Mehr erfährt man nicht.
+b) Wer zuerst kam, durfte sich die Gruppe aussuchen. Das Paper beschreibt es genau.
+c) 60 Personen begannen, 41 wurden ausgewertet. Warum, steht nicht da.
+d) Das Paper nennt nur "$p < .05$", aber keine Effektgröße.$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+a) *Bericht*. Vielleicht wurde sauber zugeteilt; man erfährt es nicht.
+b) *Studie*. Sie ist vorbildlich berichtet, aber die Gruppen sind womöglich von Anfang an verschieden.
+c) *Beides*. Der Grund fehlt im Bericht, und ein Ausfall von fast einem Drittel kann das Ergebnis verzerren.
+d) *Bericht*. Die Effektgröße lässt sich oft aus anderen Angaben nachrechnen.
+:::
+
+:::{#exr-tanil-kausal}
+### Was darf man daraus schließen?
+
+Im Abstract von [Tanil und Yong](https://doi.org/10.1371/journal.pone.0219233) stehen zwei Befunde:
+
+1. Personen ohne Handy erinnerten sich besser als Personen mit Handy.
+2. Wer während der Aufgabe öfter ans Handy dachte, erinnerte sich schlechter.
+
+Das Paper schließt aus beiden, dass sie das Gedächtnis *beeinflussen*.
+Bei welchem Befund ist dieser Schluss besser begründet, und warum?
+Welche andere Erklärung fällt Ihnen für den anderen ein?$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+Besser begründet ist er bei Befund 1, denn wo das Handy lag, hat der Zufall entschieden (mit den Bedenken aus @tbl-tanil-rob).
+Wie oft jemand ans Handy *denkt*, hat dagegen niemand zugeteilt.
+Hier steckt also eine Beobachtungsstudie im Experiment.
+
+Eine andere Erklärung für Befund 2: Wem die Aufgabe schwerfällt, der schweift eher ab und denkt ans Handy.
+Dann wäre die Richtung umgekehrt.
+Auch Müdigkeit könnte beides verursachen.
+Außerdem wurde erst *nach* der Aufgabe gefragt.
+:::
+
+:::{#exr-tanil-eta}
+### Passt diese Zahl?
+
+Im Ergebnisteil desselben Papers steht zum Gruppenvergleich: $t(117) = 2.38$, Cohens $d = .44$.
+Im Satz danach steht: $\eta^2 = .44$.
+
+1. Beides sind Effektgrößen. Kann beides stimmen? Rechnen Sie nach: $\eta^2 = \dfrac{t^2}{t^2 + df}$
+2. Geben Sie einer KI das Paper (es steht unter CC-BY-Lizenz) und fragen Sie nur: "Sind die Statistiken korrekt berichtet?" Findet sie den Fehler?$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+1. Nein. $\eta^2 = 2.38^2 / (2.38^2 + 117) \approx 0.05$. Die Gruppe erklärt also rund 5 % der Unterschiede zwischen den Personen, nicht 44 %. Der Wert .44 gehört zu $d$.
+2. Das Ergebnis kann bei jedem Durchlauf anders ausfallen. Findet die KI den Fehler nicht, fragen Sie gezielter: "Rechne $\eta^2$ aus $t$ und $df$ nach."
+
+Der Fehler betrifft den *Bericht*. Am Unterschied zwischen den Gruppen ändert er nichts.
+Solche Fehler passieren, auch in begutachteten Zeitschriften, und deshalb lohnt sich das Nachrechnen.
+:::
+
+:::{#exr-pruefbogen-tausch}
+### Partnerübung: Zwei Urteile, ein Paper
+
+1. Tauschen Sie Ihr Paper mit Ihrer Nachbarin oder Ihrem Nachbarn, aber *nicht* den Prüfbogen.
+2. Beurteilen Sie beide unabhängig voneinander die Bereiche A bis E.
+3. Vergleichen Sie. Wo weichen Sie ab, und wer kann die bessere Textstelle vorweisen?$\square$
+:::
+
+
+## Ihr Produkt
+
+- [ ] Ausgefüllter Prüfbogen zu *einem* Paper, im Vault abgelegt und mit der Paper-Notiz verlinkt
+- [ ] Zu jeder Angabe eine Fundstelle oder "nicht berichtet"
+- [ ] Zu jedem Bereich ein Urteil *mit Begründung*
+- [ ] Mindestens eine Abweichung zwischen Ihnen und der KI, von Ihnen entschieden
+- [ ] Ein Satz: Was machen Sie in Ihrer eigenen Studie besser?
+- [ ] Eintrag in `ki-protokoll.md`
+
+Der Satz zu Ihrer eigenen Studie ist der wertvollste. 
+Heben Sie den Prüfbogen auf: Dieselben Fragen wird man auch an *Ihr* Poster stellen.

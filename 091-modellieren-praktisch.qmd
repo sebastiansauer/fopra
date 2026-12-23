@@ -1,0 +1,647 @@
+---
+execute:
+  cache: false
+---
+
+# Modellieren praktisch {#sec-modellieren-praktisch}
+
+
+```{r}
+#| include: false
+library(tidyverse)
+library(rstanarm)
+zahl <- function(x, stellen = 2) formatC(x, digits = stellen, format = "f")
+prozent <- function(x) paste0(round(100 * x), " %")
+```
+
+
+## Lernsteuerung
+
+
+### Lernziele
+
+- Sie können Rohdaten so zeigen, dass man den Vergleich Ihrer Studie sieht.
+- Sie können mit Ihrem DAG begründen, welche Variablen ins Modell gehören und welche nicht.
+- Sie können Achsenabschnitt, Koeffizient und 95%-Intervall in einfachen Worten erklären.
+- Sie können nach Ihrer vorab festgelegten Regel entscheiden, auch wenn das Ergebnis *offen* ist.
+- Sie können geplante von explorativen Auswertungen trennen.
+
+
+### Ihr Auftrag
+
+Nach diesem Kapitel haben Sie
+
+1. das *statistische Modell* Ihrer Studie, so wie Sie es präregistriert haben,
+2. ein *Diagramm*, das Rohdaten und Vergleich zeigt, und
+3. eine *Deutung* in drei bis fünf Sätzen, ohne Fachjargon.
+
+
+### Position im Lernpfad
+
+Sie sind in Woche 11 des Kursplans, s. @sec-werkstatt.
+Sie brauchen Ihren DAG (Woche 4), Ihre Präregistrierung (Woche 8) und Ihren sauberen Datensatz (Woche 10).
+Nächste Woche wird daraus der Ergebnisteil.
+
+
+### Benötigte R-Pakete
+
+```{r}
+#| eval: false
+#| echo: true
+library(tidyverse)
+library(rstanarm)
+```
+
+
+## Einstieg
+
+Die Erhebung ist vorbei, und die Daten sind sauber.
+Sie starten Ihr Modell, und heraus kommt: "Vielleicht."
+
+Das ist enttäuschend, aber bei kleinen Studien ganz normal.
+Jetzt lockt die Versuchung: noch eine Variable hinein, zwei Personen heraus, und das Ergebnis sieht besser aus.
+
+In diesem Kapitel sehen Sie, wie Sie stattdessen bei Ihrem Plan bleiben und aus einem "Vielleicht" eine ehrliche Aussage machen.
+
+
+## Schritt 1: Erst das Bild {#sec-erst-bild}
+
+Wir arbeiten mit dem simulierten Datensatz aus @sec-generalprobe und bereiten ihn mit der Funktion `aufbereiten()` auf.
+Die Daten sind ausgedacht. Eingebaut haben wir einen Effekt: Mit Handy auf dem Schreibtisch ist die Konzentration *0.5 Punkte niedriger*.
+
+:::{.callout-note collapse="true"}
+### Die Funktion `aufbereiten()` aus Woche 8
+```{r}
+#| echo: true
+aufbereiten <- function(export) {
+  export |>
+    rename(id = CASE, handy = ZG01, k1 = KO01_01, k2 = KO01_02, k3 = KO01_03,
+           ort = KF01, unterbrochen = KF02, alter = SD01) |>
+    filter(!is.na(handy)) |>                          # nur wer zugeteilt wurde
+    mutate(
+      handy = factor(handy, levels = 1:2, labels = c("Nebenraum", "Schreibtisch")),
+      across(k1:alter, \(x) if_else(x < 0, NA, x)),   # negative Codes: keine Antwort
+      k2 = 8 - k2,                                    # genau einmal umpolen
+      beantwortet = rowSums(!is.na(pick(k1:k3))),
+      konz = if_else(beantwortet >= 2,
+                     rowMeans(pick(k1:k3), na.rm = TRUE), NA)
+    )
+}
+```
+:::
+
+```{r}
+#| echo: true
+#| message: false
+# In Ihrem Projektordner ohne "Material/"
+d <- read_csv("Material/daten-simuliert.csv") |>
+  aufbereiten() |>
+  filter(!is.na(konz))        # nur, wer ausgewertet wird
+
+d |>
+  summarise(n = n(), mittelwert = mean(konz), streuung = sd(konz), .by = handy) |>
+  arrange(handy)
+```
+
+```{r}
+#| include: false
+mw <- d |> summarise(n = n(), m = mean(konz), s = sd(konz), .by = handy) |> arrange(handy)
+stopifnot(
+  identical(mw$n, c(21L, 19L)),
+  all(round(mw$m, 2) == c(4.38, 4.15)), all(round(mw$s, 2) == c(0.73, 0.96))
+)
+```
+
+Zeichnen Sie die Daten, *bevor* Sie ein Modell rechnen.
+Jeder Punkt ist eine Person:
+
+```{r}
+#| echo: true
+#| label: fig-rohdaten
+#| fig-cap: "Die Gruppen überlappen sich stark, der Mittelwert liegt im Nebenraum etwas höher. Kleine Punkte: Personen, leicht verschoben, damit sie sich weniger überdecken. Rauten: Mittelwerte. Simulierte Daten."
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: "Zwei Punktwolken nebeneinander. Die Konzentration streut in beiden Gruppen ungefähr zwischen 2 und 6 Punkten. Der Mittelwert liegt im Nebenraum bei 4.38 und am Schreibtisch bei 4.15 Punkten."
+ggplot(d, aes(x = handy, y = konz)) +
+  geom_point(aes(color = handy, shape = handy), size = 2.4,
+             position = position_jitter(width = 0.12, height = 0, seed = 42)) +
+  stat_summary(fun = mean, geom = "point", shape = 18, size = 6) +
+  scale_color_manual(values = c("#0072B2", "#E69F00"), guide = "none") +
+  scale_shape_discrete(guide = "none") +
+  scale_y_continuous(limits = c(1, 7), breaks = 1:7) +
+  labs(x = "Ort des Handys", y = "Konzentration (1 bis 7)")
+```
+
+Lesen Sie das Bild mit drei Fragen:
+
+- *Unterschied*: Wie weit liegen die Mittelwerte auseinander? Hier sind es `r zahl(mw$m[1] - mw$m[2])` Punkte.
+- *Streuung*: Wie verschieden sind die Personen *innerhalb* einer Gruppe? Hier viel verschiedener als die Mittelwerte.
+- *Auffälliges*: Liegt ein Wert außerhalb der Skala, oder zieht eine einzelne Person den Mittelwert? Hier nicht.
+
+Ein Balken nur mit dem Mittelwert würde die Streuung verstecken.
+Zeigen Sie deshalb auch auf dem Poster die einzelnen Personen.
+
+
+## Schritt 2: Was gehört ins Modell? {#sec-was-ins-modell}
+
+Das steht in Ihrem DAG und in Ihrer Präregistrierung, nicht in den Daten.
+Schreiben Sie jede erhobene Variable auf, und ordnen Sie ihr eine Rolle aus @tbl-atome zu:
+
+| Variable | Rolle in unserer Studie | Ins Modell? |
+|:------|:--------------|:-----------|
+| `konz` | AV | Ja, links von der Tilde (`~`) |
+| `handy` | UV, *zugelost* | Ja, rechts von der Tilde |
+| `ort`: Wo lag das Handy wirklich? | *Folge* der Zuteilung | Nein |
+| `unterbrochen` | Passiert *nach* der Zuteilung, könnte also eine Folge sein | Nein |
+| `FINISHED` | Folge der Zuteilung, vielleicht auch der Konzentration | Nein, auch nicht als Filter |
+| `alter` | Könnte die AV beeinflussen, aber nicht das Los | Nicht nötig und nicht geplant |
+
+: Vom DAG zum Modell {#tbl-dag-modell tbl-colwidths="[30,42,28]"}
+
+Weil der Zufall zugeteilt hat, gibt es keine Hintertür, s. @sec-zufall-kappt.
+Das Modell bleibt deshalb ganz einfach: `konz ~ handy`.
+
+:::{.callout-note}
+### Und andere Ursachen der AV?
+In @sec-modellieren lesen Sie, dass weitere Ursachen der AV die Schätzung genauer machen können. Das stimmt.
+Im Experiment ist das aber eine Zugabe, keine Pflicht. Und Sie müssen es *vorher* festgelegt haben.
+Was *nach* der Zuteilung geschieht, bleibt in jedem Fall draußen.$\square$
+:::
+
+
+## Schritt 3: Das Modell rechnen
+
+```{r}
+#| echo: true
+modell <- stan_glm(konz ~ handy, data = d, refresh = 0, seed = 42)
+
+print(modell, digits = 2)
+```
+
+```{r}
+#| include: false
+b <- coef(modell)
+post <- as.matrix(modell)[, "handySchreibtisch"]
+```
+
+`refresh = 0` unterdrückt die Fortschrittsanzeige.
+`seed = 42` sorgt dafür, dass Sie bei jedem Durchlauf dieselben Zahlen bekommen.
+
+Zwei Zeilen sind wichtig:
+
+| Zeile | Wert | In Worten |
+|:------|--:|:---------------|
+| `(Intercept)`, der *Achsenabschnitt* | `r zahl(b[1])` | Die geschätzte mittlere Konzentration in der Gruppe *Nebenraum* |
+| `handySchreibtisch`, der *Koeffizient* | `r zahl(b[2])` | Der geschätzte Unterschied *Schreibtisch minus Nebenraum* |
+
+: Zwei Zahlen aus der Modellausgabe {#tbl-koeffizienten tbl-colwidths="[36,12,52]"}
+
+Woher weiß man, welche Gruppe der Achsenabschnitt ist?
+Es ist die Gruppe, die *nicht* in der Ausgabe auftaucht: die erste Stufe des Faktors.
+Beides zusammen ergibt die andere Gruppe: $`r zahl(b[1])` - `r zahl(abs(b[2]))` \approx `r zahl(b[1] + b[2])`$, der Mittelwert am Schreibtisch.
+Vergleichen Sie mit der Tabelle aus Schritt 1. Passt es nicht, stimmt etwas nicht.
+
+:::{.callout-warning}
+### Achtung, Vorzeichen!
+R rechnet *Schreibtisch minus Nebenraum*: Minus heißt, am Schreibtisch ist die Konzentration niedriger.
+Unser Versuchsplan rechnet andersherum: *Nebenraum minus Schreibtisch*, Plus heißt Vorteil für den Nebenraum.
+Beides ist richtig. Schreiben Sie die Richtung aber *immer* dazu.$\square$
+:::
+
+
+## Schritt 4: Die Ungewissheit ablesen {#sec-ungewissheit}
+
+Eine einzelne Zahl täuscht Genauigkeit vor.
+`stan_glm()` liefert mehr: `r length(post)` Werte für den Unterschied.
+Häufig sind darunter die Werte, die nach Daten und Modell plausibel sind, selten die unplausiblen.
+Zusammen bilden sie die *Posteriori-Verteilung*.
+
+Wir drehen das Vorzeichen wie im Versuchsplan und fassen die Verteilung zusammen:
+
+```{r}
+#| echo: true
+# Nebenraum minus Schreibtisch
+vorteil <- -as.matrix(modell)[, "handySchreibtisch"]
+
+ergebnis <- tibble(
+  schaetzung = median(vorteil),
+  unten = quantile(vorteil, 0.025),
+  oben = quantile(vorteil, 0.975),
+  groesser_null = mean(vorteil > 0)
+)
+ergebnis
+```
+
+```{r}
+#| include: false
+stopifnot(
+  round(ergebnis$schaetzung, 2) == 0.22,
+  round(ergebnis$unten, 2) == -0.31, round(ergebnis$oben, 2) == 0.76
+)
+ci <- paste0("[", zahl(ergebnis$unten), ", ", zahl(ergebnis$oben), "]")
+```
+
+- *Schätzung*: Der Vorteil des Nebenraums liegt bei etwa `r zahl(ergebnis$schaetzung)` Punkten.
+- *95%-Intervall*: Mit einer Wahrscheinlichkeit von 95 % liegt der Unterschied zwischen `r zahl(ergebnis$unten)` und `r zahl(ergebnis$oben)` Punkten, *wenn das Modell stimmt*.
+- *Größer als null*: Mit einer Wahrscheinlichkeit von rund `r prozent(ergebnis$groesser_null)` ist der Nebenraum überhaupt im Vorteil, wieder nur, wenn das Modell stimmt.
+
+Der zweite Satz ist nur bei einem Bayes-Modell erlaubt.
+Ein klassisches Konfidenzintervall, etwa aus `lm()`, darf man *nicht* so lesen [@morey_fallacy_2016].
+
+:::{.callout-warning}
+### 90 oder 95 Prozent?
+`posterior_interval(modell)` gibt ohne weitere Angabe ein *90%*-Intervall aus.
+Schreiben Sie `posterior_interval(modell, prob = 0.95)`.
+Und `MAD_SD` in der Modellausgabe ist kein Intervall, sondern beschreibt, wie breit die Verteilung ist.$\square$
+:::
+
+
+## Schritt 5: Nach der Regel entscheiden {#sec-entscheiden}
+
+Die Regel stammt aus @tbl-ausgaenge und steht in unserer Präregistrierung, s. @exm-praeregistrierung.
+Wir brauchen dafür zwei Marken: die 0 und die 0.5, den kleinsten Unterschied, der uns interessiert.
+
+```{r}
+#| echo: false
+#| label: fig-posteriori
+#| fig-cap: "Das Ergebnis ist offen: Das 95%-Intervall (schwarzer Strich) enthält die 0 und die 0.5. Die Fläche ist die Posteriori-Verteilung; je höher, desto plausibler ist der Unterschied."
+#| fig-width: 8
+#| fig-height: 3.8
+#| fig-alt: "Glockenförmige Verteilung des Unterschieds Nebenraum minus Schreibtisch mit der Mitte bei etwa 0.2 Punkten. Darunter liegt das 95%-Intervall von etwa minus 0.3 bis 0.8. Zwei gestrichelte Linien bei 0 und 0.5 liegen beide darin."
+ggplot(tibble(vorteil), aes(x = vorteil)) +
+  geom_density(fill = "#999999", color = NA, alpha = 0.7) +
+  geom_vline(xintercept = c(0, 0.5), linetype = "dashed") +
+  annotate("text", x = c(-0.03, 0.53), y = 1.75, hjust = c(1, 0), size = 4,
+           label = c("kein Unterschied", "kleinster Unterschied,\nder uns interessiert")) +
+  annotate("segment", x = ergebnis$unten, xend = ergebnis$oben, y = 0, yend = 0,
+           linewidth = 2) +
+  annotate("point", x = ergebnis$schaetzung, y = 0, size = 4) +
+  scale_y_continuous(limits = c(0, 1.9)) +
+  labs(x = "Nebenraum minus Schreibtisch (Punkte)", y = "Dichte")
+```
+
+Das Intervall `r ci` enthält *beide* Marken.
+Nach unserer Regel heißt das: *offen*.
+
+
+### Moment, da war doch ein Effekt?
+
+Ja, wir haben ihn selbst eingebaut: 0.5 Punkte.
+Die Studie hat ihn nicht klar gefunden. Trotzdem hat niemand etwas falsch gemacht:
+
+- *Das Intervall hat recht behalten*: Die eingebauten 0.5 liegen darin.
+- *Die Schätzung liegt daneben*: `r zahl(ergebnis$schaetzung)` statt 0.5. So weit schwanken kleine Studien eben, s. @fig-schwanken.
+- *Die Studie ist zu ungenau*: Das Intervall ist `r zahl(ergebnis$oben - ergebnis$unten)` Punkte breit. Um 0 und 0.5 zu trennen, müsste es schmaler als 0.5 sein, s. @sec-genauigkeit.
+
+Wer hier schreibt "Das Handy hat keinen Effekt", behauptet also etwas *Falsches*.
+In Ihrer eigenen Studie können Sie das nicht nachsehen, denn die Wahrheit kennen Sie dort nicht.
+Umso wichtiger ist die vorsichtige Formulierung.
+
+:::{.callout-important}
+### Was Sie bei "offen" nicht tun
+- Weiter erheben, bis es passt
+- Personen oder Variablen austauschen, bis es passt
+- "Tendenziell bestätigt" schreiben
+
+Berichten Sie Schätzung und Intervall, und sagen Sie, welche Studie die Frage klären könnte. Für unser Beispiel haben Sie das in @sec-genauigkeit ausgerechnet.$\square$
+:::
+
+
+## Schritt 6: Passt das Modell? {#sec-passt-modell}
+
+Unser Modell nimmt an, dass die Werte in jeder Gruppe ungefähr normalverteilt sind und gleich stark streuen.
+Eine einfache Prüfung: Lassen Sie das Modell *neue Daten erfinden*, und vergleichen Sie sie mit Ihren echten [@gabry_visualization_2019].
+
+```{r}
+#| echo: true
+#| label: fig-ppcheck
+#| fig-cap: "Das Modell erfindet Daten, die unseren ähneln. Dunkle Linie (y): beobachtete Konzentration; helle Linien (y_rep): 50 vom Modell erzeugte Datensätze."
+#| fig-width: 7
+#| fig-height: 3.6
+#| fig-alt: "Eine dunkle glockenförmige Kurve, umgeben von 50 hellen Kurven mit ähnlicher Lage und Breite."
+pp_check(modell, seed = 42)
+```
+
+```{r}
+#| include: false
+neu <- posterior_predict(modell, seed = 42)
+ausserhalb <- mean(neu < 1 | neu > 7)
+stopifnot(ausserhalb < 0.01)
+```
+
+- *Gut*: Die dunkle Linie verläuft mitten in den hellen, wie hier.
+- *Schlecht*: Die dunkle Linie hat zwei Gipfel oder klebt am Rand der Skala, die hellen Linien nicht. Dann beschreibt das Modell Ihre Daten schlecht. Zeigen Sie es Ihrer Lehrperson, und berichten Sie es.
+
+Perfekt ist kein Modell.
+Unseres kennt zum Beispiel die Grenzen der Skala nicht und erfindet gelegentlich Werte unter 1 oder über 7, hier aber in weniger als 1 % der Fälle.
+
+Zwei Dinge kann `pp_check()` *nicht*: Es sagt nicht, ob Ihr DAG stimmt, und nicht, ob ein Unterschied echt ist.
+Lesen Sie außerdem die Warnungen von `stan_glm()`. Steht dort etwas von "not converge", verwenden Sie das Ergebnis nicht.
+
+
+## Schritt 7: Geplant oder explorativ? {#sec-explorativ}
+
+Das Modell aus Schritt 3 ist unsere *Hauptauswertung*.
+Angekündigt hatten wir in @exm-praeregistrierung noch eine zweite, ohne Personen, die einen anderen als den zugeteilten Ort angeben:
+
+```{r}
+#| echo: true
+# Wer keinen Ort angibt, bleibt drin: So steht es in der Präregistrierung.
+d_ort <- d |> filter(is.na(ort) | ort == as.integer(handy))
+nrow(d_ort)
+
+modell_ort <- stan_glm(konz ~ handy, data = d_ort, refresh = 0, seed = 42)
+-as.matrix(modell_ort)[, "handySchreibtisch"] |>
+  quantile(probs = c(0.5, 0.025, 0.975)) |>
+  round(2)
+```
+
+```{r}
+#| include: false
+ort_q <- quantile(-as.matrix(modell_ort)[, "handySchreibtisch"], c(0.5, 0.025, 0.975))
+stopifnot(nrow(d_ort) == 36, ort_q[2] < 0, ort_q[3] > 0.5)
+```
+
+Auch dieses Ergebnis ist offen. Es *ersetzt* die Hauptauswertung nicht, denn ohne diese Personen ist die Zuteilung nicht mehr rein zufällig.
+
+Kennzeichnen Sie im Text, was was ist:
+
+- *Hauptauswertung*: "Wie geplant ..."
+- *Geplanter Zusatz*: "Zusätzlich hatten wir geplant ..."
+- *Explorativ*, also erst beim Blick auf die Daten entstanden: "Beim Auswerten fiel uns auf ... Das müsste eine neue Studie prüfen."
+
+Explorieren ist erlaubt. Unredlich wird es, wenn Sie die Idee hinterher als Vorhersage ausgeben (*HARKing*) [@kerr_harking_1998].
+
+
+## Beobachtungsstudie: Konfundierer ins Modell {#sec-beobachtung-modell}
+
+Haben Sie nicht zugelost? Dann reicht `av ~ uv` meist nicht.
+Die Konfundierer aus Ihrem DAG müssen ins Modell.
+
+Nehmen wir an, 200 Personen *wählen selbst*, wo ihr Handy liegt.
+Wer motiviert ist, legt es eher weg und konzentriert sich ohnehin besser.
+Die Motivation haben wir *vor* der Aufgabe erfragt.
+Auch diese Daten sind ausgedacht, der eingebaute Effekt beträgt diesmal $-0.3$ Punkte:
+
+```{r}
+#| echo: true
+set.seed(42)
+n <- 200
+
+beob <-
+  tibble(
+    motivation = pmin(pmax(round(rnorm(n, mean = 4, sd = 1.2)), 1), 7),
+    # Je motivierter, desto seltener liegt das Handy auf dem Schreibtisch
+    handy = if_else(runif(n) < plogis(-0.8 * (motivation - 4)),
+                    "Schreibtisch", "Nebenraum"),
+    konz = 4.5 - 0.3 * (handy == "Schreibtisch") +
+      0.4 * (motivation - 4) + rnorm(n, sd = 0.8)
+  ) |>
+  mutate(konz = pmin(pmax(konz, 1), 7))    # Grenzen der Skala
+
+m_ohne <- stan_glm(konz ~ handy, data = beob, refresh = 0, seed = 42)
+m_mit  <- stan_glm(konz ~ handy + motivation, data = beob, refresh = 0, seed = 42)
+```
+
+```{r}
+#| echo: false
+#| label: tbl-beobachtung
+#| tbl-cap: "Effekt des Handys mit und ohne Konfundierer im Modell (Schreibtisch minus Nebenraum, eingebaut: -0.30)"
+zeile <- function(m) {
+  p <- as.matrix(m)[, "handySchreibtisch"]
+  q <- zahl(quantile(p, c(0.025, 0.975)))
+  tibble(schaetzung = zahl(median(p)), intervall = paste0("[", q[1], ", ", q[2], "]"))
+}
+bind_rows(`konz ~ handy` = zeile(m_ohne), `konz ~ handy + motivation` = zeile(m_mit), .id = "modell") |>
+  mutate(modell = paste0("`", modell, "`")) |>
+  knitr::kable(col.names = c("Modell", "Schätzung", "95%-Intervall"), align = "lrr")
+```
+
+```{r}
+#| include: false
+q_ohne <- quantile(as.matrix(m_ohne)[, "handySchreibtisch"], c(0.025, 0.975))
+q_mit <- quantile(as.matrix(m_mit)[, "handySchreibtisch"], c(0.025, 0.975))
+stopifnot(q_ohne[2] < -0.3, q_mit[1] < -0.3, q_mit[2] > -0.3)
+```
+
+Ohne die Motivation wirkt das Handy mehr als doppelt so schädlich, wie es ist.
+Dieses Intervall ist schmal und trotzdem falsch: Die eingebauten $-0.3$ liegen nicht darin.
+*Mit* Motivation liegt die Schätzung nahe an der Wahrheit.
+
+Der Koeffizient bedeutet jetzt etwas anderes: der Unterschied zwischen Personen, die *gleich motiviert* sind.
+
+Drei Regeln dazu:
+
+- *Aus dem DAG, nicht aus den Daten*: Nehmen Sie die Konfundierer auf, die Sie vorher festgelegt haben. Mediatoren und Kollisionen bleiben draußen, s. @tbl-atome.
+- *Nur die UV deuten*: Der Koeffizient der Motivation ist nicht automatisch ein kausaler Effekt. Für ihn gelten vielleicht ganz andere Konfundierer [@westreich_table_2013].
+- *Die Annahme nennen*: "Wenn unser DAG stimmt und wir keinen Konfundierer übersehen haben, ..."
+
+In Ihrer echten Studie kennen Sie die Wahrheit nicht. Kein Diagramm und keine Kennzahl sagt Ihnen, dass ein Konfundierer fehlt.
+
+
+## Schritt 8: Die KI einspannen, aber nicht entscheiden lassen {#sec-ki-modell}
+
+Codebook, Plan und simulierte Daten dürfen in den Chat. Ihre echten Daten *nicht*, s. @sec-ki-ampel.
+Erlaubt sind Gruppenwerte daraus, also auch die geschätzten Koeffizienten mit Intervall, aber keine Werte einzelner Personen.
+Lassen Sie den Code mit simulierten Daten schreiben, und führen Sie ihn mit den echten selbst aus.
+
+*Prompt 1: Code*
+
+```
+Ziel: Schreibe R-Code für mein präregistriertes Modell und ein Diagramm.
+
+Kontext: Die Daten heißen d. konz ist die Konzentration (1 bis 7).
+handy ist ein Faktor mit den Stufen "Nebenraum" und "Schreibtisch",
+zufällig zugeteilt. Modell: stan_glm(konz ~ handy) aus rstanarm.
+
+Grenzen: Ändere das Modell nicht, nimm keine Variable dazu und schließe
+niemanden aus. Nur tidyverse und rstanarm. Setze einen Seed.
+
+Prüfung: Gib den Unterschied Nebenraum MINUS Schreibtisch mit
+95%-Intervall aus (2.5%- und 97.5%-Quantil). Zeige daneben die
+Mittelwerte der Gruppen und die Zahl der Personen im Modell.
+
+Wenn dir eine Angabe fehlt, frage nach, statt zu raten.
+```
+
+*Prompt 2: Die eigene Deutung angreifen lassen.*
+Schreiben Sie sie zuerst selbst. Üben Sie das mit dem simulierten Beispiel, bevor Sie Ihr eigenes Ergebnis prüfen lassen:
+
+```
+Unten stehen die Ausgabe eines Bayes-Modells, unsere vorher festgelegte
+Entscheidungsregel und meine Deutung. Schreibe die Deutung NICHT um.
+
+1. Welcher Satz behauptet mehr, als die Zahlen hergeben? Zitiere ihn.
+2. Stimmen Vorzeichen, Richtung und Einheit?
+3. Passt mein Schluss zur Regel?
+
+Wenn alles stimmt, sage das. Schlage keine weiteren Auswertungen vor.
+
+Ausgabe: ...
+Regel: ...
+Deutung: ...
+```
+
+
+### So prüfen Sie das Ergebnis
+
+- *Formel*: Steht im Code genau das Modell aus Ihrer Präregistrierung?
+- *Personen*: `nobs(modell)` muss die Zahl der ausgewerteten Personen ergeben, hier `r nobs(modell)`. R lässt Personen mit fehlenden Werten *stillschweigend* weg.
+- *Von Hand*: Passt der Koeffizient ungefähr zum Unterschied der beiden Mittelwerte? Das gilt für zwei Gruppen ohne weitere Variablen.
+- *Vorzeichen*: Welche Gruppe hat laut Bild den höheren Mittelwert? Sagt die Zahl dasselbe?
+- *Intervall*: Wirklich 95 % und nicht 90 %?
+
+
+### Prüfliste: typische Fehldeutungen
+
+Diese Sätze stehen in vielen Arbeiten und kommen auch von KI. Suchen Sie danach, in Ihrem Text und in den Antworten des Chats:
+
+| Falsch | Warum? | Besser |
+|:----------|:------------|:------------|
+| "Das Intervall enthält die Null, also gibt es keinen Effekt." | Es enthält auch 0.5. | "Das Ergebnis ist offen." |
+| "95 % der Personen liegen im Intervall." | Es geht um den *mittleren Unterschied*, nicht um Personen. | "Der mittlere Unterschied liegt mit 95 % Wahrscheinlichkeit zwischen ..., wenn das Modell stimmt." |
+| "Jede Person verliert 0.22 Punkte." | Es ist ein Durchschnitt; einzelne können gewinnen. | "Im Mittel ..." |
+| "Mit 80 % Wahrscheinlichkeit stimmt unsere Hypothese, sie ist also bestätigt." | Unsere Regel verlangt mehr, und auch ein winziger Vorteil zählt hier als "größer als null". | Intervall nennen und nach der Regel entscheiden |
+| "Mit mehr Personen wäre es signifikant geworden." | Das weiß niemand. | "Eine größere Studie könnte die Frage genauer beantworten." |
+
+: Fünf Fehldeutungen und wie es richtig heißt {#tbl-fehldeutungen tbl-colwidths="[34,33,33]"}
+
+```{r}
+#| include: false
+# Zahlen, die in der Prüfliste fest im Text stehen
+stopifnot(round(ergebnis$groesser_null, 1) == 0.8, round(ergebnis$schaetzung, 2) == 0.22)
+```
+
+
+## Schritt 9: Die Deutung schreiben
+
+Ihre Deutung beantwortet vier Fragen: Was haben Sie verglichen? Was kam heraus, und wie genau? Was folgt nach Ihrer Regel? Was folgt *nicht*?
+
+:::{#exm-deutung}
+### Deutung in Worten
+
+Die Daten sind simuliert, die Zahlen mit R berechnet.
+
+> Wir haben die Konzentration von `r nobs(modell)` Personen verglichen, deren Handy per Zufall auf dem Schreibtisch oder im Nebenraum lag.
+> Mit Handy im Nebenraum war sie im Mittel um etwa `r zahl(ergebnis$schaetzung)` Punkte höher (Skala 1 bis 7, 95%-Intervall `r ci`).
+> Mit diesen Daten verträgt sich sowohl, dass der Ort des Handys keine Rolle spielt, als auch ein Vorteil von mehr als 0.5 Punkten, unserem kleinsten interessanten Unterschied.
+> Nach unserer vorab festgelegten Regel bleibt die Frage damit offen. Ein Beleg, dass das Handy *nicht* stört, ist das nicht.$\square$
+:::
+
+Hätte das Intervall ganz über 0 gelegen, dürften Sie im Experiment auch kausal sprechen: "Die Anweisung, das Handy wegzulegen, *hat* die Konzentration erhöht."
+Dafür haben Sie zugelost.
+
+
+## Fazit
+
+Das Wichtigste in Kürze:
+
+- **Erst das Bild**: Zeigen Sie die einzelnen Personen, bevor Sie ein Modell rechnen.
+- **DAG entscheidet**: Im Experiment genügt die UV. In der Beobachtungsstudie kommen die Konfundierer dazu, Mediatoren und Kollisionen nicht.
+- **Koeffizient**: Bei zwei Gruppen ist er der Unterschied der Mittelwerte. Nennen Sie immer die Richtung.
+- **95%-Intervall**: Es zeigt, welche Unterschiede nach Daten und Modell plausibel sind.
+- **Offen heißt offen**: Enthält das Intervall 0 *und* Ihren kleinsten interessanten Unterschied, ist weder ein Effekt noch sein Fehlen belegt.
+- **Modell prüfen**: Mit `pp_check()` sehen Sie, ob das Modell Daten wie Ihre erzeugt.
+- **Geplant oder explorativ**: Es gibt *eine* Hauptauswertung. Alles Ungeplante kennzeichnen Sie.
+- **KI**: Sie schreibt Code und sucht Schwächen. Modell, Entscheidung und Deutung bleiben bei Ihnen.
+
+
+## Vertiefung
+
+- Andere Designs, etwa Vorher-Nachher-Messungen, und den Bereich "praktisch null" (ROPE) finden Sie in @sec-modellieren.
+- Wie Bayes-Modelle mit `stan_glm()` funktionieren, erklärt *Start:Bayes* in den Kapiteln [Einfache lineare Modelle](https://sebastiansauer.github.io/start-bayes/0900-lineare-modelle.html) und [Schätzen und Testen](https://sebastiansauer.github.io/start-bayes/1050-Schaetzen-Testen.html).
+- @gabry_visualization_2019 zeigen, wie man Bayes-Modelle mit Bildern prüft.
+- @kerr_harking_1998 beschreibt, warum Forschende Hypothesen nachträglich erfinden und was dagegen spricht.
+- `stan_glm()` beginnt mit voreingestellten, schwach informativen Priors. `prior_summary(modell)` zeigt sie Ihnen.
+
+
+## Aufgaben
+
+:::{#exr-sicherheitshalber}
+### Finden Sie den stillen Fehler
+
+Eine KI schlägt vor, "zur Sicherheit" zwei Variablen mehr aufzunehmen (ausgedacht):
+
+```r
+modell_ki <- stan_glm(konz ~ handy + factor(unterbrochen) + factor(alter),
+                      data = d, refresh = 0, seed = 42)
+```
+
+1. Wie viele Personen stecken in diesem Modell? Schätzen Sie erst, und prüfen Sie dann mit `nobs()`.
+2. Was spricht nach @tbl-dag-modell gegen `unterbrochen`, was gegen `alter`?
+3. Angenommen, das Intervall läge jetzt ganz über 0. Was würden Sie berichten?$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+```{r}
+#| echo: true
+modell_ki <- stan_glm(konz ~ handy + factor(unterbrochen) + factor(alter),
+                      data = d, refresh = 0, seed = 42)
+nobs(modell_ki)
+```
+
+1. Nur `r nobs(modell_ki)` statt `r nobs(modell)`. Wer eine der Angaben nicht gemacht hat, fällt ohne Meldung heraus.
+2. *Unterbrochen* wird man erst nach der Zuteilung, vielleicht gerade durch das Handy. Dann rechnen Sie einen Teil des Effekts weg. Das *Alter* schadet nach dem DAG nicht, war aber nicht geplant und kostet hier Personen.
+3. Das geplante Modell. Das andere höchstens zusätzlich, als *explorativ*.
+:::
+
+:::{#exr-saetze}
+### Darf man das sagen?
+
+Welche Sätze sind durch unser Ergebnis gedeckt (Nebenraum minus Schreibtisch: `r zahl(ergebnis$schaetzung)`, 95%-Intervall `r ci`)?
+
+a) "Das Handy auf dem Schreibtisch schadet der Konzentration nicht."
+b) "Ein Vorteil des Nebenraums von 2 Punkten ist nach unserem Modell sehr unplausibel."
+c) "Der Koeffizient beträgt -0.22, der Nebenraum schneidet also schlechter ab."$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+a) *Nein*. Auch ein Schaden von mehr als 0.5 Punkten liegt im Intervall.
+b) *Ja*. 2 liegt weit außerhalb des Intervalls. Auch eine offene Studie schließt also etwas aus!
+c) *Nein*. Der Koeffizient ist Schreibtisch *minus* Nebenraum. Der Nebenraum schneidet also etwas besser ab.
+:::
+
+:::{#exr-beobachtung-modell}
+### Welche Formel?
+
+Eine Beobachtungsstudie fragt: Verbessert Sport (`sport`) die Stimmung (`stimmung`)?
+Erhoben wurden außerdem eine chronische Krankheit (`krank`), der Schlaf in der Nacht *nach* dem Sport (`schlaf`) und die Zahl der Schritte an diesem Tag (`schritte`).
+
+1. Welche Rolle spielt jede Variable? Den Anfang kennen Sie aus @exr-dag-rollen.
+2. Schreiben Sie die Modellformel für den totalen Effekt.
+3. Eine KI schlägt vor, alle Variablen aufzunehmen und die unwichtigen danach zu streichen. Was antworten Sie?$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+1. `krank` ist ein Konfundierer. `schlaf` ist ein Mediator. `schritte` sind vor allem eine Folge des Sports, liegen also ebenfalls hinter der UV.
+2. `stimmung ~ sport + krank`
+3. Ob eine Variable ins Modell gehört, entscheidet ihre Rolle im DAG, nicht ihr Koeffizient. Schlaf könnte stark mit der Stimmung zusammenhängen und gehört trotzdem nicht hinein.
+
+Andere Antworten sind möglich, wenn Sie die Pfeile gut begründen.
+:::
+
+:::{#exr-deutung-tausch}
+### Partnerübung: Nur das Bild
+
+1. Zeigen Sie Ihrer Nachbarin oder Ihrem Nachbarn nur Ihr Diagramm. Was liest die Person heraus?
+2. Zeigen Sie dann Ihre Deutung. Passt sie zum Bild, und welcher Satz behauptet nach @tbl-fehldeutungen zu viel?$\square$
+:::
+
+
+## Ihr Produkt
+
+- [ ] Diagramm mit den einzelnen Personen und den Mittelwerten (Beobachtungsstudie: mit den Rohdaten zum Zusammenhang)
+- [ ] Liste aller Variablen mit Rolle im DAG und Entscheidung: ins Modell oder nicht
+- [ ] Modell wie präregistriert; `nobs()` stimmt mit der Zahl der ausgewerteten Personen überein
+- [ ] Schätzung mit 95%-Intervall, Richtung und Einheit
+- [ ] Entscheidung nach der eigenen Regel: dafür, dagegen oder offen
+- [ ] `pp_check()` angesehen, Auffälliges notiert
+- [ ] Deutung in drei bis fünf Sätzen, mit @tbl-fehldeutungen geprüft
+- [ ] Geplante Zusätze und explorative Auswertungen gekennzeichnet, Abweichungen vom Plan notiert
+- [ ] Eintrag in `ki-protokoll.md`
+
+Heben Sie Skript, Diagramm und Deutung auf.
+Nächste Woche schreiben Sie damit Ihren Ergebnisteil.

@@ -10,7 +10,6 @@ library(tidyverse)
 ```{r}
 #| echo: false
 library(ggplot2)
-theme_set(theme_minimal())
 ```
 
 ## Lernsteuerung
@@ -39,7 +38,17 @@ Für dieses Kapitel benötigen Sie [Zotero](https://www.zotero.org/) und [Obsidi
 
 
 
-## Vom Thema zur Forschungsfrage
+## Einstieg
+
+"Ich mache was mit Social Media." 
+Das ist ein Anfang, aber noch keine Forschungsfrage.
+Was genau wollen Sie wissen, und woran würden Sie merken, dass Sie falsch liegen?
+
+In diesem Kapitel gehen Sie den Weg vom vagen Thema zur prüfbaren Hypothese.
+Dazwischen liegt das Lesen: Sie finden Fachartikel, werten sie aus und verknüpfen Ihre Notizen.
+
+
+## Vom Thema zur Forschungsfrage {#sec-forschungsfrage}
 
 
 Beginnt man (zum ersten Mal) mit der Planung einer wissenschaftlichen (empirischen) Studie, so ist es ganz natürlich sich zu fragen, was denn das Thema sein soll.
@@ -67,8 +76,7 @@ ggplot() +
        caption = "O-Hypothese: Operationalisierte Hypothese") +
   scale_x_continuous(labels = NULL) +
   expand_limits(x = 6, y = -20) +
-  scale_y_continuous(breaks = NULL) +
-  theme_minimal()
+  scale_y_continuous(breaks = NULL)
 ```
 
 
@@ -242,7 +250,7 @@ Wenn Sie dranbleiben und sich weiter einarbeiten steigt Ihr Verständnis spiralf
 
 
 
-## Literaturrecherche
+## Literaturrecherche {#sec-litrecherche}
 
 
 ### Ablauf
@@ -413,7 +421,7 @@ Versuchen Sie, die Volltexte für Ihre 5 Papers aus @exr-litrecherche zu bekomme
 :::
 
 
-## Zettelkasten
+## Zettelkasten {#sec-zettelkasten}
 
 ### Wissen vernetzen mit dem Zettelkasten
 
@@ -536,7 +544,7 @@ da Sie ja zu jedem Gedanken die Quelle angeben müssen.
 
 
 
-## Lesen 2.0
+## Lesen 2.0 {#sec-lesen}
 
 ### Lesen ohne KI?
 
@@ -620,7 +628,6 @@ d <- tribble(
 d %>% 
   ggplot(aes(x = reorder(Tätigkeit, -Relevanz), y = Relevanz)) +
   geom_col() +
-  theme_minimal() +
   labs(x = "Tätigkeit")
 
 ```
@@ -639,7 +646,8 @@ Recherchieren Sie, wie diese Methode funktioniert und erklären Sie es einem ver
 :::{.callout-caution}
 ### Brain-Drain
 
-Laut @ward_brain_2017 verringert die *bloße Anwesenheit* eines Handies o.Ä. auf Ihrem Schreibtisch oder in Ihrer Tasche Ihren IQ.
+Laut @ward_brain_2017 verringert die *bloße Anwesenheit* eines Handies o.Ä. auf Ihrem Schreibtisch oder in Ihrer Tasche Ihre geistige Kapazität.
+Spätere Studien kommen allerdings zu gemischten Ergebnissen, s. @exm-brain-drain-netz.
 Wenn Sie arbeiten, sollten Sie sich daher vornehmen: "Ich werde jetzt konzentriert arbeiten und mich nicht ablenken lassen".
 Schalten Sie Ihr Handy aus und stellen Sie sicher, dass Sie nicht gestört werden. Am besten legen Sie es in ein anderes Zimmer.
 :::
@@ -981,6 +989,7 @@ Auf dieser Basis führten weitere Untersuchungen zur Entwicklung des Antibiotiku
 Im Jahr 1831 brach eine bis dato unbekannte Epidemie in London aus, Cholera, die viele Opfer forderte^[Quelle: <https://www.sciencemuseum.org.uk/objects-and-stories/medicine/cholera-victorian-london>].
 Zuerst waren Ärzte und Forscher ratlos, aber nach einiger Zeit wurde entdeckt, dass es einen Zusammenhang gab zwischen schlechten Lebensbedingungen (Armut) und der Krankheit.
 Eine vorherrschende Theorie (als Erklärung der Ursache) war „schlechte Luft“ (bad air), die sog. „Miasma-Theorie“.
+
 Erste Hygienebemühungen führten leider dazu, dass noch mehr (schmutzige) Abwässer in die Themse gerieten, Londons Trinkwasser-Versorgung.
 John Snow schlug 1848 vor, dass Cholera durch Keime im Wasser verbreitet wurde. Sein Paper stieß aber auf wenig Interesse.
 1866 wurde seine Theorie schließlich anerkannt.
@@ -1016,11 +1025,13 @@ ine Aussage ist ein Satz, der wahr oder falsch sein kann^[einen "Wahrheitswert" 
 
 Eine Hypothese mit *geringen* empirischen Gehalt wäre "Es gibt einen Zusammenhang zwischen Lernen und Prüfungserfolg" (Nennen wir diese Hypothese HA). 
 Diese Aussage kann zwar falsch sein - wenn es keinen Zusammenhang zwischen Lernen und Prüfungserfolg gibt in Wirklichkeit. 
-Allerdings müsste dann der Zusammenhang *exakt* Null sein. Wie wahrscheinlich ist es, dass der Zusammenhang exakt Null ist, also 0,000000000? Schon wenn der Zusammenhang in Wirklichkeit nur eine winzige Kleinigkeit von Null abweicht, ist die Aussage (Hypothese HA) wahr! 
+Allerdings müsste dann der Zusammenhang *exakt* Null sein. Wie wahrscheinlich ist es, dass der Zusammenhang exakt Null ist, also 0,000000000? Schon wenn der Zusammenhang in Wirklichkeit nur eine winzige Kleinigkeit von Null abweicht, ist die Aussage (Hypothese HA) wahr!
+
 Das Beispiel zeigt, dass der empirische Gehalt von HA gering ist. Ein anderes wichtiges Beispiel sind "Es-gibt-Aussagen", wie "Es gibt Einhörner". 
 Es ist (fast) unmöglich, diese Aussage zu widerlegen. Auch wenn ich jahrelang alle Habitate möglicher Einhörner abgrase und keines finde, 
 könnten Sie immer noch sagen "Das Einhorn hat sich gerade versteckt". 
 Also: Es-gibt-Aussagen sind von empirisch geringem Gehalt.
+
 Dem gegenüber wäre der empirische Gehalt von "Am 28. Februar 2025 um 15.31h wird es in Lyon, Frankreich, zu einer vollständigen Sonnenfinsternis kommen". 
 
 #### Theoretische Fundierung
@@ -1098,6 +1109,7 @@ Für die Stichprobe gibt es keine Ungewissheit. Aber für die Population schon.
 Schlüsse von einer Stichprobe auf eine Population sind (fast immer) mit Unsicherheit behaftet,
 denn die ganze Population ist nicht bekannt, sondern nur ein Auszug, eben die Stichprobe. 
 Man schließt also von einer bekannten Teilmenge auf eine nicht in Gänze bekannte Gesamtmenge.
+
 Unbekannte Kennwerte der Population bezeichnet man als Parameter.
 Das Schließen mittels Methoden der Statistik von einer Stichprobe auf eine Grundgesamtheit bezeichnet man als Inferenzstatistik.
 Inferenzstatistik ist daher mit Ungewissheit behaftet.
@@ -1276,6 +1288,7 @@ Je höher der empirische Gehalt, desto falsifizierbarer die Hypothese (und desto
 Je gewagter die Hypothese, desto leichter wäre sie zu falsifizieren, wenn sie falsch sein sollte.
 Eine häufige Form von Hypothesen ist (in geringer entwickelten Wissenschaftszweigen) ist daher die *Nullhypothese*: 
 Der Unterschied (im Mittelwert) zwischen Gruppe 1 und 2 ist gleich *Null*. In mathematischer Notation: $\bar{X_1} = \bar{X_2}$.
+
 Die Forschungshypothese ist hingegen meist das logische Gegenteil der Nullhypothese: Das also ein Effekt vorliegt, das der Mittelwertsunterschied eben nicht Null ist.
 Etwa: Gruppe 1 hat einen höheren Mittelwert als Gruppe 2. In mathematischer Notation: $X_1 > X_2$.
 
@@ -1297,6 +1310,7 @@ Daher ist das Parameterschätzen (oft) dem reinen Hypothesentesten vorzuziehen. 
 Häufig wird die Entscheidung über eine Hypothese (Ablehnung, Nicht-Verwerfung als "Quasi-Annahme") anhand es eines *Grenzwertes* oder sog. "kritischen Werts" entschieden.
 Dazu wird häufig der p-Wert verwendet, meist mit dem Grenzwert von 5%:  Studienergebnisse mit p < .05 werden als (statistisch) signifikant bezeichnet und die wissenschaftliche Hypothese „nicht verworfen“, d.h. nicht abgelehnt.
 Man geht also davon aus, dass die wissenschaftliche Hypothese gilt oder zumindest gelten könnte.
+
 Umgekehrt sagt man, wenn p < .05 ist, dass man die Nullhypothese verwirft (ablehnt).
 Praktisch heißt das in diesem Fall meist, man verhält sich so, als ob die Hypothese wahr sei.
  Studienergebnisse mit p > .05 werden als „nicht signifikant“ bezeichnet und die Hypothese verworfen. Man geht dann also davon aus, dass die Hypothese falsch ist.
@@ -1313,6 +1327,18 @@ Nicht sinnvoll ist, dass ein Unterschied von 0.1 % zwischen „wahr“ und „fa
 
 ## Fazit
 
+Aus einem Thema ist in diesem Kapitel Schritt für Schritt eine prüfbare Aussage geworden.
+
+Das Wichtigste in Kürze:
+
+- **Forschungsfrage**: Nicht das Thema, sondern die Forschungsfrage ist der Dreh- und Angelpunkt Ihrer Studie, s. @def-forschungsfrage.
+- **Literaturrecherche**: Sie suchen systematisch nach Fachartikeln und dokumentieren die Treffer, s. @def-litsearch.
+- **Zettelkasten**: Der Wert Ihrer Notizen liegt in ihren Verknüpfungen, s. @sec-zettelkasten.
+- **Lesen**: Fachartikel liest man nicht von vorne nach hinten, sondern mit einer Frage im Kopf und in mehreren Durchgängen, s. @sec-lesen.
+- **Hypothese**: Eine gute Hypothese lässt sich widerlegen; je gewagter sie ist, desto höher ist ihr empirischer Gehalt, s. @def-hyp.
+- **Konfirmatorisch oder explorativ**: Prüfen Sie eine vorab festgelegte Vermutung, oder suchen Sie erst nach einer? S. @exm-konf und @exm-expl.
+- **Schätzen statt nur testen**: Schätzbereiche liefern mehr Information als die Entscheidung über eine Nullhypothese.
+
 
 ![Gestern stand ich am Abgrund, heute bin ich einen Schritt weiter. ](img/nicholas-sampson-IZrEEtu3fkk-unsplash.jpg){width="50%"}
 
@@ -1327,5 +1353,12 @@ Wenn Sie sich mehr mit dem Thema "Wie man gut liest" beschäftigen möchten, sei
 Haben Sie gefallen gefunden an der Kritik des Mainstream-Publizierens, dann lesen Sie doch mal z. B. @Brembs2018 oder @Brembs2013.
 
 
+## Aufgaben
 
+Diese Aufgaben finden Sie im Kapitel an der passenden Stelle:
 
+- Forschungsfrage und erste Idee: @exr-laie, @exr-firstdate
+- Literatur suchen und verwalten: @exr-litrecherche, @exr-zotero1, @exr-volltext
+- Notizen erstellen: @exr-obs
+- Fachartikel lesen: @exr-prq4, @exr-schminken, @exr-mehrartikel
+- Hypothesen: @exr-hyps, @exr-hyparten

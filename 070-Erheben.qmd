@@ -1,11 +1,19 @@
-# Erheben
+# Erheben {#sec-erheben}
 
 
 
 
 ## Lernsteuerung
 
-### Standort im Lernpfad
+### Lernziele
+
+
+- Sie können die berufsethischen Richtlinien der Psychologie auf den Umgang mit wissenschaftlichen Studien anwenden.
+- Sie wissen, wie man eine Umfrage anlegt.
+- Sie kennen Checklisten zur Prüfung, ob eine Studie vollständig berichtet ist.
+
+
+### Position im Lernpfad
 
 @fig-ueberblick zeigt den Standort dieses Kapitels im Lernpfad und gibt damit einen Überblick über das Thema dieses Kapitels im Kontext aller Kapitel.
 Behalten Sie Ihren Fortschritt im Projektplan im Blick, s. @fig-projektplan.
@@ -15,16 +23,16 @@ Behalten Sie Ihren Fortschritt im Projektplan im Blick, s. @fig-projektplan.
 ```{r}
 #| echo: false
 library(tidyverse)
-ggplot2::theme_set(theme_minimal())
 ```
 
 
-### Lernziele
+## Einstieg
 
+Ihr Fragebogen ist fertig, der Link liegt bereit, die Kommilitonis warten.
+Dürfen Sie jetzt auf "Senden" drücken?
 
-- Sie können die berufsethischen Richtlinien der Psychologie auf den Umgang mit wissenschaftlichen Studien anwenden.
-- Sie wissen, wie man eine Umfrage anlegt.
-- Sie kennen Checklisten zur Prüfung der Qualität einer Studie.
+Noch nicht ganz.
+In diesem Kapitel klären Sie, was Sie Ihren Versuchspersonen schulden, was der Datenschutz verlangt und mit welchem Werkzeug Sie Ihre Umfrage anlegen.
 
 
 ## Ethik
@@ -35,12 +43,15 @@ ggplot2::theme_set(theme_minimal())
 #### „no risk research“ bzw. „minimal risk research“
 
 Das sind Studien, die für die Versuchsperson (VP) keinerlei bzw. dem Alltag entsprechende Belastungen mit sich bringen. 
-In diesen Fällen kann auf umfangreiche Aufklärung und informierte Einwilligung verzichtet werden.
+In bestimmten Fällen, etwa bei anonymen Fragebögen oder Beobachtungen im öffentlichen Raum, kann aus *ethischer* Sicht auf eine umfangreiche Aufklärung und informierte Einwilligung verzichtet werden.
+Das gilt nicht für den *Datenschutz*: Erheben Sie personenbezogene Daten, brauchen Sie unabhängig vom Risiko eine Rechtsgrundlage und müssen informieren, s. @sec-recht-ethik.
+In diesem Kurs holen Sie *immer* eine Einwilligung ein.
 
 :::{#exm-noriskresearch}
 ### Bildschirmzeit und Merkfähigkeit
-Für eine Beobachtungsstudie, die den (kausalen) Zusammenhang von Bildschirmzeit und Konzentrationsfähigkeit untersucht, ist keine informierte Einwilligung der VP nötig, 
-da durch die Teilnahme keine Risiken (die über Alltagsrisiken hinausgehen) zu erwarten sind.$\square$
+Eine anonyme Befragung untersucht den Zusammenhang von Bildschirmzeit und Konzentrationsfähigkeit. 
+Risiken, die über Alltagsrisiken hinausgehen, sind nicht zu erwarten. 
+Eine kurze Information und Zustimmung zu Beginn genügt; eine umfangreiche Aufklärung ist nicht nötig.$\square$
 :::
 
 
@@ -156,22 +167,27 @@ Die Nachweis- und Dokumentationspflicht liegt beim Projektverantwortlichen.
 
 Es liegt eine Informationsbringschuld seitens der Forschenden vor; Informationen müssen transparent, verständlich und umfassend sein – auch im Hinblick auf Rechte und Pflichte der Teilnehmenden (DSGVO Art. 12, 13).
 
-Personenbezogene Daten von EU-Bürgern dürfen nicht außerhalb der EU einbezogen werden, es sei denn, diese erfüllen die Voraussetzungen der DSGVO (ja: z. B. Kanada, Schweiz, Australien; nein: Indien, China, USA). Zwei weitere Ausnahmen sind, a) das Vorliegen spezieller Verträge, die die Grundlagen der DSGVO im betreffenden Fall garantieren, b) die informierte Einwilligung der betreffenden Personen.
+Personenbezogene Daten dürfen nur unter besonderen Bedingungen in Länder außerhalb der EU und des EWR übermittelt werden. Zulässig ist es vor allem, wenn die EU-Kommission dem Land ein [angemessenes Datenschutzniveau](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en) bescheinigt hat (Stand Dezember 2026 z. B. Schweiz, Japan und Vereinigtes Königreich; nicht z. B. China, Indien und Australien).
 
-Sind Forschungsdaten anonymisiert oder pseudonomyisiert, so liegen sie (oft) nicht mehr im Anwendungsbereich des Datenschutzes.
+Für die USA gilt das nur bei Unternehmen, die am *EU-US Data Privacy Framework* teilnehmen; gegen diesen Beschluss ist ein Rechtsmittel beim Europäischen Gerichtshof eingelegt worden, prüfen Sie also den aktuellen Stand.
+
+Ansonsten braucht es geeignete Garantien, z. B. Standardvertragsklauseln, oder in Ausnahmefällen die ausdrückliche Einwilligung der Betroffenen.
+
+*Anonyme* Daten fallen nicht unter die DSGVO. *Pseudonymisierte* Daten dagegen bleiben in der Regel personenbezogen, denn mit Zusatzwissen lässt sich die Person wieder bestimmen ([Erwägungsgrund 26](https://gdpr-info.eu/recitals/no-26/)), s. @sec-anonym.
 
 
 :::{#callout-note}
 Alle Angaben ohne Gewähr. Der Autor ist kein Rechtsanwalt^[sondern bestenfalls ein Nerd 🤓].
-Eine einfache Lösung lautet: Verwenden Sie anonymisierte (pseudonymisierte) Daten.
+Eine einfache Lösung lautet: Erheben Sie anonyme Daten.
 :::
 
 ## Handwerkszeug
 
 
-### Vorlage einer Einverständniserklärung
+### Vorlage einer Einverständniserklärung {#sec-einwilligung}
 
 Die folgende Vorlage basiert auf @Schönbrodt_Heene_Zehetleitner_Maier_Scheel_Zygar-Hoffmann_Schoedel_Sust_Schiestel_Ihle_2023.
+Sie gilt für *anonyme* Befragungen. Erheben Sie personenbezogene oder pseudonymisierte Daten, müssen Sie Widerruf und Löschung anders regeln, s. @sec-recht-ethik.
 
 #### Erklärung zur Studie
 
@@ -180,11 +196,11 @@ Es freut uns sehr, dass Sie sich bereit erklärt haben, an unserer Studie teilzu
 #### Freiwilligkeit
 
 
-Die Teilnahme an der Studie ist freiwillig. Sie können jederzeit und ohne Angabe von Gründen Ihre Einwilligung zur Teilnahme an dieser Studie widerrufen, ohne dass Ihnen daraus Nachteile entstehen. Sie können Ihr Einverständnis zur Speicherung Ihrer aus dem Versuch entstandenen Daten bis zum Ende der Datenerhebung widerrufen, ohne dass Ihnen daraus Nachteile entstehen.
+Die Teilnahme an der Studie ist freiwillig. Sie können die Teilnahme jederzeit und ohne Angabe von Gründen abbrechen, ohne dass Ihnen daraus Nachteile entstehen. Antworten, die Sie bis dahin abgeschickt haben, bleiben gespeichert.
 
 #### Datenschutz
 
-Da keine personenbezogenen Daten erhoben werden, ist nach Abschluss der Datenerhebung prinzipiell keine Zuordnung mehr zwischen den Daten im Datensatz und Ihrer Person mehr möglich – der Datensatz ist dann komplett anonymisiert. Entsprechend ist nach Abschluss dieser Datenerhebung auch keine gezielte Löschung Ihres Datensatzes mehr möglich.
+Wir erheben keine personenbezogenen Daten. Ihre Antworten sind von Anfang an anonym, und wir können sie Ihrer Person nicht zuordnen. Deshalb können wir abgeschickte Antworten auf Wunsch auch nicht mehr gezielt löschen.
 
 #### Verwendung der anonymisierten Daten
 
@@ -196,9 +212,19 @@ Betreuende/r Dozent/in: [Name der/des Dozenten/in]
 
 #### Zusammenfassung: Einverständniserklärung und Teilnahmebedingungen
 
-Die Teilnahme an dieser Studie erfolgt freiwillig und kann jederzeit ohne Angabe von Gründen zurückgezogen werden. Der Rücktritt bleibt für Studienteilnehmer/innen folgenlos. Da keine personenbezogenen Daten gespeichert wurden, sondern nur anonymisierte Daten, ist es nicht möglich, die von Ihnen erzeugten Daten im Nachgang zu löschen, da Ihre Daten nicht mehr zugeordnet werden können. Die anonymen Daten werden zur weiteren Nutzung als open data bereitgestellt.
+Die Teilnahme an dieser Studie erfolgt freiwillig und kann jederzeit ohne Angabe von Gründen abgebrochen werden. Der Abbruch bleibt für Studienteilnehmer/innen folgenlos. Da nur anonyme Daten gespeichert werden, können bereits abgeschickte Antworten nicht mehr zugeordnet und daher nicht nachträglich gelöscht werden. Die anonymen Daten können zur weiteren Nutzung als open data veröffentlicht werden.
 
-Durch einen Klick auf Weiter versichere ich, dass ich die oben beschriebenen Teilnehmerinformationen verstanden habe und mit den genannten Teilnahmebedingungen einverstanden bin.
+Ich habe die oben beschriebenen Teilnehmerinformationen verstanden und bin mit den genannten Teilnahmebedingungen einverstanden.
+
+- [ ] Nein, ich möchte an dieser Studie nicht teilnehmen.
+- [ ] Ja, ich möchte an dieser Studie teilnehmen.
+
+:::{.callout-note}
+### Aktiv zustimmen lassen
+Keine der beiden Antworten darf vorausgewählt sein, und bei "Nein" endet der Fragebogen.
+Ein Satz wie "Mit einem Klick auf Weiter stimmen Sie zu" genügt in der Regel nicht.
+Wie Sie die Frage in SoSci Survey anlegen, steht in @sec-fragebogen-praktisch.$\square$
+:::
 
 ### Steckbrief
 
@@ -329,7 +355,7 @@ SoSci-Survey [informiert hier](https://www.soscisurvey.de/de/privacy) über ihre
 ## Checklisten
 
 
-Es gibt einige Checklisten zur Überprüfung der Qualität einer Studie:
+Es gibt einige Checklisten, mit denen Sie prüfen, ob eine Studie vollständig berichtet ist (nicht, ob sie gut gemacht ist, s. @sec-consort):
 
 - Beobachtungsstudien: [STROBE](https://www.strobe-statement.org/) [deutsche Version](https://www.strobe-statement.org/download/german-translation-of-strobe-statement)
 - Experimente: [CONSORT](http://www.consort-statement.org/)
@@ -337,10 +363,35 @@ Es gibt einige Checklisten zur Überprüfung der Qualität einer Studie:
 
 
 
-## Weiterführende Literatur
+## Fazit
+
+Vor der ersten Antwort im Fragebogen steht die Sorge um die Menschen, die ihn ausfüllen.
+
+Das Wichtigste in Kürze:
+
+- **Ethik**: Schützen Sie Ihre Versuchspersonen; die Teilnahme ist freiwillig, und man darf jederzeit abbrechen.
+- **Einwilligung**: In diesem Kurs holen Sie immer eine Einwilligung ein, s. @sec-einwilligung.
+- **Datenschutz**: Am einfachsten ist es, von vornherein anonyme Daten zu erheben; mehr dazu in @sec-recht-ethik.
+- **Umfragetools**: Mit SoSci-Survey legen Sie Umfragen an und können Versuchspersonen zufällig zuteilen.
+- **Checklisten**: STROBE und CONSORT helfen zu prüfen, ob eine Studie vollständig berichtet ist.
+
+
+## Vertiefung
 
 Praktische Hinweise zur Durchführung einer Fragebogen basierten Erhebung finden sich z.B. bei @porst_fragebogen_2014.
 
 
+## Aufgaben
 
+Eine Aufgabe zu den ethischen Richtlinien finden Sie im Kapitel, s. @exr-ethikbdp.
 
+:::{#exr-einwilligung-pruefen}
+### Einwilligung prüfen
+
+Tauschen Sie Ihre Einwilligungsseite mit einem anderen Team.
+Lesen Sie sie wie eine Versuchsperson, die zum ersten Mal an einer Studie teilnimmt.
+
+1. Wissen Sie danach, worum es geht, wie lange es dauert und was mit Ihren Daten passiert?
+2. Steht dort, dass Sie jederzeit abbrechen dürfen?
+3. Was fehlt im Vergleich zur Vorlage in @sec-einwilligung?$\square$
+:::

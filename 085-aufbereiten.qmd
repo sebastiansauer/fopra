@@ -10,7 +10,6 @@ editor_options:
 ```{r}
 #| echo: false
 library(ggplot2)
-theme_set(theme_minimal())
 library(nomnoml)
 ```
 
@@ -52,6 +51,14 @@ extra <- data_read(data_url)  # aus `{easystats}`
 
 Anstelle von `data_read` könnten Sie auch `read_csv` (Tidyverse) oder `read.csv` (Standard-R) verwenden.
 
+
+
+## Einstieg
+
+Sie öffnen Ihre Daten zum ersten Mal: zwei Kopfzeilen, Spalten namens `SD01_03`, eine Versuchsperson mit 999 Jahren und viele leere Zellen.
+Bevor Sie irgendetwas ausrechnen können, müssen Sie aufräumen.
+
+Dieses Kapitel zeigt die typischen Handgriffe, vom Import der Daten bis zum fertigen Skalenwert pro Person.
 
 
 ## Daten aus SoSci Survey exportieren
@@ -899,12 +906,15 @@ extra3 <-
 #### Summen- und Mittelwerte
 
 In der Psychometrie werden komplexe Konstrukte wie etwa das Persönlichkeitsmerkmal Extraversion anhand mehrerer Indikatoren (meistens Items eines Fragebogens) gemessen. 
-Um zu einem Personenwert für Extraversion zu gelangen, werden die Itemwerte im einfachsten Fall summiert. Alternativ kann man auch einen Mittelwert bilden. 
+Um zu einem Personenwert für Extraversion zu gelangen, werden die Itemwerte im einfachsten Fall summiert. Alternativ kann man auch einen Mittelwert bilden.
+
 Dieses Aggregieren bietet den Vorteil, 
 dass sich Messfehler (möglicherweise) herausmitteln. 
 Außerdem versucht man so abzubilden, dass Extraversion aus mehreren unterschiedlichen Facetten besteht,
 die nicht mit einem einzelnen Item, sondern über mehrere unterschiedliche Items, 
-erfasst werden. Viele Psychometriker sind skeptisch, wenn man versuchen würde, 
+erfasst werden.
+
+Viele Psychometriker sind skeptisch, wenn man versuchen würde, 
 Extraversion mit einer einzelnen Frage, z.B. "Wie extrovertiert sind Sie?" zu erfassen. 
 Ihre Bedenken sind, dass Menschen die vielen Facetten von Extraversion nicht im Arbeitsgedächtnis vorhalten können. 
 Fragt man hingegen nur einen kleinen Aspekt von Extraversion ab, trägt man der Breite des Konstrukts nicht Rechnung.
@@ -1040,6 +1050,24 @@ Zu beachten ist, dass der Mittelwert der Stichprobe und deren Standardabweichung
 
 
 
+## Fazit
+
+Aufbereiten ist unspektakulär, entscheidet aber darüber, ob Ihre Ergebnisse stimmen.
+
+Das Wichtigste in Kürze:
+
+- **Export**: Achten Sie darauf, dass Ihre Tabelle genau *eine* Kopfzeile hat, s. @tbl-sosci-zweikopf.
+- **Tabellen verbinden**: Daten lassen sich zeilenweise, spaltenweise oder über eine gemeinsame ID zusammenführen, s. @def-join.
+- **Items umpolen**: Negativ formulierte Items müssen Sie vor dem Zusammenfassen umpolen, s. @exm-umkodieren.
+- **Fehlende Werte**: Entscheiden Sie bewusst, ob Sie fehlende Werte ersetzen oder Fälle ausschließen, und dokumentieren Sie es.
+- **Scores**: Der Mittelwert der Items ist bei fehlenden Antworten oft sinnvoller als die Summe.
+
+
+## Vertiefung
+
+Eine Checkliste für die gesamte Auswertung finden Sie in @sec-checkdaten.
+
+
 ## Aufgaben
 
 Im Folgenden ist eine Auswahl an Aufgaben zur praktischen Datenanalyse vorgestellt. Das sind genau die Probleme, auf die Sie treffen (könnten), wenn Sie Ihre eigenen Daten auswerten, jetzt oder bei einer späteren Analyse.
@@ -1053,7 +1081,7 @@ Hier ist eine Auwahl an Aufgaben auf dem Bereich "Datenjudo":
 - [filter-na2](https://datenwerk.netlify.app/posts/filter-na2/filter-na2)
 - [filter-na4](https://datenwerk.netlify.app/posts/filter-na4/filter-na4)
 
-## Fallstudien
+### Fallstudien
 
 - [Seitensprünge](https://sebastiansauer.github.io/data_se/2021/05/28/yacsda-seitenspr%C3%BCnge/)
 - [London Marathon](https://lsinks.github.io/posts/2023-04-25-tidytuesday-marathon/marathon.html)

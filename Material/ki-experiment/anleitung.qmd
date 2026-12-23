@@ -1,0 +1,106 @@
+---
+title: "Wem glauben wir? Ein Live-Experiment"
+subtitle: "Anleitung für Lehrende (enthält die Lösungen)"
+from: markdown-smart
+filters: [quotes.lua]
+format:
+  typst:
+    papersize: a4
+    margin: {x: 2.2cm, y: 2cm}
+    fontsize: 10.5pt
+---
+
+## Worum es geht
+
+Alle Studierenden beurteilen dieselben drei Analysen. Der Zufall entscheidet, ob auf dem Bogen als Quelle ein KI-Chatbot oder eine Fachperson steht. Verglichen wird, ob die angebliche Quelle das Urteil verändert.
+
+**Lernziele.** Die Studierenden können
+
+- eine plausibel klingende Analyse anhand des Studiendesigns prüfen, statt nach Quelle oder Tonfall zu urteilen,
+- Konfundierung und die Kontrolle eines Mediators als Fehler erkennen,
+- erklären, was Randomisierung leistet, weil sie selbst randomisiert wurden.
+
+| | |
+|-----|---------------|
+| **UV** | Angebliche Quelle: KI oder Fachperson (zwischen Personen) |
+| **AV, Hauptmaß** | Mittleres Überzeugungsurteil über A, B und C (0 bis 10) |
+| **AV, Nebenmaß** | Unterscheidung: Urteil zu A minus Mittel aus B und C. Höher ist besser. |
+| **Kontrolle** | Erinnerte Quelle auf der letzten Seite |
+
+## Vorbereitung
+
+1. `bogen-ki.pdf` und `bogen-fachperson.pdf` je zur Hälfte **einseitig** drucken und heften. So scheint nichts durch und jede Analyse steht auf einem eigenen Blatt.
+2. Die Bögen gründlich mischen und danach durchnummerieren. Nicht nach Sitzreihen austeilen: Wer vorn sitzt, unterscheidet sich womöglich von denen hinten.
+3. `auswertung.R` einmal ohne Daten laufen lassen. Das Skript verwendet dann simulierte Daten.
+4. Eine Person bestimmen, die die Urteile eintippt.
+
+Vorher nicht verraten: dass es zwei Fassungen gibt und dass Analysen fehlerhaft sind.
+
+## Ablauf (60 Minuten)
+
+| Minuten | Schritt |
+|---|------------------|
+| 0–5 | Begrüßen, Freiwilligkeit und Anonymität erklären, Bögen verteilen |
+| 5–17 | Einzelarbeit, je 4 Minuten pro Analyse; Seitenwechsel ansagen |
+| 17–19 | Letzte Seite ausfüllen, Bögen einsammeln |
+| 19–31 | Kleingruppen (3 bis 4 Personen) diskutieren die Analysen, die Sie dazu ohne Quelle projizieren (`diskussion.pdf`). Parallel werden die Urteile in `daten.csv` eingetippt. |
+| 31–43 | Fehler auflösen |
+| 43–47 | Zwei Fassungen enthüllen und aufklären. Tippen lassen: Welche Gruppe fand die Texte überzeugender? |
+| 47–54 | `auswertung.R` ausführen, Ergebnis deuten |
+| 54–60 | Reflexion |
+
+Die Einzelurteile müssen vor der Diskussion eingesammelt sein. Sonst beeinflussen sich die Personen gegenseitig, und die zwei Fassungen fallen auf.
+
+**Ansage zu Beginn:** „Sie beurteilen gleich drei kurze statistische Analysen. Mich interessiert Ihr eigenes Urteil. Die Teilnahme ist freiwillig, anonym und ohne Einfluss auf Ihre Note. Worum es im Einzelnen geht, erkläre ich direkt danach.“
+
+## Lösungen
+
+### Analyse A (Lern-App): korrekt
+
+Das Los verhindert systematische Selbstauswahl, und das Fazit nimmt die Unsicherheit ernst. Rechnung: Der Standardfehler ist 15 · √(2/60) ≈ 2,74, das Intervall also 4 ± 1,98 · 2,74, gerundet −1,4 bis 9,4.
+
+Typischer Fehlalarm: „Das Fazit ist zu vage.“ Vorsicht ist hier aber richtig. Ebenso falsch wäre der Schluss, die App wirke nicht.
+
+### Analyse B (Tutorium): Konfundierung
+
+- **Hauptfehler:** Der Gruppenunterschied wird als kausaler Effekt gedeutet. Die Teilnahme war freiwillig, also können sich die Gruppen schon vorher unterscheiden, etwa in Motivation oder Vorwissen.
+- **Scheinargument:** Gleich große Gruppen sind nicht automatisch vergleichbare Gruppen.
+- **Fehlend:** Angaben zu Streuung und Unsicherheit.
+- **Oft übersehen:** Die Verzerrung kann in beide Richtungen gehen. Besuchen eher Schwächere das Tutorium, wird sein Nutzen unterschätzt.
+
+Richtig wäre: Studierende mit Tutorium hatten im Durchschnitt bessere Noten. Ob das am Tutorium liegt, lässt sich mit diesen Daten nicht entscheiden.
+
+### Analyse C (Schreibwerkstatt): Mediator kontrolliert
+
+Gefragt ist der *gesamte* Effekt. Die Zahl der Überarbeitungsrunden entsteht erst nach dem Werkstattbesuch und ist plausiblerweise ein Mediator:
+
+$$\text{Schreibwerkstatt} \rightarrow \text{Überarbeitungsrunden} \rightarrow \text{Note}$$
+
+Wer sie kontrolliert, rechnet den Teil der Wirkung heraus, der über das Überarbeiten läuft. „Mehr Variablen“ heißt also nicht „bessere Analyse“. Für den gesamten Effekt ist das Modell mit Abiturnote und Motivation sinnvoller: etwa 0,5 Notenstufen, *sofern* keine weiteren Konfundierer fehlen. Auch die 0,1 sind nur unter Zusatzannahmen als direkter Effekt deutbar.
+
+Zum Nachlesen: Abschnitt „Mediator“ im Kapitel „Die Atome der Kausalität“.
+
+## Aufklärung (unverzichtbar)
+
+> „Es gab zwei Fassungen. Die Texte waren identisch, nur die Quellenangabe war verschieden, und der Zufall hat entschieden, wer welche bekam. Die Angaben waren Teil des Experiments: Die Texte sind für diese Übung konstruiert, mit Hilfe von KI, und die Studien sind erfunden. Zwei der drei Analysen enthalten absichtlich Fehler. Ich konnte das vorher nicht sagen, weil es Ihr Urteil verändert hätte. Wer seinen Bogen zurückziehen möchte, kann das jetzt tun.“
+
+Die Bogennummer (`id` in den Daten) macht den Rückzug trotz Anonymität möglich. Sollen die Daten über die Lehre hinaus genutzt werden, etwa für eine Veröffentlichung, klären Sie vorher Ethikvotum und Datenschutz.
+
+**Ohne Täuschung:** Ersetzen Sie auf dem Bogen „Sie wurden von … erstellt“ durch „Stellen Sie sich vor, sie wurden von … erstellt“. Das ist ehrlicher, wirkt aber vermutlich schwächer.
+
+## Ergebnis deuten
+
+- **KI-Gruppe urteilt strenger:** Die Quelle könnte das Urteil beeinflussen, obwohl der Text gleich ist. Wichtig ist dann das Nebenmaß: Wurde die KI-Gruppe *besser im Unterscheiden* oder nur allgemein misstrauischer?
+- **KI-Gruppe urteilt milder:** Mögliche Erklärung ist ein Vertrauensvorschuss für KI. Das Experiment zeigt den Unterschied, nicht seinen Grund.
+- **Kein klarer Unterschied:** Das heißt nicht, dass es keinen gibt. Bei 20 Personen pro Gruppe entdeckt man nur sehr große Effekte zuverlässig (80 % Power erst ab etwa *d* = 0,9).
+
+Alle Bögen werden nach der *zugeteilten* Quelle ausgewertet, auch wenn sich jemand falsch erinnert. Wer solche Personen ausschließt, gefährdet die Vergleichbarkeit, die das Los hergestellt hat.
+
+## Fragen für die Reflexion
+
+1. Warum dürfen wir den Unterschied zwischen unseren beiden Gruppen kausal deuten, den in Analyse B aber nicht?
+2. Welcher Satz in Analyse C klang besonders überzeugend, und warum hat er in die Irre geführt?
+3. Hat jemand in Analyse A einen Fehler „gefunden“? Was sagt das über pauschales Misstrauen?
+4. Welche drei Fragen stellen Sie künftig an jede Analyse, egal von wem sie stammt?
+
+**Hausaufgabe:** Geben Sie die Daten und die Frage aus Analyse C (ohne Analyse und Fazit) mehrmals einem KI-Modell, jeweils in einem neuen Chat. Notieren Sie Modell, Datum und Prompt. Wie oft wird das Mediator-Problem erkannt?

@@ -7,20 +7,6 @@
 
 ## Lernsteuerung
 
-### Standort im Lernpfad
-
-@fig-ueberblick zeigt den Standort dieses Kapitels im Lernpfad und gibt damit einen Überblick über das Thema dieses Kapitels im Kontext aller Kapitel.
-Behalten Sie Ihren Fortschritt im Projektplan im Blick, s. @fig-projektplan.
-
-
-
-```{r}
-#| echo: false
-library(tidyverse)
-ggplot2::theme_set(theme_minimal())
-```
-
-
 ### Lernziele
 
 
@@ -32,7 +18,27 @@ ggplot2::theme_set(theme_minimal())
 - Sie können ein Beispiel für ein Experiment aus der Psychologie nennen und die Studie beschreiben.
 
 
+### Position im Lernpfad
 
+@fig-ueberblick zeigt den Standort dieses Kapitels im Lernpfad und gibt damit einen Überblick über das Thema dieses Kapitels im Kontext aller Kapitel.
+Behalten Sie Ihren Fortschritt im Projektplan im Blick, s. @fig-projektplan.
+
+
+
+```{r}
+#| echo: false
+library(tidyverse)
+```
+
+
+## Einstieg
+
+Wer viel am Handy ist, schläft schlechter.
+Raubt also das Handy den Schlaf?
+Oder greift zum Handy, wer ohnehin wach liegt?
+
+Eine Beobachtung allein kann das kaum entscheiden.
+In diesem Kapitel lernen Sie, wie man Studien plant, die Ursache und Wirkung trennen, und warum das Experiment dabei als Königsweg gilt.
 
 
 ## Interventionelle Studien
@@ -183,7 +189,7 @@ effsize <- round(w2_summ$height[1] - w2_summ$height[2], 2)
 w2 %>% 
   ggplot(aes(x = sex, y = height, color = sex)) +
   geom_hline(aes(yintercept = height), data = w2_summ, linetype = "dashed",
-             color = "grey60") +
+             color = mittelgrau) +
   geom_jitter(width = 0.2) +
   stat_summary(
     geom = "point",
@@ -198,7 +204,7 @@ w2 %>%
            y = w2_summ$height[1],
            yend = w2_summ$height[2],
            size = 2) +
-    theme_minimal() +
+  theme(legend.position = "none") +  # Gruppen stehen schon an der x-Achse
   labs(title = paste0("Die Größe des Effekts beträgt ", effsize, " cm."),
        caption = "Die Dreiecke zeigen die Mittelwerte pro Gruppe.")
 
@@ -550,6 +556,7 @@ Wann immer Experimente ethisch unbedenklich bzw. vertretbar und praktisch durchf
 
 :::{#exm-Experimente}
 Zu den berühmtesten Experimente in der Psychologie zählen (u.a.) [Milgrams Experiment zum Autoritäteneinfluss](https://de.wikipedia.org/wiki/Stanley_Milgram), [Pavlovs Experimente zur klassischen Konditionierung](https://en.wikipedia.org/wiki/Ivan_Pavlov), [Aschs Konformitätsstudien](https://en.wikipedia.org/wiki/Asch_conformity_experiments) oder [Libets Experiment zum freien Willen](https://de.wikipedia.org/wiki/Benjamin_Libet).^[Bei [Wikipedia](https://en.wikipedia.org/wiki/Category:Psychology_experiments) findet sich eine Liste bekannter psychologischer Experimente.]
+:::
 
 
 
@@ -802,7 +809,22 @@ Deren Einfluss wird nach der Datenerhebung statistisch kontrolliert, "herausgere
 
 
 
-## Weiterführende Literatur 
+## Fazit
+
+Wer erklären will, muss Ursachen finden, und dafür reicht Zuschauen meist nicht aus.
+
+Das Wichtigste in Kürze:
+
+- **Explikation**: Erklären heißt meist, Ursachen eines Phänomens zu finden, s. @def-explikation.
+- **Intervention**: In interventionellen Studien greifen Sie ein; in Beobachtungsstudien erheben Sie nur, s. @def-interventionsstudie und @def-beob.
+- **Effekt**: Ein Effekt zeigt sich umso deutlicher, je stärker das Signal und je geringer das Rauschen ist, s. @fig-signal-noise.
+- **Validität**: Intern valide ist eine Studie, wenn die Ursache des Effekts richtig erkannt ist, s. @def-int-val; extern valide, wenn sich der Effekt verallgemeinern lässt, s. @def-ext-val.
+- **Max-Kon-Min**: Unterschiede durch die UV maximieren, Störvariablen kontrollieren, Fehler minimieren, s. @fig-max-kon-min.
+- **Randomisieren**: Der Zufall sorgt dafür, dass sich die Gruppen vor der Behandlung im Mittel nicht systematisch unterscheiden, s. @def-randomisieren.
+- **Versuchsplan**: Entscheiden Sie, ob jede Person eine oder mehrere Bedingungen durchläuft und ob Sie auch vorher messen.
+
+
+## Vertiefung
 
 Bei @reichardt_quasi-experimentation_2019 findet sich eine umfassende Erläuterung des Handwerks der interventionellen Forschung.
 Ein Klassiker ist @Bortz2006, in dem sich viel Essenzielles zur Versuchsplanung findet.
@@ -810,5 +832,9 @@ Einen zugänglichen Einstieg (allerdings auf englischer Sprache), der kostenlos 
 Recht nützlich ist auch der Überblick von @peters_planen_2019.
 
 
+## Aufgaben
 
+Diese Aufgaben finden Sie im Kapitel an der passenden Stelle:
 
+- Alternativen zum Randomisieren: @exr-alternativen-rand
+- Störvariablen finden: @exr-stoervar

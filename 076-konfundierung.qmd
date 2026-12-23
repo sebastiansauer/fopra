@@ -16,6 +16,30 @@ source("funs/start-bayes-stil.R")
 
 
 
+### Lernziele
+
+Nach Absolvieren des jeweiligen Kapitels sollen folgende Lernziele erreicht sein.
+
+Sie können ... 
+
+- erklären, was eine Konfundierung ist
+- DAGs lesen und zeichnen
+- Konfundierung in einem DAG erkennen
+
+
+### Überblick
+
+Dieses Kapitel vermittelt die Grundlagen der Kausalinferenz mittels graphischer Modelle. Ähnliche Darstellungen wie in diesem Kapitel finden sich bei @rohrer_thinking_2018.
+
+::: {.content-visible when-format="html"}
+::: {.folien-buttons}
+[Folien (HTML)](slides/076-konfundierung.html){.btn .btn-primary .btn-sm role="button" target="_blank"}
+:::
+:::
+
+
+### Benötigte R-Pakete
+
 Für dieses Kapitel benötigen Sie folgende R-Pakete:
 
 ```{r libs}
@@ -43,8 +67,6 @@ Wir beschäftigen uns also mit der für die Wissenschaft (und den Rest des Unive
 In diesem ersten Kapitel zu dem Thema geht es um einen häufigen Fall von "Scheinkorrelation", also eines Zusammenhangs zwischen UV und AV, der aber gar kein echter kausaler ist, sondern nur Schein. 
 Bei diesem Scheinzusammenhang handelt es sich um die Konfundierung.
 Im nächsten Kapitel schauen wir uns die verbleibenden Grundbausteine der Kausalinferenz an.
-
-
 
 
 :::{.exm-storks}
@@ -87,29 +109,6 @@ d <- SaratogaHouses  # kürzerer Name, das ist leichter zu tippen
 ```
 
 
-
-
-
-
-Nach Absolvieren des jeweiligen Kapitels sollen folgende Lernziele erreicht sein.
-
-Sie können ... 
-
-- erklären, was eine Konfundierung ist
-- DAGs lesen und zeichen
-- Konfundierung in einem DAG erkennen
-
-
-Dieses Kapitel vermittelt die Grundlagen der Kausalinferenz mittels graphischer Modelle. Ähnliche Darstellungen wie in diesem Kapitel finden sich bei @rohrer_thinking_2018.
-
-::: {.content-visible when-format="html"}
-::: {.folien-buttons}
-[Folien (HTML)](slides/076-konfundierung.html){.btn .btn-primary .btn-sm role="button" target="_blank"}
-:::
-:::
-
-
-
 ## Statistik, was soll ich tun?
 
 
@@ -147,9 +146,6 @@ bei Frauen auch.
 Aber *insgesamt* (Summe von Frauen und Männern) *nicht*?!
 Was sollen wir den Arzt raten? Soll er das Medikament verschreiben? 
 Vielleicht nur dann, wenn er das Geschlecht kennt [@pearl_causal_2016]?
-
-
-
 
 
 #### Kausalmodell zur Studie A
@@ -204,8 +200,6 @@ den Gesamtdatensatz in Gruppen oder "Schichten" ("Strata").
 :::
 
 
-
-
 ### Studie B: Blutdruck
 
 
@@ -236,10 +230,6 @@ studie_b |>
 ```
 
 
-
-
-
-
 Die Daten stammen aus einer (fiktiven) klinischen Studie, $n=700$, hoher Qualität (Beobachtungsstudie).
 Bei geringem Blutdruck scheint das Medikament zu schaden.
 Bei hohem Blutdruck scheint das Medikament auch zu schaden.
@@ -249,9 +239,6 @@ wenn er den Blutdruck nicht kennt [@pearl_causal_2016]?
 
 
 #### Kausalmodell zur Studie B
-
-
-
 
 
 Das Medikament hat einen (absenkenden) Einfluss auf den Blutdruck.
@@ -291,16 +278,10 @@ plot(dag_studie_b)
 Betrachtung der Teildaten zeigt nur den toxischen Effekt des Medikaments, nicht den nützlichen (Reduktion des Blutdrucks).
 
 
-
-
 ::: {.callout-important}
 Betrachtung der Gesamtdaten zeigt in diesem Fall den wahren, kausalen Effekt. 
 Stratifizieren wäre falsch, da dann nur der toxische Effekt, aber nicht der heilsame Effekt sichtbar wäre.
 :::
-
-
-
-
 
 
 ### Studie A und B: Gleiche Daten, unterschiedliches Kausalmodell
@@ -333,12 +314,7 @@ Gleiche Zahlen, entgegengesetzte Wahl der Daten -- welche Sicht richtig ist, ver
 :::
 
 
-
-
-
 ### Sorry, Statistik: Du allein schaffst es nicht
-
-
 
 
 Datenanalyse alleine reicht nicht für Kausalschlüsse. 🧟
@@ -356,8 +332,6 @@ Kausales Wissen basiert auf einer Theorie (Kausalmodell) plus Daten.
 ### Vertiefung^[Dieser Abschnitt ist prüfungsrelevant, birgt aber nichts Neues.]
 
 
-
-
 #### Studie C: Nierensteine
 
 
@@ -366,14 +340,6 @@ Nehmen wir an, es gibt zwei Behandlungsvarianten bei Nierensteinen, Behandlung A
 
 
 Sollte ein Patient, der nicht weiß, ob sein Nierenstein groß oder klein ist, die Wirksamkeit in der Gesamtpopulation (Gesamtdaten) oder in den stratifizierten Daten (Teildaten nach Steingröße) betrachten, um zu entscheiden, welche Behandlungsvariante er (oder sie) wählt?
-
-
-
-
-
-
-
-
 
 
 Die Größe der Nierensteine hat einen Einfluss auf die Behandlungsmethode.
@@ -438,8 +404,6 @@ bekäme man den "vermengten" Effekt von `size` und `treatment`,
 also keine (belastbare) Aussage über den Effekt der Behandlung.
 
 
-
-
 #### Mehr Beispiele
 
 
@@ -449,16 +413,9 @@ Studien zeigen, dass Einkommen und Heiraten (bzw. verheiratet sein) hoch korreli
 :::
 
 
-
-
 :::{#exm-besprechung}
 Studien zeigen, dass Leute, die sich beeilen, zu spät zu ihrer Besprechung kommen. Daher lieber nicht beeilen, oder du kommst zu spät zu deiner Besprechung. $\square$
 :::
-
-
-
-
-
 
 
 ### Zwischenfazit
@@ -475,15 +432,9 @@ Das Randomisieren der Versuchspersonen zu Gruppen und das Kontrollieren der Vers
 dass es keine Konfundierung gibt.
 
 
-
-
-
 ## Konfundierung {.zentral}
 
 ### Die Geschichte von Angie und Don
-
-
-
 
 
 :::: {.columns}
@@ -533,8 +484,6 @@ d |>
 ```
 
 
-
-
 ### Immobilienpreise in einer schicken Wohngegend vorhersagen
 
 
@@ -542,13 +491,7 @@ d |>
 Don 🧑:   "Finden Sie den Wert meiner Immobilie heraus! Die Immobilie muss viel wert sein!"
 
 
-
-
-
 Angie 👩: "Das finde ich heraus. Ich mach das wissenschaftlich."
-
-
-
 
 
 ### Modell 1: Preis als Funktion der Anzahl der Zimmer
@@ -577,17 +520,11 @@ d |>
 ```
 
 
-
-
-
-
 Angie 👩: "Jedes Zimmer mehr ist knapp 50 Tausend wert. Dein Haus hat einen Wert von etwa 150 Tausend Dollar, Don."
 
 
 
 Don 🧑:  Zu wenig! 🤬
-
-
 
 
 Berechnen wir das Modell `m1`; der Punktschätzer des Parameters `bedroom` steht in @tbl-m1-hdi.
@@ -673,9 +610,6 @@ Mit 4 statt 2 Schlafzimmer steigt der Wert auf 250k, laut `m1`, s. @fig-m1.
 
 
 Don 🧑:  "Volltreffer! Jetzt verdien ich 100 Tausend mehr! Ich bin der Größte!"
-
-
-
 
 
 ::: {.callout-note}
@@ -770,8 +704,6 @@ estimate_prediction(m2, data = tibble(bedrooms = 2, livingArea = 1200))
 ```
 
 
-
-
 Andere, aber ähnliche Frage: Wie viel kostet ein Haus mit sagen wir 4 Zimmern *gemittelt* über die verschiedenen Größen von `livingArea`?
 Stellen Sie sich alle Häuser mit 4 Zimmern vor (also mit verschiedenen Wohnflächen). 
 Wir möchten nur wissen, was so ein Haus "im Mittel" kostet.
@@ -801,21 +733,12 @@ estimate_means(m2, by = "bedrooms", length = 7) |>
 ```
 
 
-
-
 Angie 👩: "Die Zimmer zu halbieren,
 hat den Wert des Hauses *verringert*,
 Don!"
 
 
-
-
 Don 🧑: "Verringert!? Weniger Geld?! Oh nein!"
-
-
-
-
-
 
 
 ### Die Zimmerzahl ist negativ mit dem Preis korreliert 
@@ -825,8 +748,6 @@ Don 🧑: "Verringert!? Weniger Geld?! Oh nein!"
 
 
 Angie 👩:   **"Ne-Ga-Tiv!"**
-
-
 
 
 ```{r}
@@ -973,15 +894,9 @@ dass Sie den Effekt des Prädiktors $x_1$ auf $y$ anzeigen *unabhängig* vom Eff
 Man kann sich dieses Konstanthalten vorstellen als eine Aufteilung in Gruppen: Der Effekt eines Prädiktors $x_1$ wird für jede Ausprägung (Gruppe) des Prädiktors $x_2$ berechnet.
 
 
-
-
 ::: callout-important
 Das Hinzufügen von Prädiktoren kann die Gewichte der übrigen Prädiktoren ändern. $\square$
 :::
-
-
-
-
 
 
 Don 🧑: "Aber welche und wie viele Prädiktoren soll ich denn jetzt in mein Modell aufnehmen?! Und welches Modell ist jetzt richtig?!"
@@ -989,8 +904,6 @@ Don 🧑: "Aber welche und wie viele Prädiktoren soll ich denn jetzt in mein Mo
 
 
 Angie 👩: "Leider kann die Statistik keine Antwort darauf geben."
-
-
 
 
 Don 🧑:  "Wozu ist sie dann gut?!"
@@ -1004,8 +917,6 @@ Die Regressionskoeffizienten können sich wild ändern, wenn man Prädiktoren hi
 Es können sich sogar die *Vorzeichen der Regressionsgewichte ändern*;
 in dem Fall spricht man von einem Simpson-Paradox.
 :::
-
-
 
 
 ### Welches Modell richtig ist, kann die Statistik nicht sagen
@@ -1072,11 +983,7 @@ Wenn das Kausalmodell stimmt, dann zeigt `m2` den kausalen Effekt von `livingAre
 Don 🧑:   Was tun wir jetzt bloß?! Oh jeh!
 
 
-
-
 Angie 👩:   Wir müssen die Konfundierungsvariable kontrollieren.
-
-
 
 
 @fig-km1-controlled zeigt, dass `bedrooms` und `price` *unkorreliert* werden (`d_separated`), wenn man `living area` kontrolliert.
@@ -1143,9 +1050,6 @@ p_konf2
 ```
 
 
-
-
-
 @fig-p-konf1, rechts, zeigt korrekt, dass es keine Korrelation zwischen `x` und `y` gibt, wenn `group` kontrolliert wird.
 Außerdem sieht man im rechten Teildiagramm, 
 dass es ein Kontrollieren der Variable `group` durch Aufnahme als Prädiktor in die Regressionsgleichung einem Stratifizieren entspricht (getrennte Berechnung der Regressionsgerade pro Gruppe).
@@ -1162,10 +1066,6 @@ und dort hängen `x` und `y` nicht zusammen: Die Trendgerade wird flach.
 :::
 
 
-
-
-
-
 ::: callout-important
 Kontrollieren Sie Konfundierer. $\square$
 :::
@@ -1175,16 +1075,9 @@ Kontrollieren Sie Konfundierer. $\square$
 ### `m1` und `m2` passen nicht zu den Daten, wenn `km1` stimmt
 
 
-
-
-
-
 Laut `km1` dürfte es keine Assoziation (Korrelation) zwischen `bedrooms` und `price` geben, wenn man `livingArea` kontrolliert, wie in @fig-km1 dargestellt.
 Es gibt aber noch eine Assoziation zwischen `bedrooms` und `price`, wenn man `livingArea` kontrolliert.
 Daher sind sowohl `m1` als auch `m2` nicht mit dem Kausalmodell `km1` vereinbar.
-
-
-
 
 
 ### Kausalmodell 2, `km2` 
@@ -1203,9 +1096,6 @@ Insgesamt gibt es zwei Kausaleinflüsse von `a` auf `p`:
     - $a \rightarrow b \rightarrow p$
 
 Man nennt die mittlere Variable einer Wirkkette auch einen *Mediator* und den Pfad von der UV (`a`) über den Mediator (`b`) zur AV (`p`) auch *Mediation*, s. @fig-m1-mediation.
-
-
-
 
 
 ```{r}
@@ -1229,10 +1119,6 @@ coordinates(km_med) <-
 par(cex = 1.5)
 plot(km_med)
 ```
-
-
-
-
 
 
 ### Dons Kausalmodell, `km3`
@@ -1269,8 +1155,6 @@ Angie 👩:  "Don, nach deinem Kausalmodell müssten `bedrooms` und `livingArea`
 Don 🧑:   "Äh, wie ging das nochmal?"
 
 
-
-
 So könntest du das rechnen, Don: `correlation(d, select = c("bedrooms", "livingArea"))`. 
 Oder z. B. so:
 
@@ -1283,12 +1167,6 @@ Die Korrelation liegt also bei `r  sprintf("%.2f", cor(d$bedrooms, d$livingArea)
 
 
 Angie 👩:  "Bitte, gerne hab ich dir geholfen, Don."
-
-
-
-
-
-
 
 
 ### Unabhängigkeiten laut der Kausalmodelle
@@ -1305,10 +1183,6 @@ indem man sie zusätzlich zur vermuteten Ursache $X$ in die Regressionsgleichung
 
 
 Aber diese behauptete Unabhängigkeit findet sich *nicht* in den Daten wieder, s. @tbl-m2. Also: ⛈️ Passt nicht zu den Daten!
-
-
-
-
 
 
 `km2` `b`: bedrooms, `p`: price, `a` area (living area), s. @fig-m1-mediation.
@@ -1336,23 +1210,13 @@ so werden wir nicht gerade beeindruckt sein.
 Fazit: `km2` passt zu den Daten, aber wir sind nicht gerade beeindruckt vom Modell.
 
 
-
-
-
-
 `km3`: `b`: bedrooms, `p`: price, `a` area (living area), s. @fig-km3.
-
-
-
 
 
 $b \indep a$: `bedrooms` sind unabhängig von `livingArea` (`a`)
 
 
 ⛈️ `km3` passt nicht zu den Daten/zum Modell!
-
-
-
 
 
 ## DAGs: Directed Acyclic Graphs
@@ -1437,8 +1301,6 @@ Um den richtigen DAG zu identifizieren, bräuchten wir z. B. einen reichhaltig
 also mit mehr Variablen.
 
 
-
-
 ### Was ist eigentlich eine Ursache?
 
 Etwas verursachen kann man auch (hochtrabend) als "Kausation" bezeichnen.
@@ -1458,16 +1320,6 @@ Viele Menschen denken -- fälschlich -- dass Korrelation Kausation bedeuten müs
 Schauen Sie sich dazu einmal den Comic 552 von xkcd an [@munroe2009xkcd552; Erklärung dazu: @explainxkcd552].
 
 
-
-
-
-
-
-
-
-
-
-
 :::{#exm-schokidag}
 ### Der Schoki-Dag
 Der "Schoki-DAG" in @fig-schoki-dag zeigt den DAG für das Schokoloaden-Nobelpreis-Modell. $\square$
@@ -1484,9 +1336,6 @@ confounder_triangle(x = "Schoki",
   ggdag_dconnected(text = FALSE, use_labels = "label") +
   theme_dag()
 ```
-
-
-
 
 
 ## Fazit
@@ -1512,20 +1361,11 @@ Die *Daten alleine* können *nie* sagen, welches Kausalmodell der Fall ist in ei
 Fachwissen (inhaltliches wissenschaftliches Wissen) ist nötig, um DAGs auszuschließen.
 
 
-
-
-
-
 ### Ausstieg
-
-
 
 
 :::{#exm-schoki}
 ### Schoki macht Nobelpreis!?
-
-
-
 
 
 Eine Studie fand eine starke Korrelation, $r=0.79$ 
@@ -1557,17 +1397,13 @@ so wie wir das hier tun.
 :::
 
 
-
-
-### Vertiefung
+## Vertiefung
 
 Es gibt viel Literatur zu dem Thema Kausalinferenz. Ein Artikel, 
 der einen vertieften Einblick in das Thema Konfundierung liefert 
 z. B. @tennant2020 oder @suttorp2015.
 Allerdings sollte man neben Konfundierung noch die drei anderen "Atome" der Kausalinferenz -- Kollision, 
 Mediation (und Nachfahre) -- kennen, um gängige Fragen der Kausalinferenz bearbeiten zu können.
-
-
 
 
 ## Aufgaben
@@ -1625,10 +1461,6 @@ exams2forms(quiz_konfundierung_files, n = 1)
 
 
 ![](img/outro-11.jpg){width=100% fig-alt="Stimmungsvolles Landschaftsfoto: knorrige Kiefern und Heidekraut an einem Pfad, von rechts oben scheint die tiefstehende Sonne mit Strahlen durch die Zweige."}
-
-
-
-
 
 
 :::

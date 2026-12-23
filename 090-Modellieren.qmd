@@ -12,7 +12,6 @@ library(easystats)
 ```{r}
 #| echo: false
 library(ggplot2)
-theme_set(theme_minimal())
 ```
 
 ## Lernsteuerung
@@ -77,8 +76,10 @@ Die Darstellung zielt auf ein "so-geht's" ab, nicht auf eine vollständige Darst
 Praktisch gesehen heißt das, dass Sie ein Regressionsmodell der Art `AV ~ UV1 + UV2 + ...` aufstellen, s. @sec-overview-stats. 
 
 Welche bzw. wie viele UV sollte man in ein (Regressions-)modell aufnehmen?
-Nehmen Sie alle Variablen auf, von denen Sie annehmen, dass es Ursachen Ihrer AV sind. 
+Nehmen Sie alle Variablen auf, von denen Sie annehmen, dass es Ursachen Ihrer AV sind.
+
 Berechnen Sie also *nicht* für jede UV ein eigenes Modell, sondern packen Sie alle UV in ein einziges Regressionsmodell. Das beinhaltet auch Konfundierungsvariablen und sonstige Ursachen der AV, die für Ihre Fragestellung nicht so interessant sind (wie Alter und Geschlecht), aber helfen, zu genaueren Schätzungen zu kommen.
+
 Variablen mit anderen kausalen Funktionen, wie Mediatorvariablen, sollten *nicht* in Ihr Modell aufgenommen werden, mit dem Sie den Effekt der UV auf die AV untersuchen.
 
 
@@ -89,6 +90,16 @@ Praktisch ist nicht viel zu tun für die Inferenzstatistik: Ihr Modellierungsbef
 Mit Befehlen wie `parameters` oder `summary` können Sie Ihrem Modell einfach die inferenzstatistischen Kennwerte entlocken.
 
 
+
+
+## Einstieg
+
+Sie haben eine Forschungsfrage, ein Versuchsdesign und aufbereitete Daten.
+Welche Formel gehört nun in R?
+
+Meist hilft schon der Blick auf das Design: Wie viele UVs gibt es, und wurde jede Person einmal oder mehrfach gemessen?
+Dieses Kapitel geht deshalb Design für Design vor.
+Suchen Sie sich das Design heraus, das zu Ihrer Studie passt.
 
 
 ## 1 between-Variable, nur Nachher-Messung
@@ -257,7 +268,7 @@ ggbetweenstats(
       angle = 30,
       length = unit(0.3, "cm")
     ),
-    color = "blue", 
+    color = "#0072B2", 
     size = 1
   ) +
   labs(y = "fluide Intelligenz",
@@ -304,7 +315,7 @@ ggboxplot(
       angle = 30,
       length = unit(0.3, "cm")
     ),
-    color = "blue", 
+    color = "#0072B2", 
     size = 1
   ) +
   labs(caption = "Die Punkte stellen den Mittelwert pro Gruppe dar.") +
@@ -326,7 +337,7 @@ ggplot(data = d_bringtnixtin,
        aes(x = factor(g), y = y2)) +
   geom_violindot(fill_dots = "black") +
   #geom_jitter2(width = 0.1, alpha = .7) +
-  stat_summary(fun = "mean", geom = "point", shape = 18, size = 7, color = "blue") +
+  stat_summary(fun = "mean", geom = "point", shape = 18, size = 7, color = "#0072B2") +
   stat_summary(aes(group = 1), geom = "line") +
   scale_x_discrete(labels = c("0" = "Kontrollgruppe", 
                               "1" = "Experimentalgruppe")) +
@@ -384,6 +395,7 @@ das ist der *Punktschätzer* der UV `g`.
 Wenn wir nur eine Zahl nennen dürften zu unserem Wissen zum Effekt von `g`, so wäre das unsere Zahl.
 Die Grenzen eines 95%-CI für die UV liegen bei `r m1_lo_ci` bzw. `r m1_high_ci`; diese beiden Werten markieren die Grenzen des *Intervallschätzers.*
 Dieser Bereich enthält die Null, vgl. @fig-m1-params.
+
 Daher kann nicht ausgeschlossen werden,
 dass Bringtnixtin *nix* bringt.
 Anders gesagt: Die (strenge) Nullhypothese kann *nicht* verworfen werden. Der Wert Null ist ein plausibler Wert für den Parameter, da er im 95%-CI enthalten ist.
@@ -415,7 +427,7 @@ parameters(m_bringtnixtin) %>% plot(show_intercept = TRUE)
 #| fig-cap: "Parameter des Modells `m_bringtnixtin (95%-ETI)`; der ROPE ist als vertikaler blauer Balken markiert"
 parameters(m_bringtnixtin) %>% plot(show_intercept = TRUE) +
   geom_rect(aes(xmin = -.13, xmax = 0+.13, ymin = -Inf, ymax = Inf), 
-              fill = "lightblue", alpha = .3, color = NA)
+              fill = "#56B4E9", alpha = .3, color = NA)
 ```
 
 
@@ -739,7 +751,7 @@ parameters(m_bringtnixtin2) %>%
 #| echo: false
 plot(parameters(m_bringtnixtin2)) +
   geom_rect(aes(xmin = -.023, xmax = 0+.023, ymin = -Inf, ymax = Inf), 
-              fill = "lightblue", color = NA)
+              fill = "#56B4E9", color = NA)
 ```
 
 
@@ -854,7 +866,7 @@ Hier sind einige Spieldaten:
 #| message: false
 d_within <- 
   read_csv("https://raw.githubusercontent.com/sebastiansauer/Lehre/main/data/withindesign.csv") %>% 
-  select(-c(y3, g)) # diese beiden Variablen ignorieren wir für den Augenblick
+  dplyr::select(-c(y3, g)) # diese beiden Variablen ignorieren wir für den Augenblick
 
 head(d_within)
 ```
@@ -1052,7 +1064,7 @@ Hier sind einige Spieldaten:
 #| message: false
 d_within <- 
   read_csv("https://raw.githubusercontent.com/sebastiansauer/Lehre/main/data/withindesign.csv") %>% 
-  select(-c(y3)) # die  Variable `y3` ignorieren wir für den Augenblick
+  dplyr::select(-c(y3)) # die  Variable `y3` ignorieren wir für den Augenblick
 
 head(d_within)
 ```
@@ -1432,7 +1444,7 @@ ggplot() +
   # Moderatorpfeil: W zielt auf die Mitte des a-Pfads (X->M)
   geom_segment(aes(x = 1, y = -1.1, xend = 1, yend = 0.6),
                arrow = arrow(length = unit(0.22, "cm"), type = "closed"),
-               linewidth = 0.6, colour = "#BA7517") +
+               linewidth = 0.6, colour = "#E69F00") +
   # Pfadbeschriftungen
   annotate("text", x = 0.9, y = 0.85, label = "a", fontface = "italic") +
   annotate("text", x = 3.1, y = 0.85, label = "b", fontface = "italic") +
@@ -1558,11 +1570,10 @@ plot_df <- data.frame(
 )
 
 ggplot(plot_df, aes(x = W, y = effekt)) +
-  geom_hline(yintercept = 0, linetype = "dashed", colour = "grey50") +
-  geom_line(linewidth = 0.8, colour = "#185FA5") +
+  geom_hline(yintercept = 0, linetype = "dashed", colour = "#999999") +
+  geom_line(linewidth = 0.8, colour = "#0072B2") +
   labs(x = "Moderator W",
-       y = "Bedingter indirekter Effekt") +
-  theme_minimal(base_size = 12)
+       y = "Bedingter indirekter Effekt")
 ```
 
 Ist die Gerade waagerecht ($a_3 = 0$), hängt der indirekte Effekt nicht von $W$
@@ -1830,6 +1841,14 @@ plot(m_within3)
 
 Unter Modellieren versteht man in der Forschungspraxis meist ein Regressionsmodell der Form `av ~ uv`.
 Die Inferenzstatistik hilft, die Modellparameter mit Schätzwerten für die Population zu versehen.
+
+Das Wichtigste in Kürze:
+
+- **Design bestimmt Modell**: Aus der Anzahl der UVs und der Messzeitpunkte ergibt sich die Modellformel.
+- **Effekt**: Der Effekt einer UV zeigt sich am mittleren Unterschied in der AV zwischen den Gruppen.
+- **ROPE**: Statt der exakten prüft man besser die *praktische* Nullhypothese, s. @def-rope.
+- **Messwiederholung**: Wurde jede Person mehrfach gemessen, muss das Modell das berücksichtigen.
+- **Mediation**: Ein Mediator vermittelt den Effekt der UV auf die AV; bei der moderierten Mediation hängt dieser indirekte Effekt von einer weiteren Variable ab, s. @sec-moderierte-mediation.
 
 
 

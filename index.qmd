@@ -58,11 +58,13 @@ Es vereint echtes Problemlösen mit Kreativität und wohl fundierter Analyse.
 Sie haben viele Freiheitsgrade: 
 Führen Sie eine echte Studie durch, unterstützt von den Dozentis 
 und nach Ihren Vorstellungen. 
-Jedes Mal erlebt man als Dozenti aufs Neue studentische Studien, die begeistern. Um nur ein Beispiel zu nennen: 
+Jedes Mal erlebt man als Dozenti aufs Neue studentische Studien, die begeistern. Um nur ein Beispiel zu nennen:
+
 Vor einiger Zeit zeigt eine Gruppe, dass es sich lohnt, 
 Follower bei Instagram zu kaufen -- die Anzahl der Likes steigt überproportional an. 
 Ach ja, falls Sie es sich schon mal gefragt haben: Wer als Mann mit einem Sportwagen auf dem Profilfoto der Single-Börse posiert, 
-erntet ebenfalls mehr Likes als ohne Karre, zumindest laut einem studentischen Experiment ... 
+erntet ebenfalls mehr Likes als ohne Karre, zumindest laut einem studentischen Experiment ...
+
 Vielleicht sollten Sie diese Studie auch dringend replizieren,
 vielleicht wurde ja ein entscheidendes Detail übersehen? 
 Die Forschung wartet auf Sie! 
@@ -111,22 +113,9 @@ Natürlich kann man sich auch andere sinnvolle Darstellungen dieses Ablaufs vors
 
 
 
-Ein typischer Kurs hat folgende Themen.
-Die Themen entsprechend jeweils einem Kapitel dieses Buchs.
-
-
-1. Hallo, Forschung
-2. Einlesen: Themenfindung Literaturrecherche
-3. Einlesen: Zettelkasten, Lesen 2.0 und Hypothesen
-4. Wissenschaftliches Schreiben: Gliedern und Aufbau
-5. Wissenschaftliches Schreiben: Schreibstil und Formatierung
-6. Beschreiben und Erklären
-7. Messen und Erheben
-8. Kausalanalyse
-9. Datenaufbereitung
-10. Datenmodellierung: Grundlagen
-11. Datenmodellierung: Typische Designs
-12. Berichten von Statistiken
+Der Kurs ist als Werkstatt aufgebaut: Jede Woche entsteht ein Baustein für Ihr Poster.
+@tbl-kursplan zeigt die Themen und Produkte der 15 Wochen.
+Die übrigen Kapitel dieses Buchs dienen zum Nachschlagen und Vertiefen.
 
 ## Selbständige Vorbereitung
 
@@ -291,12 +280,11 @@ Für die Prüfung wird die komplette Kenntnis der Inhalte des Skripts sowie sons
 
 ## Prüfung
 
-Das Prüfungsformat ist: *Projektarbeit*.
+Das Prüfungsformat ist: *Poster* zu Ihrer eigenen Studie, s. @sec-werkstatt.
 
 - [Allgemeine Prüfungshinweise](https://hinweisbuch.netlify.app/010-hinweise-pruefung-allgemein-frame)
 
 
-- [Hinweise zu Projekt- und Seminararbeiten](https://hinweisbuch.netlify.app/060-hinweise-pruefung-projektarbeit-frame)
 
 
 - [Prüfungsvorbereitung](https://hinweisbuch.netlify.app/150-hinweise-pruefungsvorbereitung-frame)
