@@ -1,7 +1,9 @@
 # Recht und Ethik praktisch {#sec-recht-ethik}
 
 
-## Ihr Auftrag
+## Lernsteuerung
+
+### Ihr Auftrag
 
 Nach diesem Kapitel haben Sie
 
@@ -13,6 +15,9 @@ Nach diesem Kapitel haben Sie
 ### Erst die Freigabe, dann die Erhebung
 Beginnen Sie die Datenerhebung erst, wenn Ihre Lehrperson den Kurzantrag freigegeben hat.$\square$
 :::
+
+
+## Einstieg
 
 Ethik und Datenschutz sind zwei verschiedene Fragen, und Sie müssen beide beantworten:
 
@@ -258,6 +263,25 @@ Wenn du dir bei einer Rechtsfrage unsicher bist, sage das.
 - Entscheiden Sie bei jedem Punkt selbst, ob Sie ihn übernehmen. Die Verantwortung bleibt bei Ihnen.
 
 
+## Fazit
+
+Ethik und Datenschutz klären Sie *vor* der Erhebung, nicht danach.
+
+Das Wichtigste in Kürze:
+
+- **Anonym oder nicht**: Von dieser Unterscheidung hängt fast alles Weitere ab, s. @sec-anonym.
+- **KI-Ampel**: Prüfen Sie erst das Konto und dann den Inhalt, bevor Sie etwas in eine KI eingeben, s. @tbl-ki-ampel.
+- **Rohdaten**: Sie gehören nicht in den Ordner, in dem ein Agent mitliest.
+- **Einwilligung**: Versuchspersonen nehmen freiwillig und informiert teil.
+- **Kurzantrag**: Die Erhebung beginnt erst, wenn die Lehrperson den Antrag freigegeben hat, s. @sec-ethikantrag.
+
+
+## Vertiefung
+
+- Berufsethische Richtlinien, besonders das Kapitel zu Forschung und Lehre [@bdp_und_dpgs_berufsethische_2016]
+- Mehr zu Ethik, Datenschutz und Umfragetools in @sec-erheben
+
+
 ## Aufgaben
 
 :::{#exr-ampel}
@@ -308,9 +332,3 @@ Danach geben sie ihren Instagram-Namen an.
 Alle Angaben ohne Gewähr; dieses Kapitel ersetzt keine Rechtsberatung. 
 Im Zweifel hilft die oder der Datenschutzbeauftragte Ihrer Hochschule.
 :::
-
-
-## Vertiefung
-
-- Berufsethische Richtlinien, besonders das Kapitel zu Forschung und Lehre [@bdp_und_dpgs_berufsethische_2016]
-- Mehr zu Ethik, Datenschutz und Umfragetools in @sec-erheben
