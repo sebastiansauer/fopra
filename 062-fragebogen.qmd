@@ -1,0 +1,543 @@
+---
+execute:
+  cache: false
+---
+
+# Messen und Fragebogen praktisch {#sec-fragebogen-praktisch}
+
+
+```{r}
+#| include: false
+library(tidyverse)
+```
+
+
+## Ihr Auftrag
+
+Nach diesem Kapitel haben Sie
+
+1. für jede Variable Ihrer Studie festgelegt, wie Sie sie messen,
+2. einen lauffähigen Fragebogen in SoSci Survey, den Sie selbst getestet haben, und
+3. eine Datei `codebook.md`, mit der Sie, Ihr R-Skript und eine KI die Daten verstehen.
+
+:::{.callout-important}
+### Bauen ja, erheben nein
+Diese Woche bauen und testen Sie den Fragebogen.
+Die Erhebung startet erst, wenn Ihre Lehrperson in Woche 8 den Kurzantrag freigegeben hat, s. @sec-recht-ethik.$\square$
+:::
+
+
+## Schritt 1: Vom Konstrukt zum Item
+
+"Konzentration" kann man nicht direkt sehen. 
+Man braucht etwas Beobachtbares, das für sie steht, etwa Antworten auf Fragen oder die Leistung in einer Aufgabe.
+Gehen Sie diesen Weg für jede Variable Ihrer Hypothese:
+
+| Schritt | Leitfrage | Beispiel |
+|:-----|:-----------|:-----------|
+| *Konstrukt* | Was genau meinen Sie? | Wie konzentriert sich jemand *während der Aufgabe* erlebt hat |
+| *Messung* | Selbstauskunft, Leistung oder Beobachtung? | Selbstauskunft direkt nach der Aufgabe |
+| *Items* | Welche Aussagen oder Fragen? | Drei Aussagen, `k1` bis `k3` |
+| *Wert* | Wie wird daraus eine Zahl? | Mittelwert `konz`, nachdem `k2` umgepolt ist |
+
+: Vom Konstrukt zur Zahl {#tbl-konstrukt-item tbl-colwidths="[16,38,46]"}
+
+Die zweite Zeile ist eine echte Entscheidung: 
+Wer sich konzentriert *fühlt*, muss nicht mehr *leisten*. 
+Ihr Fragebogen beantwortet nur die Frage, die Sie mit ihm messen.
+
+
+### Erst suchen, dann erfinden
+
+Suchen Sie eine Skala, die andere schon geprüft haben. 
+Ob selbst erfundene Items messen, was sie messen sollen, wissen Sie nicht, s. @sec-messguete.
+
+- [Open Test Archive](https://www.testarchiv.eu/) des Leibniz-Instituts für Psychologie
+- [ZIS](https://zis.gesis.org/), die Sammlung von GESIS für die Sozialwissenschaften
+- der Methodenteil der Papers, die Sie in Woche 2 und 3 gelesen haben
+
+Weitere Fundorte stehen in @sec-bsp-skalen.
+Einfache Fakten wie die Altersgruppe dürfen Sie selbst abfragen; dafür brauchen Sie keine Skala.
+
+Haben Sie eine Skala gefunden, stellen Sie ihr vier Fragen:
+
+1. *Passt sie?* Misst sie Ihr Konstrukt, bei Ihrer Zielgruppe, im passenden Zeitraum?
+2. *Ist sie gut?* Welche Angaben gibt es zu Reliabilität und Validität?
+3. *Darf ich sie nutzen?* Welche Lizenz hat sie?
+4. *Ist sie kurz genug?* Rechnen Sie nach, wie lange der ganze Fragebogen dauert.
+
+:::{#exm-apsa}
+### Gefunden, aber passt sie?
+Im Open Test Archive finden Sie die deutsche Fassung der *APSA* mit 21 Items [@bankstahl_apsa_2014].
+Sie erfasst Gedächtnis und Konzentration *im Alltag*, und die berichtete Reliabilität ist hoch.
+
+Für die Handy-Frage passt sie trotzdem nicht: 
+Ob das Handy gerade auf dem Schreibtisch liegt, ändert nichts daran, wie gut sich jemand sonst im Alltag konzentriert.
+Eine gute Skala kann für *Ihre* Frage die falsche sein.$\square$
+:::
+
+
+### Die Lizenz lesen
+
+"Frei zugänglich" heißt nicht "frei von Regeln". 
+Suchen Sie die Lizenz auf der Seite oder im PDF der Skala:
+
+| Lizenz | Was heißt das für Sie? |
+|:------|:---------------|
+| *CC BY* | Nutzen und anpassen erlaubt, Quelle nennen, Änderungen angeben |
+| *CC BY-NC-ND* (so die APSA) | Nicht kommerziell nutzen, Quelle nennen; eine *veränderte* Fassung dürfen Sie nicht weitergeben |
+| *Keine Angabe* | Nicht als Erlaubnis verstehen: bei den Autorinnen und Autoren nachfragen |
+| *Test eines Verlags* | Nur mit Kauf oder schriftlicher Genehmigung |
+
+: Lizenzen von Skalen {#tbl-lizenzen tbl-colwidths="[30,70]"}
+
+Auch unabhängig von der Lizenz gilt: Ändern Sie eine geprüfte Skala möglichst nicht. 
+Lassen Sie Items weg oder formulieren Sie um, gelten die berichteten Gütewerte nicht mehr ohne Weiteres.
+Haben Sie etwas geändert, schreiben Sie es in den Methodenteil.
+
+
+## Schritt 2: Gute und schlechte Items
+
+Manche Items müssen Sie doch selbst schreiben, etwa eine Kontrollfrage.
+Dann helfen diese Faustregeln (alle Beispiele sind ausgedacht):
+
+| Problem | Schlecht | Besser |
+|:-----|:-----------|:-----------|
+| *Zwei Fragen in einer* | Ich war konzentriert und motiviert. | Ich war konzentriert. |
+| *Suggestiv* | Wie sehr hat Sie das Handy gestört? | Wie oft haben Sie während der Aufgabe an Ihr Handy gedacht? |
+| *Verneinung* | Ich war nicht unkonzentriert. | Ich war konzentriert. |
+| *Unklarer Zeitraum* | Ich schweife oft ab. | Während der Aufgabe sind meine Gedanken abgeschweift. |
+| *Fachwort* | Meine Vigilanz war hoch. | Ich war hellwach. |
+| *Lücken und Überschneidungen* | Alter: 18--25, 25--30 | Alter: 18--24, 25--29, 30 oder älter |
+
+: Häufige Probleme bei Items {#tbl-items tbl-colwidths="[22,37,41]"}
+
+Prüfen Sie auch, ob die *Antworten* zur Frage passen: 
+Auf "Wie oft ...?" kann man nicht mit "trifft zu" antworten.
+
+
+### Umgepolte Items {#sec-umpolen}
+
+Für unser Beispiel nehmen wir drei Items an. 
+Sie sind *für dieses Buch ausgedacht* und nicht geprüft; in Ihrer Studie stünde hier möglichst eine geprüfte Skala.
+
+- `k1`: Ich konnte mich gut auf die Aufgabe konzentrieren.
+- `k2`: Während der Aufgabe sind meine Gedanken abgeschweift.
+- `k3`: Ich war während der Aufgabe ganz bei der Sache.
+
+Geantwortet wird von 1 ("trifft gar nicht zu") bis 7 ("trifft völlig zu").
+Bei `k2` bedeutet Zustimmung *weniger* Konzentration: Das Item ist *umgepolt*. 
+Vor der Auswertung wird es gedreht, auf dieser Skala mit $8 - k2$. 
+Allgemein rechnet man "kleinster plus größter Skalenwert minus Antwort".
+
+Umgepolte Items sollen sichtbar machen, wenn jemand einfach überall zustimmt. 
+Sie haben aber einen Preis: Manche Versuchspersonen überlesen die Umkehrung und antworten falsch herum [zum Überblick @weijters_misresponse_2012].
+Erfinden Sie deshalb keine zusätzlichen, und vermeiden Sie Verneinungen.
+
+
+## Schritt 3: Den Ablauf entwerfen
+
+Zeichnen Sie den Ablauf auf Papier, bevor Sie sich anmelden.
+
+```{mermaid}
+%%| label: fig-fragebogen-ablauf
+%%| fig-cap: "Ablauf des Fragebogens im Handy-Beispiel. Jeder Kasten ist eine Seite."
+flowchart TD
+  A[Begrüßung] --> B[Infoseite und Einwilligung]
+  B -->|Nein| X[Ende]
+  B -->|Ja| C[Zufällige Zuteilung<br>und Anweisung zum Handy]
+  C --> D[Aufgabe]
+  D --> E[Items k1 bis k3]
+  E --> F[Kontrollfrage:<br>Wo lag Ihr Handy?]
+  F --> G[Altersgruppe]
+  G --> H[Dank und Kontakt]
+```
+
+Zwei Stellen verdienen besondere Aufmerksamkeit:
+
+- *Kontrollfrage*: Online sehen Sie nicht, ob jemand das Handy wirklich weggelegt hat. Fragen Sie nach.
+- *Gerät*: Wer den Fragebogen *am Handy* ausfüllt, kann es nicht in den Nebenraum legen. Bitten Sie schon in der Einladung und auf der ersten Seite darum, am Computer teilzunehmen.
+
+Überlegen Sie bei jeder Frage: In welcher Auswertung brauche ich sie? 
+Fällt Ihnen keine ein, streichen Sie sie.
+
+
+## Schritt 4: Den Fragebogen in SoSci Survey bauen
+
+Auf [soscisurvey.de](https://www.soscisurvey.de/) sind wissenschaftliche Studien ohne Beteiligung eines Unternehmens kostenlos.
+Dafür gibt es eine Bedingung: Auf dem kostenlosen Server sind nur *anonyme* Befragungen erlaubt ([Preise](https://www.soscisurvey.de/de/pricing), [Personenbezogene Daten](https://www.soscisurvey.de/help/doku.php/de:general:dsgvo)).
+
+Die folgenden Schritte und Menünamen entsprechen der offiziellen Anleitung (Stand Dezember 2026). 
+Heißt bei Ihnen etwas anders, sehen Sie in der verlinkten Seite nach.
+
+
+### 4a: Projekt anlegen
+
+1. Legen Sie ein Benutzerkonto an und darin ein Befragungsprojekt ([Anleitung](https://www.soscisurvey.de/help/doku.php/de:create:register)). Eine Person beginnt und lädt die anderen unter *Projekt-Einstellungen > Projektteam* ein ([Anleitung](https://www.soscisurvey.de/help/doku.php/de:general:authorization)).
+2. Wählen Sie einen Titel und ein *Projektverzeichnis*. Es wird Teil des Links, den später alle sehen. Verraten Sie darin nicht Ihre Hypothese.
+
+
+### 4b: Fragen anlegen
+
+Im *Fragenkatalog* sammeln Sie alle Bausteine, geordnet in *Rubriken* ([Anleitung](https://www.soscisurvey.de/help/doku.php/de:create:basics)).
+
+1. Klicken Sie auf *Neue Rubrik*. Geben Sie eine kurze Kennung ein, z. B. `KO` für Konzentration.
+2. Legen Sie darin eine neue Frage an, Typ *Skala (Extrema beschriftet)*.
+3. Beschriften Sie Minimum und Maximum, und tragen Sie die Items über die *Schnell-Eingabe* ein.
+4. Legen Sie Kontrollfrage und Altersgruppe als *Auswahl* an und Begrüßung, Infotext und Anweisungen als *Text*.
+
+Aus der Kennung entstehen die Variablennamen: 
+Das erste Item der Frage `KO01` heißt im Datensatz `KO01_01`. 
+Die Namen und Antwortcodes Ihres Projekts zeigt die *Variablen-Übersicht*.
+
+:::{.callout-important}
+### Umpolen: genau einmal
+SoSci Survey kann `k2` schon beim Speichern umpolen; die Option heißt *Antwortcodes für dieses Item invertieren* ([Anleitung](https://www.soscisurvey.de/help/doku.php/de:create:questions:scale)).
+Polen Sie danach in R noch einmal um, ist alles wieder falsch herum.
+In diesem Kurs lassen Sie die Option *aus* und polen in R um. Dann steht der Schritt sichtbar im Skript.$\square$
+:::
+
+
+### 4c: Fragebogen zusammenstellen
+
+Unter *Fragebogen zusammenstellen* ziehen Sie die Bausteine auf die Seiten. 
+Halten Sie sich an Ihre Zeichnung.
+Mit dem grünen Pfeil starten Sie den Fragebogen zur Ansicht. 
+Der gelbe Pfeil startet ihn im *Debug-Modus*, der bei der Fehlersuche hilft.
+
+Machen Sie inhaltliche Fragen möglichst nicht zur Pflicht. 
+Wer eine Frage nicht beantworten möchte, soll trotzdem weiterkommen.
+
+
+### 4d: Infoseite und Einwilligung
+
+Den Text finden Sie in @sec-einwilligung, die nötigen Angaben in @sec-recht-ethik.
+Die Zustimmung muss *aktiv* sein. 
+Ein Satz wie "Mit einem Klick auf Weiter stimmen Sie zu" genügt in der Regel nicht. 
+Ersetzen Sie den Schlusssatz der Vorlage deshalb durch eine eigene Frage ([Anleitung, Variante 2](https://www.soscisurvey.de/help/doku.php/de:create:consent)):
+
+1. Legen Sie einen Text an, der erscheint, wenn jemand *nicht* teilnehmen möchte.
+2. Legen Sie eine Frage vom Typ *Auswahl* an, mit den Optionen "Nein, ich möchte an dieser Studie nicht teilnehmen" und "Ja, ich möchte an dieser Studie teilnehmen".
+3. Stellen Sie bei *Prüfung auf Vollständigkeit* ein, dass die Frage beantwortet werden muss. Hier ist die Pflicht richtig.
+4. Wählen Sie unter *Filterfrage* die Nein-Option und als Folge *Interview beenden (Screenout)* mit Ihrem Text aus Punkt 1.
+5. Ziehen Sie Infotext und Frage auf dieselbe Seite.
+
+
+### 4e: Zufällig zuteilen
+
+Die Zuteilung übernimmt ein *Zufallsgenerator* ([Anleitung](https://www.soscisurvey.de/help/doku.php/de:create:questions:random)).
+
+1. Wählen Sie in einer Rubrik *Funktionselement hinzufügen* und den Typ *Zufallsgenerator*. Er bekommt eine Kennung, z. B. `ZG01`.
+2. Tragen Sie bei den *Zetteln* die Gruppen ein, eine pro Zeile. SoSci Survey nummeriert sie: 1 = Nebenraum, 2 = Schreibtisch.
+3. Belassen Sie die *Art der Ziehung* bei der voreingestellten Gleichverteilung. Dann werden die Gruppen etwa gleich groß.
+4. Legen Sie die beiden Anweisungen als *Text* an, z. B. `AN01` ("Bringen Sie Ihr Handy bitte in einen anderen Raum") und `AN02` ("Legen Sie Ihr Handy bitte vor sich auf den Schreibtisch").
+5. Ziehen Sie den Zufallsgenerator auf die Seite mit der Anweisung und *darunter* ein Element *PHP-Code* ([Anleitung](https://www.soscisurvey.de/help/doku.php/de:create:randomization-text)):
+
+```php
+if (value('ZG01') == 1) {
+  text('AN01');
+} elseif (value('ZG01') == 2) {
+  text('AN02');
+}
+```
+
+Ziehen Sie die beiden Texte *nicht* zusätzlich auf die Seite, sonst sehen alle beide Anweisungen.
+
+Stellen Sie den Zufallsgenerator erst an die Stelle, an der die Gruppen sich zu unterscheiden beginnen. 
+Wer vorher abbricht, bringt die Gruppengrößen dann nicht durcheinander.
+
+
+### 4f: Datenschutz einstellen
+
+- *IP-Adressen*: SoSci Survey speichert sie in der Voreinstellung nicht. Aufgezeichnet werden sie nur, wenn Sie das über das Funktionselement *Gerät und übermittelte Variablen* selbst einrichten. Lassen Sie es weg ([Datenschutz](https://www.soscisurvey.de/help/doku.php/de:general:privacy)).
+- *Zeitstempel*: Beginn und Verweildauer werden dagegen gespeichert. Sie können das unter *Befragungsprojekt > Projekt-Einstellungen > Datenschutz* abschalten. Lassen Sie es an, erwähnen Sie es auf der Infoseite.
+- *Freitext und Codes*: Fragen Sie nicht nach Namen, E-Mail-Adressen oder persönlichen Codes.
+- *Löschen*: Sicherungskopien bewahrt soscisurvey.de ein Jahr lang auf. Versprechen Sie also nicht, dass am Tag der Löschung alles verschwunden ist.
+
+
+## Schritt 5: Testen
+
+Testen Sie in dieser Reihenfolge, denn jeder Test findet andere Fehler.
+
+*1. Technik* ([Anleitung](https://www.soscisurvey.de/help/doku.php/de:survey:function-test)). 
+Füllen Sie den Fragebogen mehrmals mit unterschiedlichen Antworten aus, und schreiben Sie jede Antwort mit. 
+Laden Sie die Daten herunter und vergleichen Sie.
+
+- Haben Sie auch einmal die Einwilligung verweigert?
+- Haben Sie einmal absichtlich eine Frage ausgelassen?
+- Kommen beide Gruppen vor, und passt die Anweisung zum Code? Starten Sie dazu jedes Mal ein *neues* Interview. Wer nur die Seite neu lädt, bleibt in derselben Gruppe.
+
+*2. Verständnis* ([Anleitung](https://www.soscisurvey.de/help/doku.php/de:survey:pretest)). 
+Erstellen Sie unter *Befragungsprojekt > Pretest und Vorschau* einen Pretest-Link. 
+Setzen Sie eine Person aus dem Kurs davor, und lassen Sie sie *laut denken*. 
+Sie schreiben mit und verteidigen nichts. 
+SoSci Survey empfiehlt etwa fünf Personen und mehrere Runden.
+
+*3. Dauer*. Stoppen Sie die Zeit, und schreiben Sie sie auf die Infoseite.
+
+:::{.callout-important}
+### Der Befragungszeitraum bleibt leer
+Erst mit einem *Befragungszeitraum* wird der Fragebogen für alle erreichbar, die den Link kennen.
+Tragen Sie ihn nach der Freigabe des Kurzantrags ein.
+Zum Testen brauchen Sie ihn nicht.
+Testdaten sind keine Studiendaten: Werten Sie sie nicht mit aus.$\square$
+:::
+
+
+## Schritt 6: Daten exportieren
+
+Unter *Erhobene Daten > Daten herunterladen* wählen Sie das Format ([Anleitung](https://www.soscisurvey.de/help/doku.php/de:results:download)). 
+Am einfachsten für R ist die *R-Datendatei (.rds)*. Sie lesen sie mit `readRDS()` ein.
+Eine CSV-Datei enthält dagegen nur die Zahlen, ohne Beschriftungen.
+
+Speichern Sie die Datei im Ordner `studie-rohdaten`, *nicht* im Projektordner, s. @sec-ki-ampel. 
+Das gilt schon für die Testdaten, dann sitzt die Gewohnheit.
+
+SoSci Survey unterscheidet mehrere Arten von "keine Antwort" ([Kodierung](https://www.soscisurvey.de/help/doku.php/de:results:values)):
+
+| Im Datensatz | Bedeutung |
+|:-------|:---------------|
+| `-9` | Gefragt, aber nicht beantwortet |
+| `-1` bis `-3` | Ausweichoption gewählt, z. B. "weiß nicht" |
+| `-8` | Ungültige Antwort übermittelt (selten) |
+| leer | Nicht gefragt, z. B. wegen Abbruch oder Filter; oder ein leeres Textfeld |
+
+: So kodiert SoSci Survey fehlende Werte {#tbl-fehlend tbl-colwidths="[22,78]"}
+
+Gültige Antworten auf geschlossene Fragen sind immer größer als 0. 
+Bei einer *Mehrfachauswahl* gibt es keine -9: Nicht angekreuzt ist dort 1, angekreuzt 2.
+
+Je nach Format und Einstellung kommen die Codes in R als Zahl oder schon als `NA` an. 
+Verlassen Sie sich nicht darauf, sondern sehen Sie nach.
+
+
+## Schritt 7: Das Codebook
+
+Das *Codebook* übersetzt zwischen Fragebogen und Daten. 
+Es enthält keine Antworten, sondern nur deren Bedeutung. Deshalb darf es in den Projektordner und ist in der KI-Ampel grün.
+Eine Ausnahme sind übernommene Items: Ihr *Wortlaut* ist gelb. Klären Sie die Lizenz, oder notieren Sie nur den Namen der Skala und die Nummer des Items.
+
+```markdown
+# Codebook: Handy und Konzentration
+
+Stand: 2027-04-26, Quelle: SoSci Survey
+Eine Zeile pro Versuchsperson
+
+| Name  | SoSci   | Inhalt                    | Werte   |
+|-------|---------|---------------------------|---------|
+| id    | CASE    | Laufende Nummer           | Zahl    |
+| handy | ZG01    | Zufällig zugeteilt        | siehe A |
+| k1    | KO01_01 | Gut konzentriert          | 1 bis 7 |
+| k2    | KO01_02 | Gedanken abgeschweift (-) | 1 bis 7 |
+| k3    | KO01_03 | Ganz bei der Sache        | 1 bis 7 |
+| ort   | KF01    | Wo lag das Handy?         | siehe A |
+| alter | SD01    | Altersgruppe              | siehe B |
+
+A: 1 = Nebenraum, 2 = Schreibtisch, 3 = woanders (nur ort)
+B: 1 = 18-24, 2 = 25-29, 3 = 30 oder älter
+k1 bis k3: 1 = trifft gar nicht zu, 7 = trifft völlig zu
+
+## Fehlende Werte
+-9 = nicht beantwortet, -8 = ungültig, -1 = weiß nicht
+leer = nicht gefragt
+
+## Umpolung
+(-) = umgepolt. Im Export NICHT gedreht.
+In R: k2 = 8 - k2
+
+## Berechnete Variablen
+konz = Mittelwert aus k1, k2 (gedreht) und k3
+Hohe Werte = hohe Konzentration
+
+## Herkunft der Items
+Selbst formuliert, nicht geprüft
+(sonst: Quelle, Lizenz, Änderungen)
+```
+
+
+### Vom Codebook zum R-Code
+
+Ein gutes Codebook lässt sich fast wörtlich in R übertragen. 
+Wir *simulieren* dazu einen Export mit den Namen von SoSci Survey, der Kürze halber ohne `ort` und `alter`:
+
+```{r}
+#| echo: true
+set.seed(42)
+n <- 200
+
+# Antwort auf einer Skala von 1 bis 7
+antwort <- function(x) pmin(pmax(round(x + rnorm(length(x), sd = 0.7)), 1), 7)
+
+export <-
+  tibble(
+    CASE = 100 + 1:n,
+    ZG01 = sample(rep(1:2, each = n / 2)),
+    wahr = ifelse(ZG01 == 1, 4.5, 3.5) + rnorm(n, sd = 0.8),
+    KO01_01 = antwort(wahr),
+    KO01_02 = 8 - antwort(wahr),  # umgepoltes Item
+    KO01_03 = antwort(wahr)
+  ) |>
+  select(-wahr)
+
+# Zehn Personen lassen das dritte Item aus
+export$KO01_03[sample(n, 10)] <- -9
+```
+
+Nun wenden wir das Codebook an, Zeile für Zeile:
+
+```{r}
+#| echo: true
+d <-
+  export |>
+  rename(id = CASE, handy = ZG01, k1 = KO01_01, k2 = KO01_02, k3 = KO01_03) |>
+  mutate(
+    handy = factor(handy, levels = 1:2, labels = c("Nebenraum", "Schreibtisch")),
+    across(k1:k3, \(x) if_else(x < 0, NA, x)),  # negative Codes: keine Antwort
+    k2 = 8 - k2                                 # genau einmal umpolen
+  ) |>
+  mutate(konz = rowMeans(pick(k1:k3), na.rm = TRUE))
+```
+
+Zwei Prüfungen zeigen, ob Daten und Codebook zusammenpassen. 
+Liegen alle Werte zwischen 1 und 7, und wie viele fehlen?
+
+```{r}
+#| echo: true
+d |>
+  pivot_longer(k1:k3, names_to = "item") |>
+  summarise(
+    kleinster = min(value, na.rm = TRUE),
+    groesster = max(value, na.rm = TRUE),
+    fehlend = sum(is.na(value)),
+    .by = item
+  )
+```
+
+Und hängen alle Items positiv zusammen?
+
+```{r}
+#| echo: true
+d |>
+  select(k1:k3) |>
+  cor(use = "pairwise.complete.obs") |>
+  round(2)
+```
+
+```{r}
+#| include: false
+r_ok <- cor(d$k1, d$k2)
+r_doppelt <- cor(d$k1, 8 - d$k2)
+```
+
+`k1` und `k2` korrelieren mit `r round(r_ok, 2)`. 
+Hätten wir *zusätzlich* in SoSci Survey umgepolt, wären es `r round(r_doppelt, 2)`. 
+Ein negatives Vorzeichen ist also ein Warnzeichen: Das Item ist gar nicht oder doppelt umgepolt.
+
+
+## KI als Testleserin
+
+Eine KI kann Items auf Verständlichkeit prüfen. 
+Verwenden Sie dafür Items, die Sie *selbst geschrieben* haben oder deren Lizenz es erlaubt, s. @sec-ki-ampel.
+
+```
+Du liest Items für einen Fragebogen. Zielgruppe: Studierende.
+Die Items messen, wie konzentriert jemand während einer Aufgabe war.
+Antworten: 1 (trifft gar nicht zu) bis 7 (trifft völlig zu).
+
+1. Gib jedes Item in eigenen Worten wieder.
+2. Nenne mögliche Missverständnisse: Fachwort, Verneinung, zwei Fragen
+   in einer, unklarer Zeitraum, suggestiv, Antwort passt nicht.
+3. Welche Items sind umgepolt?
+4. Schreibe die Items NICHT um und erfinde keine neuen. Wenn ein Item in
+   Ordnung ist, sage das.
+
+Items:
+[hier einfügen]
+```
+
+*So prüfen Sie das Ergebnis*:
+
+- Trifft die Wiedergabe, was Sie *gemeint* haben? Wenn nicht, liegt es oft am Item.
+- Ist der Einwand echt? Eine KI findet auf Wunsch immer etwas. Entscheiden Sie mit @tbl-items.
+- Stimmt die Liste der umgepolten Items mit Ihrem Codebook überein?
+- Nennt die KI Ihre Items "valide"? Das kann sie nicht wissen, dafür braucht man Daten.
+
+Die KI ersetzt den Test mit Menschen nicht. Sie hat kein Handy, das sie weglegen könnte.
+
+:::{.callout-important}
+### Keine Antworten in die KI
+Geben Sie keine Antworten von Versuchspersonen ein, auch nicht aus dem Pretest.
+Für Auswertungscode genügen das Codebook und simulierte Daten.$\square$
+:::
+
+
+## Aufgaben
+
+:::{#exr-items-reparieren}
+### Items reparieren
+
+Was stimmt hier nicht? Verbessern Sie. Die Items sind ausgedacht.
+
+a) "Ich finde mein Handy praktisch und benutze es oft." (trifft gar nicht zu -- trifft völlig zu)
+b) "Wie oft haben Sie heute auf Ihr Handy gesehen?" (trifft gar nicht zu -- trifft völlig zu)
+c) "Finden Sie nicht auch, dass Handys im Hörsaal stören?" (ja -- nein)
+d) "Ich habe nie keine Zeit für mein Handy." (trifft gar nicht zu -- trifft völlig zu)$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+a) Zwei Fragen in einer. Wer das Handy praktisch findet, aber selten benutzt, kann nicht antworten. Machen Sie zwei Items daraus.
+b) Die Antworten passen nicht zur Frage. Besser sind Häufigkeiten, z. B. "gar nicht, 1- bis 10-mal, 11- bis 30-mal, öfter".
+c) Suggestiv. Besser: "Wie sehr stören Sie Handys im Hörsaal?" (gar nicht -- sehr)
+d) Doppelte Verneinung. Besser: "Ich habe immer Zeit für mein Handy."
+:::
+
+:::{#exr-minus-neun}
+### Was bedeutet dieser Wert?
+
+Im Export stehen für vier Personen beim Item `KO01_03` die Werte `7`, `-9`, `-1` und ein leeres Feld. 
+Das Item hat eine Ausweichoption "weiß nicht".
+
+1. Was ist jeweils passiert?
+2. Was geschieht mit dem Mittelwert, wenn Sie nichts unternehmen?$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+1. `7`: stimmt völlig zu. `-9`: hat das Item gesehen, aber nicht beantwortet. `-1`: hat "weiß nicht" gewählt. Leer: hat das Item nicht gesehen, etwa wegen eines Abbruchs.
+2. R behandelt -9 und -1 als Zahlen, und der Mittelwert wird zu klein: $(7 - 9 - 1)/3 = -1$. Das leere Feld wird beim Einlesen zu `NA`; ohne `na.rm = TRUE` ist dann auch das Ergebnis `NA`. Setzen Sie zuerst alle negativen Codes auf `NA`.
+:::
+
+:::{#exr-fragebogen-tausch}
+### Partnerübung: Blindtest
+
+1. Tauschen Sie mit einem anderen Team die Pretest-Links.
+2. Füllen Sie den fremden Fragebogen aus und denken Sie dabei laut. Das andere Team schreibt mit.
+3. Tauschen Sie danach nur die *Codebooks*. Können Sie erklären, was jede Variable bedeutet, ohne nachzufragen?
+4. Löschen Sie die Testdaten, nachdem Sie die Anmerkungen gesichert haben. SoSci Survey löscht die Anmerkungen mit.$\square$
+:::
+
+
+## Ihr Produkt
+
+- [ ] Zu jeder Variable der Hypothese ist festgelegt, wie sie gemessen wird
+- [ ] Skala gefunden, Quelle und Lizenz notiert (oder begründet, warum Items selbst geschrieben sind)
+- [ ] Infoseite und aktive Einwilligung sind eingebaut; "Nein" beendet den Fragebogen
+- [ ] Zufällige Zuteilung getestet: Beide Gruppen kommen vor
+- [ ] Keine IP-Adressen, keine Namen, keine E-Mail-Adressen
+- [ ] Testdaten exportiert und mit den mitgeschriebenen Antworten verglichen
+- [ ] Mindestens eine Person hat den Fragebogen laut denkend ausgefüllt
+- [ ] `codebook.md` liegt im Projektordner
+- [ ] Der Befragungszeitraum ist noch *leer*
+- [ ] Eintrag in `ki-protokoll.md`
+
+In Woche 8 simulieren Sie mit dem Codebook Daten und schreiben damit Ihr Auswertungsskript. 
+Fehlt im Fragebogen eine Variable, merken Sie es dann noch rechtzeitig.
+
+
+## Vertiefung
+
+- Messgüte, also Reliabilität und Validität: @sec-messguete
+- Weitere Skalen und Fundorte: @sec-bsp-skalen
+- Items formulieren, kurz und kostenlos: die GESIS-Richtlinie von @lenzner_frageformulierung_2015
+- Items formulieren, ausführlich: @porst_fragebogen_2014
