@@ -218,9 +218,11 @@ Also planen wir eine Breite von 0.5 Punkten.
 
 Für zwei gleich große Gruppen mit gleicher Streuung $\sigma$ gilt näherungsweise, mit $n$ pro Gruppe:
 
-$$\text{Breite} \approx 2 \cdot 1.96 \cdot \sigma \cdot \sqrt{\frac{2}{n}}
-\qquad\Rightarrow\qquad
-n \approx 2 \cdot \left(\frac{2 \cdot 1.96 \cdot \sigma}{\text{Breite}}\right)^2$$
+$$\text{Breite} \approx 2 \cdot 1.96 \cdot \sigma \cdot \sqrt{\frac{2}{n}}$$
+
+Nach $n$ aufgelöst:
+
+$$n \approx 2 \cdot \left(\frac{2 \cdot 1.96 \cdot \sigma}{\text{Breite}}\right)^2$$
 
 ```{r}
 #| echo: true
