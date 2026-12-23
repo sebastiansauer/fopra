@@ -64,6 +64,7 @@ book:
         - 026-kausalinferenz.qmd
         - 052-versuchsplanung.qmd
         - 062-fragebogen.qmd
+        - 064-stichprobengroesse.qmd
         - 072-recht-ethik.qmd
 
     - part: "Nachschlagen: Theorie"

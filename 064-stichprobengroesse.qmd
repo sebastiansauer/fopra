@@ -1,0 +1,644 @@
+---
+execute:
+  cache: false
+---
+
+# Wie groß muss die Stichprobe sein? {#sec-stichprobe-praktisch}
+
+
+```{r}
+#| include: false
+library(tidyverse)
+theme_set(
+  theme_minimal(base_size = 13) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(color = "#D9D9D9", linewidth = 0.4))
+)
+prozent <- function(x) paste0(round(100 * x), " %")
+zahl <- function(x, stellen = 2) formatC(x, digits = stellen, format = "f")
+```
+
+
+## Ihr Auftrag
+
+Nach diesem Kapitel haben Sie
+
+1. mit einer Simulation gesehen, wie stark kleine Studien schwanken,
+2. auf zwei Wegen berechnet, wie viele Versuchspersonen Sie bräuchten, und
+3. Ihre Stichprobengröße in drei bis fünf Sätzen begründet, fertig für den Methodenteil.
+
+Vielleicht kommt dabei heraus, dass Sie nicht genug Versuchspersonen erreichen.
+Das ist kein Scheitern. Es gehört dann aber in Ihren Bericht.
+
+
+## Warum kleine Stichproben täuschen
+
+Verringert ein Handy auf dem Schreibtisch die Konzentration, verglichen mit einem Handy im Nebenraum?
+Wir simulieren diese Studie, nicht einmal, sondern sehr oft.
+Die Wahrheit legen wir selbst fest: Mit Handy auf dem Schreibtisch ist die Konzentration *0.5 Punkte niedriger*.
+
+Die folgende Funktion führt *eine* Studie durch.
+Sie erzeugt Daten, schätzt den Unterschied und gibt das 95%-Intervall dazu aus:
+
+```{r}
+#| echo: true
+# n = Versuchspersonen PRO GRUPPE
+eine_studie <- function(n, effekt, streuung = 1) {
+  d <-
+    tibble(
+      handy = rep(c("Nebenraum", "Schreibtisch"), each = n),
+      konz = c(rnorm(n, mean = 4.5, sd = streuung),
+               rnorm(n, mean = 4.5 + effekt, sd = streuung))
+    )
+  modell <- lm(konz ~ handy, data = d)
+  tibble(
+    unterschied = coef(modell)[[2]],        # Schreibtisch minus Nebenraum
+    unten = confint(modell)[2, 1],
+    oben  = confint(modell)[2, 2]
+  )
+}
+
+viele_studien <- function(wie_oft, n, effekt, streuung = 1) {
+  map(1:wie_oft, \(i) eine_studie(n, effekt, streuung)) |> list_rbind()
+}
+```
+
+Der Einfachheit halber ziehen wir `konz` aus einer Normalverteilung und lassen die Grenzen der Skala (1 und 7) außer Acht.
+Nun führen wir je 20 Studien durch, einmal mit 20 und einmal mit 200 Versuchspersonen pro Gruppe:
+
+```{r}
+#| echo: true
+set.seed(42)
+klein <- viele_studien(20, n = 20, effekt = -0.5)
+gross <- viele_studien(20, n = 200, effekt = -0.5)
+```
+
+```{r}
+#| echo: false
+#| label: fig-schwanken
+#| fig-cap: "Jede Zeile ist eine Studie: geschätzter Unterschied mit 95%-Intervall. In allen 40 Studien gilt dieselbe Wahrheit (gestrichelte Linie). Orange mit offenem Kreis: Das Intervall enthält die Null."
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-alt: "Zwei Felder mit je 20 waagerechten Intervallen. Bei 20 Versuchspersonen pro Gruppe streuen die Schätzungen weit und viele Intervalle enthalten die Null. Bei 200 pro Gruppe liegen alle Schätzungen nahe an der Wahrheit von minus 0.5 Punkten."
+bind_rows(`20 pro Gruppe` = klein, `200 pro Gruppe` = gross, .id = "groesse") |>
+  mutate(
+    groesse = fct_inorder(groesse),
+    nr = row_number(),
+    enthaelt_null = unten <= 0 & oben >= 0,
+    .by = groesse
+  ) |>
+  ggplot(aes(x = unterschied, y = nr, color = enthaelt_null, shape = enthaelt_null)) +
+  geom_vline(xintercept = 0, color = "grey40") +
+  geom_vline(xintercept = -0.5, linetype = "dashed") +
+  geom_segment(aes(x = unten, xend = oben, yend = nr), linewidth = 0.8) +
+  geom_point(size = 2.4, fill = "white") +
+  facet_wrap(~ groesse) +
+  scale_color_manual(values = c(`TRUE` = "#E69F00", `FALSE` = "#0072B2"), guide = "none") +
+  scale_shape_manual(values = c(`TRUE` = 21, `FALSE` = 19), guide = "none") +
+  labs(x = "Schreibtisch minus Nebenraum (Punkte)", y = NULL) +
+  theme(axis.text.y = element_blank(), panel.grid.major.y = element_blank(),
+        strip.text = element_text(size = 13, face = "bold"))
+```
+
+Stellen Sie sich vor, Sie führen nur *eine* der kleinen Studien durch.
+Welche Zeile Sie bekommen, entscheidet der Zufall.
+Und Sie wissen nicht, welche es ist.
+
+Wie oft geht das schief? Dazu simulieren wir 1000 kleine Studien:
+
+```{r}
+#| echo: true
+set.seed(42)
+studien_20 <- viele_studien(1000, n = 20, effekt = -0.5)
+
+studien_20 |>
+  # gefunden: Das Intervall enthält die Null nicht
+  mutate(gefunden = unten > 0 | oben < 0) |>
+  summarise(
+    anteil_gefunden = mean(gefunden),
+    mittel_alle = mean(unterschied),
+    mittel_gefunden = mean(unterschied[gefunden])
+  )
+```
+
+```{r}
+#| include: false
+gef_20 <- with(studien_20, unten > 0 | oben < 0)
+anteil_20 <- mean(gef_20)
+mittel_alle_20 <- mean(studien_20$unterschied)
+mittel_gef_20 <- mean(studien_20$unterschied[gef_20])
+```
+
+- *Übersehen*: Nur `r prozent(anteil_20)` der Studien finden den Unterschied, obwohl es ihn gibt.
+- *Übertrieben*: Im Mittel *aller* Studien stimmt die Schätzung (`r zahl(mittel_alle_20)`). Die Studien, die etwas *finden*, schätzen den Unterschied aber im Mittel auf `r zahl(mittel_gef_20)` Punkte, also viel zu groß.
+
+Der zweite Punkt ist tückisch.
+In einer kleinen Studie fällt ein Effekt nur dann auf, wenn der Zufall ihn vergrößert hat.
+Werden vor allem auffällige Ergebnisse veröffentlicht, wirken Effekte in der Literatur größer, als sie sind [@gelman_beyond_2014; @button_power_2013].
+
+:::{.callout-important}
+### "Nichts gefunden" heißt nicht "nichts da"
+Enthält Ihr Intervall die Null, dann ist das kein Beleg dafür, dass es keinen Effekt gibt.
+Schauen Sie, was *sonst noch* im Intervall liegt.$\square$
+:::
+
+:::{.callout-note collapse="true"}
+### Warum `lm()` und nicht `stan_glm()`?
+Ihre Studie werten Sie in diesem Kurs meist mit einem Bayes-Modell aus, s. @sec-modellieren.
+Für tausend Studien hintereinander dauert das zu lange, `lm()` ist viel schneller.
+Vergleichen wir beide an einem simulierten Datensatz:
+
+```{r}
+#| echo: true
+set.seed(42)
+d <-
+  tibble(
+    handy = rep(c("Nebenraum", "Schreibtisch"), each = 20),
+    konz = rnorm(40, mean = ifelse(handy == "Nebenraum", 4.5, 4), sd = 1)
+  )
+
+lm(konz ~ handy, data = d) |>
+  confint() |>
+  round(2)
+
+rstanarm::stan_glm(konz ~ handy, data = d, refresh = 0, seed = 42) |>
+  rstanarm::posterior_interval(prob = 0.95) |>
+  round(2)
+```
+
+Die beiden Intervalle bedeuten nicht dasselbe, aber die Zahlen in der Zeile `handySchreibtisch` liegen hier nahe beieinander.
+Das gilt für einfache Modelle mit den schwach informativen Voreinstellungen von `stan_glm()`.
+Zum *Planen* genügt uns deshalb `lm()`.
+:::
+
+
+## Schritt 1: Welcher Effekt zählt? {#sec-welcher-effekt}
+
+Wie viele Versuchspersonen Sie brauchen, hängt davon ab, wie groß der Effekt ist, den Sie finden wollen.
+Hier werden zwei Fragen gern verwechselt:
+
+| Frage | Woher kommt die Antwort? | Beim Handy |
+|:------|:------------|:------------|
+| *Plausibel*: Wie groß ist der Effekt vermutlich? | Aus der Literatur, am besten aus Metaanalysen | $g = -0.14$ [@bottger_brain_2023] oder $d = -0.02$ [@hartanto_effect_2024], also sehr klein |
+| *Bedeutsam*: Ab welcher Größe wäre er wichtig? | Aus Ihrer Überlegung, *nicht* aus Daten | Unsere Setzung: ab 0.5 Punkten auf der Skala von 1 bis 7 |
+
+: Plausibel oder bedeutsam? {#tbl-plausibel-bedeutsam tbl-colwidths="[30,30,40]"}
+
+Den kleinsten Effekt, der für Sie noch wichtig wäre, müssen Sie begründen.
+Fragen Sie zum Beispiel: Ab welchem Unterschied würden Sie einer Freundin raten, das Handy wegzulegen?
+Unsere 0.5 Punkte entsprechen einer halben Stufe auf der Antwortskala. Man kann das anders sehen, aber man kann darüber reden.
+
+*Von Punkten zu $d$*: Die Effektgröße $d$ ist der Unterschied geteilt durch die Streuung (Standardabweichung) innerhalb der Gruppen.
+Wir nehmen für `konz` eine Streuung von 1 Punkt an.
+Dann sind 0.5 Punkte gerade $d = 0.5$, und ein Effekt von $d = -0.14$ sind 0.14 Punkte.
+Das ist nur ein grober Vergleich, denn die Metaanalysen fassen vor allem Leistungstests zusammen und keine Fragebogen-Antworten wie unsere.
+
+*Beim Handy klaffen die beiden Größen auseinander*: Der bedeutsame Effekt ist viel größer als der plausible.
+Eine Studie, die auf 0.5 Punkte ausgelegt ist, kann also zeigen, ob es einen *großen* Effekt gibt.
+Einen so kleinen Effekt, wie ihn die Literatur nahelegt, wird sie meist übersehen.
+Schreiben Sie das dazu.
+
+Ihre Streuung entnehmen Sie am besten einer Studie, die dasselbe Messinstrument verwendet.
+Finden Sie keine, helfen die Faustregeln in @sec-stichprobengroesse.
+
+:::{.callout-warning}
+### Zwei schlechte Quellen für den Effekt
+- *Eine einzelne kleine Studie*, auch Ihr eigener Vortest: Ihre Schätzung schwankt stark, s. @fig-schwanken.
+- *Ihr Wunsch-$n$*: Wer den Effekt so lange vergrößert, bis die Rechnung zur Stichprobe passt, hat nichts begründet.$\square$
+:::
+
+
+## Schritt 2: Genauigkeit planen {#sec-genauigkeit}
+
+*Die Frage: Wie breit darf das Intervall sein?*
+
+Wir wollen "kein Unterschied" (0) und "bedeutsamer Unterschied" (0.5 Punkte) auseinanderhalten.
+Ist das Intervall schmaler als 0.5 Punkte, kann es nicht beide Werte zugleich enthalten.
+Also planen wir eine Breite von 0.5 Punkten.
+
+Für zwei gleich große Gruppen mit gleicher Streuung $\sigma$ gilt näherungsweise, mit $n$ pro Gruppe:
+
+$$\text{Breite} \approx 2 \cdot 1.96 \cdot \sigma \cdot \sqrt{\frac{2}{n}}$$
+
+Nach $n$ aufgelöst:
+
+$$n \approx 2 \cdot \left(\frac{2 \cdot 1.96 \cdot \sigma}{\text{Breite}}\right)^2$$
+
+```{r}
+#| echo: true
+streuung <- 1
+breite <- 0.5
+
+n_genau <- ceiling(2 * (2 * 1.96 * streuung / breite)^2)
+n_genau   # pro Gruppe
+```
+
+Stimmt das? Wir prüfen es mit der Simulation:
+
+```{r}
+#| echo: true
+set.seed(42)
+studien_genau <- viele_studien(500, n = n_genau, effekt = -0.5)
+
+studien_genau |>
+  summarise(mittlere_breite = mean(oben - unten))
+```
+
+Formel und Simulation passen zusammen.
+Wir bräuchten `r n_genau` Versuchspersonen pro Gruppe, insgesamt also `r 2 * n_genau`.
+
+In der Formel steht $n$ unter der Wurzel, und das ist teuer:
+Wer das Intervall *halbieren* will, braucht *viermal* so viele Versuchspersonen.
+
+
+## Schritt 3: Teststärke planen {#sec-teststaerke}
+
+*Die Frage: Wie oft würde meine Studie den Effekt finden, wenn es ihn gibt?*
+
+:::{#def-teststaerke}
+### Teststärke
+Die Teststärke (*Power*) ist der Anteil der Studien, die einen Effekt finden, wenn er in Wahrheit eine bestimmte Größe hat.
+"Finden" heißt hier: Das 95%-Intervall enthält die Null nicht.$\square$
+:::
+
+Üblich ist eine Teststärke von mindestens 80 % [@cohen_power_1992].
+Das ist eine Konvention, kein Naturgesetz: Selbst dann übersieht jede fünfte Studie den Effekt.
+
+```{r}
+#| echo: true
+teststaerke <- function(n, effekt, streuung = 1, wie_oft = 1000) {
+  viele_studien(wie_oft, n, effekt, streuung) |>
+    summarise(anteil = mean(unten > 0 | oben < 0)) |>
+    pull(anteil)
+}
+
+set.seed(42)
+ts_sim_64 <- teststaerke(n = 64, effekt = -0.5)
+ts_sim_64
+```
+
+Zur Gegenprobe dient `power.t.test()`, das in R schon eingebaut ist.
+Lassen Sie `n` weg, dann rechnet die Funktion es aus:
+
+```{r}
+#| echo: true
+power.t.test(delta = 0.5, sd = 1, power = 0.80)
+```
+
+```{r}
+#| include: false
+n_noetig <- function(delta, sd = 1, type = "two.sample") {
+  ceiling(power.t.test(delta = delta, sd = sd, power = 0.8, type = type)$n)
+}
+n_05 <- n_noetig(0.5)
+n_014 <- n_noetig(0.14)
+n_002 <- n_noetig(0.02)
+```
+
+Aufgerundet sind das `r n_05` Versuchspersonen *pro Gruppe*, also `r 2 * n_05` insgesamt.
+Die Simulation ergab für diese Größe `r prozent(ts_sim_64)`.
+Kleine Abweichungen sind normal: Bei 1000 simulierten Studien schwankt der Anteil selbst um zwei bis drei Prozentpunkte.
+
+Und wenn der Effekt so klein ist, wie die Metaanalysen nahelegen?
+
+```{r}
+#| include: false
+set.seed(42)
+kurve_sim <-
+  expand_grid(effekt = c(0.5, 0.14), n = c(20, 50, 100, 200, 400)) |>
+  mutate(ts = map2_dbl(n, effekt, \(n, e) teststaerke(n, -e, wie_oft = 500)))
+
+kurve_formel <-
+  expand_grid(effekt = c(0.5, 0.14), n = seq(10, 400, by = 5)) |>
+  mutate(ts = map2_dbl(n, effekt, \(n, e) power.t.test(n = n, delta = e, sd = 1)$power))
+```
+
+```{r}
+#| echo: false
+#| label: fig-teststaerke
+#| fig-cap: "Teststärke je nach Stichprobengröße und Effekt. Linien: Formel (`power.t.test()`); Punkte: Simulation mit je 500 Studien. Gestrichelt: 80 %."
+#| fig-width: 8
+#| fig-height: 4
+#| fig-alt: "Zwei ansteigende Kurven. Bei einem Effekt von 0.5 Punkten werden 80 Prozent Teststärke schon bei gut 60 Versuchspersonen pro Gruppe erreicht, bei 0.14 Punkten auch mit 400 pro Gruppe nicht. Die simulierten Punkte liegen nahe an den Kurven."
+farben <- c("0.5" = "#0072B2", "0.14" = "#E69F00")
+ggplot(kurve_formel, aes(x = n, y = ts, color = factor(effekt))) +
+  geom_hline(yintercept = 0.8, linetype = "dashed") +
+  geom_line(linewidth = 1) +
+  geom_point(data = kurve_sim, size = 2.6) +
+  annotate("text", x = 225, y = 0.93, label = "Effekt: 0.5 Punkte",
+           color = "#0072B2", fontface = "bold", hjust = 0, size = 4.5) +
+  annotate("text", x = 225, y = 0.2, label = "Effekt: 0.14 Punkte",
+           color = "#B36B00", fontface = "bold", hjust = 0, size = 4.5) +
+  scale_color_manual(values = farben, guide = "none") +
+  scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.2),
+                     labels = \(x) paste0(100 * x, " %")) +
+  labs(x = "Versuchspersonen pro Gruppe", y = "Teststärke")
+```
+
+Für 0.14 Punkte bräuchten wir `r n_014` Versuchspersonen pro Gruppe, für 0.02 Punkte sogar rund `r format(round(n_002, -3), big.mark = "\u00a0", scientific = FALSE)`.
+Das schafft in diesem Kurs niemand.
+
+
+### Welcher der beiden Wege?
+
+| | Genauigkeit | Teststärke |
+|:-----|:------------|:------------|
+| *Frage* | Wie groß ist der Effekt? | Gibt es einen Effekt? |
+| *Sie legen fest* | Breite des Intervalls und Streuung | Effektgröße, Streuung und gewünschte Teststärke |
+| *Ergebnis beim Handy* | `r n_genau` pro Gruppe | `r n_05` pro Gruppe |
+| *Passt gut, wenn* | Sie schätzen und beschreiben wollen | Sie eine Hypothese prüfen wollen |
+
+: Zwei Wege zur Stichprobengröße {#tbl-zwei-wege tbl-colwidths="[22,39,39]"}
+
+Für die Begründung genügt *ein* Weg.
+Wählen Sie den, der zu Ihrer Forschungsfrage passt, und nicht den mit der kleineren Zahl.
+
+
+## Schritt 4: Was ist erreichbar? {#sec-erreichbar}
+
+Zählen Sie ehrlich: Wie viele Versuchspersonen erreichen Sie in Ihrer Erhebungszeit?
+Rechnen Sie Ausfälle ein.
+Wenn etwa jede zehnte Person abbricht, müssen Sie für `r 2 * n_05` auswertbare Fälle rund `r ceiling(2 * n_05 / 0.9)` Personen gewinnen ($`r 2 * n_05` / 0.9$).
+
+Drehen Sie die Frage nun um: Was kann eine Studie dieser Größe überhaupt leisten?
+
+```{r}
+#| echo: false
+#| label: tbl-erreichbar
+#| tbl-cap: "Was leistet welche Stichprobe? Zwei Gruppen, Streuung 1 Punkt. Breite: erwartete Breite des 95%-Intervalls in Punkten."
+tibble(n = c(20, 30, 50, 100)) |>
+  mutate(
+    gesamt = 2 * n,
+    breite = 2 * qt(0.975, 2 * n - 2) * sqrt(2 / n),
+    ts = map_dbl(n, \(x) power.t.test(n = x, delta = 0.5, sd = 1)$power),
+    klein = map_dbl(n, \(x) power.t.test(n = x, sd = 1, power = 0.8)$delta)
+  ) |>
+  mutate(breite = zahl(breite), ts = prozent(ts), klein = zahl(klein)) |>
+  knitr::kable(
+    align = "r",
+    col.names = c("Pro Gruppe", "Insgesamt", "Breite", "Teststärke bei 0.5 Punkten",
+                  "Effekt, der mit 80 % Teststärke gefunden wird")
+  )
+```
+
+```{r}
+#| include: false
+breite_20 <- 2 * qt(0.975, 38) * sqrt(2 / 20)
+ts_20 <- power.t.test(n = 20, delta = 0.5, sd = 1)$power
+delta_20 <- power.t.test(n = 20, sd = 1, power = 0.8)$delta
+n_within <- n_noetig(0.5, sd = sqrt(2 * (1 - 0.5)), type = "paired")
+n_sd08 <- n_noetig(0.5, sd = 0.8)
+```
+
+Mit 40 Versuchspersonen finden Sie also nur sehr große Effekte zuverlässig, etwa ab `r zahl(delta_20, 1)` Punkten.
+Die Teststärke von `r prozent(ts_20)` passt zu unserer Simulation am Anfang des Kapitels; dort waren es `r prozent(anteil_20)`.
+
+
+### Wenn es nicht reicht
+
+*1. Design vereinfachen.* Zwei Gruppen statt vier: Jede weitere Gruppe verteilt Ihre Versuchspersonen auf mehr Töpfe.
+
+*2. Dieselben Personen zweimal messen.*
+Jede Person arbeitet einmal mit Handy auf dem Schreibtisch und einmal mit Handy im Nebenraum.
+Dann vergleichen Sie jede Person mit sich selbst.
+Hängen die beiden Messungen mit $r = 0.5$ zusammen (eine Annahme), genügen für 0.5 Punkte `r n_within` Personen *insgesamt* statt `r 2 * n_05`.
+Der Preis: Übung und Ermüdung spielen hinein. Losen Sie deshalb die Reihenfolge aus.
+
+*3. Genauer messen.*
+Messfehler vergrößert die Streuung.
+Mehr gute Items, klare Anweisungen und ein ruhiger Raum verringern ihn.
+Sinkt die Streuung von 1 auf 0.8 Punkte, brauchen Sie nur noch `r n_sd08` statt `r n_05` Versuchspersonen pro Gruppe.
+Beliebig weit geht das nicht, denn Menschen unterscheiden sich auch *wirklich*.
+
+*4. Zusammenlegen.* Zwei Teams mit derselben Frage können dieselbe Studie durchführen und die Daten gemeinsam auswerten. Vereinbaren Sie das *vor* der Erhebung.
+
+*5. Offen sagen, dass es nicht reicht.*
+Auch begrenzte Zeit und begrenzte Mittel sind eine zulässige Begründung, wenn Sie dazusagen, was Ihre Studie damit noch leisten kann und was nicht [@lakens_sample_2022].
+
+:::{.callout-tip}
+### Eine kleine Studie ist als Übung in Ordnung
+In diesem Kurs lernen Sie, wie man eine Studie durchführt.
+Dafür müssen Sie die Handyfrage nicht endgültig klären.
+Benotet wird nicht, ob Sie einen Effekt finden.
+Deuten Sie Ihr Ergebnis vorsichtig, und zeigen Sie das Intervall.$\square$
+:::
+
+:::{.callout-warning}
+### Nicht nachlegen, bis es passt
+Legen Sie *vor* der Erhebung fest, wann Schluss ist: bei einer bestimmten Anzahl oder an einem bestimmten Tag.
+Wer zwischendurch nachsieht und aufhört, sobald das Ergebnis gefällt, findet auch dort Effekte, wo keine sind.$\square$
+:::
+
+
+## Schritt 5: KI schreibt die Simulation {#sec-ki-simulation}
+
+Den Code für Ihre eigene Studie kann eine KI entwerfen.
+Der Prompt enthält keine Daten von Versuchspersonen, denn es gibt noch keine.
+Die Bausteine kennen Sie aus @sec-ki-auftrag:
+
+```
+Ziel: Schreibe R-Code, der per Simulation die Teststärke meiner
+geplanten Studie schätzt.
+
+Kontext: Zwei unabhängige Gruppen, "Nebenraum" und "Schreibtisch".
+Die Zielvariable konz ist normalverteilt mit Streuung 1 in jeder
+Gruppe. Mittelwert Nebenraum: 4.5, Schreibtisch: 4.0.
+20 Versuchspersonen PRO GRUPPE.
+Ein Effekt gilt als gefunden, wenn das 95%-Intervall für den
+Unterschied die Null nicht enthält. Nutze lm() und confint().
+
+Grenzen: Nur tidyverse. 1000 Durchläufe. Setze einen Seed.
+Ändere keine meiner Annahmen.
+
+Prüfung: Gib auch die mittlere Breite des Intervalls aus.
+Wiederhole die Simulation mit einem Effekt von 0.
+
+Wenn dir eine Angabe fehlt, frage nach, statt zu raten.
+```
+
+Lassen Sie sich Zahlen wie die Streuung oder den kleinsten bedeutsamen Effekt *nicht* von der KI vorgeben.
+Fragen Sie höchstens nach Gegenargumenten:
+
+```
+Der kleinste Unterschied, der für mich bedeutsam ist, beträgt
+0.5 Punkte auf einer Skala von 1 bis 7. Meine Begründung: "..."
+Nenne die zwei stärksten Einwände. Schlage keine andere Zahl vor.
+```
+
+
+### So prüfen Sie das Ergebnis
+
+Die vier Prüfungen aus @sec-ki-pruefen passen auch hier:
+
+| Prüfung | Bei der Simulation |
+|:------|:------------------|
+| *1. Wertebereich* | Liegt die Teststärke zwischen 0 und 1? Hat eine simulierte Studie so viele Zeilen wie geplant (hier 40)? |
+| *2. Zusammenhänge* | Steigt die Teststärke mit $n$ und mit dem Effekt? Wird das Intervall mit $n$ schmaler? |
+| *3. Ein Fall von Hand* | Sehen Sie sich *eine* Studie an. Zählt der Code sie richtig als "gefunden" oder "nicht gefunden"? |
+| *4. Bekannte Wahrheit* | Bei einem Effekt von 0 dürfen nur rund 5 % der Studien etwas "finden". |
+
+: Vier Prüfungen für eine Simulation {#tbl-sim-pruefen tbl-colwidths="[28,72]"}
+
+Die vierte Prüfung führen wir vor:
+
+```{r}
+#| echo: true
+set.seed(42)
+ts_null <- teststaerke(n = 20, effekt = 0)
+ts_null
+```
+
+Das sind `r zahl(100 * ts_null, 1)` %, nahe an den erwarteten 5 %.
+Vergleichen Sie zum Schluss mit `power.t.test()`.
+Weichen Simulation und Formel deutlich voneinander ab, ist eine von beiden falsch verwendet.
+
+
+## Schritt 6: Begründung schreiben
+
+Ihre Begründung beantwortet fünf Fragen:
+
+1. Welcher Vergleich, welches Design?
+2. Welcher Effekt oder welche Genauigkeit, und *warum*?
+3. Welche Annahmen (z. B. Streuung), und woher stammen sie?
+4. Wie viele Versuchspersonen wären nötig, wie viele sind geplant?
+5. Was folgt daraus für die Deutung?
+
+:::{#exm-begruendung}
+### Begründung der Stichprobengröße
+
+Das Beispiel ist ausgedacht, die Zahlen sind mit R berechnet.
+
+> Wir vergleichen die Konzentration zwischen zwei zufällig zugeteilten Gruppen (Handy auf dem Schreibtisch oder im Nebenraum).
+> Als kleinsten bedeutsamen Unterschied legen wir 0.5 Punkte fest, eine halbe Stufe der siebenstufigen Antwortskala; bei einer angenommenen Streuung von 1 Punkt wären dafür `r n_05` Versuchspersonen pro Gruppe nötig (Teststärke 80 %, 95%-Intervall).
+> In der zweiwöchigen Erhebung erreichen wir voraussichtlich nur 20 pro Gruppe; die Erhebung endet mit der 40. Versuchsperson, spätestens aber nach zwei Wochen.
+> Damit beträgt die Teststärke nur `r prozent(ts_20)`, und das 95%-Intervall wird rund `r zahl(breite_20, 1)` Punkte breit.
+> Wir berichten deshalb die Schätzung mit Intervall und werten ein Intervall, das die Null enthält, nicht als Beleg gegen einen Effekt.$\square$
+:::
+
+
+## Aufgaben
+
+:::{#exr-n-pro-gruppe}
+### Finden Sie den stillen Fehler
+
+Eine Studentin fragt eine KI, wie viele Versuchspersonen sie braucht.
+Der Dialog ist ausgedacht. Die Antwort:
+
+> `power.t.test(delta = 0.5, sd = 1, power = 0.8)` ergibt $n = 63.8$.
+> Sie brauchen also insgesamt 64 Versuchspersonen, 32 pro Gruppe.
+
+1. Was stimmt hier nicht? Tipp: Lesen Sie die letzte Zeile der R-Ausgabe in @sec-teststaerke.
+2. Wie groß ist die Teststärke mit 32 pro Gruppe wirklich?$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+```{r}
+#| include: false
+ts_32 <- power.t.test(n = 32, delta = 0.5, sd = 1)$power
+```
+
+1. R schreibt: "n is number in *each* group". Nötig sind also 64 *pro Gruppe*, insgesamt 128.
+2. Nur noch `r prozent(ts_32)`:
+
+```{r}
+#| echo: true
+power.t.test(n = 32, delta = 0.5, sd = 1)$power
+```
+
+Der Code war richtig, die Deutung falsch. Auch das ist ein stiller Fehler.
+:::
+
+:::{#exr-kleiner-effekt}
+### Kleiner Effekt, kleine Studie
+
+Angenommen, der wahre Unterschied beträgt nur $-0.14$ Punkte.
+Simulieren Sie 5000 Studien mit 20 Versuchspersonen pro Gruppe. Das dauert einige Sekunden.
+
+1. Wie oft wird der Effekt gefunden?
+2. Wie groß ist der Unterschied im Mittel in den Studien, die etwas finden? Rechnen Sie ohne Vorzeichen, mit `abs()`.
+3. Wie oft zeigen diese Studien in die *falsche Richtung*?$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+```{r}
+#| echo: true
+set.seed(42)
+loesung <-
+  viele_studien(5000, n = 20, effekt = -0.14) |>
+  mutate(gefunden = unten > 0 | oben < 0)
+
+mean(loesung$gefunden)
+
+loesung |>
+  filter(gefunden) |>
+  summarise(
+    mittlere_groesse = mean(abs(unterschied)),
+    falsche_richtung = mean(unterschied > 0)
+  )
+```
+
+```{r}
+#| include: false
+l_gef <- filter(loesung, gefunden)
+```
+
+1. In `r prozent(mean(loesung$gefunden))` der Studien, kaum öfter als bei einem Effekt von 0.
+2. `r zahl(mean(abs(l_gef$unterschied)))` Punkte. Das ist rund `r round(mean(abs(l_gef$unterschied)) / 0.14)`-mal so groß wie die Wahrheit.
+3. In `r prozent(mean(l_gef$unterschied > 0))` der Fälle. Das Handy schiene dann die Konzentration zu *verbessern*.
+
+Ein "Treffer" in einer so kleinen Studie sagt also wenig aus.
+
+Warum 5000 Studien und nicht 1000?
+Die Fragen 2 und 3 betreffen nur die wenigen Studien, die etwas finden, hier `r nrow(l_gef)`.
+Bei 1000 Studien wären es nur einige Dutzend, und der Anteil in Frage 3 würde stark schwanken.
+:::
+
+:::{#exr-begruendung-beurteilen}
+### Gute oder schlechte Begründung?
+
+Beurteilen Sie diese ausgedachten Begründungen. Was fehlt?
+
+a) "Wir haben 50 Personen befragt, weil das üblich ist."
+b) "In unserem Vortest mit 10 Personen betrug der Effekt $d = 0.9$. Deshalb genügen 21 Personen pro Gruppe."
+c) "Wir konnten in zwei Wochen 36 Personen gewinnen. Damit finden wir nur große Effekte zuverlässig; kleinere können wir nicht ausschließen."$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+a) *Schlecht*. "Üblich" sagt nichts darüber, was die Studie leisten kann. Es fehlen Effekt oder Genauigkeit und die Annahmen.
+b) *Schlecht, obwohl gerechnet wurde*. Die Schätzung aus 10 Personen schwankt stark. Ist der wahre Effekt kleiner, ist die Studie viel zu klein.
+c) *Ein guter Anfang*. Der Grund ist ehrlich, die Folge ist benannt. Es fehlen noch das Design, die Annahmen und die Zahl dazu: Was heißt "groß"?
+:::
+
+:::{#exr-stichprobe-tausch}
+### Partnerübung: Nachrechnen
+
+1. Tauschen Sie Ihre Begründungen aus.
+2. Rechnen Sie die Zahl Ihrer Nachbarin oder Ihres Nachbarn nach, *nur* mit den Angaben im Text.
+3. Kommen Sie auf dasselbe Ergebnis? Wenn nicht: Welche Angabe fehlt?$\square$
+:::
+
+
+## Ihr Produkt
+
+- [ ] Kleinster bedeutsamer Effekt oder gewünschte Breite, mit Begründung
+- [ ] Annahme zur Streuung, mit Quelle oder als Annahme gekennzeichnet
+- [ ] Nötige Stichprobengröße, simuliert *und* mit einer Formel gegengeprüft
+- [ ] Erreichbare Stichprobengröße und eine Regel, wann die Erhebung endet
+- [ ] Begründung in drei bis fünf Sätzen für den Methodenteil
+- [ ] R-Skript der Simulation im Projektordner
+- [ ] Eintrag in `ki-protokoll.md`, falls Sie KI genutzt haben
+
+Heben Sie die Simulation auf.
+Nächste Woche brauchen Sie die Stichprobengröße für den Kurzantrag, und für die Generalprobe simulieren Sie wieder Daten.
+
+
+## Vertiefung
+
+- @lakens_sample_2022 stellt sechs Wege vor, eine Stichprobengröße zu begründen.
+- @gelman_beyond_2014 zeigen, wie man mögliche Übertreibungen und falsche Vorzeichen schon bei der Planung abschätzt.
+- Formeln und Tabellen, auch für Korrelationen und Regressionen, stehen in @sec-stichprobengroesse.
+- Wollen Sie nicht nur die Null, sondern einen ganzen Bereich vernachlässigbar kleiner Werte ausschließen (ROPE, s. @def-rope), brauchen Sie noch mehr Versuchspersonen. Sie können das simulieren: Ändern Sie in `teststaerke()` die Bedingung, wann ein Effekt als gefunden gilt.
+- Wer an der Studie teilnimmt, ist mindestens so wichtig wie die Anzahl: Eine große, aber einseitige Stichprobe liefert ein genaues und womöglich falsches Ergebnis, s. @sec-paper-pruefen.
