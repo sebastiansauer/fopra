@@ -200,7 +200,7 @@ Betreuende/r Dozent/in: [Name der/des Dozenten/in]
 
 #### Zusammenfassung: Einverständniserklärung und Teilnahmebedingungen
 
-Die Teilnahme an dieser Studie erfolgt freiwillig und kann jederzeit ohne Angabe von Gründen abgebrochen werden. Der Abbruch bleibt für Studienteilnehmer/innen folgenlos. Da nur anonyme Daten gespeichert werden, können bereits abgeschickte Antworten nicht mehr zugeordnet und daher nicht nachträglich gelöscht werden. Die anonymen Daten werden zur weiteren Nutzung als open data bereitgestellt.
+Die Teilnahme an dieser Studie erfolgt freiwillig und kann jederzeit ohne Angabe von Gründen abgebrochen werden. Der Abbruch bleibt für Studienteilnehmer/innen folgenlos. Da nur anonyme Daten gespeichert werden, können bereits abgeschickte Antworten nicht mehr zugeordnet und daher nicht nachträglich gelöscht werden. Die anonymen Daten können zur weiteren Nutzung als open data veröffentlicht werden.
 
 Ich habe die oben beschriebenen Teilnehmerinformationen verstanden und bin mit den genannten Teilnahmebedingungen einverstanden.
 
