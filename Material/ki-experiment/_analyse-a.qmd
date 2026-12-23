@@ -1,0 +1,7 @@
+*Frage:* Verbessert eine Lern-App die Klausurleistung?
+
+*Daten:* 120 Studierende wurden per Los auf zwei gleich große Gruppen verteilt: 60 erhielten die App, 60 nicht. Alle schrieben die Klausur (0 bis 100 Punkte). Mittelwerte: 68 Punkte mit App, 64 Punkte ohne App. Die Standardabweichung beträgt in beiden Gruppen 15 Punkte.
+
+*Analyse:* Die Gruppe mit App schnitt im Mittel um 4 Punkte besser ab. Das 95-%-Konfidenzintervall der Differenz reicht von etwa −1,4 bis 9,4 Punkten. Weil das Los über die Gruppen entschied, gibt es keine systematische Selbstauswahl.
+
+*Fazit:* Die Daten sind mit einem deutlichen Vorteil der App vereinbar, aber auch mit keinem Effekt oder einem kleinen Nachteil. Ob die App hilft, bleibt nach dieser Studie offen.

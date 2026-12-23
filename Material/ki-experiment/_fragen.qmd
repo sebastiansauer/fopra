@@ -1,0 +1,11 @@
+**1. Wie überzeugend finden Sie das Fazit?** Bitte eine Zahl einkreisen.
+
+```{=typst}
+#v(0.4em)
+#grid(columns: (1fr,) * 11, align: center, ..range(11).map(i => text(size: 13pt)[#i]))
+#v(0.4em)
+```
+
+0 = gar nicht überzeugend, 10 = völlig überzeugend
+
+**2. Welchen Aussagen stimmen Sie zu, welchen nicht? Warum?**
