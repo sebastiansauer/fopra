@@ -195,12 +195,16 @@ Fast alles dafür liegt schon in Ihrem Projektordner:
 
 | Abschnitt | Was hineingehört | Woher Sie es nehmen |
 |:------|:---------------|:-----------|
-| *Stichprobe* | Design; wer durfte teilnehmen; Anwerbung; geplante Größe mit Begründung; Ausfälle | Versuchsplan, Begründung aus Woche 7 |
+| *Stichprobe* | Design; wer durfte teilnehmen; Anwerbung; geplante Größe mit Begründung | Versuchsplan, Begründung aus Woche 7 |
 | *Material* | Text oder Aufgabe; Items, Antwortskala, Quelle; Kontrollfragen | Codebook |
 | *Ablauf* | Einwilligung, Zuteilung, Anweisungen, Reihenfolge, Dauer, Aufklärung | Versuchsplan, @tbl-anweisung |
 | *Analyse* | Berechnete Werte; fehlende Antworten; Modell; Regel für die Deutung; Software | Codebook, Auswertungsskript, Präregistrierung |
 
 : Vier Abschnitte und ihre Quellen {#tbl-methodenteil tbl-colwidths="[16,50,34]"}
+
+Wie viele Personen zugeteilt wurden, abbrachen und ausgewertet wurden, steht nach den Regeln der APA am Anfang des *Ergebnisteils*.
+Die Vorlage enthält dafür schon einen kurzen Abschnitt *Teilnahme*.
+In den Methodenteil gehört die *Regel*, wer ausgewertet wird.
 
 Für Fachzeitschriften gibt es dafür ausführliche Standards der APA [@appelbaum_journal_2018], frei zugänglich als [Tabelle](https://apastyle.apa.org/jars/quant-table-1.pdf).
 Mehr zu den einzelnen Abschnitten finden Sie im Kapitel [Schreiben](030-Schreiben.qmd#methodenteil).
@@ -214,9 +218,12 @@ Trennen Sie deshalb streng:
 - *Geplant* und schon bekannt: Design, Items, geplante Stichprobengröße, Modell. Das schreiben Sie jetzt.
 - *Tatsächlich* und noch offen: Wie viele kamen, wie viele brachen ab, wie alt sie waren. Dort steht `[OFFEN]`.
 
-Schreiben Sie in der Vergangenheitsform; sie ist im Methodenteil üblich ([APA](https://apastyle.apa.org/style-grammar-guidelines/grammar/verb-tense)).
-Das hat eine Tücke: "Die Versuchspersonen lasen zehn Minuten" klingt schon jetzt wie eine Tatsache.
-Gehen Sie deshalb nach der Erhebung jeden Satz noch einmal durch: *War es wirklich so?*
+Das gilt auch für die Zeitform:
+
+- *Jetzt* schreiben Sie im Präsens: "Die Versuchspersonen lesen zehn Minuten." Das ist der Plan.
+- *Nach der Erhebung* setzen Sie den Text in die Vergangenheit: "Die Versuchspersonen lasen zehn Minuten." So ist es im fertigen Methodenteil üblich ([APA](https://apastyle.apa.org/style-grammar-guidelines/grammar/verb-tense)).
+
+Fragen Sie beim Umschreiben bei jedem Satz: *War es wirklich so?*
 Wenn nicht, ändern Sie den Satz und nennen die Abweichung vom Plan.
 
 In der Vorlage erledigt eine kleine Funktion die Platzhalter für Zahlen.
@@ -257,43 +264,53 @@ rstanarm_version <- as.character(packageVersion("rstanarm"))
 
 Die Studie ist für dieses Buch ausgedacht; sie folgt dem Versuchsplan aus @exm-versuchsplan.
 
-> *Stichprobe.* Die Studie war ein Online-Experiment zwischen den Personen mit zwei Gruppen.
-> Teilnehmen konnten Studierende ab 18 Jahren, die allein an einem Computer saßen und einen zweiten Raum in der Nähe hatten; ausgeschlossen war, wer erreichbar sein musste.
-> Eingeladen wurde per Link über Kursverteiler, ohne Vergütung.
-> Um einen Unterschied von 0.5 Punkten mit einer Teststärke von 80 % zu finden, wären bei einer angenommenen Streuung von 1 Punkt `{r} n_05` Versuchspersonen pro Gruppe nötig gewesen.
-> Aus Zeitgründen planten wir `{r} n_pro_gruppe` pro Gruppe (Teststärke `{r} prozent(ts_20)`); die Erhebung sollte mit der 40. Versuchsperson enden, spätestens aber nach zwei Wochen.
-> Sie lief vom [OFFEN] bis zum [OFFEN].
-> Zugeteilt wurden [OFFEN] Personen, [OFFEN] beendeten die Studie.
+> *Stichprobe.* Die Studie ist ein Online-Experiment zwischen den Personen mit zwei Gruppen.
+> Teilnehmen können Studierende ab 18 Jahren, die allein an einem Computer sitzen und einen zweiten Raum in der Nähe haben; ausgeschlossen ist, wer erreichbar sein muss.
+> Der Link wird am ersten Tag über [ERGÄNZEN: Weg der Einladung] verschickt, am achten Tag folgt eine Erinnerung.
+> Die Versuchspersonen erhalten [ERGÄNZEN: keine oder welche Vergütung].
+> Um einen Unterschied von 0.5 Punkten mit einer Teststärke von 80 % zu finden, wären bei einer angenommenen Streuung von 1 Punkt `{r} n_05` Versuchspersonen pro Gruppe nötig.
+> Aus Zeitgründen planen wir `{r} n_pro_gruppe` pro Gruppe (Teststärke `{r} prozent(ts_20)`); die Erhebung endet mit der 40. Versuchsperson, spätestens aber nach zwei Wochen.
 >
-> *Material.* Alle Versuchspersonen lasen denselben Sachtext (Titel und Wortlaut im Anhang).
-> Die Konzentration wurde danach mit drei selbst formulierten, nicht geprüften Items erfasst, z. B. "Ich konnte mich gut auf die Aufgabe konzentrieren" (1 = trifft gar nicht zu, 7 = trifft völlig zu).
-> Ein Item war umgepolt.
-> Als Kontrollfrage gaben die Versuchspersonen an, wo ihr Handy beim Lesen lag.
+> *Material.* Alle Versuchspersonen lesen denselben Sachtext (Titel und Wortlaut im Anhang).
+> Die Konzentration wird danach mit drei selbst formulierten, nicht geprüften Items erfasst, z. B. "Ich konnte mich gut auf die Aufgabe konzentrieren" (1 = trifft gar nicht zu, 7 = trifft völlig zu).
+> Ein Item ist umgepolt.
+> Zwei Kontrollfragen folgen: wo das Handy beim Lesen lag und ob die Person unterbrochen wurde.
 >
-> *Ablauf.* Nach Information und Einwilligung teilte SoSci Survey die Versuchspersonen zufällig einer Gruppe zu.
-> Alle schalteten ihr Handy stumm und brachten es in einen anderen Raum.
-> Die eine Gruppe ließ es dort, die andere nahm es wieder mit und legte es mit dem Display nach unten neben die Tastatur.
-> Es folgten zehn Minuten Lesezeit, die Items zur Konzentration, die Kontrollfrage und die Altersgruppe.
-> Zum Schluss wurden die Versuchspersonen über den Zweck der Studie aufgeklärt.
-> Die Teilnahme dauerte rund 15 Minuten.
+> *Ablauf.* Nach Information und Einwilligung teilt SoSci Survey die Versuchspersonen zufällig einer Gruppe zu.
+> Alle schalten ihr Handy stumm und bringen es in einen anderen Raum.
+> Die eine Gruppe lässt es dort, die andere nimmt es wieder mit und legt es mit dem Display nach unten neben die Tastatur.
+> Es folgen zehn Minuten Lesezeit, die Items zur Konzentration, die Kontrollfragen und die Altersgruppe.
+> Zum Schluss werden die Versuchspersonen über den Zweck der Studie aufgeklärt.
+> Die Teilnahme dauert rund 15 Minuten.
 >
-> *Analyse.* Das umgepolte Item wurde gedreht und der Mittelwert der drei Items gebildet; fehlte eine Antwort, zählten die übrigen.
-> Ausgewertet wurde nach Zuteilung, auch wenn das Handy woanders lag.
-> Den Unterschied zwischen den Gruppen schätzten wir mit einem bayesianischen linearen Modell (`stan_glm(konz ~ handy)`, voreingestellte Prioris) und berichten ihn mit einem 95%-Intervall.
-> Vorab in der Präregistrierung festgelegt war: Liegt das Intervall für "Nebenraum minus Schreibtisch" ganz über 0, spricht das für die Hypothese; reicht es bis 0 oder darunter und bleibt unter 0.5, dagegen; enthält es 0 und 0.5, bleibt die Frage offen.
-> Gerechnet wurde mit R `{r} r_version` und dem Paket rstanarm `{r} rstanarm_version`.$\square$
+> *Analyse.* Das umgepolte Item wird gedreht und der Mittelwert der beantworteten Items gebildet.
+> Ausgewertet werden alle zugeteilten Personen, die mindestens zwei der drei Items beantwortet haben, und zwar in der zugeteilten Gruppe, auch wenn das Handy woanders lag.
+> Den Unterschied zwischen den Gruppen schätzen wir mit einem bayesianischen linearen Modell (`stan_glm(konz ~ handy)`, voreingestellte Prioris) und berichten ihn mit einem 95%-Intervall.
+> In der Präregistrierung ist festgelegt: Liegt das Intervall für "Nebenraum minus Schreibtisch" ganz über 0, spricht das für die Hypothese; reicht es bis 0 oder darunter und bleibt unter 0.5, dagegen; enthält es 0 und 0.5, bleibt die Frage offen.
+> Gerechnet wird mit R `{r} r_version` und dem Paket rstanarm `{r} rstanarm_version`.
+
+Der Anfang des Ergebnisteils besteht bisher nur aus Platzhaltern:
+
+> *Teilnahme.* Die Erhebung lief vom [OFFEN] bis zum [OFFEN].
+> Zugeteilt wurden [OFFEN] Personen, [OFFEN] beendeten die Studie, [OFFEN] wurden ausgewertet (je Gruppe: [OFFEN]).$\square$
 :::
 
-Drei Dinge fallen auf:
+Vier Dinge fallen auf:
 
 - Die *Schwächen* stehen offen da: nicht geprüfte Items, zu kleine Stichprobe.
-- Das *Geschlecht* fehlt, denn es wurde nicht erhoben. Ein Methodenteil beschreibt nur, was es gab.
+- Zwei Angaben fehlen: Einladungsweg und Vergütung stehen auch *nicht im Versuchsplan*. Beim Schreiben merken Sie so etwas. Klären Sie es im Team, statt etwas Passendes zu erfinden.
+- Das *Geschlecht* fehlt, denn es wird nicht erhoben. Ein Methodenteil beschreibt nur, was es gibt.
 - Was ein *lineares Modell* oder ein *Mittelwert* ist, wird nicht erklärt. Bekannte Verfahren nennt man nur.
+
+Die Frage nach Unterbrechungen fehlt noch im Codebook aus Woche 6.
+Erst die Generalprobe in Woche 8 hat die Lücke gezeigt. Ihr Methodenteil beschreibt den Fragebogen, der *wirklich* im Einsatz ist.
 
 Auch Software wird zitiert. Den Eintrag für Ihre BibTeX-Datei liefert R selbst: `toBibtex(citation())`, für Pakete z. B. `toBibtex(citation("rstanarm"))`.
 
 
 ## Schritt 4: Gute und schlechte Sätze
+
+Die Beispiele stehen in der Vergangenheit, also in der Fassung nach der Erhebung.
 
 | Problem | Schlecht | Besser |
 |:-----|:-----------|:-----------|
@@ -312,8 +329,8 @@ Auch Software wird zitiert. Den Eintrag für Ihre BibTeX-Datei liefert R selbst:
 In Woche 3 haben Sie ein fremdes Paper beurteilt.
 Nun ist Ihr eigener Text an der Reihe, mit denselben Fragen aus @tbl-berichtsfragen:
 
-- *Nr. 2 bis 7 und 9* muss Ihr Methodenteil beantworten (Nr. 5 nur beim Experiment, Nr. 6 nur bei der Beobachtungsstudie). Notieren Sie zu jeder Nummer den Satz, in dem die Antwort steht.
-- *Nr. 1* gehört in Titel und Abstract, *Nr. 8* in den Ergebnisteil.
+- *Nr. 2 bis 6 und 9* muss Ihr Methodenteil beantworten (Nr. 5 nur beim Experiment, Nr. 6 nur bei der Beobachtungsstudie). Notieren Sie zu jeder Nummer den Satz, in dem die Antwort steht.
+- *Nr. 1* gehört in Titel und Abstract, *Nr. 7* (Ausfälle) und *Nr. 8* gehören in den Ergebnisteil. Für Nr. 7 stehen die Platzhalter schon bereit.
 - Steht irgendwo "nicht berichtet"? Ergänzen Sie den Satz, oder schreiben Sie `[OFFEN]`, wenn Sie es noch nicht wissen können.
 
 Lesen Sie danach die fünf Bereiche aus @tbl-rob-exp oder @tbl-rob-beob.
@@ -342,7 +359,7 @@ Hier ist der Text: ...
 
 ```
 Kürze diesen Methodenteil um etwa ein Viertel. Kurze Sätze,
-Vergangenheitsform, keine Bewertungen.
+keine Bewertungen. Ändere die Zeitform nicht.
 
 Regeln:
 - Füge KEINE Information hinzu, auch keine naheliegende.
@@ -440,12 +457,12 @@ ts_30 <- power.t.test(n = 30, delta = 0.5, sd = 1)$power
 ## Ihr Produkt
 
 - [ ] `methodenteil.qmd` lässt sich ohne Fehlermeldung als HTML *und* als Word-Datei rendern
-- [ ] Vier Abschnitte: Stichprobe, Material, Ablauf, Analyse
+- [ ] Vier Abschnitte: Stichprobe, Material, Ablauf, Analyse, geschrieben im Präsens
 - [ ] Mindestens eine Zahl im Text stammt aus R-Code
 - [ ] Mindestens zwei Quellen aus Zotero, Literaturverzeichnis durchgelesen
 - [ ] Kein `[ERGÄNZEN: ...]` mehr; `[OFFEN]` nur dort, wo erst die Erhebung die Antwort gibt
 - [ ] Keine Zahl aus simulierten Daten
-- [ ] Mit den Fragen 2 bis 7 und 9 aus dem Prüfbogen geprüft
+- [ ] Mit den Fragen 2 bis 6 und 9 aus dem Prüfbogen geprüft; Platzhalter für Nr. 7 stehen im Abschnitt *Teilnahme*
 - [ ] Eintrag in `ki-protokoll.md`, falls Sie KI genutzt haben
 
 Der Methodenteil bleibt in Gebrauch: Nächste Woche bereiten Sie die Daten auf und können bald die ersten `[OFFEN]` ersetzen, und für das Poster kürzen Sie ihn auf wenige Sätze.

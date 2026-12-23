@@ -20,8 +20,11 @@ So benutzen Sie die Vorlage:
 - Kommentare wie dieser erscheinen nicht im fertigen Dokument.
 - [ERGÄNZEN: ...] füllen Sie jetzt aus.
 - [OFFEN] steht für alles, was erst nach der Erhebung feststeht.
+- Der Methodenteil beschreibt jetzt den Plan und steht im Präsens.
+  Nach der Erhebung setzen Sie ihn in die Vergangenheit und prüfen
+  bei jedem Satz: War es wirklich so?
 - Die übrigen Sätze sind Vorschläge. Lassen Sie einen Satz nur stehen,
-  wenn es bei Ihnen wirklich so war.
+  wenn er auf Ihre Studie zutrifft.
 - Vor der Abgabe suchen Sie im fertigen Dokument nach "ERGÄNZEN" und
   "OFFEN". Beides darf nicht mehr vorkommen.
 -->
@@ -55,40 +58,36 @@ r_version <- as.character(getRversion())
 
 ## Stichprobe
 
-<!-- Design, Zielgruppe, Ausschluss, Anwerbung, Stichprobengröße, Ausfälle -->
+<!-- Design, Zielgruppe, Ausschluss, Anwerbung, geplante Stichprobengröße -->
 
-Die Studie war ein [ERGÄNZEN: Experiment zwischen den Personen mit zwei Gruppen / eine Beobachtungsstudie].
-Teilnehmen konnten [ERGÄNZEN: Zielgruppe]; ausgeschlossen waren [ERGÄNZEN: Ausschlusskriterien].
-Die Versuchspersonen wurden über [ERGÄNZEN: Weg der Anwerbung] eingeladen und erhielten [ERGÄNZEN: keine Vergütung / welche Vergütung].
-Die Erhebung lief vom [OFFEN] bis zum [OFFEN].
+Die Studie ist ein [ERGÄNZEN: Experiment zwischen den Personen mit zwei Gruppen / eine Beobachtungsstudie].
+Teilnehmen können [ERGÄNZEN: Zielgruppe]; ausgeschlossen sind [ERGÄNZEN: Ausschlusskriterien].
+Die Versuchspersonen werden über [ERGÄNZEN: Weg der Anwerbung] eingeladen und erhalten [ERGÄNZEN: keine Vergütung / welche Vergütung].
 
-Geplant waren `{r} n_pro_gruppe` Versuchspersonen pro Gruppe.
+Geplant sind `{r} n_pro_gruppe` Versuchspersonen pro Gruppe.
 Der kleinste Unterschied, der uns interessiert, beträgt `{r} kleinster_effekt` Punkte, weil [ERGÄNZEN: Begründung].
 Bei einer angenommenen Streuung von `{r} streuung` Punkt beträgt die Teststärke dafür `{r} round(100 * teststaerke)` %.
 Dass die Stichprobe nicht größer ist, liegt an [ERGÄNZEN: Begründung, z. B. begrenzte Zeit] [vgl. @lakens_sample_2022].
-
-Zugeteilt wurden `{r} zeige(n_zugeteilt)` Versuchspersonen, `{r} zeige(n_beendet)` beendeten die Studie, und `{r} zeige(n_ausgewertet)` wurden ausgewertet.
-<!-- Je Gruppe angeben, mit Gründen für Ausfälle -->
 
 ## Material
 
 <!-- Aufgabe oder Text, Items mit Skala und Quelle, Kontrollfragen -->
 
-[ERGÄNZEN: Konstrukt] wurde mit [ERGÄNZEN: Anzahl] Items gemessen ([ERGÄNZEN: Quelle, oder: selbst formuliert und nicht geprüft]).
+[ERGÄNZEN: Konstrukt] wird mit [ERGÄNZEN: Anzahl] Items gemessen ([ERGÄNZEN: Quelle, oder: selbst formuliert und nicht geprüft]).
 Ein Beispiel lautet: "[ERGÄNZEN: Wortlaut]".
-Die Antwortskala reichte von [ERGÄNZEN: kleinster Wert und Beschriftung] bis [ERGÄNZEN: größter Wert und Beschriftung].
-[ERGÄNZEN: Welche Items waren umgepolt?]
+Die Antwortskala reicht von [ERGÄNZEN: kleinster Wert und Beschriftung] bis [ERGÄNZEN: größter Wert und Beschriftung].
+[ERGÄNZEN: Welche Items sind umgepolt?]
 Der vollständige Fragebogen steht im Anhang.
 
 ## Ablauf
 
-<!-- Alles in der Reihenfolge, in der es die Versuchspersonen erlebten -->
+<!-- Alles in der Reihenfolge, in der es die Versuchspersonen erleben -->
 
-Die Studie fand [ERGÄNZEN: online / vor Ort] statt und dauerte rund [ERGÄNZEN: Minuten] Minuten.
-Nach der Einwilligung [ERGÄNZEN: wer oder was teilte wie zu?].
+Die Studie findet [ERGÄNZEN: online / vor Ort] statt und dauert rund [ERGÄNZEN: Minuten] Minuten.
+Nach der Einwilligung [ERGÄNZEN: wer oder was teilt wie zu?].
 [ERGÄNZEN: Anweisung an Gruppe A, Anweisung an Gruppe B, der einzige Unterschied].
 [ERGÄNZEN: Danach ...]
-Zum Schluss wurden die Versuchspersonen über den Zweck der Studie aufgeklärt.
+Zum Schluss werden die Versuchspersonen über den Zweck der Studie aufgeklärt.
 Der Kurzantrag wurde vor Beginn der Erhebung von der Lehrperson freigegeben.
 
 ## Analyse
@@ -96,12 +95,23 @@ Der Kurzantrag wurde vor Beginn der Erhebung von der Lehrperson freigegeben.
 <!-- Wert berechnen, fehlende Antworten, Ausschlüsse, Modell, Regel für die Deutung, Software -->
 
 [ERGÄNZEN: Wie wird aus den Antworten ein Wert? Was geschieht mit fehlenden Antworten?]
+[ERGÄNZEN: Regel, wer ausgewertet wird und in welcher Gruppe]
 [ERGÄNZEN: Welches Modell, welche Variablen?]
 Wir berichten den geschätzten Unterschied mit einem 95%-Intervall.
 [ERGÄNZEN: Welches Ergebnis spricht für, welches gegen die Hypothese?]
-Die Auswertung erfolgte mit R `{r} r_version` und [ERGÄNZEN: Pakete mit Version].
-Hypothese und Auswertung wurden vor der Erhebung festgelegt ([ERGÄNZEN: Link zur Präregistrierung]).
+Die Auswertung erfolgt mit R `{r} r_version` und [ERGÄNZEN: Pakete mit Version].
+Hypothese und Auswertung sind vor der Erhebung festgelegt ([ERGÄNZEN: Link zur Präregistrierung]).
 Abweichungen vom Plan: [OFFEN]
+
+# Ergebnisse
+
+## Teilnahme
+
+<!-- Erst nach der Erhebung ausfüllen -->
+
+Die Erhebung lief vom [OFFEN] bis zum [OFFEN].
+Zugeteilt wurden `{r} zeige(n_zugeteilt)` Versuchspersonen, `{r} zeige(n_beendet)` beendeten die Studie, und `{r} zeige(n_ausgewertet)` wurden ausgewertet.
+<!-- Je Gruppe angeben, mit Gründen für Ausfälle -->
 
 # Literatur
 
