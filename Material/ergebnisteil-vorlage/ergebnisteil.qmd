@@ -17,10 +17,10 @@ execute:
 <!--
 So benutzen Sie die Vorlage:
 - Rendern Sie sie zuerst unverändert. Sie läuft mit den simulierten Daten.
-- Passen Sie dann Aufbereitung, Modell, Regel und Sätze an Ihre Studie an.
+- Passen Sie dann Modell, Regel und Sätze an Ihre Studie an.
 - [ERGÄNZEN: ...] füllen Sie aus.
 - Echte Daten: Kopieren Sie diese Datei in Ihren Rohdaten-Ordner, ändern
-  Sie dort die Zeile mit "datei" und rendern Sie selbst, ohne KI.
+  Sie dort die beiden Dateinamen und rendern Sie selbst, ohne KI.
 - Lesen Sie danach jeden Satz neu. R ändert die Zahlen, nicht die Wörter.
 -->
 
@@ -29,27 +29,15 @@ So benutzen Sie die Vorlage:
 library(tidyverse)
 library(rstanarm)
 
-# ---- 1. Daten: die einzige Zeile, die Sie für die echten Daten ändern ----
-datei <- "daten-simuliert.csv"
+# ---- 1. Daten: nur diese zwei Zeilen ändern Sie für die echten Daten ----
+datei_roh    <- "daten-simuliert.csv"         # echt: "sosci-export.csv"
+datei_sauber <- "daten-simuliert-sauber.rds"  # echt: "daten-sauber.rds"
 
-export <- read_csv(datei)
+export <- read_csv(datei_roh)    # nur, um alle Begonnenen zu zählen
+d <- read_rds(datei_sauber)      # sauberer Datensatz aus aufbereiten.R (Woche 10)
 
-# ---- 2. Aufbereiten (Regeln aus der Präregistrierung) ----
-aufbereiten <- function(export) {
-  export |>
-    rename(id = CASE, handy = ZG01, k1 = KO01_01, k2 = KO01_02, k3 = KO01_03,
-           ort = KF01, unterbrochen = KF02, alter = SD01) |>
-    filter(!is.na(handy)) |>                          # nur wer zugeteilt wurde
-    mutate(
-      handy = factor(handy, levels = 1:2, labels = c("Nebenraum", "Schreibtisch")),
-      across(k1:alter, \(x) if_else(x < 0, NA, x)),   # negative Codes: keine Antwort
-      k2 = 8 - k2,                                    # genau einmal umpolen
-      beantwortet = rowSums(!is.na(pick(k1:k3))),
-      konz = if_else(beantwortet >= 2,
-                     rowMeans(pick(k1:k3), na.rm = TRUE), NA)
-    )
-}
-d <- aufbereiten(export)
+# ---- 2. Gehören beide Dateien zusammen? ----
+stopifnot(nrow(d) == sum(!is.na(export$ZG01)), all(d$id %in% export$CASE))
 
 # ---- 3. Modell ----
 unterschied <- function(d) {
@@ -79,15 +67,15 @@ gruppen <-
 haupt <- unterschied(d)
 
 # Angekündigt: ohne Personen, die einen ANDEREN Ort angeben
-d_ort <- d |> filter(is.na(ort) | ort == as.integer(handy))
+d_ort <- d |> filter(is.na(ort) | as.character(ort) == as.character(handy))
 zusatz <- unterschied(d_ort)
 
 # Explorativ: nur Personen, die nicht unterbrochen wurden
-d_ruhe <- d |> filter(unterbrochen == 1)
+d_ruhe <- d |> filter(unterbrochen == "nein")
 explorativ <- unterschied(d_ruhe)
 
 # Wer fehlt in der explorativen Auswertung, obwohl er ausgewertet wurde?
-n_unterbrochen <- sum(d$unterbrochen == 2 & !is.na(d$konz), na.rm = TRUE)
+n_unterbrochen <- sum(d$unterbrochen == "ja" & !is.na(d$konz), na.rm = TRUE)
 n_ohne_angabe <- sum(is.na(d$unterbrochen) & !is.na(d$konz))
 
 # ---- 5. Schreibweise und Regel ----
@@ -104,7 +92,7 @@ entscheidung <- function(x) {
   )
 }
 
-hinweis <- if (str_detect(datei, "simuliert")) "**SIMULIERTE DATEN: nicht berichten!**" else ""
+hinweis <- if (any(str_detect(c(datei_roh, datei_sauber), "simuliert"))) "**SIMULIERTE DATEN: nicht berichten!**" else ""
 ```
 
 `{r} I(hinweis)`

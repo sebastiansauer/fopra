@@ -9,7 +9,6 @@ execute:
 ```{r}
 #| include: false
 library(tidyverse)
-theme_set(theme_minimal())
 
 # DAG zeichnen: knoten (name, x, y), kanten (von, nach, optional: label, art);
 # eine Spalte "bild" in beiden Tabellen erzeugt Teilbilder.
