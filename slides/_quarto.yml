@@ -1,0 +1,11 @@
+project:
+  type: default
+  render:
+    - "*.qmd"
+
+date: now
+date-format: "[Stand:] DD.MM.YYYY, HH:mm [Uhr]"
+
+# Badge "zentral" hinter Überschriften mit {.zentral} (gemeinsam mit dem Buch)
+filters:
+  - ../specifics/zentral.lua

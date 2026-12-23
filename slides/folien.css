@@ -1,0 +1,345 @@
+/* Mehrspaltige layout="[...]"-Zeilen (z.B. Text neben QR-Code):
+   Quarto setzt fuer figure-Elemente in Layout-Zellen nur den horizontalen
+   Rand zurueck (margin-inline-start/end), nicht den vertikalen -- der
+   Browser-Default fuer <figure> (margin: 1em 40px) bleibt oben/unten
+   bestehen. Dadurch startet ein Bild in einer Layout-Spalte sichtbar
+   tiefer als der Text in der Nachbarspalte, obwohl beide Spalten
+   (.quarto-layout-row) eigentlich oben ausgerichtet sind. */
+.quarto-layout-cell figure {
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+
+.justify {
+  text-align: justify !important
+}
+
+.centered {
+  text-align-last: center;
+}
+
+.xlarge {
+  font-size: 300%;
+}
+
+
+.xxlarge {
+  font-size: 500%;
+}
+
+
+
+.xsmall {
+  font-size: 50%;
+}
+
+.orange {
+  color: #E69F00;
+}
+
+.lightblue {
+  color: #56B4E9;
+}
+
+.green {
+  color: #009E73;
+}
+
+.blue {
+  color: #0072B2;
+}
+
+
+.ycol {
+  color: #E69F00;
+}
+
+.modelcol {
+  color: #56B4E9;
+}
+
+.errorcol {
+  color: #009E73;
+}
+
+.beta0col {
+  color: #D55E00;
+}
+
+.beta1col {
+  color: #0072B2
+}
+
+.xcol {
+  color: #CC79A7
+}
+
+
+
+
+html[lang="de"] q { quotes: "„" "“" "‚" "‘" }
+
+quotes: "„" "“" "‚" "‘";
+
+
+/* Mehrteilige Abbildungen mit #| layout-ncol (z. B. Abb. 3.3
+   "fig-betas-ungewiss" in 0250-inferenz.qmd: zwei Teilbilder nebeneinander)
+   haben zwischen den Teilbildern keinen wahrnehmbaren Abstand. Quarto legt
+   zwar standardmäßig margin-right: 20px auf .quarto-layout-cell, aber bei
+   den hier verwendeten Flex-Zellen mit fester flex-basis (50%/33% je
+   Teilbild) reicht das in der Praxis nicht als sichtbarer Spalt. Ein
+   prozentualer gap (bezogen auf die Breite der Zeile) sorgt dafür, dass
+   der Abstand bei jeder Spaltenzahl (2, 3, ...) proportional bleibt statt
+   eines festen Pixelwerts -- gilt projektweit für JEDE Abbildung mit
+   #| layout-ncol, nicht nur für eine einzelne. margin-right auf den
+   einzelnen Zellen wird zurückgesetzt, damit der Abstand nicht doppelt
+   (Margin + Gap) entsteht und nicht als überschüssiger Rand rechts nach
+   der letzten Spalte übrig bleibt. */
+.quarto-layout-row {
+  gap: 5%;
+}
+.quarto-layout-row .quarto-layout-cell {
+  margin-right: 0;
+}
+@media (max-width: 767.98px) {
+  /* Auf schmalen Bildschirmen stapelt Quarto die Teilbilder untereinander
+     (flex-direction: column) -- ein prozentualer Gap bezogen auf die
+     (variable, meist automatische) Höhe ist dort nicht zuverlässig,
+     daher stattdessen ein fester vertikaler Abstand. */
+  .quarto-layout-row {
+    gap: 1em;
+  }
+}
+
+/* Mermaid-Diagramme im Buchtext (alle Kapitel-.qmd, nicht nur Folien):
+   Quartos mermaid-init.js macht ein SVG nur dann responsive (width: 100%),
+   wenn ein data-responsive-Attribut auf dem umgebenden Figure-Div gesetzt
+   ist -- das passiert bei normalem Fließtext nie automatisch (das globale
+   fig-responsive in _quarto.yml betrifft nur Pandoc-Image-Elemente, also
+   ![]()-Bilder, keine Mermaid-Diagramme). Ohne fig-width/fig-height-
+   Chunk-Option lässt Quartos JS das von mermaid.js selbst erzeugte SVG
+   unangetastet stehen, inklusive dessen eigenem inline
+   "style="max-width: ...px"", das auf die native Zeichnungsbreite des
+   Diagramms zeigt -- bei breiten Flowcharts (mehr als die Textspalte)
+   führt das zum seitlichen Überlaufen über den Seitenrand. !important ist
+   nötig, um mermaid.js' eigenes inline max-width zu überschreiben; die
+   Klasse "mermaid-js" wird von Quartos mermaid-init.js an jedes erzeugte
+   SVG projektweit vergeben, die Regel gilt also für alle Mermaid-
+   Diagramme im Buch, nicht nur für ein einzelnes. */
+svg.mermaid-js {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+/* Einzelne, absichtlich kompakte Mermaid-Diagramme (schmale Flowcharts mit
+   wenig Inhalt) auf ihre gewuenschte Breite begrenzen. Quartos
+   fig-width-Chunk-Option (%%| fig-width: ...) wirkt bei Diagrammen mit
+   Crossref-Label/fig-cap nicht zuverlaessig, weil Quartos mermaid-init.js
+   das data-fig-width-Attribut ueber eine feste Anzahl Eltern-Ebenen sucht,
+   die bei einer als Crossref-Abbildung (mit Bildunterschrift) eingebetteten
+   Mermaid-Grafik nicht mehr stimmt -- das Attribut wird dadurch nie
+   gefunden und das SVG faellt auf volle Spaltenbreite zurueck. Direktes
+   CSS pro Abbildungs-ID ist daher der zuverlaessige Weg; die hoehere
+   Selektor-Spezifitaet (ID + Klasse statt nur Klasse) gewinnt gegenueber
+   der obigen "max-width: 100%"-Regel trotz beidseitigem !important. */
+#fig-modulverlauf svg.mermaid-js { max-width: 400px !important; }
+#fig-goals svg.mermaid-js { max-width: 480px !important; }
+#fig-desk-inf svg.mermaid-js { max-width: 400px !important; }
+#fig-pwert2 svg.mermaid-js { max-width: 300px !important; }
+#fig-zweimuenzen svg.mermaid-js { max-width: 340px !important; }
+#fig-dreimuenzen svg.mermaid-js { max-width: 580px !important; }
+#fig-baum-abh svg.mermaid-js { max-width: 480px !important; }
+#fig-bertie1 svg.mermaid-js { max-width: 530px !important; }
+#fig-tot-wskt svg.mermaid-js { max-width: 400px !important; }
+#fig-baummuenz1 svg.mermaid-js { max-width: 300px !important; }
+#fig-zv svg.mermaid-js { max-width: 280px !important; }
+#fig-bayes-update svg.mermaid-js { max-width: 300px !important; }
+#fig-tot-wskt2 svg.mermaid-js { max-width: 580px !important; }
+#fig-xy svg.mermaid-js { max-width: 250px !important; }
+
+/* RevealJS-Foliendecks (slides/): Sicherheitsnetz gegen rechts abgeschnittene
+   Formeln. MathJax v2 (HTML-CSS-Output) setzt die Pixelgrößen einmalig beim
+   Typesetting per Inline-Style und reagiert NICHT auf nachträgliche
+   font-size-Änderungen von außen -- zu breite Formeln müssen daher im
+   Quelltext selbst verkleinert werden (siehe quarto-slides-Skill: Formel in
+   ::: {style="font-size: 0.7em;"} ... ::: wrappen, VOR dem Rendern/Typesetting).
+   Diese Regel fängt nur den Rest-Fall ab (z. B. andere Mathe-Engines wie
+   MathJax v3/KaTeX, die responsive sind) und verhindert, dass eine zu breite
+   Formel unsichtbar über den Folienrand hinausläuft, statt wenigstens einen
+   Scrollbalken zu zeigen. !important ist nötig, da MathJax Inline-Styles
+   setzt, die eine normale Regel sonst nicht überschreiben würde. */
+.reveal .slides .MathJax_Display,
+.reveal .slides mjx-container[display="true"] {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+
+/* RevealJS-Foliendecks (slides/): lightbox: true lässt Quarto unter jedem
+   Bild automatisch eine sichtbare Bildunterschrift (figcaption, = der
+   Alt-Text) einblenden -- das kostet auf vielen Bild-Folien genug Platz, um
+   sie zum Überlaufen zu bringen. Auf Folien ist die Caption redundant
+   (Bild + gesprochener Vortrag reichen); ausblenden statt Platz zu
+   verschwenden. Die Lightbox-Vergrößerung selbst ist davon nicht betroffen,
+   da sie den title-Attributwert der Bild-Verlinkung anzeigt, nicht die
+   figcaption. */
+.reveal .slides figcaption {
+  display: none;
+}
+
+/* Quarto setzt auf Figuren serienmäßig einen großzügigen margin-bottom (für
+   Buchseiten gedacht), der auf den ohnehin knappen RevealJS-Folien viel
+   Platz frisst und mancherorts das entscheidende bisschen zum Überlaufen
+   ist. Auf Folien deutlich reduzieren. */
+.reveal .slides .quarto-figure {
+  margin-bottom: 6px !important;
+}
+
+/* Bilder ohne Bildunterschrift (![](...)) werden von Quarto NICHT in die
+   zentrierende .quarto-figure-center-Hülle gepackt (die bekommen nur Bilder
+   mit Caption), sondern landen als reines <p><img></p> bzw. <p><a><img></a></p>
+   -- und erben damit die linksbündige Standardausrichtung von RevealJS.
+   Zentriert gezielt nur Absätze, die ausschließlich aus einem Bild bestehen,
+   damit nebeneinander gesetzte Bildpaare/-tripel (mehrere ![]() in einem
+   Absatz für Side-by-side-Layouts) NICHT auseinandergerissen werden -- die
+   bleiben als Inline-Elemente im selben, jetzt zentrierten Absatz stehen. */
+.reveal .slides p:has(> img),
+.reveal .slides p:has(> a > img) {
+  text-align: center;
+}
+
+/* Alle Videos im Buch zentrieren (video.js ersetzt <video> durch div.video-js) */
+.quarto-video video,
+.quarto-video .video-js,
+.quarto-video iframe {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* Listings: Beschriftung ("Listing 3.4: ...") rechts neben dem Code statt
+   darüber. Nur ab Tablet-Breite; auf schmalen Bildschirmen bleibt sie oben.
+   Die Nummerierung aller Code-Zellen übernimmt
+   specifics/listings-nummerieren.lua. */
+/* Schmale Bildschirme: eine Zeile "Listing 3.4: Titel" */
+figcaption.quarto-float-lst .lst-nr:has(+ .lst-titel)::after {
+  content: ":";
+}
+@media (min-width: 768px) {
+  figcaption.quarto-float-lst .lst-nr:has(+ .lst-titel)::after {
+    content: none;
+  }
+  figure.quarto-float-lst {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 9rem;
+    column-gap: 1rem;
+    align-items: start;
+  }
+  figure.quarto-float-lst > figcaption.quarto-float-caption {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    padding-top: 0.4rem;
+    font-size: 0.85em;
+    line-height: 1.3;
+    color: var(--bs-secondary-color, #6c757d);
+  }
+  /* "Listing" / "3.4" / Titel jeweils in eigener Zeile
+     (Spans aus specifics/listings-nummerieren.lua) */
+  figcaption.quarto-float-lst .lst-wort,
+  figcaption.quarto-float-lst .lst-nr,
+  figcaption.quarto-float-lst .lst-titel {
+    display: block;
+  }
+  figcaption.quarto-float-lst .lst-titel {
+    margin-top: 0.15rem;
+  }
+  figure.quarto-float-lst > div[aria-describedby] {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+}
+
+/* Tabellen (kable/Markdown): Bootstrap setzt .table auf width: 100%, sodass
+   eine Tabelle mit zwei Zahlenspalten die ganze Textbreite füllt und die
+   Werte weit auseinanderliegen. Stattdessen: so breit wie der Inhalt
+   (maximal die Textbreite), zentriert wie die Abbildungen, mit etwas mehr
+   Luft zwischen den Spalten. Breite Tabellen bleiben unverändert breit. */
+main table.table {
+  width: auto;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+main table.table > :not(caption) > * > * {
+  padding-left: 1em;
+  padding-right: 1em;
+}
+
+
+/* Badge "zentral" hinter Überschriften (Attribut {.zentral}, Filter specifics/zentral.lua).
+   Okabe-Ito-Blau mit weißer Schrift: auch in Graustufen gut lesbar. */
+.zentral-badge {
+  display: inline-block;
+  margin-left: 0.5em;
+  padding: 0.05em 0.6em;
+  border-radius: 999px;
+  background-color: #0072B2;
+  color: #fff;
+  font-size: 0.5em;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Im Inhaltsverzeichnis (rechte Seitenleiste) statt der Pille ein kleiner blauer Punkt:
+   Text ausgeblendet (font-size 0), Pille schrumpft zum Kreis. */
+#TOC .zentral-badge,
+nav[role="doc-toc"] .zentral-badge {
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-left: 0.4em;
+  padding: 0;
+  font-size: 0;
+  vertical-align: middle;
+}
+
+/* TOC: Ebene 3 standardmäßig eingeklappt, per Pfeil ausklappbar (specifics/toc-collapse.js) */
+nav[role="doc-toc"] li.toc-collapsible > ul { display: none; }
+nav[role="doc-toc"] li.toc-collapsible.toc-open > ul { display: block; }
+nav[role="doc-toc"] .toc-toggle {
+  float: left;
+  margin: 0 0.3em 0 -1em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: 0.6;
+  font-size: 0.8em;
+  line-height: 1.6;
+  cursor: pointer;
+}
+nav[role="doc-toc"] .toc-toggle:hover { opacity: 1; }
+
+/* Buttons zu den Kapitel-Folien (nur HTML) */
+.folien-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.2rem 0;
+}
+.folien-buttons p { display: contents; }
+.folien-buttons .btn { font-weight: 600; text-decoration: none; }
+
+/* Titelbild (cover-image) mit Rahmen absetzen; die Rahmenfarbe folgt dem
+   Bootstrap-Theme (lumen/darkly) */
+img.quarto-cover-image {
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: 4px;
+  padding: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
