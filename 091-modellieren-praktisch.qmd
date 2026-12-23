@@ -346,7 +346,7 @@ Angekündigt hatten wir in @exm-praeregistrierung noch eine zweite, ohne Persone
 
 ```{r}
 #| echo: true
-# Wer keinen Ort angibt, bleibt drin: Diese Person hat keinen anderen genannt.
+# Wer keinen Ort angibt, bleibt drin: So steht es in der Präregistrierung.
 d_ort <- d |> filter(is.na(ort) | ort == as.integer(handy))
 nrow(d_ort)
 
@@ -442,6 +442,7 @@ In Ihrer echten Studie kennen Sie die Wahrheit nicht. Kein Diagramm und keine Ke
 ## Schritt 8: Die KI einspannen, aber nicht entscheiden lassen {#sec-ki-modell}
 
 Codebook, Plan und simulierte Daten dürfen in den Chat. Ihre echten Daten *nicht*, s. @sec-ki-ampel.
+Erlaubt sind Gruppenwerte daraus, also auch die geschätzten Koeffizienten mit Intervall, aber keine Werte einzelner Personen.
 Lassen Sie den Code mit simulierten Daten schreiben, und führen Sie ihn mit den echten selbst aus.
 
 *Prompt 1: Code*
@@ -464,7 +465,7 @@ Wenn dir eine Angabe fehlt, frage nach, statt zu raten.
 ```
 
 *Prompt 2: Die eigene Deutung angreifen lassen.*
-Schreiben Sie sie zuerst selbst. Üben Sie das mit dem simulierten Beispiel:
+Schreiben Sie sie zuerst selbst. Üben Sie das mit dem simulierten Beispiel, bevor Sie Ihr eigenes Ergebnis prüfen lassen:
 
 ```
 Unten stehen die Ausgabe eines Bayes-Modells, unsere vorher festgelegte

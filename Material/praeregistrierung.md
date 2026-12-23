@@ -45,6 +45,7 @@ Wurden für diese Studie schon Daten erhoben?
 - **Fehlende Antworten**: *Wie viele Items müssen beantwortet sein?*
 - **Ausreißer**: *Ausschließen oder nicht? Nach welcher Regel?*
 - **Anweisung nicht befolgt**: *In welcher Gruppe wird ausgewertet?*
+- **Kontrollfrage nicht beantwortet**: *Bleibt die Person in der Auswertung oder nicht?*
 - **Gezählt wird je Gruppe**: zugeteilt, beendet, ausgewertet
 
 ## 7. Stichprobe

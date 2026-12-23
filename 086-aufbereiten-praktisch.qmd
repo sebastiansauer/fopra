@@ -409,7 +409,7 @@ Kommt dasselbe heraus? Dann ist es nachvollziehbar.
 
 ## KI hilft beim Code, aber sieht keine Daten {#sec-ki-ohne-daten}
 
-Die Regel aus @sec-ki-ampel gilt ab jetzt im Ernstfall: Die KI bekommt Codebook und *simulierte* Daten, sonst nichts.
+Die Regel aus @sec-ki-ampel gilt ab jetzt im Ernstfall: Zum Aufbereiten bekommt die KI das Codebook und *simulierte* Daten, sonst nichts.
 Echte Daten schlüpfen leichter durch, als man denkt:
 
 | Schlupfloch | Was tun? |
@@ -488,7 +488,7 @@ Das Wichtigste in Kürze:
 :::{#exr-anderer-ort}
 ### Zwei Filter, zwei Ergebnisse
 
-Die Präregistrierung sagt: Zusätzlich berichten wir das Ergebnis "ohne Personen, die einen anderen als den zugeteilten Ort angeben".
+Die Präregistrierung sagt: Zusätzlich berichten wir das Ergebnis "ohne Personen, die einen anderen als den zugeteilten Ort angeben. Wer keinen Ort angibt, bleibt auch dort in der Auswertung."
 Zwei Teams schreiben dafür:
 
 ```r
@@ -498,7 +498,7 @@ team_b <- d |> filter(!is.na(konz), !anderer_ort | is.na(anderer_ort))
 
 1. Wie viele Personen bleiben jeweils übrig?
 2. Wer macht den Unterschied aus?
-3. Welche Fassung passt zum Wortlaut?$\square$
+3. Welche Fassung passt zur Präregistrierung?$\square$
 :::
 
 ```{r}
@@ -513,7 +513,7 @@ stopifnot(nrow(team_a) == 34, nrow(team_b) == 36, n_ohne_ort == 2)
 ### Lösung
 1. Team A behält `r nrow(team_a)` Personen, Team B `r nrow(team_b)`.
 2. Bei `r n_ohne_ort` ausgewerteten Personen fehlt die Angabe zum Ort: Eine ließ die Frage aus, eine brach vorher ab. `anderer_ort` ist dort `NA`, und `filter()` entfernt solche Zeilen *ohne Hinweis*.
-3. Team B. Wer nichts angibt, gibt auch keinen anderen Ort an. Noch besser wäre es, die Präregistrierung hätte den Fall genannt.
+3. Team B. Wer keinen Ort angibt, bleibt drin; so steht es im zweiten Satz. Ohne diesen Satz könnten die Teams lange streiten.
 :::
 
 :::{#exr-doppelt-umpolen}
