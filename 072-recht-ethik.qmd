@@ -87,14 +87,20 @@ Die Ampel gilt deshalb auch mit Hochschulkonto.
 
 | Ampel | Was? | Warum? |
 |:---|:---------------|:---------------|
-| 🟢 Grün | R-Code, Fehlermeldungen ohne Daten, Codebook, *simulierte* Daten, eigene Texte, Papers mit CC-BY-Lizenz | Kein Personenbezug, keine fremden Rechte verletzt |
-| 🟡 Gelb: erst klären | Wirklich anonyme Daten, Papers ohne offene Lizenz, übernommene Fragebogen-Items | Versprechen an die Versuchspersonen, Urheberrecht |
+| 🟢 Grün | R-Code, Fehlermeldungen ohne Daten, Codebook, *simulierte* Daten, Gruppenwerte aus echten Daten (*n*, Mittelwert, Streuung, Intervall), eigene Texte, Papers mit CC-BY-Lizenz | Kein Personenbezug, keine fremden Rechte verletzt |
+| 🟡 Gelb: erst klären | Wirklich anonyme Daten (einzelne Antworten), Papers ohne offene Lizenz, übernommene Fragebogen-Items | Versprechen an die Versuchspersonen, Urheberrecht |
 | 🔴 Rot: nie | Rohdaten mit Personenbezug, pseudonymisierte Daten, Freitextantworten, Ton- und Videoaufnahmen, E-Mail-Listen, Gesundheitsdaten, Passwörter und API-Schlüssel | Datenschutz, Sicherheit |
 
 : KI-Ampel für diesen Kurs {#tbl-ki-ampel tbl-colwidths="[16,48,36]"}
 
 Die Ampel ist eine Kursregel; sie ist absichtlich strenger als nötig.
 Bei anonymen Daten gilt: Geben Sie diese nur dann an eine KI, wenn Sie es den Versuchspersonen in der Einwilligung mitgeteilt haben.
+
+*Gruppenwerte* sind grün, weil sie eine ganze Gruppe beschreiben und keine Person.
+Sie stehen später ohnehin auf Ihrem Poster.
+Fragen Sie im Zweifel: *Könnte ich von der Zahl auf eine einzelne Person schließen?*
+Dann ist sie *kein* Gruppenwert, z. B. der "Mittelwert" der einzigen Person über 30 oder der höchste Wert im Datensatz.
+Auch ein Diagramm mit einem Punkt pro Person zeigt Einzelwerte.
 
 
 ### Ein Agent liest mit

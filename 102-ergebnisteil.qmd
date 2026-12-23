@@ -226,7 +226,7 @@ Zwei Auswertungen fehlen noch: eine angekündigte und eine, die uns erst beim An
 #| echo: true
 # Angekündigt (Präregistrierung, Punkt 6):
 # ohne Personen, die einen ANDEREN Ort angeben.
-# Wer nichts angibt, bleibt drin.
+# Wer nichts angibt, bleibt drin (steht dort ausdrücklich).
 d_ort <- d |> filter(is.na(ort) | ort == as.integer(handy))
 zusatz <- unterschied(d_ort)
 
@@ -330,7 +330,7 @@ Fehlende Belege für einen Effekt sind keine Belege gegen ihn [@altman_absence_1
 
 ### Was darf hinein? {#sec-ergebnis-ampel}
 
-Ihre echten Daten geben Sie nie in die KI.
+Ihre echten Daten geben Sie nicht in die KI.
 Aber sind Mittelwerte schon Daten Ihrer Versuchspersonen?
 Fragen Sie: *Steht die Zahl für eine Gruppe oder für eine Person?*
 
@@ -555,7 +555,7 @@ d |>
 ```
 
 1. `{r} n_aus(d_ki)` statt `{r} n_aus(d_ort)`.
-2. Zwei Personen aus der Nebenraum-Gruppe, die die Frage nach dem Ort nicht beantwortet haben. `filter()` wirft Zeilen heraus, bei denen der Vergleich `NA` ergibt, ohne es zu melden. Die Präregistrierung schließt aber nur Personen aus, die einen *anderen* Ort angeben.
+2. Zwei Personen aus der Nebenraum-Gruppe, die die Frage nach dem Ort nicht beantwortet haben. `filter()` wirft Zeilen heraus, bei denen der Vergleich `NA` ergibt, ohne es zu melden. Nach der Präregistrierung bleibt aber in der Auswertung, wer keinen Ort angibt.
 3. Er sinkt von `{r} zahl(zusatz$schaetzung)` auf `{r} zahl(zusatz_ki$schaetzung)` Punkte, nur wegen zwei Personen. Auch das zeigt, wie ungenau eine kleine Studie ist.
 :::
 

@@ -401,7 +401,8 @@ Das Beispiel ist ausgedacht.
 >
 > *6. Ausschlüsse.* Ausgewertet werden alle Zugeteilten mit mindestens zwei beantworteten Items, in der zugeteilten Gruppe.
 > `konz` ist der Mittelwert der beantworteten Items. Ausreißer schließen wir nicht aus.
-> Zusätzlich berichten wir das Ergebnis ohne Personen, die einen anderen als den zugeteilten Ort angeben. Zugeteilte, beendete und ausgewertete Fälle zählen wir je Gruppe.$\square$
+> Zusätzlich berichten wir das Ergebnis ohne Personen, die einen anderen als den zugeteilten Ort angeben. Wer keinen Ort angibt, bleibt auch dort in der Auswertung.
+> Zugeteilte, beendete und ausgewertete Fälle zählen wir je Gruppe.$\square$
 :::
 
 In Woche 5 stand in unserer Regel noch "95%-Konfidenzintervall".
