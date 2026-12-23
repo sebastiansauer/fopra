@@ -988,7 +988,7 @@ Schauen Sie sich mal diesen Überblick über [KI-Arbeitsmittel für Forschung](h
 
 
 Bei vielen Diensten müssen Sie sich ein Konto anlegen, um den Dienst nutzen zu können.
-Mithilfe eines anonymen EMail-Kontos minimieren Sie die Daten, die Sie preisgeben.
+Nutzen Sie in diesem Kurs Gemini und Copilot mit Ihrem Hochschulkonto, s. @sec-ki-ampel.
 
 
 ### Grundlagen des Promptings

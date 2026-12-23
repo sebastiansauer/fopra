@@ -1,0 +1,404 @@
+---
+execute:
+  cache: false
+---
+
+# KI-Agenten: Nutzen und prüfen {#sec-ki-agenten}
+
+
+```{r}
+#| include: false
+library(tidyverse)
+theme_set(theme_minimal())
+```
+
+
+## Ihr Auftrag
+
+Nach diesem Kapitel haben Sie
+
+1. einen Projektordner für Ihre Studie, mit KI-Regeln,
+2. einen ersten Arbeitsauftrag an eine KI geschrieben und
+3. in KI-Code Fehler gefunden, die keine Fehlermeldung auslösen.
+
+Punkt 3 ist der wichtigste. Code erzeugen kann die KI schneller als Sie. 
+Ob er stimmt, müssen Sie beurteilen.
+
+
+## Chatbot oder Agent?
+
+Ein *Chatbot* antwortet Ihnen. 
+Ein *KI-Agent* handelt: Er bekommt ein Ziel, wählt den nächsten Schritt selbst, benutzt Werkzeuge und schaut sich das Ergebnis an, bis er das Ziel für erreicht hält.
+
+| | Chatbot | KI-Agent |
+|:-----|:-----------|:-----------|
+| *Sie geben* | eine Frage | ein Ziel |
+| *Die KI liefert* | Text oder Code | geänderte Dateien, ausgeführten Code |
+| *Sie sind* | Botin oder Bote: kopieren, einfügen, ausführen | Auftraggeberin oder Auftraggeber: beauftragen, erlauben, prüfen |
+| *Sieht* | in der Regel, was Sie eingeben | was in seiner Reichweite liegt, etwa den ganzen Projektordner |
+| *Typische Gefahr* | falsche Antwort | falsche Antwort *und* unerwünschte Änderungen |
+
+: Chatbot und KI-Agent im Vergleich {#tbl-chatbot-agent tbl-colwidths="[20,38,42]"}
+
+Die Grenze ist fließend, denn auch viele Chatbots können inzwischen im Web suchen oder Code ausführen.
+
+
+### Die Schleife
+
+```{mermaid}
+%%| label: fig-agent-schleife
+%%| fig-cap: "So arbeitet ein KI-Agent: Er wiederholt Planen, Handeln und Beobachten."
+flowchart LR
+  Z[Ziel] --> P[Planen]
+  P --> H[Handeln]
+  H --> B[Beobachten]
+  B --> P
+  B --> E[Ergebnis]
+  E --> M[Sie prüfen]
+  M --> Z
+```
+
+Der Agent prüft in dieser Schleife oft nur, ob der Code *läuft*. 
+Ob das Ergebnis *stimmt*, ist eine andere Frage, s. @sec-ki-pruefen.
+
+
+### Anschauung im Unterricht
+
+Im Unterricht sehen Sie *Claude Code* bei der Arbeit an einem Projekt.
+Beobachten Sie dabei:
+
+1. Welche Dateien liest der Agent, bevor er etwas ändert?
+2. An welchen Stellen fragt er um Erlaubnis?
+3. Woran erkennt er, dass er fertig ist? Würden Sie zustimmen?
+
+Sie selbst arbeiten mit dem Chat von Gemini oder Copilot, angemeldet mit Ihrem Hochschulkonto, s. @sec-ki-ampel.
+Den Teil "Handeln" übernehmen dann Sie: Sie kopieren den Code nach Positron und führen ihn aus.
+
+
+## Schritt 1: Projektordner anlegen
+
+1. Legen Sie zwei Ordner an: einen für das Projekt, einen für die Rohdaten. Der Aufbau steht in @sec-ki-ampel.
+2. Öffnen Sie den Projektordner in Positron (*File > Open Folder*).
+3. Legen Sie dort die Datei `KI-REGELN.md` an und übernehmen Sie die Vorlage aus @sec-ki-ampel.
+4. Legen Sie eine leere Datei `ki-protokoll.md` an. Darin halten Sie fest, wofür Sie KI genutzt haben.
+
+Ein Eintrag im Protokoll braucht nur vier Zeilen:
+
+```markdown
+## 2027-03-22: Skript zur Datenaufbereitung
+- Dienst: Gemini, Hochschulkonto
+- Auftrag: Items umpolen, Mittelwert je Person berechnen
+- Geprüft: Wertebereich, eine Person von Hand nachgerechnet
+- Geändert: fehlende Werte (-9) waren nicht berücksichtigt
+```
+
+
+## Schritt 2: Einen guten Auftrag schreiben {#sec-ki-auftrag}
+
+Stellen Sie sich vor, eine fähige neue Kollegin fängt heute an. 
+Sie kann viel, weiß aber nichts über Ihre Studie. 
+Was müssen Sie ihr sagen?
+
+| Baustein | Leitfrage | Beispiel |
+|:-----|:--------|:------------|
+| *Ziel* | Was soll am Ende da sein? | R-Code, der pro Person einen Konzentrationswert berechnet |
+| *Kontext* | Was muss man wissen? | Codebook: `k1` bis `k3`, Skala 1 bis 7, `k2` ist umgepolt, -9 heißt "nicht beantwortet" |
+| *Grenzen* | Was soll nicht passieren? | Nur tidyverse; keine Fälle löschen |
+| *Prüfung* | Woran erkennt man, dass es stimmt? | Alle Werte liegen zwischen 1 und 7 |
+
+: Vier Bausteine eines guten Auftrags {#tbl-ki-auftrag tbl-colwidths="[16,32,52]"}
+
+Als Prompt sieht das so aus:
+
+```
+Ziel: Schreibe R-Code, der pro Person einen Wert "konz" berechnet,
+den Mittelwert der Items k1, k2 und k3.
+
+Kontext: Die Daten heißen d. Skala 1 (gar nicht) bis 7 (völlig).
+k2 ist umgepolt. Der Wert -9 bedeutet "nicht beantwortet".
+
+Grenzen: Nutze nur tidyverse. Lösche keine Fälle.
+
+Prüfung: Ergänze Code, der zeigt, dass alle Werte von konz zwischen
+1 und 7 liegen.
+
+Wenn dir eine Angabe fehlt, frage nach, statt zu raten.
+```
+
+Bei größeren Aufgaben lassen Sie sich zuerst einen Plan geben: "Schreibe noch keinen Code. Nenne mir die Schritte." 
+Einen falschen Plan zu korrigieren ist leichter als falschen Code.
+
+Weitere Hinweise zum Prompten finden Sie in @sec-ki-arbeitsmittel.
+
+
+## Schritt 3: Prüfen, prüfen, prüfen {#sec-ki-pruefen}
+
+Es gibt laute und stille Fehler:
+
+- *Laute Fehler* erzeugen eine Fehlermeldung. Sie sind lästig, aber harmlos, denn Sie bemerken sie.
+- *Stille Fehler* erzeugen ein Ergebnis, das ordentlich aussieht und falsch ist.
+
+
+### Ein Beispiel zum Mitmachen
+
+Verbessert es die Konzentration, wenn das Handy im Nebenraum liegt? 
+Wir *simulieren* dazu Daten. 
+Der Vorteil: Wir legen die Wahrheit selbst fest und können nachsehen, ob die Auswertung sie findet.
+
+```{r}
+#| echo: true
+set.seed(42)
+n <- 400
+
+d <-
+  tibble(
+    id = 1:n,
+    handy = rep(c("Nebenraum", "Schreibtisch"), each = n / 2),
+    # Wahrheit: Mit Handy auf dem Schreibtisch ist die Konzentration 1 Punkt niedriger
+    wahr = ifelse(handy == "Nebenraum", 4.5, 3.5) + rnorm(n, sd = 0.8)
+  )
+
+# Antwort auf einer Skala von 1 bis 7, mit etwas Messfehler
+antwort <- function(x) pmin(pmax(round(x + rnorm(length(x), sd = 0.7)), 1), 7)
+
+d <-
+  d |>
+  mutate(
+    k1 = antwort(wahr),
+    k2 = 8 - antwort(wahr),  # umgepoltes Item
+    k3 = antwort(wahr)
+  ) |>
+  select(-wahr)
+
+# Einige Personen mit Handy im Nebenraum lassen k3 aus: Code -9
+ausgelassen <- sample(which(d$handy == "Nebenraum"), 30)
+d$k3[ausgelassen] <- -9
+```
+
+Nun bitten wir eine KI knapp: "Berechne den Mittelwert von k1 bis k3 und vergleiche die Gruppen." 
+Von Umpolung und -9 sagen wir nichts. 
+Der folgende Code ist für dieses Buch ausgedacht, aber eine typische Antwort könnte so aussehen:
+
+```{r}
+#| echo: true
+d_ki <-
+  d |>
+  mutate(konz = (k1 + k2 + k3) / 3)
+
+d_ki |>
+  group_by(handy) |>
+  summarise(konz_mw = mean(konz))
+```
+
+```{r}
+#| include: false
+diff_ki <- d_ki |>
+  summarise(m = mean(konz), .by = handy) |>
+  summarise(m[handy == "Nebenraum"] - m[handy == "Schreibtisch"]) |>
+  pull()
+```
+
+Der Code läuft, und die Tabelle sieht ordentlich aus.
+Demnach wäre die Konzentration mit Handy im Nebenraum sogar *niedriger*: Der Unterschied beträgt `r round(diff_ki, 2)` Punkte. 
+Eingebaut haben wir aber einen Vorteil von 1 Punkt. 
+Mit echten Daten hätten wir das falsche Ergebnis womöglich geglaubt und die Hypothese verworfen.
+Was ist passiert?
+
+
+### Vier Prüfungen, die fast immer helfen
+
+*1. Wertebereich*: Liegen alle Werte dort, wo sie liegen können?
+
+```{r}
+#| echo: true
+d_ki |>
+  summarise(kleinster = min(konz), groesster = max(konz), k3_kleinster = min(k3))
+```
+
+Auf einer Skala von 1 bis 7 kann es keine -9 geben. 
+Der Code hat "nicht beantwortet" als Zahl behandelt.
+
+*2. Zusammenhänge*: Hängen Items, die dasselbe messen, positiv zusammen?
+
+```{r}
+#| echo: true
+d |>
+  filter(k3 != -9) |>
+  select(k1, k2, k3) |>
+  cor() |>
+  round(2)
+```
+
+`k2` hängt *negativ* mit den anderen zusammen. Es wurde nicht umgepolt.
+
+*3. Eine Person von Hand*: Rechnen Sie einen Fall selbst nach, am besten einen schwierigen.
+
+```{r}
+#| echo: true
+d_ki |>
+  filter(k3 == -9) |>
+  slice(1)
+```
+
+Die Person hat zwei gültige Antworten gegeben. Ihr Mittelwert müsste zwischen 1 und 7 liegen, tut es aber nicht.
+
+*4. Bekannte Wahrheit*: Findet der Code in simulierten Daten den Effekt, den Sie eingebaut haben?
+Hier nicht, und genau das hat uns stutzig gemacht.
+
+
+### Die korrigierte Fassung
+
+```{r}
+#| echo: true
+d_ok <-
+  d |>
+  mutate(
+    k3 = na_if(k3, -9),
+    k2 = 8 - k2
+  ) |>
+  mutate(konz = rowMeans(pick(k1, k2, k3), na.rm = TRUE))
+
+d_ok |>
+  group_by(handy) |>
+  summarise(konz_mw = mean(konz), kleinster = min(konz), groesster = max(konz))
+```
+
+```{r}
+#| include: false
+diff_ok <- d_ok |>
+  summarise(m = mean(konz), .by = handy) |>
+  summarise(m[handy == "Nebenraum"] - m[handy == "Schreibtisch"]) |>
+  pull()
+```
+
+Jetzt beträgt der Unterschied `r round(diff_ok, 2)` Punkte, nahe an der eingebauten Wahrheit von 1.
+Ganz genau trifft man sie nicht, denn die Daten enthalten Zufall.
+
+```{r}
+#| echo: false
+#| label: fig-ki-fehler
+#| fig-cap: "Unterschied zwischen den Gruppen: mit stillen Fehlern und nach der Korrektur. Die gestrichelte Linie zeigt die eingebaute Wahrheit."
+#| fig-height: 2.4
+#| fig-alt: "Zwei waagerechte Balken. Die Fassung mit stillen Fehlern zeigt einen negativen Unterschied, obwohl die eingebaute Wahrheit plus 1 Punkt ist; die korrigierte Fassung liegt nahe daran."
+tibble(
+  fassung = factor(c("Mit stillen Fehlern", "Korrigiert"),
+                   levels = c("Korrigiert", "Mit stillen Fehlern")),
+  diff = c(diff_ki, diff_ok)
+) |>
+  ggplot(aes(x = diff, y = fassung)) +
+  geom_col(aes(fill = fassung), width = 0.55, show.legend = FALSE) +
+  geom_vline(xintercept = 1, linetype = "dashed") +
+  geom_vline(xintercept = 0, color = "grey40") +
+  geom_text(aes(x = 0.03, label = round(diff, 2)), hjust = 0,
+            color = c("black", "white"), size = 4.5) +
+  scale_fill_manual(values = c("Korrigiert" = "#0072B2", "Mit stillen Fehlern" = "#D55E00")) +
+  scale_x_continuous(limits = c(-0.5, 1.2)) +
+  labs(x = "Vorteil durch Handy im Nebenraum (Punkte)", y = NULL) +
+  theme(panel.grid.major.y = element_blank(), text = element_text(size = 13))
+```
+
+:::{.callout-important}
+### "Läuft" heißt nicht "stimmt"
+Beide Fehler lagen nicht nur an der KI, sondern auch an unserem Auftrag: Umpolung und -9 standen im Codebook, aber nicht im Prompt.
+Je mehr Kontext Sie geben, desto weniger muss die KI raten.
+Prüfen müssen Sie trotzdem.$\square$
+:::
+
+
+## Was Sie abgeben können und was nicht
+
+| Gut geeignet für KI | Bleibt bei Ihnen |
+|:----------------|:----------------|
+| Code entwerfen, erklären, Fehler suchen | Forschungsfrage und Hypothese festlegen |
+| Daten simulieren | Entscheiden, was gemessen wird und wie |
+| Text kürzen, Verständlichkeit prüfen | Quellen lesen, auf die Sie sich stützen |
+| Gegenargumente und Schwachstellen nennen | Ergebnisse deuten und verantworten |
+
+: Arbeitsteilung zwischen KI und Ihnen {#tbl-ki-arbeitsteilung tbl-colwidths="[50,50]"}
+
+Vorsicht bei *Quellen*: KI kann Literaturangaben erfinden, die echt aussehen. 
+Übernehmen Sie nur Quellen, die Sie selbst gefunden und geöffnet haben.
+
+:::{.callout-tip}
+### Der Erklärtest
+Können Sie Ihrer Nachbarin jede Zeile erklären? 
+Wenn nicht, gehört der Code noch nicht in Ihre Studie. 
+Auch bei der Posterpräsentation kann nach jedem Schritt gefragt werden.$\square$
+:::
+
+
+## Aufgaben
+
+:::{#exr-ki-auftrag}
+### Vom vagen zum guten Auftrag
+
+Verbessern Sie diesen Prompt mit den vier Bausteinen aus @tbl-ki-auftrag:
+
+> "Mach mir ein Diagramm mit meinen Daten."
+
+Lassen Sie beide Fassungen von Gemini oder Copilot bearbeiten und vergleichen Sie. 
+Verwenden Sie die simulierten Daten von oben.$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösungsbeispiel
+*Ziel*: Erstelle mit ggplot2 ein Diagramm, das die Verteilung von `konz` in den beiden Gruppen von `handy` vergleicht. 
+*Kontext*: Der Datensatz heißt `d_ok` und hat 400 Zeilen, eine pro Person; `konz` reicht von 1 bis 7. 
+*Grenzen*: Zeige die einzelnen Werte, nicht nur Mittelwerte; keine 3D-Effekte. 
+*Prüfung*: Nenne mir die Mittelwerte beider Gruppen, damit ich sie mit dem Diagramm vergleichen kann.
+:::
+
+:::{#exr-ki-stiller-fehler}
+### Finden Sie den stillen Fehler
+
+Sie bitten eine KI: "Entferne fehlende Werte und berechne die mittlere Konzentration je Gruppe." Sie erhalten:
+
+```r
+d |>
+  filter(k3 > 0) |>
+  mutate(konz = (k1 + (8 - k2) + k3) / 3) |>
+  summarise(konz_mw = mean(konz), .by = handy)
+```
+
+Der Code läuft. Was geschieht hier, ohne dass es jemand sagt? 
+Mit welcher einfachen Zählung fällt es auf?$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+Der Code wirft ganze *Personen* heraus, sobald `k3` fehlt, obwohl ihre Antworten auf `k1` und `k2` vorliegen. 
+Hier trifft das nur Personen mit Handy im Nebenraum.
+
+Zählen Sie die Fälle vorher und nachher:
+
+```{r}
+#| echo: true
+d |> count(handy)
+d |> filter(k3 > 0) |> count(handy)
+```
+
+Ob man Fälle ausschließt, ist eine inhaltliche Entscheidung. Sie sollte im Methodenteil stehen und nicht nebenbei im Code fallen.
+:::
+
+:::{#exr-ki-sabotage}
+### Partnerübung: Sabotage
+
+1. Bauen Sie in die korrigierte Fassung einen stillen Fehler ein. Der Code muss weiter laufen.
+2. Tauschen Sie den Code mit Ihrer Nachbarin oder Ihrem Nachbarn.
+3. Wer findet den Fehler zuerst? Welche der vier Prüfungen hat geholfen?
+4. Geben Sie den Code danach einer KI. Findet sie den Fehler, wenn Sie nur fragen "Ist das richtig?" Und wenn Sie das Codebook dazugeben?$\square$
+:::
+
+
+## Ihr Produkt
+
+- [ ] Projektordner und Rohdaten-Ordner liegen getrennt
+- [ ] `KI-REGELN.md` ist angelegt
+- [ ] `ki-protokoll.md` enthält einen ersten Eintrag
+- [ ] Sie haben mindestens einen stillen Fehler gefunden
+
+
+## Vertiefung
+
+- Recht: Was darf in die KI? S. @sec-ki-ampel
+- Weitere Prüfungen für Ihre Daten finden Sie in @sec-checkdaten
