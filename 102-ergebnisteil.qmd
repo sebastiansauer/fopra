@@ -303,7 +303,11 @@ Größere Abweichungen müssten Sie erklären können.
 
 *Ergebnis* ist, was in den Daten steht.
 *Deutung* ist, was es bedeutet, woran es liegt und was man tun sollte. Sie gehört in die Diskussion.
-Die Entscheidung nach der präregistrierten Regel darf in den Ergebnisteil, denn hier wenden Sie nur an, was vorher feststand.
+
+Und die Entscheidung?
+Die APA führt die Aussage, ob die Daten eine Hypothese stützen, unter *Diskussion* auf ([Checkliste](https://apastyle.apa.org/jars/quant-table-1.pdf)).
+In diesem Kurs steht sie schon im Ergebnisteil, aber nur als *ein* Satz: Sie wenden eine Regel an, die vorher feststand.
+Was das Ergebnis bedeutet, folgt auch bei uns erst in der Diskussion.
 
 | Zu viel behauptet | Problem | Besser |
 |:-----------|:-----------|:-----------|
