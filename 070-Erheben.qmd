@@ -201,7 +201,17 @@ Betreuende/r Dozent/in: [Name der/des Dozenten/in]
 
 Die Teilnahme an dieser Studie erfolgt freiwillig und kann jederzeit ohne Angabe von Gründen zurückgezogen werden. Der Rücktritt bleibt für Studienteilnehmer/innen folgenlos. Da keine personenbezogenen Daten gespeichert wurden, sondern nur anonymisierte Daten, ist es nicht möglich, die von Ihnen erzeugten Daten im Nachgang zu löschen, da Ihre Daten nicht mehr zugeordnet werden können. Die anonymen Daten werden zur weiteren Nutzung als open data bereitgestellt.
 
-Durch einen Klick auf Weiter versichere ich, dass ich die oben beschriebenen Teilnehmerinformationen verstanden habe und mit den genannten Teilnahmebedingungen einverstanden bin.
+Ich habe die oben beschriebenen Teilnehmerinformationen verstanden und bin mit den genannten Teilnahmebedingungen einverstanden.
+
+- [ ] Nein, ich möchte an dieser Studie nicht teilnehmen.
+- [ ] Ja, ich möchte an dieser Studie teilnehmen.
+
+:::{.callout-note}
+### Aktiv zustimmen lassen
+Keine der beiden Antworten darf vorausgewählt sein, und bei "Nein" endet der Fragebogen.
+Ein Satz wie "Mit einem Klick auf Weiter stimmen Sie zu" genügt in der Regel nicht.
+Wie Sie die Frage in SoSci Survey anlegen, steht in @sec-fragebogen-praktisch.$\square$
+:::
 
 ### Steckbrief
 

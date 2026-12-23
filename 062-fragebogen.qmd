@@ -214,7 +214,7 @@ Wer eine Frage nicht beantworten möchte, soll trotzdem weiterkommen.
 Den Text finden Sie in @sec-einwilligung, die nötigen Angaben in @sec-recht-ethik.
 Die Zustimmung muss *aktiv* sein. 
 Ein Satz wie "Mit einem Klick auf Weiter stimmen Sie zu" genügt in der Regel nicht. 
-Ersetzen Sie den Schlusssatz der Vorlage deshalb durch eine eigene Frage ([Anleitung, Variante 2](https://www.soscisurvey.de/help/doku.php/de:create:consent)):
+Die Vorlage endet deshalb mit einer Ja/Nein-Frage. So bauen Sie sie ein ([Anleitung, Variante 2](https://www.soscisurvey.de/help/doku.php/de:create:consent)):
 
 1. Legen Sie einen Text an, der erscheint, wenn jemand *nicht* teilnehmen möchte.
 2. Legen Sie eine Frage vom Typ *Auswahl* an, mit den Optionen "Nein, ich möchte an dieser Studie nicht teilnehmen" und "Ja, ich möchte an dieser Studie teilnehmen".
