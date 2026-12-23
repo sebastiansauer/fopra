@@ -21,7 +21,7 @@
 Lesen Sie zuerst die Nutzungsregeln und die Grundlagen des Promptings in @sec-ki-arbeitsmittel.
 
 
-## Vom Chatbot zum Agenten
+## Einstieg
 
 Einen Chatbot fragen Sie: "Wie berechne ich in R den Mittelwert pro Gruppe?"
 Er antwortet mit Code. Sie kopieren den Code nach R, bekommen eine Fehlermeldung, kopieren die Fehlermeldung zurück in den Chat und so weiter.
@@ -31,6 +31,8 @@ Einem Agenten sagen Sie: "Berechne in `daten.csv` den Mittelwert pro Gruppe und 
 Er öffnet die Datei, schreibt den Code, führt ihn aus, liest die Fehlermeldung, bessert nach und legt das Ergebnis ab.
 Die Laufarbeit macht der Agent. Die Verantwortung für das Ergebnis bleibt bei Ihnen.
 
+
+## Vom Chatbot zum Agenten
 
 ### Die Küche als Metapher
 
@@ -449,6 +451,35 @@ Bei Privatkonten können Sie das meist selbst einstellen.
 - [ ] Habe ich zentrale Zahlen und jede Quelle selbst geprüft?
 
 
+## Fazit
+
+Das Wichtigste in Kürze:
+
+- **Agent**: Ein Agent besteht aus Sprachmodell (LLM) und Harness; er plant seine Schritte selbst und ruft dafür Werkzeuge auf, s. @def-agent.
+- **Kontextfenster**: Der Platz ist begrenzt. Was dauerhaft gelten soll, gehört in eine Datei, nicht in den Chat.
+- **Erweiterungen**: Ein Skill bringt dem Agenten bei, *wie* etwas geht; MCP und Connectoren geben ihm Zugriff auf Dienste und Daten; ein Plugin verpackt beides.
+- **Aufträge**: Nennen Sie Ziel, Grenzen und ein Ergebnis, das Sie selbst nachprüfen können.
+- **Sicherheit**: Geben Sie nur frei, was der Anbieter sehen darf, und halten Sie eine Sicherungskopie der Rohdaten außerhalb des Projektordners, s. @sec-ki-sicherheit.
+
+>   👺 Der Agent macht doch alles allein. Klick einfach immer auf "Erlauben", dann bist du schneller fertig!
+
+>   🕺 Wer für das Essen geradesteht, sollte es probiert haben, bevor es rausgeht.
+
+
+:::{.callout-important}
+Das LLM ist der Koch, der Harness die Küche, beide zusammen sind der Agent.
+Sie bestimmen, was bestellt wird, welche Räume offen stehen und ob das Ergebnis serviert wird. $\square$
+:::
+
+
+## Vertiefung
+
+- [So arbeitet Claude Code](https://code.claude.com/docs/en/how-claude-code-works): Agenten-Schleife, Werkzeuge und Kontext, erklärt vom Hersteller (englisch)
+- [Das Kontextfenster](https://code.claude.com/docs/en/context-window): was wann geladen wird (englisch)
+- [MCP](https://code.claude.com/docs/en/mcp) und [Plugins](https://code.claude.com/docs/en/plugins) in Claude Code (englisch)
+- [Sicherheit](https://code.claude.com/docs/en/security) und [Datennutzung](https://code.claude.com/docs/en/data-usage) bei Claude Code (englisch)
+
+
 ## Aufgaben
 
 :::{#exr-kueche}
@@ -495,24 +526,3 @@ Lassen Sie einen Agenten zunächst nur einen Plan für eine deskriptive Auswertu
 Verbessern Sie den Plan, lassen Sie ihn ausführen und rechnen Sie zwei der Ergebnisse selbst nach.
 Notieren Sie: Was war richtig, was falsch, was hätten Sie ohne Nachrechnen übersehen? $\square$
 :::
-
-
-## Fazit
-
->   👺 Der Agent macht doch alles allein. Klick einfach immer auf "Erlauben", dann bist du schneller fertig!
-
->   🕺 Wer für das Essen geradesteht, sollte es probiert haben, bevor es rausgeht.
-
-
-:::{.callout-important}
-Das LLM ist der Koch, der Harness die Küche, beide zusammen sind der Agent.
-Sie bestimmen, was bestellt wird, welche Räume offen stehen und ob das Ergebnis serviert wird. $\square$
-:::
-
-
-## Vertiefung
-
-- [So arbeitet Claude Code](https://code.claude.com/docs/en/how-claude-code-works): Agenten-Schleife, Werkzeuge und Kontext, erklärt vom Hersteller (englisch)
-- [Das Kontextfenster](https://code.claude.com/docs/en/context-window): was wann geladen wird (englisch)
-- [MCP](https://code.claude.com/docs/en/mcp) und [Plugins](https://code.claude.com/docs/en/plugins) in Claude Code (englisch)
-- [Sicherheit](https://code.claude.com/docs/en/security) und [Datennutzung](https://code.claude.com/docs/en/data-usage) bei Claude Code (englisch)
