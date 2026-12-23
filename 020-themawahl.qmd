@@ -39,7 +39,7 @@ Für dieses Kapitel benötigen Sie [Zotero](https://www.zotero.org/) und [Obsidi
 
 
 
-## Vom Thema zur Forschungsfrage
+## Vom Thema zur Forschungsfrage {#sec-forschungsfrage}
 
 
 Beginnt man (zum ersten Mal) mit der Planung einer wissenschaftlichen (empirischen) Studie, so ist es ganz natürlich sich zu fragen, was denn das Thema sein soll.
@@ -242,7 +242,7 @@ Wenn Sie dranbleiben und sich weiter einarbeiten steigt Ihr Verständnis spiralf
 
 
 
-## Literaturrecherche
+## Literaturrecherche {#sec-litrecherche}
 
 
 ### Ablauf
@@ -413,7 +413,7 @@ Versuchen Sie, die Volltexte für Ihre 5 Papers aus @exr-litrecherche zu bekomme
 :::
 
 
-## Zettelkasten
+## Zettelkasten {#sec-zettelkasten}
 
 ### Wissen vernetzen mit dem Zettelkasten
 
@@ -536,7 +536,7 @@ da Sie ja zu jedem Gedanken die Quelle angeben müssen.
 
 
 
-## Lesen 2.0
+## Lesen 2.0 {#sec-lesen}
 
 ### Lesen ohne KI?
 
@@ -639,7 +639,8 @@ Recherchieren Sie, wie diese Methode funktioniert und erklären Sie es einem ver
 :::{.callout-caution}
 ### Brain-Drain
 
-Laut @ward_brain_2017 verringert die *bloße Anwesenheit* eines Handies o.Ä. auf Ihrem Schreibtisch oder in Ihrer Tasche Ihren IQ.
+Laut @ward_brain_2017 verringert die *bloße Anwesenheit* eines Handies o.Ä. auf Ihrem Schreibtisch oder in Ihrer Tasche Ihre geistige Kapazität.
+Spätere Studien kommen allerdings zu gemischten Ergebnissen, s. @exm-brain-drain-netz.
 Wenn Sie arbeiten, sollten Sie sich daher vornehmen: "Ich werde jetzt konzentriert arbeiten und mich nicht ablenken lassen".
 Schalten Sie Ihr Handy aus und stellen Sie sicher, dass Sie nicht gestört werden. Am besten legen Sie es in ein anderes Zimmer.
 :::
