@@ -49,7 +49,19 @@ zeichne_dag <- function(knoten, kanten, groesse = 5, kuerzen = 0.2, wort = TRUE)
 ```
 
 
-## Ihr Auftrag
+## Lernsteuerung
+
+### Lernziele
+
+Nach diesem Kapitel können Sie
+
+- erklären, warum ein Zusammenhang allein keine Ursache belegt,
+- die vier Atome der Kausalität in einem DAG erkennen,
+- begründen, welche Variablen man kontrolliert und welche nicht,
+- erklären, warum Losen Hintertüren schließt.
+
+
+### Ihr Auftrag
 
 Nach diesem Kapitel haben Sie
 
@@ -58,7 +70,18 @@ Nach diesem Kapitel haben Sie
 3. für jede Variable entschieden, ob Sie sie kontrollieren oder gerade nicht.
 
 
-## Wer ans Handy denkt, erinnert sich schlechter. Na und?
+### Benötigte R-Pakete
+
+```{r}
+#| eval: false
+#| echo: true
+library(tidyverse)
+```
+
+
+## Einstieg
+
+### Wer ans Handy denkt, erinnert sich schlechter. Na und?
 
 Letzte Woche ging es in @exr-tanil-kausal um zwei Befunde von @tanil_mobile_2020.
 Der zweite lautet: Wer während der Aufgabe öfter ans Handy dachte, erinnerte sich schlechter, $r_S = -.25$.
@@ -555,6 +578,27 @@ Frage: [[forschungsfrage]]
 Für `dag.png` genügt auch ein Foto Ihrer Papierzeichnung. Legen Sie die Bilddatei in den Vault.
 
 
+## Fazit
+
+Das Wichtigste in Kürze:
+
+- Ein **Zusammenhang** allein verrät die Ursache nicht, auch nicht mit einer größeren Stichprobe. Sie brauchen zusätzlich ein **Kausalmodell**.
+- Ein **DAG** zeigt Ihr Kausalmodell: Variablen und Pfeile von der Ursache zur Wirkung. Auch ein *fehlender* Pfeil ist eine Behauptung.
+- **Konfundierer** sind gemeinsame Ursachen von UV und AV. Kontrollieren Sie sie.
+- **Mediatoren** und **Kollisionen** kontrollieren Sie *nicht*. Ein **Nachfahre** wirkt wie sein Vorfahre, nur schwächer.
+- **Auswählen heißt kontrollieren**: Auch wen Sie befragen oder ausschließen, kann eine Scheinkorrelation erzeugen.
+- Der **Zufall** kappt alle Pfeile in die UV. Können Sie losen, dann losen Sie.
+- **dagitty** und **KI** helfen beim Prüfen. Ob die Pfeile stimmen, entscheiden Sie.
+
+
+## Vertiefung
+
+- [Konfundierung](https://sebastiansauer.github.io/start-bayes/1150-konfundierung.html) im Buch *Start:Bayes*: Warum dieselben Daten je nach Kausalmodell zu entgegengesetzten Entscheidungen führen.
+- [Die Atome der Kausalität](https://sebastiansauer.github.io/start-bayes/1180-kausalatome.html), ebenfalls in *Start:Bayes*: Kollision, Mediation, Nachfahre und Hintertüren ausführlich, mit Quizaufgaben.
+- @rohrer_thinking_2018 führt in DAGs für Beobachtungsdaten ein.
+- Das [Kapitel zur Kausalinferenz](075-kausal.qmd) zum Nachschlagen nennt weitere Literatur, und warum das Experiment als Königsweg gilt, steht in @sec-exp.
+
+
 ## Aufgaben
 
 :::{#exr-dag-rollen}
@@ -638,11 +682,3 @@ Das Beispiel ist ausgedacht.
 
 Heben Sie den DAG auf.
 Nächste Woche planen Sie damit Ihr Design, und beim Auswerten zeigt er Ihnen, was in Ihr Modell gehört.
-
-
-## Vertiefung
-
-- [Konfundierung](https://sebastiansauer.github.io/start-bayes/1150-konfundierung.html) im Buch *Start:Bayes*: Warum dieselben Daten je nach Kausalmodell zu entgegengesetzten Entscheidungen führen.
-- [Die Atome der Kausalität](https://sebastiansauer.github.io/start-bayes/1180-kausalatome.html), ebenfalls in *Start:Bayes*: Kollision, Mediation, Nachfahre und Hintertüren ausführlich, mit Quizaufgaben.
-- @rohrer_thinking_2018 führt in DAGs für Beobachtungsdaten ein.
-- Das [Kapitel zur Kausalinferenz](075-kausal.qmd) zum Nachschlagen nennt weitere Literatur, und warum das Experiment als Königsweg gilt, steht in @sec-exp.
