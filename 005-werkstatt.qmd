@@ -1,0 +1,59 @@
+# Kursplan: In 15 Wochen zum Poster {#sec-werkstatt}
+
+
+## Worum es geht
+
+In diesem Kurs führen Sie eine eigene empirische Studie durch -- von der Frage bis zum Poster.
+Sie arbeiten dabei jede Woche an Ihrer Studie, und jede Woche entsteht ein Baustein.
+Am Ende setzen Sie die Bausteine zum Poster zusammen.
+
+:::{.callout-important}
+### Prüfungsleistung
+Die Prüfungsleistung ist ein *Poster* zu Ihrer eigenen Studie.$\square$
+:::
+
+
+## Die Wochen im Überblick
+
+| Woche | Werkstatt | Ihr Produkt | Zum Nachschlagen |
+|--:|:-----------|:-----------|:-----------|
+| 1 | KI-Agenten: Grundlagen und Ergebnisse prüfen; was darf in die KI? | Projektordner mit KI-Regeln | [Recht und Ethik](072-recht-ethik.qmd#sec-ki-ampel), [KI-Arbeitsmittel](010-rahmen.qmd#sec-ki-arbeitsmittel) |
+| 2 | Second Brain mit Obsidian und KI | Notizsammlung mit drei Papers, Forschungsfrage | [Einlesen](020-themawahl.qmd) |
+| 3 | Papers kritisch beurteilen | Ein geprüftes Paper | [Berichtsqualität und Studienqualität](010-rahmen.qmd#sec-consort) |
+| 4 | Kausalinferenz I: Konfundierung | DAG Ihrer Forschungsfrage | [Konfundierung](https://sebastiansauer.github.io/start-bayes/1150-konfundierung.html), [Kausalinferenz](075-kausal.qmd) |
+| 5 | Versuchsplanung | Design und Hypothese | [Erklären](050-Explikation.qmd) |
+| 6 | Messen und Fragebogen mit SoSci Survey | Lauffähiger Fragebogen | [Messen](060-Messen.qmd), [Erheben](070-Erheben.qmd) |
+| 7 | Wie groß muss die Stichprobe sein? | Begründete Stichprobengröße | [Planung der Stichprobengröße](040-Populationsbeschreibung.qmd#sec-stichprobengroesse) |
+| 8 | Recht und Ethik; Generalprobe mit simulierten Daten | Freigegebener Kurzantrag, Auswertungsskript, Präregistrierung; *Start der Erhebung* | [Recht und Ethik](072-recht-ethik.qmd) |
+| 9 | Berichte schreiben mit Quarto | Methodenteil in Quarto | [Schreiben](030-Schreiben.qmd) |
+| 10 | Auswerten I: Daten aufbereiten mit R und KI | Sauberer Datensatz | [Daten aufbereiten](085-aufbereiten.qmd) |
+| 11 | Auswerten II: Modellieren; Kausalinferenz II: Kollision | Statistisches Modell | [Modellieren](090-Modellieren.qmd), [Atome der Kausalität](https://sebastiansauer.github.io/start-bayes/1180-kausalatome.html) |
+| 12 | Ergebnisteil mit KI-Agenten | Geprüfter Ergebnisteil | [Statistiken berichten](100-Statistiken-berichten.qmd) |
+| 13 | Typografie und Poster mit Quarto oder Google Docs | Posterentwurf | [Formatierung](030-Schreiben.qmd#sec-formatierung) |
+| 14 | Probelauf mit Feedback aus dem Kurs | Überarbeitetes Poster | |
+| 15 | Posterpräsentation | *Prüfung* | |
+
+: Kursplan mit den Produkten der einzelnen Wochen {#tbl-kursplan tbl-colwidths="[8,34,28,30]"}
+
+
+:::{.callout-tip}
+### Generalprobe: Erst simulieren, dann erheben
+Simulieren Sie *vor* der Erhebung Daten, die so aussehen wie die Daten, die Sie erwarten.
+Schreiben Sie damit Ihr Auswertungsskript.
+So merken Sie rechtzeitig, wenn in Ihrem Fragebogen eine Variable fehlt.
+Außerdem können Sie mit simulierten Daten gefahrlos mit KI arbeiten.$\square$
+:::
+
+
+## Werkzeuge
+
+- *Positron* (oder RStudio) mit R für die Datenauswertung
+- *Quarto* für Bericht und Poster; Google Docs als Alternative
+- *Obsidian* für Notizen, *Zotero* für Literatur
+- *SoSci Survey* für den Fragebogen
+- *Google Gemini* und *Microsoft Copilot* als KI-Werkzeuge, die Sie selbst nutzen, angemeldet mit Ihrem Hochschulkonto
+- *Claude Code* zur Anschauung: Im Unterricht wird gezeigt, wie ein KI-Agent an einem Projekt arbeitet. Sie brauchen dafür kein eigenes Konto.
+
+KI-Dienste ändern Angebot und Zugangswege häufig.
+Ob und wie Sie KI auch direkt in Positron nutzen, erfahren Sie im Unterricht.
+Warum das Hochschulkonto wichtig ist, steht in @sec-ki-ampel.

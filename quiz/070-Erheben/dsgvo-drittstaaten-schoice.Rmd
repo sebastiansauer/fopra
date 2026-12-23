@@ -1,26 +1,26 @@
 Question
 ========
-Ein Forschungsteam möchte personenbezogene Daten von EU-Bürgerinnen und -Bürgern in einer Cloud verarbeiten, deren Server in den USA stehen. Welche Aussage zur Zulässigkeit ist nach den im Kapitel dargestellten DSGVO-Grundsätzen korrekt?
+Ein Forschungsteam möchte personenbezogene Daten von Versuchspersonen aus der EU bei einem Cloud-Anbieter in den USA speichern. Welche Aussage zur Zulässigkeit ist nach den im Kapitel dargestellten DSGVO-Grundsätzen korrekt?
 
 Answerlist
 ----------
-* Die Übermittlung ist grundsätzlich nicht erlaubt, da die USA nicht die DSGVO-Voraussetzungen erfüllen; erlaubt ist sie nur mit speziellen Verträgen, die die DSGVO-Grundlagen garantieren, oder mit informierter Einwilligung der betroffenen Personen.
-* Die Übermittlung ist immer erlaubt, weil DSGVO-Regeln nur innerhalb der EU gelten und Drittstaaten davon nicht betroffen sind.
-* Die Übermittlung ist immer verboten, es gibt laut DSGVO keine Ausnahmen für Datenübermittlung in Drittstaaten.
-* Die Übermittlung ist erlaubt, solange die Daten pseudonymisiert (aber nicht vollständig anonymisiert) sind, unabhängig vom Zielland.
-* Die Übermittlung ist erlaubt, weil die USA laut Kapitel zu den Ländern gehören, die die Voraussetzungen der DSGVO erfüllen.
+* Die Übermittlung ist nur unter besonderen Bedingungen erlaubt, etwa wenn der Anbieter am EU-US Data Privacy Framework teilnimmt oder geeignete Garantien wie Standardvertragsklauseln vorliegen.
+* Die Übermittlung ist immer erlaubt, weil die Regeln der DSGVO nur innerhalb der EU gelten und Drittstaaten davon nicht betroffen sind.
+* Die Übermittlung ist immer verboten, weil die DSGVO keinerlei Ausnahmen für die Übermittlung von Daten in Drittstaaten vorsieht.
+* Die Übermittlung ist erlaubt, sobald die Daten pseudonymisiert sind, unabhängig vom Zielland und vom Anbieter.
+* Die Übermittlung ist an jeden beliebigen Anbieter in den USA erlaubt, weil die EU den USA insgesamt ein angemessenes Datenschutzniveau bescheinigt hat.
 
 Solution
 ========
-Der Kapiteltext nennt explizit, dass personenbezogene Daten von EU-Bürgern nicht außerhalb der EU einbezogen werden dürfen, es sei denn, das Zielland erfüllt die Voraussetzungen der DSGVO (Beispiele: ja bei Kanada, Schweiz, Australien; nein bei Indien, China, USA). Als Ausnahmen werden genannt: a) das Vorliegen spezieller Verträge, die die Grundlagen der DSGVO im Einzelfall garantieren, und b) die informierte Einwilligung der betroffenen Personen. Da die USA im Text explizit als Land ohne DSGVO-Konformität aufgeführt werden, ist die erste Option korrekt.
+Personenbezogene Daten dürfen nur unter besonderen Bedingungen in Drittstaaten übermittelt werden. Für die USA gilt der Angemessenheitsbeschluss der EU-Kommission nur bei Unternehmen, die am EU-US Data Privacy Framework teilnehmen. Ansonsten braucht es geeignete Garantien, z. B. Standardvertragsklauseln, oder in Ausnahmefällen die ausdrückliche Einwilligung der Betroffenen. Damit ist die erste Option korrekt (Stand Dezember 2026).
 
-Die zweite Option ist falsch: Der Text macht deutlich, dass gerade die Übermittlung in Drittstaaten besonderen Regeln unterliegt, DSGVO-Schutz gilt also nicht nur EU-intern.
+Die zweite Option ist falsch: Gerade die Übermittlung in Drittstaaten unterliegt besonderen Regeln.
 
-Die dritte Option übersieht die im Text explizit genannten zwei Ausnahmen (Verträge, informierte Einwilligung).
+Die dritte Option übersieht die genannten Möglichkeiten (Angemessenheitsbeschluss, Garantien, Einwilligung).
 
-Die vierte Option verwechselt Pseudonymisierung mit Anonymisierung: Pseudonymisierte Daten bleiben personenbezogen und unterliegen weiterhin dem Datenschutzrecht; das Zielland bleibt relevant.
+Die vierte Option verwechselt Pseudonymisierung mit Anonymisierung: Pseudonymisierte Daten bleiben in der Regel personenbezogen.
 
-Die fünfte Option widerspricht der im Text gegebenen Beispiel-Liste, in der die USA ausdrücklich als „nein“ (nicht DSGVO-konform) eingestuft werden.
+Die fünfte Option ist falsch, weil der Beschluss für die USA nicht pauschal gilt, sondern nur für teilnehmende Unternehmen.
 
 Answerlist
 ----------

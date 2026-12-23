@@ -1,4 +1,4 @@
-# Erheben
+# Erheben {#sec-erheben}
 
 
 
@@ -24,7 +24,7 @@ ggplot2::theme_set(theme_minimal())
 
 - Sie können die berufsethischen Richtlinien der Psychologie auf den Umgang mit wissenschaftlichen Studien anwenden.
 - Sie wissen, wie man eine Umfrage anlegt.
-- Sie kennen Checklisten zur Prüfung der Qualität einer Studie.
+- Sie kennen Checklisten zur Prüfung, ob eine Studie vollständig berichtet ist.
 
 
 ## Ethik
@@ -35,12 +35,15 @@ ggplot2::theme_set(theme_minimal())
 #### „no risk research“ bzw. „minimal risk research“
 
 Das sind Studien, die für die Versuchsperson (VP) keinerlei bzw. dem Alltag entsprechende Belastungen mit sich bringen. 
-In diesen Fällen kann auf umfangreiche Aufklärung und informierte Einwilligung verzichtet werden.
+In bestimmten Fällen, etwa bei anonymen Fragebögen oder Beobachtungen im öffentlichen Raum, kann aus *ethischer* Sicht auf eine umfangreiche Aufklärung und informierte Einwilligung verzichtet werden.
+Das gilt nicht für den *Datenschutz*: Erheben Sie personenbezogene Daten, brauchen Sie unabhängig vom Risiko eine Rechtsgrundlage und müssen informieren, s. @sec-recht-ethik.
+In diesem Kurs holen Sie *immer* eine Einwilligung ein.
 
 :::{#exm-noriskresearch}
 ### Bildschirmzeit und Merkfähigkeit
-Für eine Beobachtungsstudie, die den (kausalen) Zusammenhang von Bildschirmzeit und Konzentrationsfähigkeit untersucht, ist keine informierte Einwilligung der VP nötig, 
-da durch die Teilnahme keine Risiken (die über Alltagsrisiken hinausgehen) zu erwarten sind.$\square$
+Eine anonyme Befragung untersucht den Zusammenhang von Bildschirmzeit und Konzentrationsfähigkeit. 
+Risiken, die über Alltagsrisiken hinausgehen, sind nicht zu erwarten. 
+Eine kurze Information und Zustimmung zu Beginn genügt; eine umfangreiche Aufklärung ist nicht nötig.$\square$
 :::
 
 
@@ -156,20 +159,20 @@ Die Nachweis- und Dokumentationspflicht liegt beim Projektverantwortlichen.
 
 Es liegt eine Informationsbringschuld seitens der Forschenden vor; Informationen müssen transparent, verständlich und umfassend sein – auch im Hinblick auf Rechte und Pflichte der Teilnehmenden (DSGVO Art. 12, 13).
 
-Personenbezogene Daten von EU-Bürgern dürfen nicht außerhalb der EU einbezogen werden, es sei denn, diese erfüllen die Voraussetzungen der DSGVO (ja: z. B. Kanada, Schweiz, Australien; nein: Indien, China, USA). Zwei weitere Ausnahmen sind, a) das Vorliegen spezieller Verträge, die die Grundlagen der DSGVO im betreffenden Fall garantieren, b) die informierte Einwilligung der betreffenden Personen.
+Personenbezogene Daten dürfen nur unter besonderen Bedingungen in Länder außerhalb der EU und des EWR übermittelt werden. Zulässig ist es vor allem, wenn die EU-Kommission dem Land ein [angemessenes Datenschutzniveau](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en) bescheinigt hat (Stand Dezember 2026 z. B. Schweiz, Japan und Vereinigtes Königreich; nicht z. B. China, Indien und Australien). Für die USA gilt das nur bei Unternehmen, die am *EU-US Data Privacy Framework* teilnehmen; gegen diesen Beschluss ist ein Rechtsmittel beim Europäischen Gerichtshof eingelegt worden, prüfen Sie also den aktuellen Stand. Ansonsten braucht es geeignete Garantien, z. B. Standardvertragsklauseln, oder in Ausnahmefällen die ausdrückliche Einwilligung der Betroffenen.
 
-Sind Forschungsdaten anonymisiert oder pseudonomyisiert, so liegen sie (oft) nicht mehr im Anwendungsbereich des Datenschutzes.
+*Anonyme* Daten fallen nicht unter die DSGVO. *Pseudonymisierte* Daten dagegen bleiben in der Regel personenbezogen, denn mit Zusatzwissen lässt sich die Person wieder bestimmen ([Erwägungsgrund 26](https://gdpr-info.eu/recitals/no-26/)), s. @sec-anonym.
 
 
 :::{#callout-note}
 Alle Angaben ohne Gewähr. Der Autor ist kein Rechtsanwalt^[sondern bestenfalls ein Nerd 🤓].
-Eine einfache Lösung lautet: Verwenden Sie anonymisierte (pseudonymisierte) Daten.
+Eine einfache Lösung lautet: Erheben Sie anonyme Daten.
 :::
 
 ## Handwerkszeug
 
 
-### Vorlage einer Einverständniserklärung
+### Vorlage einer Einverständniserklärung {#sec-einwilligung}
 
 Die folgende Vorlage basiert auf @Schönbrodt_Heene_Zehetleitner_Maier_Scheel_Zygar-Hoffmann_Schoedel_Sust_Schiestel_Ihle_2023.
 
@@ -329,7 +332,7 @@ SoSci-Survey [informiert hier](https://www.soscisurvey.de/de/privacy) über ihre
 ## Checklisten
 
 
-Es gibt einige Checklisten zur Überprüfung der Qualität einer Studie:
+Es gibt einige Checklisten, mit denen Sie prüfen, ob eine Studie vollständig berichtet ist (nicht, ob sie gut gemacht ist, s. @sec-consort):
 
 - Beobachtungsstudien: [STROBE](https://www.strobe-statement.org/) [deutsche Version](https://www.strobe-statement.org/download/german-translation-of-strobe-statement)
 - Experimente: [CONSORT](http://www.consort-statement.org/)

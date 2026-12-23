@@ -1,0 +1,316 @@
+# Recht und Ethik praktisch {#sec-recht-ethik}
+
+
+## Ihr Auftrag
+
+Nach diesem Kapitel haben Sie
+
+1. Ihren Projektordner so aufgebaut, dass keine heikle Datei bei einer KI landet,
+2. eine Einwilligungsseite für Ihren Fragebogen und
+3. einen *Kurzantrag Ethik*, den Sie Ihrer Lehrperson vorlegen.
+
+:::{.callout-important}
+### Erst die Freigabe, dann die Erhebung
+Beginnen Sie die Datenerhebung erst, wenn Ihre Lehrperson den Kurzantrag freigegeben hat.$\square$
+:::
+
+Ethik und Datenschutz sind zwei verschiedene Fragen, und Sie müssen beide beantworten:
+
+- *Ethik*: Kann die Studie den Versuchspersonen schaden, und nehmen sie freiwillig und informiert teil?
+- *Datenschutz*: Dürfen Sie diese Daten erheben, speichern und weitergeben?
+
+Auch eine völlig harmlose Studie kann gegen den Datenschutz verstoßen, 
+und auch eine völlig anonyme Studie kann Versuchspersonen belasten.
+
+
+## Anonym, pseudonym, personenbezogen {#sec-anonym}
+
+Von dieser Unterscheidung hängt fast alles Weitere ab.
+
+| Daten sind ... | wenn ... | Beispiel | DSGVO? |
+|:------|:-----------|:-----------|:------|
+| *personenbezogen* | sie sich auf eine bestimmte oder bestimmbare Person beziehen | Name, E-Mail, IP-Adresse, Stimme | ja |
+| *pseudonymisiert* | der Personenbezug nur mit Zusatzwissen herstellbar ist | Code `ABC01` plus Liste, wer dahinter steckt | in der Regel ja |
+| *anonym* | sich niemand mehr mit vertretbarem Aufwand bestimmen lässt | Antworten ohne Code, IP und seltene Merkmale | nein |
+
+: Drei Arten von Daten {#tbl-anonym tbl-colwidths="[18,34,32,16]"}
+
+Pseudonymisierte Daten bleiben also in der Regel personenbezogen 
+([DSGVO, Erwägungsgrund 26](https://gdpr-info.eu/recitals/no-26/)).
+
+:::{#exm-reidentifikation}
+### Anonym ist schwerer, als man denkt
+Sie befragen Ihren Studiengang und speichern weder Name noch IP-Adresse. 
+Sie fragen aber nach Alter, Geschlecht, Semester und Nebenjob. 
+Wie viele 43-jährige Männer im zweiten Semester, die als Bestatter arbeiten, gibt es dort wohl?$\square$
+:::
+
+*Faustregel*: Fragen Sie nur, was Sie für Ihre Auswertung brauchen, und fragen Sie grob (Altersgruppe statt Geburtsdatum).
+
+
+## Was darf in die KI? {#sec-ki-ampel}
+
+Alles, was Sie einer KI geben, verlässt in der Regel Ihren Rechner und geht an ein Unternehmen.
+Deshalb kommt es auf zweierlei an: *mit welchem Konto* Sie arbeiten und *was* Sie eingeben.
+
+
+### Erste Frage: Welches Konto?
+
+Die Hochschule hat Verträge mit Google (Gemini) und Microsoft (Copilot).
+Nutzen Sie für diesen Kurs diese beiden Dienste, und zwar *angemeldet mit Ihrem Hochschulkonto*.
+
+| Konto | Was passiert mit Ihren Eingaben? |
+|:-------|:-------------------|
+| *Hochschulkonto* | Google und Microsoft sichern für solche Konten zu, Eingaben nicht ohne Erlaubnis zum Training ihrer Modelle zu verwenden ([Google](https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub?hl=de), [Microsoft](https://learn.microsoft.com/en-us/copilot/microsoft-365/enterprise-data-protection)) |
+| *Privates Konto* | Bei der Gemini-App liest geschultes Personal einen Teil der Chats mit, und je nach Einstellung werden Chats zum Training genutzt ([Google](https://support.google.com/gemini/answer/13594961?hl=de)) |
+
+: Hochschulkonto oder privates Konto? (Stand Dezember 2026) {#tbl-ki-konto tbl-colwidths="[24,76]"}
+
+:::{.callout-important}
+### Der Vertrag gilt nicht für jedes Produkt mit gleichem Namen
+Der Schutz hängt am Konto *und* am Produkt. 
+Ein KI-Agent in Positron oder im Terminal ist ein anderes Produkt als der Chat im Browser, auch wenn "Gemini" oder "Copilot" draufsteht.
+So ist *GitHub Copilot* nicht dasselbe wie *Microsoft Copilot*.
+Nutzen Sie nur die Wege, die im Unterricht freigegeben wurden.$\square$
+:::
+
+
+### Zweite Frage: Was geben Sie ein?
+
+Ein Vertrag der Hochschule ist *keine* Erlaubnis, dort Daten Ihrer Versuchspersonen einzugeben. 
+Die Ampel gilt deshalb auch mit Hochschulkonto.
+
+| Ampel | Was? | Warum? |
+|:---|:---------------|:---------------|
+| 🟢 Grün | R-Code, Fehlermeldungen ohne Daten, Codebook, *simulierte* Daten, eigene Texte, Papers mit CC-BY-Lizenz | Kein Personenbezug, keine fremden Rechte verletzt |
+| 🟡 Gelb: erst klären | Wirklich anonyme Daten, Papers ohne offene Lizenz, übernommene Fragebogen-Items | Versprechen an die Versuchspersonen, Urheberrecht |
+| 🔴 Rot: nie | Rohdaten mit Personenbezug, pseudonymisierte Daten, Freitextantworten, Ton- und Videoaufnahmen, E-Mail-Listen, Gesundheitsdaten, Passwörter und API-Schlüssel | Datenschutz, Sicherheit |
+
+: KI-Ampel für diesen Kurs {#tbl-ki-ampel tbl-colwidths="[16,48,36]"}
+
+Die Ampel ist eine Kursregel; sie ist absichtlich strenger als nötig.
+Bei anonymen Daten gilt: Geben Sie diese nur dann an eine KI, wenn Sie es den Versuchspersonen in der Einwilligung mitgeteilt haben.
+
+
+### Ein Agent liest mit
+
+Einem Chatbot geben Sie eine Datei bewusst.
+Ein *KI-Agent* dagegen arbeitet in Ihrem Projektordner und kann dort Dateien selbst öffnen.
+Es reicht deshalb nicht, heikle Daten nicht in den Chat zu kopieren.
+
+:::{.callout-important}
+### Rohdaten gehören nicht in den Projektordner
+Speichern Sie Rohdaten außerhalb des Ordners, in dem der Agent arbeitet.
+Eine Anweisung wie "Lies die Rohdaten nicht" ist nur eine Bitte, kein Schloss.$\square$
+:::
+
+So könnte Ihr Aufbau aussehen:
+
+```
+Dokumente/
+├── studie-rohdaten/        <- NICHT für den Agenten
+│   └── sosci-export.csv
+└── studie-projekt/         <- hier arbeitet der Agent
+    ├── codebook.md
+    ├── daten-simuliert.csv
+    ├── auswertung.qmd
+    └── KI-REGELN.md
+```
+
+Der Arbeitsablauf dazu:
+
+1. Geben Sie dem Agenten das Codebook und die simulierten Daten.
+2. Lassen Sie sich damit das Auswertungsskript schreiben, und prüfen Sie es.
+3. Lassen Sie das Skript *selbst* mit den echten Daten laufen, ohne Agent.
+
+Achten Sie bei Schritt 3 darauf, dass Sie keine Ausgabe mit einzelnen Fällen in den Chat kopieren.
+
+
+### Vorlage: KI-REGELN.md
+
+```markdown
+# KI-Regeln für dieses Projekt
+
+- Ich nutze nur Dienste, die im Kurs freigegeben sind, mit meinem Hochschulkonto.
+- In diesem Ordner liegen nur simulierte Daten und das Codebook.
+- Arbeite nur in diesem Ordner.
+- Frage nicht nach Rohdaten und erfinde keine Ergebnisse.
+- Nenne zu jeder Zahl im Text die Zeile im Code, aus der sie stammt.
+- Ich dokumentiere, wofür ich KI genutzt habe.
+```
+
+
+## Welche Rechte haben Ihre Versuchspersonen?
+
+| Ihre Versuchspersonen dürfen ... | Das heißt für Ihre Studie: |
+|:---------------|:-------------------|
+| *informiert werden* | Verständliche Infoseite vor der ersten Frage |
+| *Nein sagen* | Kein Druck, auch nicht unter Freunden oder im Kurs |
+| *abbrechen*, jederzeit und ohne Grund | Kein Nachteil; Fragen möglichst nicht als Pflichtfeld |
+| *aufgeklärt werden*, falls Sie getäuscht haben | Aufklärung so früh wie möglich, spätestens am Ende |
+| *Auskunft, Berichtigung und Löschung* verlangen | Gilt für personenbezogene Daten; Sie brauchen einen Weg, die Daten zu finden |
+| *ihre Einwilligung widerrufen* | Beschreiben Sie, wie das geht und ab wann es technisch nicht mehr möglich ist |
+| *sich beschweren* | Bei personenbezogenen Daten die Datenschutzaufsicht nennen |
+
+: Rechte der Versuchspersonen und was daraus folgt {#tbl-rechte tbl-colwidths="[42,58]"}
+
+Bei anonymen Daten können Sie einzelne Antworten nachträglich nicht mehr löschen.
+Das ist in Ordnung, aber Sie müssen es *vorher* sagen.
+
+
+## Welche Pflichten haben Sie?
+
+### Vor der Erhebung
+
+- Kurzantrag schreiben und freigeben lassen
+- Entscheiden: anonym, pseudonym oder personenbezogen? Im Zweifel anonym
+- Infoseite und Einwilligung im Fragebogen einbauen und selbst testen
+- Im Umfragetool prüfen, ob IP-Adressen oder andere Kennungen gespeichert werden
+- Verlosung geplant? Dann E-Mail-Adressen in einer *getrennten* Umfrage erheben, die sich nicht mit den Antworten verknüpfen lässt
+
+### Während der Erhebung
+
+- Daten nur dort speichern, wo Sie es angekündigt haben
+- Zugriff nur für das Team, mit starkem Passwort
+- Auf Beschwerden und Belastungen reagieren; notfalls Erhebung stoppen
+
+### Nach der Erhebung
+
+- Prüfen, ob die Daten wirklich anonym sind, besonders die Freitextantworten
+- Daten nur für den angekündigten Zweck verwenden
+- Personenbezogene Daten und Code-Listen zum angekündigten Zeitpunkt löschen
+- Auf dem Poster keine einzelnen Personen erkennbar machen
+
+
+### Was in die Einwilligung gehört
+
+Für *jede* Studie in diesem Kurs:
+
+- Wer führt die Studie durch? (Namen, Hochschul-E-Mail, Lehrperson)
+- Worum geht es, was ist zu tun, wie lange dauert es?
+- Welche Belastungen sind möglich?
+- Teilnahme freiwillig, Abbruch jederzeit ohne Nachteil
+- Welche Daten werden erhoben, wo und wie lange werden sie gespeichert?
+- Was geschieht mit den Daten? (Poster, offene Daten, KI-Dienste)
+- Aktive Zustimmung, z. B. durch ein Kästchen, das *nicht* vorausgewählt ist
+
+Erheben Sie *personenbezogene* Daten, kommen weitere Pflichtangaben hinzu, etwa Verantwortlicher, Rechtsgrundlage, Empfänger, Rechte und Aufsichtsbehörde ([DSGVO, Art. 13](https://gdpr-info.eu/art-13-gdpr/)).
+Sprechen Sie in diesem Fall vorher mit Ihrer Lehrperson.
+
+Eine Textvorlage finden Sie in @sec-einwilligung.
+
+
+## Der Ethikantrag {#sec-ethikantrag}
+
+### Was ist das?
+
+In einem Ethikantrag beschreiben Forschende einer unabhängigen Kommission, was sie mit Versuchspersonen vorhaben, welche Risiken bestehen und wie sie diese verringern.
+Die Kommission prüft den Antrag, *bevor* Daten erhoben werden, und gibt ein Votum ab.
+Für die bayerischen Hochschulen für angewandte Wissenschaften gibt es dafür die [Gemeinsame Ethikkommission (GEHBa)](https://www.gehba.de).
+
+
+### Und in diesem Kurs?
+
+Sie stellen *keinen* Antrag bei einer Ethikkommission.
+Stattdessen schreiben Sie einen Kurzantrag von etwa einer Seite und legen ihn Ihrer Lehrperson vor.
+Er enthält die Grundzüge eines echten Antrags:
+
+1. *Studie*: Titel, Team, Forschungsfrage
+2. *Ablauf*: Was erleben die Versuchspersonen, Schritt für Schritt?
+3. *Versuchspersonen*: Wer, wie viele, wie angeworben, welche Ausschlusskriterien?
+4. *Risiken*: Welche Belastungen sind denkbar, und was tun Sie dagegen?
+5. *Information und Einwilligung*: Text der Infoseite; bei Täuschung: Begründung und Aufklärung
+6. *Daten*: Welche, anonym oder nicht, wo gespeichert, wann gelöscht?
+7. *KI*: Welcher Dienst, mit welchem Konto, bekommt was zu sehen?
+
+[Vorlage herunterladen (Word-Format)](Material/ethik-kurzantrag.docx)
+
+
+### Rote Flaggen
+
+Vereinfachen Sie Ihre Studie, wenn eine dieser Aussagen zutrifft. Sie passt sonst nicht in den Rahmen dieses Kurses:
+
+- Es nehmen Minderjährige oder Menschen teil, die nicht selbst einwilligen können.
+- Es geht um Gesundheit, Trauma, Sucht, Suizidalität, Sexualität oder Straftaten.
+- Die Versuchspersonen werden getäuscht, unter Stress gesetzt oder bloßgestellt.
+- Es gibt körperliche Eingriffe, z. B. Substanzen oder Schlafentzug.
+- Die Versuchspersonen hängen von Ihnen ab, etwa als Ihre Angestellten.
+- Sie nehmen Ton oder Video auf.
+
+
+## KI als kritische Prüferin
+
+Der Kurzantrag enthält keine Daten von Versuchspersonen. Entfernen Sie Ihre Namen, dann dürfen Sie ihn prüfen lassen:
+
+```
+Du bist Mitglied einer Ethikkommission. Prüfe den folgenden Kurzantrag
+für eine studentische Studie. Schreibe ihn NICHT um.
+1. Nenne die drei wichtigsten Schwachstellen und zitiere jeweils die Stelle.
+2. Nenne Angaben, die fehlen.
+3. Stelle mir drei Fragen, die eine Versuchsperson stellen würde.
+Wenn du dir bei einer Rechtsfrage unsicher bist, sage das.
+```
+
+*So prüfen Sie das Ergebnis*:
+
+- Steht das bemängelte Zitat wirklich so in Ihrem Antrag?
+- Nennt die KI einen Paragrafen? Schlagen Sie ihn nach.
+- Entscheiden Sie bei jedem Punkt selbst, ob Sie ihn übernehmen. Die Verantwortung bleibt bei Ihnen.
+
+
+## Aufgaben
+
+:::{#exr-ampel}
+### Rot, gelb oder grün?
+
+Ordnen Sie mit Hilfe von @tbl-ki-ampel ein:
+
+a) Sie kopieren eine R-Fehlermeldung in den Chat, in der eine E-Mail-Adresse aus dem Datensatz steht.
+b) Sie lassen sich 200 Fälle simulieren, die zu Ihrem Codebook passen.
+c) Sie lassen 80 Freitextantworten von einer KI zusammenfassen.
+d) Sie laden ein Paper aus einer Zeitschrift hoch, das Sie nur über die Bibliothek lesen können.$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+a) *Rot*, denn die Meldung enthält personenbezogene Daten. Ersetzen Sie die Adresse, dann ist es grün.
+b) *Grün*. Hinter simulierten Daten steht keine Person.
+c) *Rot*. In Freitexten verraten Menschen oft unabsichtlich, wer sie sind.
+d) *Gelb*. Lesen dürfen heißt nicht weitergeben dürfen. Klären Sie die Lizenz.
+:::
+
+:::{#exr-fall-ethik}
+### Fallbeispiel: Einsamkeit und Instagram
+
+Ein Team möchte wissen, ob Einsamkeit zu mehr Instagram-Nutzung führt. 
+Die Versuchspersonen, Kommilitonis aus dem eigenen Semester, bekommen ein erfundenes Testergebnis: "Sie werden später vermutlich wenige Freunde haben". 
+Danach geben sie ihren Instagram-Namen an.
+
+1. Welche roten Flaggen sehen Sie?
+2. Wie ließe sich dieselbe Frage schonender untersuchen?$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösungsskizze
+1. Täuschung, seelische Belastung, sozialer Druck unter Kommilitonis und personenbezogene Daten durch den Instagram-Namen.
+2. Zum Beispiel eine Beobachtungsstudie: Einsamkeit mit einer kurzen Skala messen und die selbst abgelesene Bildschirmzeit angeben lassen, beides anonym. Der Preis: Der Kausalschluss wird schwieriger, s. @sec-exp.
+:::
+
+
+## Ihr Produkt
+
+- [ ] Rohdaten-Ordner liegt außerhalb des Projektordners
+- [ ] `KI-REGELN.md` liegt im Projektordner
+- [ ] Infoseite und Einwilligung sind im Fragebogen eingebaut und getestet
+- [ ] Kurzantrag ist von der Lehrperson freigegeben
+
+:::{.callout-note}
+Alle Angaben ohne Gewähr; dieses Kapitel ersetzt keine Rechtsberatung. 
+Im Zweifel hilft die oder der Datenschutzbeauftragte Ihrer Hochschule.
+:::
+
+
+## Vertiefung
+
+- Berufsethische Richtlinien, besonders das Kapitel zu Forschung und Lehre [@bdp_und_dpgs_berufsethische_2016]
+- Mehr zu Ethik, Datenschutz und Umfragetools in @sec-erheben

@@ -471,7 +471,7 @@ Das ist ein Unterschied von 3 cm, oder ca. 1/2 SD-Einheit.
 Nennen wir das einen "mittleren" Effekt.
 
 
-## Planung der Stichprobengröße
+## Planung der Stichprobengröße {#sec-stichprobengroesse}
 
 
 Wie groß "muss" eine Stichprobe sein, damit man einen Effekt findet (wenn er denn da ist), am besten mit einer gewissen (hohen!) Genauigkeit?

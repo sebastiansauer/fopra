@@ -54,25 +54,30 @@ book:
     - part: "Organisatorisches"
       chapters:
         - index.qmd
+        - 005-werkstatt.qmd
 
-    - part: "Theorie"
+    - part: "Werkstatt"
+      chapters:
+        - 072-recht-ethik.qmd
+
+    - part: "Nachschlagen: Theorie"
       chapters:
         - 010-rahmen.qmd
         - 020-themawahl.qmd
         - 030-Schreiben.qmd
-    - part: "Empirie"
+    - part: "Nachschlagen: Empirie"
       chapters:
         - 040-Populationsbeschreibung.qmd
         - 050-Explikation.qmd
         - 060-Messen.qmd
         - 070-Erheben.qmd
         - 075-kausal.qmd
-    - part: "Auswerten"
+    - part: "Nachschlagen: Auswerten"
       chapters:
         - 080-Auswerten.qmd
         - 085-aufbereiten.qmd
         - 090-Modellieren.qmd
-    - part: "Fertigstellen"
+    - part: "Nachschlagen: Fertigstellen"
       chapters:
         - 100-Statistiken-berichten.qmd
         - 120-abschluss.qmd
