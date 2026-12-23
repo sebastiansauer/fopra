@@ -7,6 +7,7 @@
 
 - Sie können ein Ergebnis in einer Kernaussage zusammenfassen, die nicht mehr behauptet, als die Daten hergeben.
 - Sie können ein Poster lesbar gestalten und seine Zahlen gegen den Code prüfen.
+- Sie können ein Poster mit Quarto erstellen und Vor- und Nachteile dieses Wegs nennen.
 - Sie können Ihre Studie in drei Minuten vorstellen und Fragen dazu beantworten.
 
 
@@ -80,7 +81,8 @@ Bei einer Beobachtungsstudie schreiben Sie "hängt zusammen mit", s. @sec-kausal
 ### Wohin führt der QR-Code?
 Verlinken Sie Skript, Codebook und *simulierte* Daten, niemals Rohdaten.
 Auch anonyme Daten dürfen nur online, wenn Sie es in der Einwilligung angekündigt haben, s. @sec-recht-ethik.
-In Chrome erzeugen Sie den Code über das Drei-Punkte-Menü: *Streamen, speichern und teilen > QR-Code erstellen* ([Anleitung](https://support.google.com/chrome/answer/10051760?hl=de)).
+Mit der Quarto-Vorlage aus @sec-poster-quarto entsteht der Code von selbst.
+Sonst erzeugen Sie ihn in Chrome über das Drei-Punkte-Menü: *Streamen, speichern und teilen > QR-Code erstellen* ([Anleitung](https://support.google.com/chrome/answer/10051760?hl=de)).
 Testen Sie ihn mit einem fremden Handy: Öffnet sich die Seite auch ohne Ihr Konto?$\square$
 :::
 
@@ -133,30 +135,135 @@ Was Sie dann nicht lesen können, liest auch vor dem Poster niemand.$\square$
 Wählen Sie *einen* von zwei Wegen.
 Beide führen zu einem PDF in A1, das sich ohne Verzerrung auf A0 vergrößern lässt.
 
-- *Quarto*, wenn Ihr Skript läuft: Zahlen und Diagramme kommen direkt aus Ihrem Code, der Aufbau liegt fest.
+- *Quarto*, wenn Ihr Skript läuft: Zahlen und Diagramme kommen direkt aus Ihrem Code.
 - *Google Präsentationen*, wenn Sie frei gestalten möchten: Dafür übertragen Sie jede Zahl von Hand.
 
 
-### Weg A: Quarto
+### Lohnt sich Quarto für das Poster?
 
-1. Laden Sie die [Postervorlage](Material/poster-vorlage.zip) herunter und entpacken Sie sie in Ihren Projektordner. So sieht das [fertige Beispiel](Material/poster-beispiel.pdf) aus.
-2. Öffnen Sie `poster.qmd` in Positron und klicken Sie auf *Preview*, oder geben Sie im Terminal ein:
+Kurz vor der Abgabe finden Sie eine Person, die nicht in die Auswertung gehört.
+In Google Präsentationen ändern Sie jetzt jede Zahl und fügen jedes Diagramm neu ein.
+In Quarto ändern Sie *eine* Zeile Code und rendern neu.
+
+| Vorteile von Quarto | Nachteile von Quarto |
+|:---------------|:---------------|
+| *Kein Kopieren von Ergebnissen*: Zahlen und Diagramme kommen aus dem Code. Tippfehler und veraltete Zahlen fallen dort weg. | *Kein Verschieben mit der Maus*: Sie ändern Text und rendern neu, um das Ergebnis zu sehen. |
+| *Reproduzierbar*: Mit Daten und `.qmd`-Datei können andere Ihr Poster nachbauen und jede Zahl zurückverfolgen. | *Fester Aufbau*: Die Vorlage gibt Spalten und Kopf vor. Ausgefallene Gestaltung ist mühsam. |
+| *Wiederverwenden*: Text, Diagramme und Quellen übernehmen Sie aus Ihrem Bericht. | *Fehlermeldungen*: Ein Tippfehler im Kopf oder im Code, und es entsteht kein PDF. |
+| *Quellen von selbst*: Das Verzeichnis entsteht aus Ihrer BibTeX-Datei. | *Zusammenarbeit*: Zwei Personen können nicht so bequem gleichzeitig schreiben wie bei Google. |
+| *Gestaltung inklusive*: Abstände, Schriftgrößen und Farben passen zusammen. | *Abhängigkeit*: Vorlagen sind oft kleine Projekte einzelner Personen und können sich ändern. |
+
+: Poster mit Quarto: Vor- und Nachteile {#tbl-quarto-poster tbl-colwidths="[50,50]"}
+
+*Unser Rat*: Haben Sie Ihren Ergebnisteil schon in Quarto geschrieben, bleiben Sie dabei.
+Läuft Ihr Skript eine Woche vor der Abgabe noch nicht, nehmen Sie Weg B.
+
+
+### Weg A: Quarto {#sec-poster-quarto}
+
+Wir benutzen die Erweiterung [quarto-sciposter](https://github.com/chrischizinski/quarto-sciposter) von Christopher Chizinski, hier in Version 0.11.0 (Stand: Dezember 2026).
+Sie setzt das Poster mit *Typst*, einem Satzprogramm, das in Quarto schon enthalten ist ([Dokumentation](https://quarto.org/docs/output-formats/typst.html)).
+LaTeX brauchen Sie nicht, nur die R-Pakete `tidyverse`, `rstanarm` und `rmarkdown`.
+
+![Das Beispielposter aus der Vorlage. Daten und Ergebnisse sind ausgedacht.](img/poster-sciposter.png){#fig-poster-sciposter width="60%" fig-alt="Poster im Hochformat: oben die Kernaussage groß auf blauem Grund, darunter zwei Spalten mit Frage, Methode, Ergebnis, Schluss, Grenzen, Quellen und QR-Code."}
+
+
+#### Die Vorlage zum Laufen bringen
+
+Laden Sie die [Postervorlage](Material/poster-sciposter.zip) herunter und entpacken Sie sie in Ihren Projektordner.
+Darin steckt schon alles, auch die Erweiterung:
+
+```
+poster-sciposter/
+├── poster.qmd      <- hier arbeiten Sie
+├── literatur.bib   <- Ihre Quellen
+├── apa7.csl        <- Regeln für den APA-Stil
+└── _extensions/    <- die Erweiterung, bitte nicht ändern
+```
+
+Öffnen Sie `poster.qmd` in Positron und klicken Sie auf *Preview*, oder geben Sie im Terminal *in diesem Ordner* ein:
 
 ```bash
 quarto render poster.qmd
 ```
 
-3. Es entsteht `poster.pdf`. Klappt das mit den Beispieldaten, ersetzen Sie im Kopf der Datei Titel, Kernaussage und Namen.
-4. Ersetzen Sie den Block "1. Daten" durch Ihren sauberen Datensatz und passen Sie Modell und Diagramme an.
-5. Löschen Sie die Zeile `hinweis`, aber erst, wenn *alle* Beispielzahlen verschwunden sind.
+Es entsteht `poster.pdf`, das so aussieht wie @fig-poster-sciposter ([PDF](Material/poster-sciposter-beispiel.pdf)).
+Beim ersten Mal brauchen Sie Internet, weil Typst ein Paket für den QR-Code lädt.
+Ändern Sie erst etwas, wenn die unveränderte Vorlage läuft.
 
-Die Vorlage benutzt *Typst*, ein Satzprogramm, das in Quarto schon enthalten ist ([Dokumentation](https://quarto.org/docs/output-formats/typst.html)).
-Sie brauchen die R-Pakete `tidyverse` und `rstanarm`.
 
-*Typische Stolpersteine*:
+#### Den Kopf anpassen
 
-- *Zwei Seiten im PDF*: Zu viel Text. Kürzen Sie, statt die Schrift zu verkleinern.
+Größe, Spalten und Farben stehen oben in der Datei. Die wichtigsten Zeilen:
+
+```yaml
+title: "Ihre Kernaussage als ganzer Satz"
+subtitle: "Ihre Forschungsfrage"
+bibliography: literatur.bib
+format:
+  sciposter-typst:
+    poster:
+      size: a1                 # a0, a1 oder a2
+      orientation: portrait    # landscape = Querformat
+      columns: 2
+      base-font-size: 30pt     # Text; Überschriften wachsen mit
+      title-font-size: 80pt    # Kernaussage
+      colors:
+        primary: "#0072B2"
+```
+
+Achten Sie auf die Einrückungen, s. @sec-quarto-bericht.
+
+
+#### Den Inhalt einsetzen
+
+Jede Überschrift mit `#` wird zu einem farbigen Balken.
+Der Text läuft von selbst durch die Spalten, erst links, dann rechts.
+Ersetzen Sie den Block "1. Daten" durch Ihren sauberen Datensatz, und passen Sie Modell und Diagramme an.
+Zahlen im Text kommen aus dem Code:
+
+```{.markdown}
+- Ausgewertet: `{{r}} nrow(d)` Personen
+```
+
+Einige Bausteine gibt es nur in dieser Vorlage. Sie stehen zwischen Doppelpunkten:
+
+| Sie schreiben | Das bewirkt es |
+|:---------------|:---------------|
+| `::: {.col-break}` | Ab hier geht es in der nächsten Spalte weiter. |
+| `::: {.full-width}` | Der Inhalt geht über alle Spalten, z. B. ein breites Diagramm. Er rutscht an den oberen oder unteren Rand. |
+| `::: {.poster-box title="Material"}` | Ein Kasten mit Überschrift. |
+| `::: {.qr url="https://..." size="2in"}` | Ein QR-Code zu dieser Adresse. |
+| `::: {#refs}` | Hier erscheint das Literaturverzeichnis. |
+
+: Bausteine der Postervorlage {#tbl-sciposter tbl-colwidths="[52,48]"}
+
+Jeder Baustein endet mit einer eigenen Zeile `:::`, auch wenn nichts dazwischen steht.
+Weitere Bausteine beschreibt die [Anleitung](https://github.com/chrischizinski/quarto-sciposter#readme) (englisch).
+
+
+#### Fertigstellen
+
+- Löschen Sie die Zeile `footer`, aber erst, wenn *alle* Beispielzahlen verschwunden sind.
+- Für den A4-Test entfernen Sie das `#` vor `handout: a4`. Dann entsteht dasselbe Poster in A4, auch praktisch zum Mitgeben. Danach setzen Sie das `#` wieder davor, sonst bekommt die Druckerei ein A4-Blatt.
+
+
+#### Typische Stolpersteine
+
+- *Rotes Band "CONTENT OVERFLOW"*: Der Text passt nicht auf das Poster. Kürzen Sie zuerst Text, dann die Höhe der Diagramme (`fig-height`). Verkleinern Sie nicht die Schrift.
+- *Abgeschnittener Text ohne Warnung*: Das rote Band erscheint nicht immer, z. B. wenn das Poster mit dem Literaturverzeichnis endet. Lassen Sie die Kontaktzeile am Ende stehen, und sehen Sie sich den unteren Rand jeder Spalte selbst an.
+- *Eine Spalte ist halb leer*: Verschieben Sie `::: {.col-break}`, oder ändern Sie die Höhe eines Diagramms.
+- *"Unable to read the extension 'sciposter'"*: Der Ordner `_extensions` liegt nicht neben Ihrer `poster.qmd`.
 - *"unknown font family"*: harmlos. Typst nimmt eine andere Schrift. Sehen Sie sich das Ergebnis trotzdem an.
+- *Kleine Quellen*: Das Verzeichnis ist mit 21 pt kleiner als unser Richtwert. Zitieren Sie auf dem Poster nur zwei bis drei Quellen; die übrigen passen hinter den QR-Code.
+
+:::{.callout-tip}
+### Es geht auch schlichter
+Für die [einfache Kursvorlage](Material/poster-vorlage.zip) brauchen Sie keine Erweiterung ([Beispiel](Material/poster-beispiel.pdf)).
+Sie sieht aus wie @fig-poster-nachher, kann aber weniger: Quellen tippen Sie von Hand ein, und den QR-Code legen Sie als Bild dazu.
+Passt der Text nicht, entsteht eine zweite Seite.
+Zum Schluss löschen Sie dort die Zeile `hinweis`.$\square$
+:::
 
 
 ### Weg B: Google Präsentationen
@@ -191,8 +298,9 @@ Lassen Sie Ihr Skript in einer *frischen* R-Sitzung von vorn laufen und haken Si
 
 : Zahlenprüfung für das ausgedachte Beispielposter {#tbl-zahlen tbl-colwidths="[38,50,12]"}
 
-Prüfen Sie dann die *Sätze*.
-In der Quarto-Vorlage rechnet R die Zahlen neu aus, aber nicht die Wörter:
+Prüfen Sie dann den *Titel* und die *Sätze*.
+Der Titel steht im Kopf der Datei, noch vor dem R-Code. Die 40 darin ändert sich also nicht mit.
+Auch im Text rechnet R nur die Zahlen neu aus, nicht die Wörter:
 Aus "0.3 Punkte höher" kann mit neuen Daten "-0.2 Punkte höher" werden.
 Schreiben Sie dazu, was wovon abgezogen wird, und lesen Sie nach jeder Änderung alles noch einmal.
 
@@ -293,6 +401,7 @@ Das Wichtigste in Kürze:
 
 - **Kernaussage**: Ein Satz mit dem Ergebnis steht groß oben. Auch "offen" ist ein Ergebnis.
 - **Gestaltung**: Wenig Text, große Schrift, starker Kontrast, Gruppen nie nur durch Farbe unterscheiden.
+- **Quarto**: Zahlen und Diagramme kommen ohne Kopieren aufs Poster. Dafür gestalten Sie weniger frei.
 - **Zahlenprüfung**: Jede Zahl stammt aus Ihrem Code, und jeder Satz passt zur Zahl.
 - **Probelauf**: Andere sehen, was Sie und die KI übersehen.
 
