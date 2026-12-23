@@ -23,7 +23,7 @@ Die Prüfungsleistung ist ein *Poster* zu Ihrer eigenen Studie.$\square$
 | 4 | Kausalinferenz I: Konfundierung | DAG Ihrer Forschungsfrage | [Konfundierung](https://sebastiansauer.github.io/start-bayes/1150-konfundierung.html), [Kausalinferenz](075-kausal.qmd) |
 | 5 | Versuchsplanung | Design und Hypothese | [Erklären](050-Explikation.qmd) |
 | 6 | Messen und Fragebogen mit SoSci Survey | Lauffähiger Fragebogen | [Messen](060-Messen.qmd), [Erheben](070-Erheben.qmd) |
-| 7 | Wie groß muss die Stichprobe sein? | Begründete Stichprobengröße | [Planung der Stichprobengröße](040-Populationsbeschreibung.qmd#sec-stichprobengroesse) |
+| 7 | Wie groß muss die Stichprobe sein? | Begründete Stichprobengröße | [Stichprobengröße](064-stichprobengroesse.qmd), [Planung der Stichprobengröße](040-Populationsbeschreibung.qmd#sec-stichprobengroesse) |
 | 8 | Recht und Ethik; Generalprobe mit simulierten Daten | Freigegebener Kurzantrag, Auswertungsskript, Präregistrierung; *Start der Erhebung* | [Recht und Ethik](072-recht-ethik.qmd) |
 | 9 | Berichte schreiben mit Quarto | Methodenteil in Quarto | [Schreiben](030-Schreiben.qmd) |
 | 10 | Auswerten I: Daten aufbereiten mit R und KI | Sauberer Datensatz | [Daten aufbereiten](085-aufbereiten.qmd) |
