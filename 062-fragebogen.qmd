@@ -230,7 +230,7 @@ Die Zuteilung übernimmt ein *Zufallsgenerator* ([Anleitung](https://www.soscisu
 1. Wählen Sie in einer Rubrik *Funktionselement hinzufügen* und den Typ *Zufallsgenerator*. Er bekommt eine Kennung, z. B. `ZG01`.
 2. Tragen Sie bei den *Zetteln* die Gruppen ein, eine pro Zeile. SoSci Survey nummeriert sie: 1 = Nebenraum, 2 = Schreibtisch.
 3. Belassen Sie die *Art der Ziehung* bei der voreingestellten Gleichverteilung. Dann werden die Gruppen etwa gleich groß.
-4. Legen Sie die beiden Anweisungen als *Text* an, z. B. `AN01` ("Bringen Sie Ihr Handy bitte in einen anderen Raum") und `AN02` ("Legen Sie Ihr Handy bitte vor sich auf den Schreibtisch").
+4. Legen Sie die beiden Anweisungen als *Text* an, z. B. `AN01` für den Nebenraum und `AN02` für den Schreibtisch. Den Wortlaut haben Sie letzte Woche festgelegt, s. @tbl-anweisung: *Beide* Gruppen gehen mit dem stummen Handy in den anderen Raum, nur der Ort, an dem es am Ende liegt, ist verschieden.
 5. Ziehen Sie den Zufallsgenerator auf die Seite mit der Anweisung und *darunter* ein Element *PHP-Code* ([Anleitung](https://www.soscisurvey.de/help/doku.php/de:create:randomization-text)):
 
 ```php
