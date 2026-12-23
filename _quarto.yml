@@ -5,6 +5,7 @@ engine: knitr
 
 filters:
   - search-replace
+  - specifics/zentral.lua
 search-replace:
   z.B.  : "z.&thinsp;B."
   Z.B.  : "Z.&thinsp;B."
@@ -67,6 +68,8 @@ book:
         - 060-Messen.qmd
         - 070-Erheben.qmd
         - 075-kausal.qmd
+        - 076-konfundierung.qmd
+        - 077-kausalatome.qmd
     - part: "Auswerten"
       chapters:
         - 080-Auswerten.qmd
@@ -87,7 +90,7 @@ book:
 #   cookie-consent: true
 
 
-bibliography: library-ses.bib
+bibliography: [library-ses.bib, kausal.bib]
 csl: apa7.csl
 
 editor: source
@@ -119,7 +122,11 @@ format:
     theme:
       light: lumen
       dark: darkly
-    css: styles.css
+    css:
+      - styles.css
+      - specifics/webex.css # Quizaufgaben (exams2forms)
+    include-after-body:
+      - specifics/webex.js # Quizaufgaben (exams2forms)
     number-sections: true
     df-print: paged
     code-fold: false

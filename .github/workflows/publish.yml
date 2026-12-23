@@ -25,6 +25,12 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@v2
       - name: Render
         run: quarto render --to html --output-dir _site
+      # Folien binden Abbildungen aus _freeze/ ein (eigenes Quarto-Projekt)
+      - name: Render slides
+        run: |
+          quarto render slides
+          mkdir -p _site/slides
+          cp slides/*.html _site/slides/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
