@@ -60,6 +60,7 @@ book:
       chapters:
         - 006-ki-agenten.qmd
         - 022-second-brain.qmd
+        - 024-papers-pruefen.qmd
         - 072-recht-ethik.qmd
 
     - part: "Nachschlagen: Theorie"

@@ -19,7 +19,7 @@ Die Prüfungsleistung ist ein *Poster* zu Ihrer eigenen Studie.$\square$
 |--:|:-----------|:-----------|:-----------|
 | 1 | KI-Agenten: Grundlagen und Ergebnisse prüfen; was darf in die KI? | Projektordner mit KI-Regeln | [KI-Agenten](006-ki-agenten.qmd), [Was darf in die KI?](072-recht-ethik.qmd#sec-ki-ampel) |
 | 2 | Second Brain mit Obsidian und KI | Notizsammlung mit drei Papers, Forschungsfrage | [Second Brain](022-second-brain.qmd), [Einlesen](020-themawahl.qmd) |
-| 3 | Papers kritisch beurteilen | Ein geprüftes Paper | [Berichtsqualität und Studienqualität](010-rahmen.qmd#sec-consort) |
+| 3 | Papers kritisch beurteilen | Ein geprüftes Paper | [Papers beurteilen](024-papers-pruefen.qmd), [Leitfragen nach CONSORT](010-rahmen.qmd#sec-consort) |
 | 4 | Kausalinferenz I: Konfundierung | DAG Ihrer Forschungsfrage | [Konfundierung](https://sebastiansauer.github.io/start-bayes/1150-konfundierung.html), [Kausalinferenz](075-kausal.qmd) |
 | 5 | Versuchsplanung | Design und Hypothese | [Erklären](050-Explikation.qmd) |
 | 6 | Messen und Fragebogen mit SoSci Survey | Lauffähiger Fragebogen | [Messen](060-Messen.qmd), [Erheben](070-Erheben.qmd) |
