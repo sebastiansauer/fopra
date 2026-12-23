@@ -14,7 +14,20 @@ zahl <- function(x, stellen = 2) formatC(x, digits = stellen, format = "f")
 ```
 
 
-## Ihr Auftrag
+## Lernsteuerung
+
+
+### Lernziele
+
+- Sie können erklären, warum Zahlen im Text aus dem Code kommen sollten.
+- Sie können ein Quarto-Dokument schreiben und als HTML und Word ausgeben.
+- Sie können Quellen aus Zotero in Quarto zitieren.
+- Sie können einen Methodenteil schreiben, mit dem ein fremdes Team Ihre Studie wiederholen könnte.
+- Sie können Geplantes und Tatsächliches in einem Bericht sauber trennen.
+- Sie können erkennen, wo eine KI beim Kürzen etwas hinzuerfindet.
+
+
+### Ihr Auftrag
 
 Nach diesem Kapitel haben Sie
 
@@ -22,15 +35,29 @@ Nach diesem Kapitel haben Sie
 2. darin den *Methodenteil* Ihrer Studie, mit Quellen im APA-Stil, und
 3. jede Stelle markiert, die erst nach der Erhebung feststeht.
 
-Das meiste haben Sie schon: Versuchsplan, Codebook und die Begründung der Stichprobengröße.
-Diese Woche wird daraus ein Text.
+
+### Benötigte R-Pakete
+
+```{r}
+#| eval: false
+#| echo: true
+library(tidyverse)
+```
+
+Quarto braucht außerdem das Paket `rmarkdown`, um R-Code auszuführen. Laden müssen Sie es nicht.
 
 
-## Warum Text und Code in einer Datei?
+## Einstieg
 
 Sie schreiben in Word: "Ausgewertet wurden 40 Versuchspersonen."
 Dann stellt sich heraus, dass eine Person keine einzige Frage beantwortet hat.
 Sie ändern die Auswertung. Denken Sie auch an den Satz, an die Tabelle und an das Poster?
+
+Diese Woche schreiben Sie so, dass das nicht passieren kann.
+Das Material für den Text haben Sie schon: Versuchsplan, Codebook und die Begründung der Stichprobengröße.
+
+
+## Warum Text und Code in einer Datei?
 
 In *Quarto* stehen Text und R-Code in derselben Datei.
 Die Zahl im Satz kommt direkt aus der Rechnung.
@@ -79,7 +106,7 @@ Die Schritte entsprechen dem Stand vom Dezember 2026.
 
 1. Laden Sie die Vorlage herunter: [methodenteil-vorlage.zip](Material/methodenteil-vorlage.zip). Entpacken Sie sie in Ihren Projektordner.
 2. Öffnen Sie den Projektordner in Positron und darin die Datei `methodenteil.qmd`.
-3. Fehlt Ihnen das R-Paket `rmarkdown`, installieren Sie es einmalig mit `install.packages("rmarkdown")`. Quarto braucht es, um R-Code auszuführen.
+3. Fehlt Ihnen das R-Paket `rmarkdown`, installieren Sie es einmalig mit `install.packages("rmarkdown")`.
 4. Klicken Sie oben rechts im Editor auf *Preview*, oder drücken Sie `Strg+Umschalt+K` (Mac: `Cmd+Umschalt+K`). Neben dem Text erscheint das fertige Dokument.
 
 ```
@@ -268,6 +295,7 @@ Die Studie ist für dieses Buch ausgedacht; sie folgt dem Versuchsplan aus @exm-
 > Teilnehmen können Studierende ab 18 Jahren, die allein an einem Computer sitzen und einen zweiten Raum in der Nähe haben; ausgeschlossen ist, wer erreichbar sein muss.
 > Der Link wird am ersten Tag über [ERGÄNZEN: Weg der Einladung] verschickt, am achten Tag folgt eine Erinnerung.
 > Die Versuchspersonen erhalten [ERGÄNZEN: keine oder welche Vergütung].
+>
 > Um einen Unterschied von 0.5 Punkten mit einer Teststärke von 80 % zu finden, wären bei einer angenommenen Streuung von 1 Punkt `{r} n_05` Versuchspersonen pro Gruppe nötig.
 > Aus Zeitgründen planen wir `{r} n_pro_gruppe` pro Gruppe (Teststärke `{r} prozent(ts_20)`); die Erhebung endet mit der 40. Versuchsperson, spätestens aber nach zwei Wochen.
 >
@@ -285,6 +313,7 @@ Die Studie ist für dieses Buch ausgedacht; sie folgt dem Versuchsplan aus @exm-
 >
 > *Analyse.* Das umgepolte Item wird gedreht und der Mittelwert der beantworteten Items gebildet.
 > Ausgewertet werden alle zugeteilten Personen, die mindestens zwei der drei Items beantwortet haben, und zwar in der zugeteilten Gruppe, auch wenn das Handy woanders lag.
+>
 > Den Unterschied zwischen den Gruppen schätzen wir mit einem bayesianischen linearen Modell (`stan_glm(konz ~ handy)`, voreingestellte Prioris) und berichten ihn mit einem 95%-Intervall.
 > In der Präregistrierung ist festgelegt: Liegt das Intervall für "Nebenraum minus Schreibtisch" ganz über 0, spricht das für die Hypothese; reicht es bis 0 oder darunter und bleibt unter 0.5, dagegen; enthält es 0 und 0.5, bleibt die Frage offen.
 > Gerechnet wird mit R `{r} r_version` und dem Paket rstanarm `{r} rstanarm_version`.
@@ -379,6 +408,27 @@ Hier ist der Text: ...
 - *Rendert es noch?* Rendern Sie das Dokument, und vergleichen Sie Zahlen und Zitate.
 
 
+## Fazit
+
+Das Wichtigste in Kürze:
+
+- **Text und Code**: Die Zahl im Satz kommt aus der Rechnung und veraltet nicht. Ob die Rechnung stimmt, prüfen Sie selbst.
+- **Rendern**: Quarto baut aus der `.qmd`-Datei HTML oder Word. Geändert wird immer die `.qmd`-Datei.
+- **Quellen**: Sie zitieren mit Schlüsseln aus der BibTeX-Datei. Das Verzeichnis ist nur so gut wie Ihre Einträge in Zotero.
+- **Methodenteil**: Stichprobe, Material, Ablauf und Analyse, so genau, dass man die Studie wiederholen kann.
+- **Plan und Tatsache**: Jetzt Präsens, nach der Erhebung Vergangenheit. Was noch niemand wissen kann, ist `[OFFEN]`.
+- **Ausfälle**: Die Regel, wer ausgewertet wird, steht im Methodenteil, die Zahlen stehen am Anfang des Ergebnisteils.
+- **KI**: Sie findet Lücken und kürzt. Was nicht passiert ist, darf nicht im Text stehen, auch wenn es gut klingt.
+
+
+## Vertiefung
+
+- Aufbau der ganzen Arbeit und Schreibstil: @sec-gliederung und @sec-schreiben
+- Statistiken im Ergebnisteil berichten: @sec-reportstats
+- @appelbaum_journal_2018 erläutern die Berichtsstandards der APA für quantitative Studien.
+- Alles zu Quarto steht in der [offiziellen Anleitung](https://quarto.org/docs/guide/).
+
+
 ## Aufgaben
 
 :::{#exr-ki-ergaenzt}
@@ -466,11 +516,3 @@ ts_30 <- power.t.test(n = 30, delta = 0.5, sd = 1)$power
 - [ ] Eintrag in `ki-protokoll.md`, falls Sie KI genutzt haben
 
 Der Methodenteil bleibt in Gebrauch: Nächste Woche bereiten Sie die Daten auf und können bald die ersten `[OFFEN]` ersetzen, und für das Poster kürzen Sie ihn auf wenige Sätze.
-
-
-## Vertiefung
-
-- Aufbau der ganzen Arbeit und Schreibstil: @sec-gliederung und @sec-schreiben
-- Statistiken im Ergebnisteil berichten: @sec-reportstats
-- @appelbaum_journal_2018 erläutern die Berichtsstandards der APA für quantitative Studien.
-- Alles zu Quarto steht in der [offiziellen Anleitung](https://quarto.org/docs/guide/).
