@@ -67,6 +67,7 @@ book:
         - 064-stichprobengroesse.qmd
         - 072-recht-ethik.qmd
         - 073-generalprobe.qmd
+        - 086-aufbereiten-praktisch.qmd
 
     - part: "Nachschlagen: Theorie"
       chapters:
