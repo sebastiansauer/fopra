@@ -416,7 +416,7 @@ Die Aufforderung, genau zu sein, verhinderte das bei den meisten Modellen nicht.
 ### Und die echten Daten?
 
 Steht der geprüfte Text, kopieren Sie `ergebnisteil.qmd` in Ihren Rohdaten-Ordner, s. @sec-ki-ampel.
-Tauschen Sie dort den Dateinamen aus, und rendern Sie *selbst*, ohne KI.
+Tauschen Sie dort die beiden Dateinamen aus (Rohexport und sauberer Datensatz aus Woche 10), und rendern Sie *selbst*, ohne KI.
 So liegt auch das fertige Dokument, das einzelne Werte zeigt, nicht dort, wo ein Agent arbeitet.
 Lesen Sie danach *jeden Satz* neu: Passt er noch zu den Zahlen?
 
@@ -449,7 +449,7 @@ Diese Fehler lösen keine Meldung aus:
 
 :::{.callout-tip}
 ### Der Wechseltest
-Erzeugen Sie mit Ihrem Skript aus Woche 8 einen zweiten simulierten Datensatz, mit anderem Seed *und* anderer Größe, z. B. `simuliere_export(n = 40)`. Rendern Sie den Ergebnisteil damit.
+Erzeugen Sie mit Ihrem Skript aus Woche 8 einen zweiten simulierten Datensatz, mit anderem Seed *und* anderer Größe, z. B. `simuliere_export(n = 40)`. Lassen Sie erst `aufbereiten.R` aus Woche 10 damit laufen, dann rendern Sie den Ergebnisteil.
 Sehen Sie sich jede Zahl an, die gleich geblieben ist: Ist sie festgelegt (0.5 Punkte, 95 %), zufällig gleich oder abgetippt?
 Zahlwörter wie "vier Personen" ändern sich auch nicht. Haken Sie sie von Hand ab.$\square$
 :::
@@ -592,6 +592,7 @@ d) *Ja*, sofern in Kommentaren oder Notizen keine Einzelwerte stehen.
 
 Laden Sie die [Vorlage](Material/ergebnisteil-vorlage.zip) herunter und entpacken Sie sie in Ihren Projektordner.
 Sie läuft sofort mit den simulierten Daten.
+Anders als im Kapitel liest sie den sauberen Datensatz ein, den Ihr Skript aus Woche 10 gespeichert hat, s. @sec-aufbereiten-praktisch. Darin stehen Beschriftungen statt Codes, z. B. `"nein"` statt `1`.
 
 - [ ] `ergebnisteil.qmd` mit allen fünf Abschnitten, höchstens einer Tabelle und einer Abbildung
 - [ ] Jede berechnete Zahl kommt aus Inline-Code; Wechseltest bestanden

@@ -331,8 +331,8 @@ Vier Dinge fallen auf:
 - Das *Geschlecht* fehlt, denn es wird nicht erhoben. Ein Methodenteil beschreibt nur, was es gibt.
 - Was ein *lineares Modell* oder ein *Mittelwert* ist, wird nicht erklärt. Bekannte Verfahren nennt man nur.
 
-Die Frage nach Unterbrechungen fehlt noch im Codebook aus Woche 6.
-Erst die Generalprobe in Woche 8 hat die Lücke gezeigt. Ihr Methodenteil beschreibt den Fragebogen, der *wirklich* im Einsatz ist.
+Die Frage nach Unterbrechungen fehlte in einer früheren Fassung des Codebooks und kam erst nach dem Abgleich in @sec-variable-fehlt dazu.
+Ihr Methodenteil beschreibt den Fragebogen, der *wirklich* im Einsatz ist, nicht einen älteren Stand.
 
 Auch Software wird zitiert. Den Eintrag für Ihre BibTeX-Datei liefert R selbst: `toBibtex(citation())`, für Pakete z. B. `toBibtex(citation("rstanarm"))`.
 
