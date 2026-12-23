@@ -602,6 +602,26 @@ b) *Ja*. 2 liegt weit außerhalb des Intervalls. Auch eine offene Studie schlie�
 c) *Nein*. Der Koeffizient ist Schreibtisch *minus* Nebenraum. Der Nebenraum schneidet also etwas besser ab.
 :::
 
+:::{#exr-beobachtung-modell}
+### Welche Formel?
+
+Eine Beobachtungsstudie fragt: Verbessert Sport (`sport`) die Stimmung (`stimmung`)?
+Erhoben wurden außerdem eine chronische Krankheit (`krank`), der Schlaf in der Nacht *nach* dem Sport (`schlaf`) und die Zahl der Schritte an diesem Tag (`schritte`).
+
+1. Welche Rolle spielt jede Variable? Den Anfang kennen Sie aus @exr-dag-rollen.
+2. Schreiben Sie die Modellformel für den totalen Effekt.
+3. Eine KI schlägt vor, alle Variablen aufzunehmen und die unwichtigen danach zu streichen. Was antworten Sie?$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+1. `krank` ist ein Konfundierer. `schlaf` ist ein Mediator. `schritte` sind vor allem eine Folge des Sports, liegen also ebenfalls hinter der UV.
+2. `stimmung ~ sport + krank`
+3. Ob eine Variable ins Modell gehört, entscheidet ihre Rolle im DAG, nicht ihr Koeffizient. Schlaf könnte stark mit der Stimmung zusammenhängen und gehört trotzdem nicht hinein.
+
+Andere Antworten sind möglich, wenn Sie die Pfeile gut begründen.
+:::
+
 :::{#exr-deutung-tausch}
 ### Partnerübung: Nur das Bild
 
