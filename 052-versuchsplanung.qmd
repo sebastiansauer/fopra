@@ -13,13 +13,42 @@ theme_set(theme_minimal())
 ```
 
 
-## Ihr Auftrag
+## Lernsteuerung
+
+
+### Lernziele
+
+- Sie können aus einer Forschungsfrage eine prüfbare Hypothese ableiten und angeben, welches Ergebnis gegen sie spräche.
+- Sie können begründen, ob ein Experiment oder eine Beobachtungsstudie zu Ihrer Frage passt.
+- Sie können Vergleiche zwischen und innerhalb der Personen mit ihren Vor- und Nachteilen erläutern.
+- Sie können Versuchspersonen zufällig zuteilen, vor Ort und online.
+- Sie können Störquellen erkennen und angeben, wie Sie mit ihnen umgehen.
+
+
+### Ihr Auftrag
 
 Nach diesem Kapitel haben Sie
 
 1. aus Ihrer Forschungsfrage eine *prüfbare Hypothese* gemacht,
 2. ein *Design* gewählt, das zu ihr passt, und
 3. beides auf *einer Seite* festgehalten: Ihrem Versuchsplan.
+
+
+### Benötigte R-Pakete
+
+```{r}
+#| eval: false
+#| echo: true
+library(tidyverse)
+```
+
+
+## Einstieg
+
+Stellen Sie sich vor, Sie haben zwei Wochen lang Daten erhoben.
+Das Ergebnis passt genau zu Ihrer Vermutung: Ohne Handy auf dem Schreibtisch ist die Konzentration höher.
+Bei der Posterpräsentation fragt jemand: "Die Gruppe ohne Handy musste vorher aufstehen und in einen anderen Raum gehen. Waren die vielleicht einfach wacher?"
+Was antworten Sie?
 
 Fehler in der Auswertung können Sie später korrigieren.
 Fehler im Design nicht: Wurden die Gruppen verschieden behandelt, hilft auch die beste Statistik kaum noch.
@@ -367,6 +396,25 @@ Er hilft Ihnen, die gröbsten Stolperstellen vorher zu finden.
 - *Entscheidung*: Notieren Sie zu jedem Einwand "übernommen" oder "abgelehnt, weil ...".
 
 
+## Fazit
+
+Das Wichtigste in Kürze:
+
+- **Hypothese**: Sie nennt Personen, Vergleich, messbare Wirkung und Richtung. Vor der Erhebung steht fest, welches Ergebnis gegen sie spräche.
+- **Design**: Können und dürfen Sie die Ursache zuteilen, planen Sie ein Experiment, sonst eine Beobachtungsstudie mit gemessenen Konfundierern.
+- **Kontrollbedingung**: Sie unterscheidet sich nur in einer Sache von der anderen Bedingung. Ihr Ergebnis gilt nur für diesen Vergleich.
+- **Zwischen oder innerhalb**: Kann die erste Bedingung die zweite verderben, vergleichen Sie zwischen den Personen.
+- **Zufallszuteilung**: Ein Zufallsverfahren entscheidet, für jede Person einzeln und nicht vorhersehbar.
+- **Ausfälle**: Zählen Sie je Gruppe mit. Ungleiche Abbrüche können einen Effekt vortäuschen.
+- **KI**: Sie kritisiert Ihren Plan. Hypothese und Entscheidungen bleiben bei Ihnen.
+
+
+## Vertiefung
+
+- Validität, Versuchsdesigns, Randomisieren und das Max-Kon-Min-Prinzip erklärt das Kapitel [Erklären](050-Explikation.qmd).
+- @lakens_equivalence_2018 zeigen, wie man begründet, welcher Unterschied einen noch interessiert, und wie man prüft, ob ein Effekt kleiner ist.
+
+
 ## Aufgaben
 
 :::{#exr-hypothese-pruefbar}
@@ -510,9 +558,3 @@ Laden Sie die [Vorlage für den Versuchsplan](Material/versuchsplan.md){download
 - [ ] Einwände der KI einzeln entschieden, Eintrag in `ki-protokoll.md`
 
 Den Plan brauchen Sie weiter: Nächste Woche bauen Sie daraus den Fragebogen, in Woche 7 ergänzen Sie die Stichprobengröße, und in Woche 8 wird er zur Grundlage Ihrer Präregistrierung.
-
-
-## Vertiefung
-
-- Validität, Versuchsdesigns, Randomisieren und das Max-Kon-Min-Prinzip erklärt das Kapitel [Erklären](050-Explikation.qmd).
-- @lakens_equivalence_2018 zeigen, wie man begründet, welcher Unterschied einen noch interessiert, und wie man prüft, ob ein Effekt kleiner ist.
