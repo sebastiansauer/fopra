@@ -1,0 +1,518 @@
+---
+execute:
+  cache: false
+---
+
+# Versuchsplanung praktisch {#sec-versuchsplanung-praktisch}
+
+
+```{r}
+#| include: false
+library(tidyverse)
+theme_set(theme_minimal())
+```
+
+
+## Ihr Auftrag
+
+Nach diesem Kapitel haben Sie
+
+1. aus Ihrer Forschungsfrage eine *prüfbare Hypothese* gemacht,
+2. ein *Design* gewählt, das zu ihr passt, und
+3. beides auf *einer Seite* festgehalten: Ihrem Versuchsplan.
+
+Fehler in der Auswertung können Sie später korrigieren.
+Fehler im Design nicht: Wurden die Gruppen verschieden behandelt, hilft auch die beste Statistik kaum noch.
+Deshalb nehmen Sie sich diese Woche Zeit, bevor Sie die erste Frage in den Fragebogen tippen.
+
+
+## Schritt 1: Von der Frage zur Hypothese
+
+Eine Forschungsfrage ist offen.
+Eine *Hypothese* legt sich fest: Sie sagt vorher, was herauskommen wird.
+
+| Baustein | Leitfrage | Beispiel |
+|:-----|:-----------|:------------|
+| *Wer?* | Für welche Menschen gilt die Aussage? | Studierende |
+| *Vergleich* | Was gegen was? | Handy auf dem Schreibtisch gegen Handy im Nebenraum |
+| *Messbare Wirkung* | Welche Zahl vergleichen Sie? | `konz`, der Mittelwert der Items `k1` bis `k3` |
+| *Richtung* | Wo ist die Zahl größer? | im Nebenraum höher |
+
+: Vier Bausteine einer prüfbaren Hypothese {#tbl-hypothese tbl-colwidths="[22,34,44]"}
+
+Zusammengesetzt:
+
+> Studierende, deren Handy beim Lesen auf dem Schreibtisch liegt, geben im Mittel eine *niedrigere* Konzentration an (`konz`) als Studierende, deren Handy im Nebenraum liegt.
+
+Zur Hypothese gehört ein *Warum*, in einem oder zwei Sätzen und mit Quelle.
+Hier zum Beispiel: Schon die Anwesenheit des Handys könnte geistige Kapazität binden, auch wenn man es nicht benutzt [@ward_brain_2017].
+
+Legen Sie *eine* Haupthypothese fest.
+Weitere Fragen dürfen Sie stellen, aber kennzeichnen Sie sie als Nebenfragen.
+
+
+### Was würde die Hypothese widerlegen? {#sec-widerlegen}
+
+Eine Hypothese, die jedes Ergebnis übersteht, sagt nichts vorher.
+Schreiben Sie deshalb *vor* der Erhebung auf, welches Ergebnis gegen Sie spräche.
+
+"Nicht signifikant" genügt dafür nicht.
+Mit wenigen Versuchspersonen kann ein Unterschied leicht unentdeckt bleiben.
+Sie brauchen eine zweite Zahl: den *kleinsten Unterschied, der Sie interessiert* [@lakens_equivalence_2018].
+
+Im Beispiel legen wir 0.5 Punkte auf der Skala von 1 bis 7 fest.
+Diese Zahl ist unsere Setzung; in Ihrer Studie begründen Sie Ihre eigene.
+Dann betrachten wir das 95%-Konfidenzintervall für den Unterschied *Nebenraum minus Schreibtisch*:
+
+| Das Intervall ... | Beispiel | Schluss |
+|:---------|:-----|:-----------|
+| liegt ganz über 0 | $[0.2, 0.9]$ | Spricht *für* die Hypothese |
+| reicht bis 0 oder darunter und bleibt unter 0.5 | $[-0.3, 0.2]$ | Spricht *gegen* sie: Ein Unterschied, der uns interessiert, ist unplausibel |
+| enthält 0 *und* 0.5 | $[-0.2, 0.8]$ | *Offen*: Die Studie ist zu ungenau |
+
+: Drei mögliche Ausgänge, vor der Erhebung festgelegt (ausgedachte Zahlen) {#tbl-ausgaenge tbl-colwidths="[40,20,40]"}
+
+Liegt das Intervall zwar ganz über 0, aber auch ganz unter 0.5, dann gibt es wohl einen Unterschied, er ist aber kleiner als der, der Sie interessiert.
+
+Der dritte Ausgang ist bei kleinen Studien häufig, und er ist keine Schande.
+Wie Sie ihn unwahrscheinlicher machen, sehen Sie in Woche 7 bei der Stichprobengröße.
+
+
+## Schritt 2: Experiment oder Beobachtungsstudie?
+
+Stellen Sie sich eine Frage: *Kann ich die Ursache selbst zuteilen, und darf ich das?*
+
+- *Ja*: Planen Sie ein *Experiment*. Der Zufall entscheidet, wer in welche Gruppe kommt.
+- *Nein*: Planen Sie eine *Beobachtungsstudie*. Alter, Persönlichkeit oder Einsamkeit können oder dürfen Sie niemandem zuteilen.
+
+Wo das Handy liegt, können Sie zuteilen.
+Würden Sie stattdessen nur fragen, wo es beim Lernen meistens liegt, hätten Sie ein Problem aus der letzten Woche:
+Wer ohnehin konzentriert arbeitet, legt das Handy vielleicht eher weg.
+Dann wüssten Sie nicht, was Ursache ist und was Wirkung.
+
+Auch eine Beobachtungsstudie ist eine gute Wahl, wenn Ihre Frage sie verlangt.
+Dann halten Sie im Versuchsplan statt der Zufallszuteilung fest, *welche Konfundierer Sie messen*.
+Ihr DAG aus Woche 4 sagt Ihnen, welche das sind.
+Mehr zum Experiment steht in @sec-exp.
+
+
+## Schritt 3: Womit vergleichen Sie?
+
+Ihre Ergebnisse gelten immer nur für den *Vergleich*, den Sie gewählt haben.
+"Handy auf dem Schreibtisch" allein ist keine Studie. Verglichen mit was?
+
+- *Im Nebenraum*: Es geht um die Anwesenheit des Handys.
+- *Ein Notizbuch an derselben Stelle*: Es geht darum, ob es gerade das Handy ist oder ob jeder Gegenstand stört.
+- *Eingeschaltet, mit Benachrichtigungen*: Es geht um Unterbrechungen, nicht um Anwesenheit.
+
+Die *Kontrollbedingung* ist der Vergleichsmaßstab.
+Bauen Sie sie so, dass sie sich *nur in einer Sache* von der anderen Bedingung unterscheidet.
+
+
+## Schritt 4: Zwischen oder innerhalb der Personen?
+
+| | Zwischen den Personen | Innerhalb der Personen |
+|:-----|:-----------|:-----------|
+| *Jede Person erlebt* | eine Bedingung | beide Bedingungen nacheinander |
+| *Vorteil* | Keine Reihenfolgeeffekte; kürzer; der Vergleich fällt weniger auf | Jede Person ist ihr eigener Vergleich; meist genügen weniger Personen |
+| *Nachteil* | Braucht meist mehr Personen | Reihenfolgeeffekte; länger; die Hypothese ist leichter zu erraten |
+| *Der Zufall entscheidet über* | die Bedingung | die Reihenfolge |
+
+: Zwei Grundformen des Experiments {#tbl-zwischen-innerhalb tbl-colwidths="[24,38,38]"}
+
+*Reihenfolgeeffekte* entstehen, weil die zweite Runde nie wie die erste ist: Man ist geübter, müder oder gelangweilter.
+Lesen alle zuerst mit Handy auf dem Schreibtisch und dann mit Handy im Nebenraum, können Sie Ermüdung und Handy nicht mehr trennen.
+
+Die Abhilfe heißt *Ausbalancieren*: Die eine Hälfte beginnt mit Bedingung A, die andere mit B, und der Zufall entscheidet.
+Das hilft, solange Übung und Müdigkeit beide Reihenfolgen gleich treffen.
+Es hilft *nicht*, wenn die erste Bedingung in die zweite hineinwirkt und umgekehrt nicht.
+Wer einmal eine Lerntechnik gelernt hat, kann sie nicht wieder verlernen.
+
+:::{.callout-tip}
+### Faustregel
+Kann die erste Bedingung die zweite verderben? Dann *zwischen* den Personen.
+Wenn nicht, prüfen Sie *innerhalb* der Personen mit zufälliger Reihenfolge, denn das spart Versuchspersonen.$\square$
+:::
+
+Schaubilder zu beiden Formen finden Sie im Kapitel [Erklären](050-Explikation.qmd).
+
+
+## Schritt 5: Zufällig zuteilen {#sec-zuteilen}
+
+*Zufällig* heißt nicht "irgendwie" oder "ohne nachzudenken".
+Zufällig heißt: Ein Zufallsverfahren entscheidet, und weder Sie noch die Versuchsperson können das Ergebnis vorhersehen oder ändern.
+
+Nicht zufällig sind zum Beispiel: abwechselnd nach Ankunft, linke gegen rechte Sitzreihe, Vormittag gegen Nachmittag, freie Wahl.
+
+
+### Vor Ort: eine Liste aus R
+
+Erstellen Sie die Liste, *bevor* die erste Person kommt.
+Hier für 60 Versuchspersonen; die Zahl ist nur ein Beispiel:
+
+```{r}
+#| echo: true
+set.seed(2027)
+
+liste <-
+  tibble(
+    id = 1:60,
+    handy =
+      rep(c("Nebenraum", "Schreibtisch"), each = 30) |>
+      sample()
+  )
+
+head(liste)
+```
+
+`rep()` legt 60 Lose in den Topf, 30 von jeder Sorte, und `sample()` mischt sie.
+Prüfen Sie das Ergebnis:
+
+```{r}
+#| echo: true
+liste |> count(handy)
+```
+
+So arbeiten Sie mit der Liste:
+
+- Die nächste Person bekommt die nächste Zeile, ohne Ausnahme.
+- Schauen Sie erst nach, *nachdem* die Person zugesagt hat. Sonst schicken Sie vielleicht unbewusst die motivierten Leute in Ihre Lieblingsgruppe.
+- Bewahren Sie das Skript auf. Dank `set.seed()` lässt sich die Liste jederzeit nachbauen.
+
+
+### Online: der Zufallsgenerator
+
+In SoSci Survey übernimmt das der Fragetyp *Zufallsgenerator* ([Anleitung](https://manual.soscisurvey.de/doku.php/de:create:questions:random)).
+Eingebaut wird er nächste Woche; planen Sie heute drei Dinge:
+
+1. *Zettel*: Zwei Stück, `Nebenraum` und `Schreibtisch`. Jede Person zieht einen.
+2. *Art der Ziehung*: Die voreingestellte *Gleichverteilung* sorgt für etwa gleich große Gruppen.
+3. *Stelle im Fragebogen*: so spät wie möglich, also direkt vor der Handy-Anweisung. Wer schon auf der Infoseite aussteigt, zieht dann keinen Zettel, und die Gruppen bleiben eher gleich groß.
+
+
+## Schritt 6: Störquellen in den Griff bekommen
+
+Eine *Störquelle* ist alles, was die Wirkung ebenfalls beeinflusst.
+Sie haben drei Möglichkeiten, in dieser Reihenfolge:
+
+| Was tun? | Wann? | Beispiel |
+|:------|:-----------|:------------|
+| *Konstant halten* | Sie können es für alle gleich machen | derselbe Text, dieselbe Lesezeit, Handy bei allen stumm |
+| *Dem Zufall überlassen* | Sie können es nicht steuern | Müdigkeit, Lesefähigkeit, Uhrzeit |
+| *Festhalten* | Es passiert während der Studie | Unterbrechung, Handy doch benutzt, Abbruch |
+
+: Drei Wege, mit Störquellen umzugehen {#tbl-stoerquellen tbl-colwidths="[26,34,40]"}
+
+Die Zufallszuteilung verteilt auch die Störquellen, an die Sie nicht gedacht haben.
+Aber sie wirkt nur *im Mittel* und nur auf das, was *vor* der Zuteilung liegt.
+Was danach geschieht, müssen Sie selbst im Blick behalten.
+
+
+## Aus fremden Schwächen lernen
+
+In Woche 3 haben Sie in @exm-tanil gesehen, wo eine veröffentlichte Studie angreifbar ist.
+Drei der Schwächen können Sie ohne Mehraufwand vermeiden:
+
+| Schwäche | Ihre Lösung |
+|:----------|:---------------|
+| Wie zugeteilt wurde, steht nicht da. Ganze Kleingruppen kamen in dieselbe Bedingung. | *Personen einzeln* zuteilen und das Verfahren in einem Satz notieren |
+| Laut Ablaufbeschreibung hörte nur eine Gruppe das Handyverbot. | *Dieselbe Anweisung* für beide Gruppen, bis auf den einen Unterschied |
+| Zu Ausfällen steht nichts da. | *Zählen*: begonnen, zugeteilt, beendet, ausgewertet, je Gruppe |
+
+: Drei Lehren aus @tanil_mobile_2020 {#tbl-lehren tbl-colwidths="[48,52]"}
+
+Die Ausfälle sind tückischer, als sie aussehen, vor allem online.
+@zhou_pitfall_2016 fanden in Online-Experimenten Abbruchquoten von 30 bis 50 %.
+Sie zeigen auch, dass ungleiche Abbrüche Unterschiede vortäuschen können, die es gar nicht gibt.
+In @exr-ausfall sehen Sie das selbst.
+
+
+## Ein durchgeplantes Beispiel
+
+:::{#exm-versuchsplan}
+### Das Handy im Nebenraum: ein Versuchsplan
+
+Der Plan ist für dieses Buch ausgedacht. In etwa zwei Wochen Erhebung ist er für ein kleines Team zu schaffen.
+
+- *Hypothese*: wie in Schritt 1. *Dagegen* spräche ein Intervall, das bis 0 oder darunter reicht und unter 0.5 bleibt.
+- *Design*: Online-Experiment zwischen den Personen, zwei Gruppen.
+- *Versuchspersonen*: Studierende ab 18 Jahren, die gerade allein an einem Computer sitzen und einen zweiten Raum in der Nähe haben; Flur oder Bad genügt. Wer erreichbar sein muss, nimmt nicht teil.
+- *Zuteilung*: SoSci Survey zieht für jede Person einen Zettel, direkt vor der Handy-Anweisung.
+- *Dauer*: rund 15 Minuten.
+
+*Warum zwischen den Personen?* Wer beide Bedingungen erlebt, errät schnell, worum es geht, und antwortet vielleicht passend.
+Der Preis: Wir brauchen mehr Versuchspersonen.$\square$
+:::
+
+```{mermaid}
+%%| label: fig-versuchsplan
+%%| fig-cap: "Ablauf der Beispielstudie. Beide Gruppen erleben dasselbe, bis auf den Ort des Handys."
+flowchart TB
+  A[Infoseite, Einwilligung,<br>Teilnahmebedingungen] --> Z{Zufall}
+  Z --> N[Handy bleibt<br>im Nebenraum]
+  Z --> S[Handy kommt zurück<br>auf den Schreibtisch]
+  N --> T[Denselben Text lesen,<br>10 Minuten]
+  S --> T
+  T --> K[Konzentration<br>k1 bis k3]
+  K --> C[Kontrollfragen:<br>Wo lag das Handy? Unterbrechungen?]
+  C --> E[Aufklärung und Dank]
+```
+
+
+### Die Anweisung, Wort für Wort
+
+| Handy im Nebenraum | Handy auf dem Schreibtisch |
+|:---------------|:---------------|
+| Schalten Sie Ihr Handy stumm, auch die Vibration. | Schalten Sie Ihr Handy stumm, auch die Vibration. |
+| Gehen Sie mit dem Handy in einen anderen Raum. | Gehen Sie mit dem Handy in einen anderen Raum. |
+| *Lassen Sie es dort liegen* und kommen Sie zurück. | Kommen Sie zurück und *legen Sie es neben die Tastatur*, Display nach unten. |
+| Benutzen Sie es bis zum Ende der Studie nicht. | Benutzen Sie es bis zum Ende der Studie nicht. |
+
+: Zwei Anweisungen, ein Unterschied {#tbl-anweisung tbl-colwidths="[50,50]"}
+
+Warum läuft auch die Schreibtisch-Gruppe in den anderen Raum?
+Sonst hätte sich nur eine Gruppe bewegt, und vielleicht macht schon das Aufstehen wacher.
+
+
+### Regeln, die vorher feststehen
+
+- *Kontrollfrage*: "Wo lag Ihr Handy, während Sie gelesen haben?" So erfahren Sie, ob die Anweisung befolgt wurde.
+- *Auswertung nach Zuteilung*: Wer dem Schreibtisch zugeteilt war, bleibt in dieser Gruppe, auch wenn das Handy woanders lag. Würden Sie Personen nachträglich umsortieren, wäre die Zuteilung nicht mehr zufällig. Wie das Ergebnis ohne diese Personen aussieht, dürfen Sie *zusätzlich* berichten.
+- *Ausfälle*: Sie notieren je Gruppe, wie viele zugeteilt wurden und wie viele bis zum Ende kamen.
+
+
+### Passt das zu den roten Flaggen?
+
+Vergleichen Sie mit @sec-ethikantrag:
+
+- *Minderjährige*: ausgeschlossen, nur ab 18.
+- *Sensible Themen*: keine. Fragen Sie nicht nach "Handysucht".
+- *Täuschung*: Auf der Infoseite steht nichts Falsches: "Wir untersuchen, wie gut man sich am Schreibtisch konzentrieren kann. Dazu bitten wir Sie, Ihr Handy an einen bestimmten Ort zu legen." Dass es zwei Gruppen gibt, erfahren die Versuchspersonen am Ende. Schreiben Sie diesen Punkt offen in den Kurzantrag.
+- *Abhängigkeit*: Laden Sie niemanden ein, der sich verpflichtet fühlt.
+- *Ton und Video*: keine.
+
+
+### Zeitplan
+
+| Wann? | Was? |
+|:------|:---------------|
+| Vor dem Start | Probelauf mit drei Personen: Verstehen sie die Anweisung? Funktioniert die Zuteilung? Diese Daten werten Sie nicht aus. |
+| Tag 1 | Link verschicken |
+| Tag 4 und 8 | Nur *zählen*: Wie viele je Gruppe zugeteilt, wie viele fertig? Noch keine Ergebnisse ansehen. |
+| Tag 8 | Einmal erinnern |
+| Tag 14 | Erhebung schließen, Ausfälle notieren |
+
+: Zwei Wochen Erhebung {#tbl-zeitplan tbl-colwidths="[22,78]"}
+
+Der Start ist erst in Woche 8, nach der Freigabe des Kurzantrags.
+
+
+### Was auch dieser Plan nicht kann
+
+- Die Konzentration wird nur *selbst eingeschätzt*. Ob sich jemand konzentriert *fühlt* oder konzentriert *ist*, kann zweierlei sein. Ums Messen geht es nächste Woche.
+- Zu Hause sehen Sie nicht, was wirklich geschieht. Sie sind auf ehrliche Antworten angewiesen.
+- Der Effekt ist vermutlich klein, falls es ihn gibt. Die Metaanalysen in @exm-brain-drain-netz finden $g = -0.14$ und $d = -0.02$. Rechnen Sie damit, dass die Studie offen ausgeht.
+
+Kein Plan ist frei von Schwächen.
+Ein guter Plan nennt sie, bevor es andere tun.
+
+
+## Schritt 7: KI als Kritikerin
+
+Die Hypothese stammt von Ihnen.
+Eine KI kann Ihnen in Sekunden zehn Hypothesen liefern, aber bei der Posterpräsentation müssen *Sie* erklären, warum es gerade diese ist.
+Als Kritikerin ist sie nützlicher.
+Füllen Sie deshalb *zuerst* Ihren Versuchsplan aus.
+Er enthält keine Daten von Versuchspersonen und ist *grün* in der KI-Ampel, s. @sec-ki-ampel.
+
+*Prompt 1: Das Design angreifen lassen*
+
+```
+Du begutachtest den Versuchsplan einer studentischen Studie.
+Schlage KEINE neue Hypothese vor und schreibe den Plan NICHT um.
+
+1. Angenommen, das Ergebnis fällt aus wie vorhergesagt: Nenne die drei
+   stärksten anderen Erklärungen dafür. Zitiere jeweils die Stelle im
+   Plan, die sie zulässt.
+2. Worin unterscheiden sich die Gruppen außer in der Ursache, die
+   untersucht wird?
+3. Welches Ergebnis würde die Hypothese widerlegen? Steht das im Plan?
+4. Welche Angabe fehlt, um die Studie genau so zu wiederholen?
+
+Wenn der Plan an einer Stelle gut ist, sage das. Erfinde keine Schwächen.
+
+Hier ist der Plan: ...
+```
+
+*Prompt 2: Den Ablauf durchspielen lassen*
+
+```
+Spiele eine Versuchsperson, die es eilig hat und Anweisungen nur
+überfliegt. Gehe meinen Ablauf Schritt für Schritt durch.
+Wo verstehst du etwas falsch, wo brichst du ab, und an welcher Stelle
+errätst du, worum es geht?
+
+Hier ist der Ablauf: ...
+```
+
+Prompt 2 ersetzt nicht den Probelauf mit echten Menschen.
+Er hilft Ihnen, die gröbsten Stolperstellen vorher zu finden.
+
+
+### So prüfen Sie das Ergebnis
+
+- *Zitat*: Steht die bemängelte Stelle wirklich so in Ihrem Plan?
+- *Mechanismus*: Beeinflusst die genannte Störquelle die Wirkung, und trifft sie die Gruppen *verschieden*? Wenn nicht, erklärt sie den Unterschied nicht. "Manche sind müde" ist bei Zufallszuteilung kein Einwand, "nur eine Gruppe muss aufstehen" schon.
+- *Aufwand*: KI schlägt gern mehr Gruppen, mehr Messungen und mehr Personen vor. Schaffen Sie das in zwei Wochen?
+- *Entscheidung*: Notieren Sie zu jedem Einwand "übernommen" oder "abgelehnt, weil ...".
+
+
+## Aufgaben
+
+:::{#exr-hypothese-pruefbar}
+### Prüfbar oder nicht?
+
+Was fehlt diesen Hypothesen? Verbessern Sie sie.
+
+a) Social Media beeinflusst das Wohlbefinden.
+b) Musik kann beim Lernen helfen.
+c) Studierende, die beim Lesen Musik mit Gesang hören, beantworten im Mittel weniger Fragen zum Text richtig als Studierende, die in Stille lesen.$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+a) Es fehlen Richtung, Vergleich und Messung. Besser zum Beispiel: "Studierende, die eine Woche auf Instagram verzichten, geben danach im Mittel ein höheres Wohlbefinden an als Studierende, die es wie gewohnt nutzen."
+b) "Kann" lässt sich nicht widerlegen: Wenn es nicht hilft, *hätte* es ja helfen können. Außerdem fehlt der Vergleich.
+c) Prüfbar: Wer, Vergleich, Messung und Richtung sind genannt.
+:::
+
+:::{#exr-zufall-echt}
+### Echt zufällig?
+
+Entscheidet hier der Zufall? Wenn nicht: Was könnte schiefgehen?
+
+a) Wer eine gerade Matrikelnummer hat, kommt in Gruppe A.
+b) Vor jeder Person wird eine Münze geworfen.
+c) Die Teilnehmenden aus dem Montagskurs bekommen das Handy auf den Tisch, die aus dem Dienstagskurs in den Nebenraum. Welcher Kurs was bekommt, wird ausgelost.$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+a) *Nein*, streng genommen nicht. Die Nummer hängt vermutlich mit wenig zusammen, aber die Zuteilung ist vorhersehbar: Wer die Personen einlädt, weiß schon, wohin sie kommen.
+b) *Ja*. Die Gruppen können aber ungleich groß werden. Die gemischte Liste aus @sec-zuteilen verhindert das.
+c) *Nicht für die einzelne Person*. Ausgelost wurden nur zwei Kurse. Unterscheiden sie sich in Uhrzeit, Fach oder Stimmung, lässt sich das nicht vom Handy trennen. Es ist das Problem aus @exm-tanil, nur größer.
+:::
+
+:::{#exr-ausfall}
+### Wenn die Falschen aussteigen
+
+Wir simulieren eine Studie, in der das Handy *keinen* Effekt hat.
+Aber wer das Handy im Nebenraum hat und sich schlecht konzentrieren kann, holt es sich und bricht ab.
+Die Gruppen sind absichtlich riesig, damit der Zufall kaum eine Rolle spielt.
+
+```{r}
+#| echo: true
+set.seed(42)
+n <- 10000
+
+d <-
+  tibble(
+    id = 1:n,
+    handy =
+      rep(c("Nebenraum", "Schreibtisch"), each = n / 2),
+    # Wahrheit: konz hängt nicht von handy ab
+    roh = rnorm(n, mean = 4, sd = 1.2),
+    konz = pmin(pmax(roh, 1), 7),  # Skala 1 bis 7
+    # Im Nebenraum bricht ab, wer unter 3 liegt
+    fertig = !(handy == "Nebenraum" & konz < 3)
+  )
+```
+
+1. Was erwarten Sie: Welche Gruppe hat unter den Personen, die *fertig* wurden, den höheren Mittelwert?
+2. Rechnen Sie nach, mit allen und nur mit den Fertigen.
+3. Woran hätten Sie das Problem in einer echten Studie bemerkt?$\square$
+:::
+
+```{r}
+#| include: false
+diff_mw <- function(x) {
+  mean(x$konz[x$handy == "Nebenraum"]) - mean(x$konz[x$handy == "Schreibtisch"])
+}
+diff_alle <- diff_mw(d)
+diff_fertig <- diff_mw(filter(d, fertig))
+quote_neben <- mean(!d$fertig[d$handy == "Nebenraum"])
+```
+
+:::{.callout-tip collapse="true"}
+### Lösung
+1. Der Nebenraum, denn dort fehlen gerade die Personen mit niedrigen Werten.
+
+2. Zuerst alle, dann nur die Fertigen:
+
+```{r}
+#| echo: true
+d |>
+  group_by(handy) |>
+  summarise(konz_mw = mean(konz))
+
+d |>
+  filter(fertig) |>
+  group_by(handy) |>
+  summarise(konz_mw = mean(konz), n = n())
+```
+
+Mit allen beträgt der Unterschied `r sprintf("%.2f", diff_alle)` Punkte, nur mit den Fertigen `r sprintf("%.2f", diff_fertig)`.
+Die Hypothese scheint bestätigt, obwohl das Handy gar nichts bewirkt.
+
+3. An den Ausfällen je Gruppe: Im Nebenraum fehlen `r round(100 * quote_neben)` %, am Schreibtisch niemand.
+Die erste Tabelle können Sie in einer echten Studie *nicht* ausrechnen, denn von Personen, die abgebrochen haben, kennen Sie den Wert nicht.
+Deshalb ist das Zählen so wichtig.
+:::
+
+:::{#exr-reihenfolge}
+### Zwischen oder innerhalb?
+
+Welche Form wählen Sie, und warum?
+
+a) Lesen Menschen Texte schneller in Schriftgröße 12 oder 16?
+b) Hilft ein Erklärvideo, eine bestimmte Statistikaufgabe zu lösen?
+c) Wirkt ein Bewerbungsfoto mit Lächeln sympathischer als ohne?$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösungsskizze
+a) *Innerhalb*, mit zufälliger Reihenfolge und zwei verschiedenen, ähnlich schweren Texten. Welcher Text in welcher Schriftgröße erscheint, wird ebenfalls ausbalanciert.
+b) *Zwischen*. Wer das Video gesehen hat, kann es nicht vergessen, und wer die Aufgabe gelöst hat, kennt sie.
+c) Beides ist möglich. *Innerhalb* braucht weniger Personen; dann zeigen Sie aber besser nicht zweimal dieselbe Person, sonst ist die Hypothese offensichtlich.
+:::
+
+:::{#exr-advocatus}
+### Partnerübung: Die beste andere Erklärung
+
+1. Tauschen Sie Ihren Versuchsplan mit Ihrer Nachbarin oder Ihrem Nachbarn.
+2. Nehmen Sie an, das Ergebnis fällt genau so aus wie vorhergesagt. Finden Sie die *beste andere Erklärung* dafür.
+3. Geben Sie den Plan zurück. Lässt sich die Erklärung durch eine Änderung am Design ausschließen?
+4. Vergleichen Sie mit der Kritik der KI: Wer hat die gefährlichere Schwachstelle gefunden?$\square$
+:::
+
+
+## Ihr Produkt
+
+Laden Sie die [Vorlage für den Versuchsplan](Material/versuchsplan.md){download="versuchsplan.md"} herunter und legen Sie sie in Ihren Projektordner.
+
+- [ ] Versuchsplan ausgefüllt, möglichst auf *einer* Seite
+- [ ] Hypothese mit Vergleich, messbarer Wirkung und Richtung
+- [ ] Ein Satz: Welches Ergebnis spräche *gegen* die Hypothese?
+- [ ] Design begründet; Zuteilung so beschrieben, dass man sie nachmachen kann (Beobachtungsstudie: Liste der Konfundierer)
+- [ ] Anweisungen beider Gruppen nebeneinander, mit nur *einem* Unterschied
+- [ ] Regel für Ausfälle festgelegt
+- [ ] Keine rote Flagge aus @sec-ethikantrag
+- [ ] Einwände der KI einzeln entschieden, Eintrag in `ki-protokoll.md`
+
+Den Plan brauchen Sie weiter: Nächste Woche bauen Sie daraus den Fragebogen, in Woche 7 ergänzen Sie die Stichprobengröße, und in Woche 8 wird er zur Grundlage Ihrer Präregistrierung.
+
+
+## Vertiefung
+
+- Validität, Versuchsdesigns, Randomisieren und das Max-Kon-Min-Prinzip erklärt das Kapitel [Erklären](050-Explikation.qmd).
+- @lakens_equivalence_2018 zeigen, wie man begründet, welcher Unterschied einen noch interessiert, und wie man prüft, ob ein Effekt kleiner ist.
