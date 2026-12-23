@@ -27,8 +27,8 @@ Die Prüfungsleistung ist ein *Poster* zu Ihrer eigenen Studie.$\square$
 | 8 | Recht und Ethik; Generalprobe mit simulierten Daten | Freigegebener Kurzantrag, Auswertungsskript, Präregistrierung; *Start der Erhebung* | [Recht und Ethik](072-recht-ethik.qmd), [Generalprobe](073-generalprobe.qmd) |
 | 9 | Berichte schreiben mit Quarto | Methodenteil in Quarto | [Berichte mit Quarto](076-quarto-bericht.qmd), [Schreiben](030-Schreiben.qmd) |
 | 10 | Auswerten I: Daten aufbereiten mit R und KI | Sauberer Datensatz mit Skript | [Aufbereiten praktisch](086-aufbereiten-praktisch.qmd), [Daten aufbereiten](085-aufbereiten.qmd) |
-| 11 | Auswerten II: Modellieren | Statistisches Modell | [Modellieren](090-Modellieren.qmd) |
-| 12 | Ergebnisteil mit KI-Agenten | Geprüfter Ergebnisteil | [Statistiken berichten](100-Statistiken-berichten.qmd) |
+| 11 | Auswerten II: Modellieren | Statistisches Modell | [Modellieren praktisch](091-modellieren-praktisch.qmd), [Modellieren](090-Modellieren.qmd) |
+| 12 | Ergebnisteil mit KI-Agenten | Geprüfter Ergebnisteil | [Ergebnisteil praktisch](102-ergebnisteil.qmd), [Statistiken berichten](100-Statistiken-berichten.qmd) |
 | 13 | Typografie und Poster mit Quarto oder Google Präsentationen | Posterentwurf | [Vom Ergebnis zum Poster](104-poster.qmd), [Formatierung](030-Schreiben.qmd#sec-formatierung) |
 | 14 | Probelauf mit Feedback aus dem Kurs | Überarbeitetes Poster | [Der Probelauf](104-poster.qmd#sec-probelauf) |
 | 15 | Posterpräsentation | *Prüfung* | |

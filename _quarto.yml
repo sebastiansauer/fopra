@@ -70,6 +70,8 @@ book:
         - 073-generalprobe.qmd
         - 076-quarto-bericht.qmd
         - 086-aufbereiten-praktisch.qmd
+        - 091-modellieren-praktisch.qmd
+        - 102-ergebnisteil.qmd
         - 104-poster.qmd
 
     - part: "Nachschlagen: Theorie"
