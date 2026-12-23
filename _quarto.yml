@@ -63,6 +63,7 @@ book:
         - 024-papers-pruefen.qmd
         - 026-kausalinferenz.qmd
         - 052-versuchsplanung.qmd
+        - 062-fragebogen.qmd
         - 072-recht-ethik.qmd
 
     - part: "Nachschlagen: Theorie"
