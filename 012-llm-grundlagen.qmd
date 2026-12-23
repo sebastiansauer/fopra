@@ -1,0 +1,706 @@
+# Wie Sprachmodelle funktionieren {#sec-llm}
+
+
+## Lernsteuerung
+
+
+### Lernziele
+
+- Sie können erklären, was es heißt, dass ein LLM das nächste Token vorhersagt.
+- Sie können die Begriffe Token, Embedding, Attention, Transformer und Parameter in eigenen Worten erläutern.
+- Sie können den Attention-Mechanismus an einem kleinen Beispiel nachrechnen.
+- Sie können begründen, warum LLMs halluzinieren und warum sich das nicht einfach abschalten lässt.
+- Sie können aus der Funktionsweise ableiten, wofür Sie einem LLM trauen können und was Sie prüfen müssen.
+
+
+### So nutzen Sie dieses Kapitel
+
+Dieses Kapitel ist zum Nachschlagen gedacht.
+Wer den roten Faden sucht, liest von vorn nach hinten.
+Wer nur einen Begriff braucht, springt ins Glossar in @sec-llm-glossar; von dort führen Links in die Abschnitte.
+
+Sie brauchen keine Programmierkenntnisse.
+Es hilft, wenn Sie wissen, was ein *gewichteter Mittelwert*, eine *Korrelation* und eine *Regression* sind.
+
+Wie Sie KI im Studium einsetzen dürfen, steht in @sec-ki-arbeitsmittel, wie Sie mit Agenten arbeiten, in @sec-ki-agenten.
+
+
+:::{.callout-note}
+### Ausgedachte Zahlen
+Alle Wahrscheinlichkeiten, Gewichte und Koordinaten in den Beispielen dieses Kapitels sind erfunden.
+Sie zeigen das Prinzip. Echte Modelle rechnen mit sehr viel mehr und sehr viel unanschaulicheren Zahlen. $\square$
+:::
+
+
+```{r}
+#| label: llm-setup
+#| echo: false
+#| message: false
+library(ggplot2)
+
+theme_llm <- function(gitter = c("beide", "x")) {
+  gitter <- match.arg(gitter)
+  linie <- element_line(color = "#D9D9D9", linewidth = 0.4)
+  theme_minimal(base_size = 13) +
+    theme(
+      plot.title.position = "plot",
+      plot.title = element_text(face = "bold"),
+      panel.grid.minor = element_blank(),
+      panel.grid.major.x = linie,
+      panel.grid.major.y = if (gitter == "beide") linie else element_blank(),
+      legend.position = "none"
+    )
+}
+
+prozent <- function(p) {
+  ifelse(p > 0 & p < 0.01, "< 1 %", paste0(round(100 * p), " %"))
+}
+```
+
+
+## Die Grundidee: das nächste Token vorhersagen {#sec-llm-vorhersage}
+
+Ergänzen Sie den Satz: "Die Versuchsperson drückte auf den ..."
+
+Vermutlich dachten Sie an "Knopf", vielleicht an "Schalter", kaum an "Mond".
+Sie haben aus Ihrer Erfahrung mit Sprache geschlossen, was wahrscheinlich folgt.
+Genau diese Aufgabe löst ein Sprachmodell.
+
+:::{#def-llm}
+### LLM
+Ein *Large Language Model* (LLM, großes Sprachmodell) ist ein statistisches Modell, das zu einem gegebenen Text für jedes mögliche nächste Token eine Wahrscheinlichkeit berechnet. $\square$
+:::
+
+Ein *Token* ist ein Textstück, oft ein Wort oder ein Wortteil, s. @sec-llm-token.
+Die Ausgabe des Modells ist also zunächst kein Satz, sondern eine Wahrscheinlichkeitsverteilung, s. @fig-llm-verteilung.
+
+```{r}
+#| label: fig-llm-verteilung
+#| echo: true
+#| code-fold: true
+#| code-summary: "R-Code zum Diagramm"
+#| fig-width: 8
+#| fig-height: 3.5
+#| fig-cap: "Wahrscheinlichkeiten für das nächste Token nach \"Die Versuchsperson drückte auf den ...\" (erfundene Zahlen, Auswahl von fünf Tokens)"
+#| fig-alt: "Balkendiagramm mit fünf möglichen nächsten Tokens. Knopf hat mit 60 Prozent die höchste Wahrscheinlichkeit, es folgen Schalter mit 22, Button mit 13, Hebel mit 5 und Mond mit unter 1 Prozent."
+# Rohwerte ("Logits"), die das Modell den Tokens gibt:
+logits <- c(Knopf = 3, Schalter = 2, Button = 1.5, Hebel = 0.5, Mond = -2)
+
+# Softmax: macht aus Rohwerten Wahrscheinlichkeiten, die sich zu 1 summieren
+softmax <- function(x, temperatur = 1) {
+  exp(x / temperatur) / sum(exp(x / temperatur))
+}
+
+d <- data.frame(
+  token = factor(names(logits), levels = rev(names(logits))),
+  p = softmax(logits)
+)
+
+ggplot(d, aes(x = p, y = token)) +
+  geom_col(fill = "#999999", width = 0.7) +
+  geom_text(aes(label = prozent(p)), hjust = -0.2) +
+  scale_x_continuous(labels = prozent, limits = c(0, 0.7)) +
+  labs(title = "\"Knopf\" ist am wahrscheinlichsten, aber nicht sicher",
+       x = "Wahrscheinlichkeit", y = NULL) +
+  theme_llm("x")
+```
+
+Intern vergibt das Modell zunächst Rohwerte, die *Logits*: je höher, desto passender das Token.
+Die *Softmax*-Formel rechnet sie in Wahrscheinlichkeiten um, die sich zu 1 summieren.
+
+Aus der Verteilung wird ein Token gezogen, z.B. "Knopf".
+Dieses Token wird an den Text angehängt, und die Rechnung beginnt von vorn: Was folgt auf "Die Versuchsperson drückte auf den Knopf"?
+So entsteht die Antwort Stück für Stück, s. @fig-llm-schleife.
+Fachleute nennen das *autoregressiv*: Die eigene Ausgabe wird zur Eingabe für den nächsten Schritt.
+
+```{mermaid}
+%%| label: fig-llm-schleife
+%%| fig-cap: "Vom Prompt zur Antwort: Das LLM erzeugt ein Token nach dem anderen."
+
+flowchart TD
+  A[Bisheriger Text] --> B[In Tokens zerlegen]
+  B --> C[Tokens in Zahlen übersetzen: Embeddings]
+  C --> D[Kontext einbeziehen: Attention, viele Schichten]
+  D --> E[Wahrscheinlichkeit für jedes mögliche nächste Token]
+  E --> F[Ein Token ziehen]
+  F -->|anhängen und wiederholen| A
+  F -->|Stopp-Zeichen| G[Fertige Antwort]
+```
+
+Klingt das zu simpel für die Leistung heutiger Modelle?
+Bedenken Sie, was man können muss, um *gut* vorherzusagen.
+Wer in "Die Hauptstadt von Australien ist ..." das nächste Wort treffen will, braucht Faktenwissen.
+Wer den letzten Satz eines Krimis ergänzen will ("Der Mörder ist ..."), muss der Handlung gefolgt sein.
+Die Aufgabe ist simpel, ihre Lösung ist es nicht.
+
+**Was heißt das für Sie?** Ein LLM schlägt nicht in einer Datenbank nach. Es erzeugt Text, der zum bisherigen Text *passt*. Meist ist das auch wahr, aber Wahrheit ist nicht das, was berechnet wird.
+
+
+## Tokens: die Bausteine {#sec-llm-token}
+
+:::{#def-token}
+### Token
+Ein Token ist die kleinste Texteinheit, mit der ein LLM arbeitet: ein häufiges Wort, ein Wortteil, ein Satzzeichen oder ein einzelnes Zeichen. $\square$
+:::
+
+Warum nicht einfach ganze Wörter?
+Weil es zu viele gibt und ständig neue entstehen, gerade im Deutschen mit seinen zusammengesetzten Wörtern.
+Wortteile lösen das Problem: Aus einem begrenzten Vorrat lassen sich beliebige Wörter zusammensetzen [@sennrich2016subword].
+Häufige Wörter bleiben ganz, seltene werden zerlegt.
+
+| Text | Mögliche Zerlegung | Anzahl Tokens |
+|:---|:---|---:|
+| und | `und` | 1 |
+| Versuchsperson | `Vers` `uch` `sperson` | 3 |
+| Extraversion | `Extra` `version` | 2 |
+| p < .05 | `p` `<` `.` `05` | 4 |
+
+: Beispiele für Tokenisierung; die genaue Zerlegung unterscheidet sich von Modell zu Modell {#tbl-llm-token .striped .hover}
+
+Jedes Token hat eine Nummer im *Vokabular* des Modells.
+Das Modell sieht nur diese Nummern, keine Buchstaben.
+
+**Was heißt das für Sie?**
+
+- LLMs können sich beim Buchstabenzählen oder Reimen vertun, weil sie Wörter nicht buchstabenweise "sehen".
+- Zahlen werden ebenfalls zerlegt. Lassen Sie ein LLM nicht im Kopf rechnen, sondern R-Code schreiben und ausführen.
+- Längen und Kosten werden in Tokens gemessen, s. @sec-llm-kontext. Deutsche Texte brauchen meist mehr Tokens als englische gleichen Inhalts.
+
+
+## Embeddings: Bedeutung als Zahlen {#sec-llm-embedding}
+
+Ein Computer kann mit dem Wort "Angst" nicht rechnen, mit Zahlen schon.
+Darum bekommt jedes Token eine lange Liste von Zahlen zugeordnet.
+
+:::{#def-embedding}
+### Embedding
+Ein Embedding ist die Darstellung eines Tokens (oder eines Textes) als Zahlenliste (*Vektor*). Ähnliche Bedeutungen haben ähnliche Zahlenlisten. $\square$
+:::
+
+Sie können sich die Zahlen als Koordinaten auf einer Landkarte der Bedeutungen vorstellen, s. @fig-llm-embedding.
+Wörter, die in ähnlichen Zusammenhängen vorkommen, liegen nahe beieinander.
+Echte Karten haben nicht zwei, sondern Hunderte bis Tausende von Dimensionen.
+
+```{r}
+#| label: fig-llm-embedding
+#| echo: true
+#| code-fold: true
+#| code-summary: "R-Code zum Diagramm"
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "Eine Landkarte der Bedeutungen mit nur zwei Dimensionen (erfundene Koordinaten)"
+#| fig-alt: "Streudiagramm mit neun Wörtern in drei Haufen: Angst, Furcht und Panik liegen beieinander, ebenso Stuhl, Tisch und Sofa sowie Hund, Katze und Pferd."
+karte <- data.frame(
+  wort   = c("Angst", "Furcht", "Panik", "Stuhl", "Tisch", "Sofa",
+             "Hund", "Katze", "Pferd"),
+  gruppe = rep(c("Gefühle", "Möbel", "Tiere"), each = 3),
+  x = c(1.5, 2.1, 1.2, 7.4, 8.1, 7.1, 6.3, 5.7, 6.7),
+  y = c(8.0, 7.4, 7.0, 2.0, 2.6, 3.1, 8.2, 7.5, 7.0)
+)
+
+ggplot(karte, aes(x, y, color = gruppe, shape = gruppe)) +
+  geom_point(size = 3) +
+  geom_text(aes(label = wort), hjust = -0.25, fontface = "bold") +
+  scale_color_manual(values = c("#B36B00", "#0072B2", "#007A59")) +
+  scale_x_continuous(limits = c(0, 10), breaks = c(0, 5, 10)) +
+  scale_y_continuous(limits = c(0, 10), breaks = c(0, 5, 10)) +
+  labs(title = "Verwandte Wörter liegen nahe beieinander",
+       x = "Dimension 1", y = "Dimension 2") +
+  theme_llm()
+```
+
+Das erinnert Sie vielleicht an die Faktorenanalyse, und der Vergleich trägt ein Stück weit: Auch dort beschreiben wenige Dimensionen, was viele Items gemeinsam haben.
+Anders als Faktoren lassen sich die einzelnen Dimensionen eines Embeddings aber meist nicht benennen.
+
+Wie ähnlich sich zwei Embeddings sind, misst man oft mit der *Kosinus-Ähnlichkeit*.
+Sie funktioniert fast wie eine Korrelation: 1 heißt gleiche Richtung, 0 heißt kein Zusammenhang.
+
+Niemand legt die Koordinaten von Hand fest.
+Sie ergeben sich im Training (@sec-llm-training) aus riesigen Textmengen.
+
+**Was heißt das für Sie?** Ein LLM erkennt, dass "Furcht" und "Angst" verwandt sind, auch wenn kein Buchstabe übereinstimmt. Darum funktioniert auch die *semantische Suche*, die Literatur nach Bedeutung statt nach Stichwort findet.
+
+
+## Attention: Der Kontext entscheidet {#sec-llm-attention}
+
+### Das Problem
+
+Was bedeutet "Bank"?
+
+- "Am Fluss steht eine *Bank*."
+- "Den Kredit gab die *Bank*."
+
+Das Wort ist gleich, also startet es auch mit dem gleichen Embedding.
+Erst die Wörter davor klären, was gemeint ist.
+Es braucht also einen Mechanismus, der die Bedeutung eines Tokens an seine Umgebung anpasst.
+
+:::{#def-attention}
+### Attention
+Attention (engl. für "Aufmerksamkeit") ist ein Rechenschritt, in dem jedes Token Informationen aus anderen Tokens aufnimmt, und zwar umso mehr, je relevanter diese für das Token sind. Rechnerisch ist das ein gewichteter Mittelwert. $\square$
+:::
+
+Mit Aufmerksamkeit im psychologischen Sinn hat das nur den Namen und die Grundidee der Auswahl gemeinsam: Relevantes wird stärker gewichtet als Unwichtiges. Bewusstsein oder begrenzte mentale Ressourcen sind nicht im Spiel.
+
+
+### Ein Beispiel zum Nachrechnen
+
+Unsere Mini-Embeddings haben nur zwei Dimensionen: Wie sehr geht es um *Geld*, wie sehr um *Natur*?
+"Bank" ist mehrdeutig und liegt zunächst genau in der Mitte.
+Die Gewichte geben an, wie viel das Token "Bank" von jedem Token übernimmt. Sie summieren sich zu 1.
+
+| Token | Gewicht | Geld | Natur |
+|:---|---:|---:|---:|
+| Am | 0,05 | 0 | 0 |
+| Fluss | 0,50 | 0 | 10 |
+| steht | 0,03 | 0 | 0 |
+| eine | 0,02 | 0 | 0 |
+| Bank | 0,40 | 5 | 5 |
+
+: Attention-Gewichte für das Token "Bank" in "Am Fluss steht eine Bank" (erfundene Zahlen) {#tbl-llm-attention .striped .hover}
+
+Der gewichtete Mittelwert ergibt das neue Embedding von "Bank":
+
+$$\text{Geld} = 0{,}50 \cdot 0 + 0{,}40 \cdot 5 = 2 \qquad \text{Natur} = 0{,}50 \cdot 10 + 0{,}40 \cdot 5 = 7$$
+
+Die übrigen Tokens tragen hier nichts bei, weil ihre Werte 0 sind.
+Aus (5, 5) wurde (2, 7): "Bank" ist in Richtung Natur gerückt.
+Das Modell hat nun eine Zahlenliste, die eher zur Sitzbank als zum Geldinstitut passt.
+
+In R:
+
+```{r}
+#| label: llm-attention
+#| echo: true
+# Reihenfolge: Am, Fluss, steht, eine, Bank
+gewicht <- c(0.05, 0.50, 0.03, 0.02, 0.40)
+geld    <- c(0,  0, 0, 0, 5)
+natur   <- c(0, 10, 0, 0, 5)
+
+c(Geld = sum(gewicht * geld), Natur = sum(gewicht * natur))
+```
+
+Bei LLMs, die Text erzeugen, schaut jedes Token nur auf sich selbst und *zurück*, nicht nach vorn.
+Das ist folgerichtig: Beim Schreiben gibt es die folgenden Tokens ja noch nicht.
+
+
+### Woher kommen die Gewichte?
+
+Die Gewichte stehen nicht fest, sondern werden für jeden Text neu berechnet.
+Dabei hilft das Bild einer Bibliothek:
+
+- *Query* (Anfrage): Wonach suche ich? "Bank" sucht nach Hinweisen auf seine Bedeutung.
+- *Key* (Schlagwort): Worum geht es bei mir? "Fluss" bietet das Schlagwort Natur an.
+- *Value* (Inhalt): Was gebe ich weiter, wenn die Anfrage zu mir passt?
+
+Je besser Anfrage und Schlagwort zusammenpassen, desto höher das Gewicht.
+
+:::{.callout-tip collapse="true"}
+### Vertiefung: die Attention-Formel
+
+Die Formel stammt aus der Arbeit, die den Transformer eingeführt hat [@vaswani2017attention]:
+
+$$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{Q K^\top}{\sqrt{d_k}}\right) V$$
+
+Von innen nach außen gelesen:
+
+1. $Q K^\top$ vergleicht jede Query mit jedem Key. Das Ergebnis (ein *Skalarprodukt*) ist groß, wenn beide in dieselbe Richtung zeigen. Es ist mit der Kovarianz verwandt.
+2. $\sqrt{d_k}$ hält die Werte in einem günstigen Bereich. $d_k$ ist die Länge der Key-Vektoren.
+3. $\text{softmax}$ macht aus den Werten Gewichte zwischen 0 und 1, die sich zu 1 summieren.
+4. Die Multiplikation mit $V$ ist der gewichtete Mittelwert aus unserem Beispiel.
+
+$Q$, $K$ und $V$ berechnet das Modell aus den Embeddings. *Wie* es das tut, lernt es im Training.
+In unserem Beispiel haben wir vereinfacht und die Embeddings direkt als Values benutzt. $\square$
+:::
+
+
+### Vom Attention-Schritt zum Transformer {#sec-llm-transformer}
+
+Ein *Transformer* ist die Bauweise, auf der fast alle heutigen LLMs beruhen [@vaswani2017attention].
+Er stapelt den Attention-Schritt vielfach:
+
+- **Mehrere Köpfe** (*Multi-Head Attention*): In jeder Schicht laufen mehrere Attention-Rechnungen nebeneinander. So kann ein Kopf z.B. auf grammatische Bezüge achten, ein anderer auf das Thema. Oft ist die Arbeitsteilung aber nicht so sauber.
+- **Weiterverarbeitung**: Nach jedem Attention-Schritt durchläuft jedes Token noch ein kleines *neuronales Netz*, das die gesammelte Information verarbeitet.
+- **Viele Schichten**: Das Ganze wiederholt sich dutzendfach. Mit jeder Schicht enthält die Zahlenliste eines Tokens mehr über seinen Zusammenhang.
+- **Position**: Ein gewichteter Mittelwert kennt keine Reihenfolge. Darum erhält das Modell zusätzlich Angaben, wo ein Token steht. Sonst wären "Hund beißt Mann" und "Mann beißt Hund" schwer zu unterscheiden.
+
+**Was heißt das für Sie?** Alles, was im Prompt steht, kann die Antwort beeinflussen, auch Unwichtiges. Klare, vollständige Angaben geben der Attention etwas, worauf sie sich richten kann.
+
+
+## Training: Woher kommt das Können? {#sec-llm-training}
+
+Ein LLM besteht aus einer Rechenvorschrift (dem Transformer) und sehr vielen Zahlen, den *Parametern*, auch *Gewichte* genannt.
+Parameter kennen Sie aus der Regression: In $\hat{y} = b_0 + b_1 x$ sind $b_0$ und $b_1$ Parameter, die aus Daten geschätzt werden.
+Ein LLM hat davon nicht zwei, sondern Milliarden. GPT-3 aus dem Jahr 2020 hatte 175 Milliarden [@brown2020fewshot].
+
+Verwechseln Sie diese Gewichte nicht mit den Attention-Gewichten: Die Parameter liegen nach dem Training fest, die Attention-Gewichte ergeben sich für jeden Text neu.
+
+```{mermaid}
+%%| label: fig-llm-training
+%%| fig-cap: "Vom Zufall zum Assistenten: die Trainingsphasen eines LLM, vereinfacht"
+
+flowchart TD
+  A[Zufällige Parameter] --> B[Vortraining: nächstes Token in riesigen Textmengen vorhersagen]
+  B --> C[Basismodell: setzt Texte fort]
+  C --> D[Feintuning: Beispiele guter Antworten, Feedback von Menschen]
+  D --> E[Assistent: beantwortet Fragen]
+```
+
+
+### Vortraining
+
+Im *Vortraining* (engl. *pretraining*) bekommt das Modell Texte aus dem Internet, aus Büchern, aus Programmcode und anderen Quellen.
+Es sagt jeweils das nächste Token vorher und vergleicht mit dem Token, das tatsächlich folgt.
+Dann werden alle Parameter ein klein wenig so verschoben, dass der Fehler kleiner wird.
+Das wiederholt sich viele Milliarden Mal.
+
+Menschen müssen dafür nichts beschriften, denn die richtige Lösung steht schon im Text.
+Man nennt das *selbstüberwachtes Lernen*.
+
+Am Ende steht ein *Basismodell*.
+Es setzt Texte fort, ist aber noch kein guter Gesprächspartner: Auf die Frage "Was ist eine Störvariable?" könnte es mit weiteren Prüfungsfragen fortfahren, weil Fragen in Texten oft in Listen stehen.
+
+
+### Feintuning
+
+Im *Feintuning* lernt das Modell, sich wie ein hilfreicher Assistent zu verhalten [@ouyang2022instructions]:
+
+1. Menschen schreiben Beispiele für gute Antworten, das Modell ahmt sie nach.
+2. Menschen vergleichen mehrere Antworten des Modells und geben an, welche besser ist. Das Modell wird in Richtung der bevorzugten Antworten verändert.
+
+Der zweite Schritt heißt *Reinforcement Learning from Human Feedback* (RLHF).
+Das Prinzip kennen Sie aus der Lernpsychologie als operante Konditionierung: Was belohnt wird, tritt häufiger auf.
+Heute kommt ein Teil des Feedbacks auch von anderen Modellen oder aus automatisch prüfbaren Aufgaben, z.B. aus der Mathematik.
+
+
+### Der Wissensstand ist eingefroren
+
+Nach dem Training ändern sich die Parameter nicht mehr.
+Das Modell weiß daher von sich aus nichts über Ereignisse nach seinem *Wissensstichtag* (engl. *knowledge cutoff*).
+Es lernt auch nicht dauerhaft aus Ihrem Gespräch. Anbieter können Gespräche allerdings für das Training *künftiger* Modelle nutzen, je nach Vertrag und Einstellung.
+
+**Was heißt das für Sie?** Bei neuer Literatur, aktuellen Paketversionen oder Prüfungsordnungen braucht das Modell eine Websuche oder das Dokument selbst. Zu Themen, über die wenig geschrieben wurde, ist sein Wissen dünn.
+
+
+## Temperatur: Wie viel Zufall? {#sec-llm-temperatur}
+
+Stellen Sie dieselbe Frage zweimal, erhalten Sie oft zwei verschiedene Antworten.
+Der Grund: Das nächste Token wird aus der Verteilung *gezogen*, nicht einfach das wahrscheinlichste genommen.
+
+Wie stark der Zufall mitspielt, regelt die *Temperatur*, s. @fig-llm-temperatur.
+Eine niedrige Temperatur macht das Wahrscheinliche noch wahrscheinlicher, die Texte werden gleichförmiger.
+Eine hohe Temperatur gibt auch unwahrscheinlichen Tokens eine Chance, die Texte werden abwechslungsreicher und fehleranfälliger.
+
+```{r}
+#| label: fig-llm-temperatur
+#| echo: true
+#| code-fold: true
+#| code-summary: "R-Code zum Diagramm"
+#| fig-width: 8
+#| fig-height: 3.8
+#| fig-cap: "Dieselben Rohwerte bei drei Temperaturen (erfundene Zahlen)"
+#| fig-alt: "Drei Balkendiagramme nebeneinander. Bei Temperatur 0,5 hat Knopf 84 Prozent, bei Temperatur 1 sind es 60 Prozent, bei Temperatur 2 nur noch 41 Prozent, und die anderen Tokens holen auf."
+temperaturen <- c(0.5, 1, 2)
+
+d_temp <- do.call(rbind, lapply(temperaturen, function(t) {
+  data.frame(
+    token = factor(names(logits), levels = rev(names(logits))),
+    p = softmax(logits, temperatur = t),
+    temperatur = paste("Temperatur", format(t, decimal.mark = ","))
+  )
+}))
+
+ggplot(d_temp, aes(x = p, y = token)) +
+  geom_col(fill = "#999999", width = 0.7) +
+  geom_text(aes(label = prozent(p)), hjust = -0.15, size = 3.5) +
+  facet_wrap(~ temperatur) +
+  scale_x_continuous(labels = prozent, limits = c(0, 1.05),
+                     breaks = c(0, 0.5, 1)) +
+  labs(title = "Je höher die Temperatur, desto flacher die Verteilung",
+       x = "Wahrscheinlichkeit", y = NULL) +
+  theme_llm("x") +
+  theme(panel.spacing = unit(2, "lines"))
+```
+
+In Chatbots können Sie die Temperatur meist nicht einstellen, der Anbieter legt sie fest.
+Auch eine sehr niedrige Temperatur garantiert weder identische noch *richtige* Antworten: Ist der wahrscheinlichste Text falsch, kommt der Fehler nur zuverlässiger.
+
+**Was heißt das für Sie?** Eine einzelne Antwort ist eine Stichprobe der Größe 1. Nutzen Sie ein LLM in der Forschung, z.B. zum Kodieren offener Antworten, dann prüfen Sie die Übereinstimmung über mehrere Durchgänge und mit menschlichen Urteilen. Berichten Sie Modell, Version, Datum und Prompt.
+
+
+## Kontextfenster und Nachdenken {#sec-llm-kontext}
+
+### Das Kontextfenster
+
+:::{#def-kontextfenster}
+### Kontextfenster
+Das Kontextfenster ist die maximale Textmenge (in Tokens), die ein LLM auf einmal berücksichtigen kann: Prompt, bisheriges Gespräch, Dokumente und die entstehende Antwort. $\square$
+:::
+
+Ein LLM verfügt über zwei Arten von "Wissen":
+
+| | Parameter | Kontextfenster |
+|:---|:---|:---|
+| Inhalt | Was im Training gelernt wurde | Was gerade vorliegt |
+| Vergleich | Langzeitgedächtnis | Arbeitsgedächtnis |
+| Dauer | Fest bis zum nächsten Training | Nur für diese Sitzung |
+| Zuverlässigkeit | Ungenau, vor allem bei Details | Deutlich höher, weil der Text vorliegt |
+
+: Zwei Quellen, aus denen ein LLM schöpft {#tbl-llm-gedaechtnis .striped .hover}
+
+Merkt sich ein Chatbot etwas über Sitzungen hinweg, dann speichert das Programm Notizen und legt sie beim nächsten Mal wieder in das Kontextfenster.
+Das Modell selbst hat sich nicht verändert.
+
+Ein großes Fenster wird nicht unbedingt gleichmäßig genutzt.
+In einer Untersuchung fanden Modelle Informationen am Anfang und am Ende eines langen Kontexts oft besser als in der Mitte [@liu2024lost].
+Das erinnert an den Primacy- und den Recency-Effekt beim Lernen von Wortlisten.
+Neuere Modelle sind hier besser geworden, das Grundproblem sollten Sie trotzdem kennen.
+Wie Sie den Kontext gezielt steuern, lesen Sie in @sec-ki-agenten.
+
+
+### Reasoning-Modelle
+
+*Reasoning-Modelle* schreiben erst Zwischenschritte auf, bevor sie antworten (engl. *chain of thought*, Gedankenkette).
+Das hilft bei mehrschrittigen Aufgaben, und der Grund passt zu allem bisher Gesagten: Jeder aufgeschriebene Zwischenschritt steht danach im Kontext, und das nächste Token kann darauf aufbauen.
+Sie kennen das vom schriftlichen Dividieren.
+
+Vorsicht beim Deuten: Die Gedankenkette ist ebenfalls erzeugter Text und kein verlässlicher Einblick in das, was die Antwort tatsächlich bestimmt hat.
+In Experimenten beeinflussten Forschende die Antworten durch irrelevante Hinweise, und die Modelle erwähnten diesen Einfluss in ihrer Begründung nicht [@turpin2023unfaithful].
+Auch Menschen nennen für ihr Verhalten mitunter Gründe, die gut klingen, aber nicht die Ursache waren.
+
+**Was heißt das für Sie?** Legen Sie den Text, um den es geht, in den Kontext, statt sich auf das "Gedächtnis" des Modells zu verlassen. Und werten Sie eine plausible Begründung nicht als Beweis.
+
+
+## Halluzination: überzeugend und falsch {#sec-llm-halluzination}
+
+:::{#def-halluzination}
+### Halluzination
+Eine Halluzination ist eine flüssig formulierte, plausibel klingende Ausgabe eines LLM, die falsch ist oder durch die vorliegenden Quellen nicht gedeckt wird. $\square$
+:::
+
+Der Begriff ist eingebürgert, aber psychologisch schief: Halluzinationen sind Wahrnehmungen ohne Reiz, und ein LLM nimmt nichts wahr.
+Näher liegt die *Konfabulation*: Lücken werden mit stimmig klingenden Inhalten gefüllt, ohne Täuschungsabsicht.
+
+Ein typischer Fall sind erfundene Literaturangaben.
+In einer Untersuchung aus dem Jahr 2023 waren 55 % der Quellenangaben von GPT-3.5 frei erfunden, bei GPT-4 waren es 18 % [@walters2023fabrication].
+Die Zahlen gelten für damalige Modelle ohne Websuche. Neuere machen weniger Fehler, aber nicht keine.
+
+
+### Warum passiert das?
+
+1. **Das Trainingsziel ist Wahrscheinlichkeit, nicht Wahrheit.**
+   Wie eine Literaturangabe *aussieht*, hat das Modell tausendfach gelernt: Namen, Jahr, Titel, Zeitschrift. Dieses Muster kann es füllen, auch wenn es die Arbeit nicht gibt.
+
+2. **Seltene Fakten lassen sich nicht aus Mustern ableiten.**
+   Grammatik folgt Regeln und kommt in jedem Text vor. Der Geburtstag einer wenig bekannten Person folgt keiner Regel und steht vielleicht in einem einzigen Dokument. Fehler sind hier statistisch zu erwarten [@kalai2025hallucinate].
+
+3. **Raten wird belohnt.**
+   Viele Leistungstests für LLMs geben einen Punkt für richtige und null Punkte für falsche Antworten, aber auch null Punkte für "Ich weiß es nicht". Wer rät, schneidet dann im Mittel besser ab als wer zugibt, etwas nicht zu wissen [@kalai2025hallucinate]. Sie kennen das aus Multiple-Choice-Klausuren ohne Punktabzug.
+
+4. **Das Modell baut auf eigenen Fehlern auf.**
+   Jedes erzeugte Token wird zur Eingabe für das nächste. Steht ein falsches Detail einmal da, passt die Fortsetzung oft zum Fehler statt zur Wirklichkeit.
+
+Entscheidend ist: Richtige und falsche Aussagen entstehen durch *denselben* Vorgang.
+Es gibt keinen Schalter, der nur die falschen abstellt.
+Und weil beide gleich flüssig klingen, hilft Ihnen der Tonfall nicht beim Unterscheiden.
+
+
+### Was hilft?
+
+| Maßnahme | Warum sie wirkt | Grenze |
+|:---|:---|:---|
+| Quelle in den Kontext legen | Das Modell muss sich nicht "erinnern" | Es kann die Quelle falsch wiedergeben |
+| Websuche oder *RAG* nutzen | Passende Texte werden erst gesucht, dann in den Kontext gelegt | Schlechte Treffer führen zu schlechten Antworten |
+| "Weiß ich nicht" ausdrücklich erlauben | Raten ist nicht mehr der einzige Ausweg | Das Modell schätzt seine Unsicherheit nicht immer richtig ein |
+| Werkzeuge rechnen lassen, z.B. R | Das Ergebnis wird berechnet statt vorhergesagt | Der Code kann das Falsche berechnen |
+| Selbst prüfen | Sie vergleichen mit der Wirklichkeit | Kostet Zeit, ist aber Ihre Aufgabe |
+
+: Maßnahmen gegen Halluzinationen {#tbl-llm-halluzination .striped .hover}
+
+*RAG* steht für *Retrieval-Augmented Generation*, also Texterzeugung mit vorgeschalteter Suche.
+
+:::{.callout-important}
+Öffnen Sie jede Quelle, die ein LLM nennt, bevor Sie sie zitieren.
+Prüfen Sie zweierlei: Gibt es die Arbeit? Und steht darin, was das LLM behauptet? $\square$
+:::
+
+
+## Bias und Schmeichelei {#sec-llm-bias}
+
+### Bias: Verzerrungen aus den Trainingsdaten
+
+Ein LLM lernt aus Texten von Menschen, und damit auch deren Stereotype.
+Eine für die Psychologie besonders interessante Arbeit zeigte das schon vor den heutigen LLMs: In Wort-Embeddings fanden sich ähnliche Verknüpfungen wie im *Impliziten Assoziationstest* (IAT), z.B. zwischen weiblichen Vornamen und Familie sowie männlichen Vornamen und Karriere [@caliskan2017semantics].
+
+Dazu kommt, *wessen* Texte im Training stecken.
+Bestimmte Sprachen, Länder und Gruppen sind im Internet überrepräsentiert [@bender2021parrots].
+Das ist ein Stichprobenproblem, wie Sie es aus der Forschung mit überwiegend westlichen Studierenden kennen.
+
+
+### Sykophantie: Das Modell redet Ihnen nach dem Mund
+
+*Sykophantie* (engl. *sycophancy*, Schmeichelei) heißt: Das Modell stimmt Ihnen zu, obwohl Sie falsch liegen.
+Eine Ursache liegt vermutlich im Feintuning: Menschen bewerten Antworten besser, wenn diese zu ihrer Meinung passen, und das Modell lernt daraus [@sharma2023sycophancy].
+
+| Suggestiv | Besser |
+|:---|:---|
+| "Meine Hypothese ist doch gut begründet, oder?" | "Nenne die drei stärksten Einwände gegen diese Hypothese." |
+| "Stimmt es, dass hier eine ANOVA richtig ist?" | "Welche Verfahren kommen infrage, und was spricht jeweils dagegen?" |
+
+: Suggestivfragen vermeiden {#tbl-llm-suggestiv .striped .hover}
+
+**Was heißt das für Sie?** Für LLMs gilt dasselbe wie für gute Fragebogen-Items: Wer suggestiv fragt, bekommt die eigene Meinung zurück.
+
+
+## Versteht ein LLM, was es sagt? {#sec-llm-verstehen}
+
+Diese Frage ist umstritten, und die Antwort hängt davon ab, was man unter "Verstehen" versteht.
+
+Auf der einen Seite steht das Bild vom *stochastischen Papagei*: Das Modell setzt Sprachformen nach Wahrscheinlichkeit zusammen, ohne Bezug zur Bedeutung [@bender2021parrots].
+Auf der anderen Seite lösen LLMs neue Aufgaben, die sich mit bloßem Nachplappern schwer erklären lassen.
+
+Hilfreich ist eine Unterscheidung aus der Kognitionswissenschaft [@mahowald2024dissociating]:
+
+- *Formale* Sprachkompetenz: Regeln und Muster der Sprache beherrschen. Darin sind LLMs sehr gut.
+- *Funktionale* Sprachkompetenz: Sprache nutzen, um in der Welt zurechtzukommen, also schlussfolgern, Weltwissen anwenden, andere Menschen einschätzen. Hier sind die Leistungen uneinheitlicher.
+
+Bei Menschen treten beide meist gemeinsam auf.
+Darum schließen wir von gewandter Sprache unwillkürlich auf Denkvermögen, und bei LLMs kann dieser Schluss in die Irre führen.
+
+| | Mensch | LLM |
+|:---|:---|:---|
+| Lernt aus | Wahrnehmung, Handeln, Gespräch | Vor allem aus Texten, teils auch aus Bildern und Ton |
+| Menge an Sprache | Vergleichsweise wenig | Weit mehr, als ein Mensch je lesen könnte |
+| Lernt weiter | Ein Leben lang | Parameter nach dem Training fest |
+| Eigene Ziele und Bedürfnisse | Ja | Nach verbreiteter Ansicht nein; das Verhalten ist durch Training geformt |
+| Steht für Aussagen gerade | Ja | Nein, das tun Sie |
+
+: Mensch und LLM im Vergleich {#tbl-llm-mensch .striped .hover}
+
+*Anthropomorphismus* nennt man die Neigung, Nichtmenschlichem menschliche Eigenschaften zuzuschreiben.
+Wörter wie "denkt", "weiß" oder "will" sind bei LLMs praktische Abkürzungen, auch in diesem Kapitel. Nehmen Sie sie nicht wörtlich.
+
+
+## Glossar {#sec-llm-glossar}
+
+| Begriff | Kurz erklärt | Mehr dazu |
+|:----|:----------|:---|
+| *Agent* | LLM plus Software, die Werkzeuge ausführt | @sec-ki-agenten |
+| *Attention* | Rechenschritt, in dem Tokens relevante Information aus anderen Tokens aufnehmen | @sec-llm-attention |
+| *Autoregressiv* | Die eigene Ausgabe dient als Eingabe für den nächsten Schritt | @sec-llm-vorhersage |
+| *Basismodell* | Modell nach dem Vortraining, noch kein Assistent | @sec-llm-training |
+| *Bias* | Systematische Verzerrung, z.B. durch einseitige Trainingsdaten | @sec-llm-bias |
+| *Chain of Thought* | Aufgeschriebene Zwischenschritte vor der Antwort | @sec-llm-kontext |
+| *Embedding* | Zahlenliste, die Bedeutung abbildet | @sec-llm-embedding |
+| *Feintuning* | Nachtraining, z.B. zum hilfreichen Assistenten | @sec-llm-training |
+| *Halluzination* | Plausibel klingende, aber falsche oder ungedeckte Ausgabe | @sec-llm-halluzination |
+| *Kontextfenster* | Maximale Textmenge, die das Modell auf einmal berücksichtigt | @sec-llm-kontext |
+| *LLM* | Großes Sprachmodell, das nächste Tokens vorhersagt | @sec-llm-vorhersage |
+| *Logits* | Rohwerte für die Tokens, bevor daraus Wahrscheinlichkeiten werden | @sec-llm-vorhersage |
+| *Neuronales Netz* | Modell aus vielen einfachen, verknüpften Recheneinheiten, lose vom Gehirn inspiriert | @sec-llm-transformer |
+| *Parameter* | Im Training gelernte Zahlen, vergleichbar mit Regressionsgewichten | @sec-llm-training |
+| *Prompt* | Ihre Eingabe an das Modell | @sec-ki-arbeitsmittel |
+| *RAG* | Erst passende Texte suchen, dann damit antworten | @sec-llm-halluzination |
+| *Reasoning-Modell* | Modell, das vor der Antwort Zwischenschritte erzeugt | @sec-llm-kontext |
+| *RLHF* | Feintuning anhand menschlicher Bewertungen | @sec-llm-training |
+| *Softmax* | Formel, die Rohwerte in Wahrscheinlichkeiten umrechnet | @sec-llm-vorhersage |
+| *Sykophantie* | Neigung, den Nutzenden nach dem Mund zu reden | @sec-llm-bias |
+| *Temperatur* | Regler für den Zufall beim Ziehen des nächsten Tokens | @sec-llm-temperatur |
+| *Token* | Textstück, kleinste Einheit eines LLM | @sec-llm-token |
+| *Transformer* | Bauweise heutiger LLMs mit vielen Attention-Schichten | @sec-llm-transformer |
+| *Vortraining* | Erstes Training: nächstes Token in riesigen Textmengen vorhersagen | @sec-llm-training |
+| *Wissensstichtag* | Zeitpunkt, bis zu dem die Trainingsdaten reichen | @sec-llm-training |
+
+: Die wichtigsten Begriffe von A bis Z {#tbl-llm-glossar .striped .hover}
+
+
+## Aufgaben
+
+:::{#exr-llm-bank}
+### Attention von Hand
+Berechnen Sie das neue Embedding von "Bank" im Satz "Den Kredit gab die Bank".
+Gewichte: Den 0,03; Kredit 0,50; gab 0,05; die 0,02; Bank 0,40.
+Embeddings (Geld, Natur): Kredit (10, 0), Bank (5, 5), alle anderen (0, 0).
+In welche Richtung verschiebt sich "Bank"? $\square$
+:::
+
+:::{.callout-note collapse="true"}
+### Lösung zu "Attention von Hand"
+Geld: $0{,}50 \cdot 10 + 0{,}40 \cdot 5 = 7$. Natur: $0{,}50 \cdot 0 + 0{,}40 \cdot 5 = 2$.
+Aus (5, 5) wird (7, 2): "Bank" rückt in Richtung Geldinstitut.
+Das Ausgangs-Embedding war dasselbe wie im Beispiel mit dem Fluss, nur der Kontext war anders.
+:::
+
+:::{#exr-llm-raten}
+### Lohnt sich Raten?
+Ein Leistungstest gibt 1 Punkt für eine richtige Antwort und 0 Punkte für "Ich weiß es nicht".
+Ein LLM ist sich zu 20 % sicher.
+
+1. Falsche Antworten geben 0 Punkte. Wie viele Punkte bringt Raten im Mittel?
+2. Falsche Antworten geben nun −0,5 Punkte. Lohnt sich Raten noch?
+3. Ab welcher Sicherheit lohnt sich Raten unter der zweiten Regel? $\square$
+:::
+
+:::{.callout-note collapse="true"}
+### Lösung zu "Lohnt sich Raten?"
+1. $0{,}2 \cdot 1 + 0{,}8 \cdot 0 = 0{,}2$ Punkte. Raten ist besser als die ehrliche Antwort.
+2. $0{,}2 \cdot 1 + 0{,}8 \cdot (-0{,}5) = -0{,}2$ Punkte. Raten lohnt sich nicht mehr.
+3. Es muss $p - 0{,}5 \cdot (1 - p) > 0$ gelten, also $p > 1/3$.
+
+Die Bewertungsregel bestimmt demnach mit, ob ein Modell lernt, Unsicherheit zuzugeben.
+:::
+
+:::{#exr-llm-erklaeren}
+### Erklären Sie das Verhalten
+Welcher Mechanismus steckt jeweils dahinter?
+
+1. Ein Chatbot nennt eine Studie samt DOI, die es nicht gibt.
+2. Dieselbe Frage ergibt morgens eine andere Antwort als abends.
+3. Der Chatbot kennt eine Studie nicht, die letzte Woche erschienen ist.
+4. Sie widersprechen einer richtigen Antwort, und der Chatbot entschuldigt sich und schwenkt um. $\square$
+:::
+
+:::{.callout-note collapse="true"}
+### Lösung zu "Erklären Sie das Verhalten"
+1. Halluzination: Das Muster einer Literaturangabe wird plausibel gefüllt.
+2. Das nächste Token wird zufällig gezogen (Temperatur). Auch ein Modellwechsel beim Anbieter ist denkbar.
+3. Wissensstichtag: Die Studie war nicht im Training. Abhilfe schafft die Websuche oder das Dokument im Kontext.
+4. Sykophantie, vermutlich mitbedingt durch das Feintuning mit menschlichem Feedback.
+:::
+
+:::{#exr-llm-mythen}
+### Richtig oder falsch?
+
+1. "Ein LLM sucht die Antwort in einer Datenbank."
+2. "Bei Temperatur 0 halluziniert ein LLM nicht."
+3. "Wenn das Modell seinen Gedankengang zeigt, sehe ich, wie es zur Antwort kam."
+4. "Attention berechnet einen gewichteten Mittelwert." $\square$
+:::
+
+:::{.callout-note collapse="true"}
+### Lösung zu "Richtig oder falsch?"
+1. Falsch. Es sagt Tokens vorher. Eine Suche kann als Werkzeug hinzukommen.
+2. Falsch. Es wählt dann das wahrscheinlichste Token, und auch das kann falsch sein.
+3. Falsch. Die Gedankenkette ist erzeugter Text und kann von den tatsächlichen Einflüssen abweichen.
+4. Richtig. Die Gewichte werden für jeden Text neu berechnet.
+:::
+
+:::{#exr-llm-quellen}
+### Quellen auf dem Prüfstand
+Bitten Sie einen Chatbot *ohne* Websuche um fünf Quellen zu Ihrem Projektthema, jeweils mit DOI.
+Prüfen Sie jede Angabe unter <https://doi.org> und in einer Literaturdatenbank.
+Wie viele gibt es, bei wie vielen stimmen Autoren, Jahr und Titel?
+Wiederholen Sie den Versuch mit eingeschalteter Websuche. $\square$
+:::
+
+
+## Fazit
+
+>   👺 Der Chatbot klingt so sicher, das wird schon stimmen!
+
+>   🕺 Flüssig ist nicht gleich wahr. Ich prüfe, was ich zitiere.
+
+
+:::{.callout-important}
+Ein LLM sagt das nächste Token vorher, gestützt auf Muster aus dem Training und auf den Kontext, den Sie ihm geben.
+Das erklärt sein Können ebenso wie seine Fehler. $\square$
+:::

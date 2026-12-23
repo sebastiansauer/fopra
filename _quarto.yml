@@ -59,6 +59,7 @@ book:
     - part: "Theorie"
       chapters:
         - 010-rahmen.qmd
+        - 012-llm-grundlagen.qmd
         - 015-ki-agenten.qmd
         - 020-themawahl.qmd
         - 030-Schreiben.qmd
@@ -91,7 +92,7 @@ book:
 #   cookie-consent: true
 
 
-bibliography: [library-ses.bib, kausal.bib]
+bibliography: [library-ses.bib, kausal.bib, ki.bib]
 csl: apa7.csl
 
 editor: source
