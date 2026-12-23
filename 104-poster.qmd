@@ -20,8 +20,8 @@ Nach diesem Kapitel haben Sie
 
 :::{.callout-note}
 ### Format und Regeln der Prüfung
-Größe, Redezeit und Benotung erfahren Sie im Unterricht.
-A1 und drei Minuten sind hier nur Vorschläge zum Üben.$\square$
+Das Poster hat das Format DIN A1.
+Die Redezeit erfahren Sie im Unterricht; drei Minuten sind hier nur ein Vorschlag zum Üben.$\square$
 :::
 
 

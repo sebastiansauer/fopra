@@ -1,58 +1,102 @@
 # Prüfung
 
 
+## Prüfungsleistung
 
-Die Prüfungsleistung besteht aus:
+Die Prüfungsleistung ist ein *Poster* zu Ihrer eigenen empirischen Studie. 
+Sie stellen es in der letzten Woche des Kurses vor und beantworten Fragen dazu.
 
-  - Projektarbeit im Form einer Seminararbeit
-  - Bonusleistung
+Wie das Poster Woche für Woche entsteht, steht im [Kursplan](005-werkstatt.qmd). 
+Wie Sie es gestalten und vorstellen, steht im [Posterkapitel](104-poster.qmd).
 
-</br>
-</br>
+| Was | Regelung |
+|:-------|:-------------|
+| *Format* | Poster in DIN A1 (59.4 × 84.1 cm) |
+| *Gruppengröße* | 4 Personen |
+| *Abgabe* | wird noch mitgeteilt |
+| *Dauer der Vorstellung* | wird noch mitgeteilt |
 
+: Eckdaten der Prüfung {#tbl-pruefung-eckdaten tbl-colwidths="[35,65]"}
+
+Es gilt die Prüfungsordnung. 
+Weicht dieses Buch davon ab, gilt nicht das Buch.
+
+
+## Was vor der Prüfung erledigt sein muss
+
+- Ihre Lehrperson hat den *Kurzantrag Ethik* freigegeben, *bevor* Sie Daten erheben, s. [Recht und Ethik](072-recht-ethik.qmd).
+- Ihre *Präregistrierung* ist datiert, ebenfalls vor der Erhebung, s. [Generalprobe](073-generalprobe.qmd).
+- Sie sind zur Prüfung *angemeldet*.
+
+
+## KI in der Prüfungsleistung
+
+Sie dürfen KI für Ihre Studie und Ihr Poster nutzen, auch für Code und Text. 
+Dabei gelten die Regeln des Kurses:
+
+1. *Konto*: Nutzen Sie die im Kurs freigegebenen Dienste mit Ihrem Hochschulkonto.
+2. *Daten*: Halten Sie sich an die KI-Ampel im Kapitel [Recht und Ethik](072-recht-ethik.qmd). Rohdaten Ihrer Versuchspersonen gehören nicht in eine KI.
+3. *Offenlegen*: Halten Sie im `ki-protokoll.md` fest, wofür Sie KI genutzt und wie Sie das Ergebnis geprüft haben. Nennen Sie den KI-Einsatz auch auf dem Poster.
+4. *Quellen*: Eine KI ist keine Quelle für Fachaussagen. Zitieren Sie Literatur, die Sie selbst geöffnet haben.
+5. *Verantworten*: Für Fehler der KI sind Sie verantwortlich. Sie müssen alles erklären können, was auf Ihrem Poster steht.
+
+*Während* der Vorstellung und der Fragen nutzen Sie keine KI, sofern Ihre Lehrperson nichts anderes sagt.
+
+Wie Sie KI-Ergebnisse prüfen, steht im Kapitel [KI-Agenten](006-ki-agenten.qmd).
+
+
+## Vorstellung und Fragen
+
+Die Fragen beziehen sich auf Ihre Studie und auf die Inhalte des Kurses. 
+Halten Sie bereit, worauf Sie sich stützen:
+
+- Präregistrierung
+- Fragebogen und Codebook
+- Auswertungsskript
+- `ki-protokoll.md`
+
+Typische Fragen zum Üben finden Sie im [Posterkapitel](104-poster.qmd).
+
+
+## Bewertungskriterien
+
+| Kriterium | Darauf kommt es an | Punkte |
+|:-------|:----------------|--:|
+| *Frage und Kernaussage* | Die Frage ist klar und aus der Literatur begründet. Die Kernaussage nennt das Ergebnis und behauptet nicht mehr, als die Daten hergeben. | 10 |
+| *Methode* | Der Versuchsplan passt zur Frage. Stichprobe, Zuteilung und Messung sind nachvollziehbar beschrieben. | 20 |
+| *Ergebnis* | Modell und Diagramm passen zur Frage. Die Zahlen stimmen mit dem Code überein, und die Unsicherheit ist angegeben. | 20 |
+| *Schluss und Grenzen* | Der Schluss passt zu Design und Daten, besonders bei Aussagen über Ursachen. Die wichtigsten Grenzen sind benannt. | 15 |
+| *Nachvollziehbarkeit* | Präregistrierung, Codebook, Skript und `ki-protokoll.md` liegen vor. Abweichungen vom Plan und der KI-Einsatz sind offengelegt. | 10 |
+| *Gestaltung* | Das Poster ist aus der Entfernung lesbar, übersichtlich und sprachlich sauber. | 10 |
+| *Vorstellung und Fragen* | Die Vorstellung ist verständlich und hält die Zeit ein. Die Antworten zeigen, dass Sie Ihre Studie verstanden haben. | 15 |
+| *Summe* | | 100 |
+
+: Bewertungskriterien {#tbl-pruefung-kriterien tbl-colwidths="[25,63,12]"}
+
+*Vorstellung und Fragen* werden für jede Person einzeln bewertet, alle anderen Kriterien für die Gruppe gemeinsam.
+
+:::{.callout-note}
+### Auch "offen" ist ein gutes Ergebnis
+Bewertet wird, wie sorgfältig Sie gearbeitet haben, nicht, ob sich Ihre Hypothese bestätigt. 
+Ein unklares Ergebnis oder eine kleine Stichprobe kostet keine Punkte, wenn Sie offen damit umgehen.$\square$
+:::
+
+
+## Arbeiten in der Gruppe
+
+- Alle tragen in ähnlichem Umfang bei.
+- Alle kennen die *ganze* Studie und können Fragen zu jedem Teil beantworten, nicht nur zum eigenen.
+- Klären Sie Konflikte zuerst in der Gruppe. Kommen Sie nicht weiter, sprechen Sie Ihre Lehrperson an.
 
 
 ## Allgemeine Prüfungshinweise
 
+Die folgenden Hinweise gelten für alle Prüfungen. 
+Wo sie von den Regeln oben abweichen, etwa bei den erlaubten Hilfsmitteln, gelten die Regeln oben.
+
 {{< include children/Hinweise-Pruefung-allgemein.qmd >}}
-
-
-
-
-## Hinweise zur Projektarbeit
-
-
-{{< include children/Hinweise-Pruefung-Seminararbeit.qmd >}}
-
-
-
-
-
-## Chat-GPT
-
-Verwenden Sie Textgeneratoren wie Chat-GPT für den gemeinsam verfassten Einleitungsteil (Einführung). 
-Kennzeichnen Sie die Passagen aus dem Textgenerator wie eine normale Quellenangabe (Internetquelle). 
-    Diskutieren Sie die Ergebnisse des Textgenerators und geben Sie die verwendeten Prompts an (im Text wenn es ein einzelner Prompt ist oder im Anhang, wenn es mehrere Prompts sind).
-
-
-Für die übrigen Teile der Arbeit darf kein Textgenerator verwendet werden.
-
-
-
-
-## Besonderheiten von Gruppenarbeiten
-
-
-{{< include children/Hinweise-Pruefung-Gruppenarbeit.qmd >}}
-
-
-
-
 
 
 ## Fazit
 
-
 🍀🍀🍀 Viel Erfolg! 🍀🍀🍀
-
-
