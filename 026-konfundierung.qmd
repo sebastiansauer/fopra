@@ -1,0 +1,562 @@
+---
+execute:
+  cache: false
+---
+
+# Konfundierung: Zusammenhang ist nicht Ursache {#sec-konfundierung-praktisch}
+
+
+```{r}
+#| include: false
+library(tidyverse)
+theme_set(theme_minimal())
+```
+
+
+## Ihr Auftrag
+
+Nach diesem Kapitel haben Sie
+
+1. einen DAG Ihrer Forschungsfrage gezeichnet, also ein Bild davon, was was verursacht,
+2. jeden Pfeil darin begründet und
+3. zu jedem Konfundierer entschieden, was Sie gegen ihn tun.
+
+
+## Wer ans Handy denkt, erinnert sich schlechter. Na und?
+
+Letzte Woche ging es in @exr-tanil-kausal um zwei Befunde von @tanil_mobile_2020.
+Der zweite lautet: Wer während der Aufgabe öfter ans Handy dachte, erinnerte sich schlechter, $r_S = -.25$.
+
+Heißt das, dass die Gedanken dem Gedächtnis *schaden*?
+Vielleicht.
+Es gibt aber noch andere Erklärungen:
+
+- *Gemeinsame Ursache*: Wer müde ist, schweift eher ab *und* merkt sich weniger.
+- *Umgekehrte Richtung*: Wem die Aufgabe schwerfällt, der denkt irgendwann ans Handy.
+
+In allen drei Fällen sehen die Daten gleich aus.
+Der Unterschied wird erst wichtig, wenn Sie *handeln* wollen: Lohnt es sich, Gedanken ans Handy zu vertreiben?
+Wenn die Müdigkeit hinter allem steckt, bringt es nichts. Dann hilft Schlaf.
+
+:::{.callout-important}
+### Die Daten sagen Ihnen nicht, was die Ursache ist
+Aus dem Zusammenhang allein können Sie die Ursache nicht ablesen, auch nicht mit einer größeren Stichprobe.
+Sie brauchen zusätzlich eine Annahme darüber, wie die Daten entstanden sind.
+Diese Annahme zeichnen Sie auf.$\square$
+:::
+
+
+## Einen DAG lesen
+
+Ein *DAG* (*directed acyclic graph*) ist ein Bild aus Variablen und Pfeilen.
+Ein Pfeil von A nach B heißt: *A beeinflusst B.*
+Im Kreis führen dürfen die Pfeile nicht, denn nichts ist seine eigene Ursache.
+
+```{mermaid}
+%%| label: fig-dag-muedigkeit
+%%| fig-cap: "Müdigkeit als Konfundierer: Sie beeinflusst die Gedanken ans Handy und die Erinnerung. Ob der Pfeil mit dem Fragezeichen existiert, möchten wir wissen."
+flowchart TD
+  M(Müdigkeit) --> G(Gedanken ans Handy)
+  M --> E(Erinnerung)
+  G -->|?| E
+```
+
+| Rolle | Bedeutung | In @fig-dag-muedigkeit |
+|:-----|:---------------|:-----------|
+| *Ursache* | Was Sie untersuchen, oft UV genannt | Gedanken ans Handy |
+| *Wirkung* | Worauf es sich auswirken soll, oft AV genannt | Erinnerung |
+| *Konfundierer* | Gemeinsame Ursache von beiden | Müdigkeit |
+
+: Drei Rollen in einem DAG {#tbl-dag-rollen tbl-colwidths="[20,46,34]"}
+
+Von den Gedanken zur Erinnerung führen hier zwei Wege.
+Der eine ist der Pfeil, der Sie interessiert.
+Der andere ist ein Umweg über die Müdigkeit, und auch er erzeugt einen Zusammenhang.
+In den Daten sehen Sie beide Wege *vermischt*. Das ist *Konfundierung*.
+
+Achten Sie auch auf Pfeile, die *fehlen*.
+Kein Pfeil heißt: "Hier gibt es keinen direkten Einfluss."
+Das ist eine starke Behauptung, stärker als ein Pfeil.
+
+
+## Ein Beispiel zum Mitmachen
+
+Kann ein Konfundierer allein einen Zusammenhang erzeugen?
+Wir simulieren Daten, in denen die Gedanken ans Handy der Erinnerung *überhaupt nicht* schaden.
+Die Zahlen sind ausgedacht und stammen nicht aus der Studie.
+
+```{r}
+#| echo: true
+set.seed(42)
+n <- 400
+
+d <-
+  tibble(
+    id = 1:n,
+    muede = rep(c("wach", "müde"), each = n / 2),
+    # Wer müde ist, denkt öfter ans Handy (Skala 1 bis 7) ...
+    gedanken = ifelse(muede == "müde", 4.5, 3) + rnorm(n, sd = 1),
+    # ... und erinnert sich schlechter (0 bis 25 Punkte).
+    # Wahrheit: "gedanken" kommt in dieser Zeile nicht vor!
+    erinnerung = ifelse(muede == "müde", 12, 16) + rnorm(n, sd = 2.5)
+  ) |>
+  mutate(
+    gedanken = pmin(pmax(round(gedanken), 1), 7),
+    erinnerung = pmin(pmax(round(erinnerung), 0), 25)
+  )
+```
+
+Zuerst werten wir die Daten aus, ohne an die Müdigkeit zu denken:
+
+```{r}
+#| echo: true
+m_ohne <- lm(erinnerung ~ gedanken, data = d)
+coef(m_ohne) |> round(2)
+```
+
+```{r}
+#| include: false
+b_ohne <- coef(m_ohne)[["gedanken"]]
+ki_ohne <- sprintf("%.2f", confint(m_ohne)["gedanken", ])
+```
+
+Pro Skalenpunkt mehr Gedanken ans Handy sinkt die Erinnerung um `r sprintf("%.2f", abs(b_ohne))` Punkte (95%-KI des Koeffizienten: [`r ki_ohne[1]`, `r ki_ohne[2]`]).
+Das sieht nach einem klaren Effekt aus.
+Wir wissen aber, dass es keinen gibt.
+
+Nun berücksichtigen wir die Müdigkeit:
+
+```{r}
+#| echo: true
+m_mit <- lm(erinnerung ~ gedanken + muede, data = d)
+coef(m_mit) |> round(2)
+```
+
+```{r}
+#| include: false
+b_mit <- coef(m_mit)[["gedanken"]]
+ki_mit <- sprintf("%.2f", confint(m_mit)["gedanken", ])
+```
+
+Der Koeffizient der Gedanken beträgt nur noch `r sprintf("%.2f", b_mit)` (95%-KI: [`r ki_mit[1]`, `r ki_mit[2]`]), also ungefähr null.
+Der *Scheinzusammenhang* ist verschwunden.
+(Die Zeile `muedewach` sagt nur, um wie viele Punkte sich Wache besser erinnern als Müde.)
+
+Was heißt "berücksichtigen"?
+Sie vergleichen nur noch Gleiches mit Gleichem: Wache mit Wachen und Müde mit Müden, s. @fig-scheinzusammenhang.
+
+```{r}
+#| echo: false
+#| label: fig-scheinzusammenhang
+#| fig-cap: "Alle zusammen betrachtet, sinkt die Erinnerung mit den Gedanken ans Handy (gestrichelte Linie). Innerhalb der Wachen und innerhalb der Müden verläuft die Linie fast waagerecht. Simulierte Daten; die Punkte sind leicht verschoben, damit sie sich weniger überdecken."
+#| fig-height: 4.5
+#| fig-alt: "Streudiagramm mit zwei Punktwolken. Die Wachen liegen links oben, die Müden rechts unten. Eine gestrichelte Linie durch alle Punkte fällt ab, die beiden Linien innerhalb der Gruppen sind fast waagerecht."
+d_plot <- d |> mutate(muede = factor(muede, levels = c("müde", "wach")))
+
+enden <-
+  d_plot |>
+  group_by(muede) |>
+  group_modify(\(x, g) {
+    m <- lm(erinnerung ~ gedanken, data = x)
+    tibble(gedanken = max(x$gedanken),
+           erinnerung = predict(m, tibble(gedanken = max(x$gedanken))))
+  }) |>
+  ungroup()
+
+ende_alle <- tibble(gedanken = 7, erinnerung = predict(m_ohne, tibble(gedanken = 7)))
+
+set.seed(1)
+ggplot(d_plot, aes(x = gedanken, y = erinnerung)) +
+  geom_jitter(aes(color = muede, shape = muede), width = 0.2, height = 0.2, alpha = 0.35) +
+  geom_smooth(method = "lm", se = FALSE, formula = y ~ x,
+              color = "#4D4D4D", linetype = "dashed", linewidth = 1) +
+  geom_smooth(aes(color = muede), method = "lm", se = FALSE, formula = y ~ x, linewidth = 1.3) +
+  geom_text(data = enden, aes(label = muede), color = c("#B36B00", "#0072B2"),
+            hjust = 0, nudge_x = 0.3, vjust = 0, fontface = "bold", size = 4.5) +
+  geom_text(data = ende_alle, label = "alle zusammen", color = "#4D4D4D",
+            hjust = 0, nudge_x = 0.3, vjust = 1, fontface = "bold", size = 4.5) +
+  scale_color_manual(values = c("müde" = "#E69F00", "wach" = "#0072B2"), guide = "none") +
+  scale_shape_manual(values = c("müde" = 17, "wach" = 16), guide = "none") +
+  scale_x_continuous(breaks = 1:7, limits = c(0.7, 8.8)) +
+  labs(x = "Gedanken ans Handy (1 = nie, 7 = sehr oft)", y = "Erinnerung (Punkte)") +
+  theme(panel.grid = element_blank(), text = element_text(size = 13))
+```
+
+:::{.callout-tip}
+### Warum das hier so gut klappt
+Wir *wussten*, dass Müdigkeit der einzige Konfundierer ist, und wir hatten sie fehlerfrei gemessen.
+In echten Daten wissen Sie beides nicht.
+Was Sie nicht gemessen haben, können Sie auch nicht berücksichtigen, und was Sie ungenau gemessen haben, nur zum Teil.$\square$
+:::
+
+
+## Was der Zufall leistet
+
+Zurück zu unserer eigenen Frage: Verringert ein Handy auf dem Schreibtisch die Konzentration, verglichen mit einem Handy im Nebenraum?
+
+Angenommen, Sie *beobachten* nur, wo die Leute ihr Handy hinlegen.
+Wer motiviert ist, legt es vielleicht eher in den Nebenraum und konzentriert sich ohnehin besser.
+Motivation wäre dann ein Konfundierer.
+
+Im *Experiment* entscheidet dagegen der Zufall, wo das Handy liegt.
+Der Zufall weiß nicht, wer motiviert ist.
+Er kappt also den Pfeil von der Motivation zum Handy, und nicht nur diesen: Er kappt *alle* Pfeile, die in die Ursache führen.
+Das gilt auch für Konfundierer, an die Sie gar nicht gedacht haben.
+
+::: {#fig-zufall layout-ncol=2}
+
+```{mermaid}
+%%| fig-cap: "Beobachtung: Die Personen wählen selbst"
+flowchart TD
+  M(Motivation) --> H(Handy)
+  M --> K(Konzentration)
+  H -->|?| K
+```
+
+```{mermaid}
+%%| fig-cap: "Experiment: Der Zufall wählt"
+flowchart TD
+  Z{{Zufall}} --> H(Handy)
+  M(Motivation) --> K(Konzentration)
+  H -->|?| K
+```
+
+Der Zufall ersetzt alle anderen Pfeile, die in die Ursache führen.
+:::
+
+Das lässt sich an unseren simulierten Personen zeigen.
+Wir losen sie einer Gruppe zu, ohne auf die Müdigkeit zu achten:
+
+```{r}
+#| echo: true
+set.seed(42)
+d <-
+  d |>
+  mutate(handy = sample(rep(c("Nebenraum", "Schreibtisch"), each = n / 2)))
+
+d |> count(handy, muede)
+```
+
+```{r}
+#| include: false
+anteil <- d |> summarise(a = mean(muede == "müde") * 100, .by = handy) |> deframe()
+```
+
+Im Nebenraum sind `r round(anteil[["Nebenraum"]])` % der Personen müde, am Schreibtisch `r round(anteil[["Schreibtisch"]])` %.
+Ganz gleich sind die Gruppen nicht, aber die Müdigkeit hängt nicht mehr *systematisch* mit dem Handy zusammen.
+Je größer die Gruppen, desto kleiner sind solche Zufallsunterschiede in der Regel.
+
+Drei Grenzen sollten Sie kennen:
+
+1. Geschützt ist nur, was *zugelost* wurde. Bei @tanil_mobile_2020 war das der Ort des Handys, nicht die Gedanken daran.
+2. Der Zufall wirkt am Anfang. Brechen später in einer Gruppe mehr Personen ab, sind die Gruppen womöglich nicht mehr vergleichbar.
+3. Manches lässt sich nicht losen, etwa Alter oder Persönlichkeit, und manches darf man nicht losen.
+
+
+## Nicht einfach alles berücksichtigen {#sec-nicht-alles}
+
+Es klingt vernünftig, sicherheitshalber *alles* zu messen und ins Modell zu stecken.
+Es kann das Ergebnis aber verschlechtern [@wysocki_statistical_2022; @rohrer_thinking_2018].
+
+Ein Beispiel: Ein Handy auf dem Schreibtisch löst vielleicht Gedanken ans Handy aus, und die stören die Konzentration.
+
+```{mermaid}
+%%| label: fig-dag-mediator
+%%| fig-cap: "Die Gedanken ans Handy liegen auf dem Weg von der Ursache zur Wirkung. Sie sind ein Mediator, kein Konfundierer."
+flowchart LR
+  H(Handy) --> G(Gedanken ans Handy)
+  G --> K(Konzentration)
+  H --> K
+```
+
+Hier liegen die Gedanken *auf dem Weg* von der Ursache zur Wirkung. So eine Variable heißt *Mediator*.
+Berücksichtigen Sie sie, rechnen Sie einen Teil des Effekts weg, den Sie finden wollten.
+
+Dieselbe Variable kann also je nach Frage eine andere Rolle spielen: In @fig-dag-muedigkeit waren die Gedanken die Ursache, hier sind sie der Mediator.
+Welche Rolle eine Variable hat, steht nicht in den Daten, sondern in Ihrem DAG.
+
+:::{.callout-important}
+### Faustregel
+Berücksichtigen Sie gemeinsame *Ursachen* von Ursache und Wirkung.
+Berücksichtigen Sie nichts, was erst *Folge* der Ursache ist.
+
+Es gibt noch eine zweite Falle, die *Kollision*: Dort erzeugt das Berücksichtigen einen Scheinzusammenhang, der vorher nicht da war.
+Sie kommt in Woche 11 dran.$\square$
+:::
+
+
+## Schritt 1: DAG auf Papier zeichnen
+
+Beginnen Sie auf Papier. Dort denken Sie über Ihre Studie nach und nicht über die Software.
+
+1. Schreiben Sie links Ihre *Ursache* und rechts Ihre *Wirkung* hin. Zeichnen Sie den Pfeil dazwischen, und setzen Sie ein Fragezeichen daran.
+2. Fragen Sie: *Was beeinflusst die Wirkung sonst noch?* Schreiben Sie drei bis fünf Dinge auf.
+3. Fragen Sie bei jedem: *Beeinflusst es auch die Ursache?* Wenn ja, ist es ein Konfundierer. Zeichnen Sie beide Pfeile.
+4. Fragen Sie: *Was liegt auf dem Weg von der Ursache zur Wirkung?* Das sind Mediatoren.
+5. Wenn Sie zulosen: Ersetzen Sie alle Pfeile in die Ursache durch einen einzigen, der vom Zufall kommt.
+
+Zeichnen Sie *beide* Fassungen, ohne und mit Zufall.
+Die erste zeigt, warum Sie ein Experiment brauchen, die zweite, was es Ihnen bringt.
+
+:::{.callout-tip}
+### Klein anfangen
+Fünf bis sieben Variablen genügen.
+Ein DAG, der alles enthält, erklärt nichts mehr.$\square$
+:::
+
+
+## Schritt 2: Jeden Pfeil begründen
+
+Prüfen Sie jeden Pfeil mit drei Fragen:
+
+| Frage | Beispiel: Müdigkeit → Konzentration |
+|:---------------|:---------------|
+| *Eingriff*: Würde sich B ändern, wenn man nur A veränderte? | Ja: Wer schlecht schläft, ist am nächsten Tag vermutlich unkonzentrierter. |
+| *Zeit*: Kommt A vor B? | Ja, müde ist man schon vor der Aufgabe. |
+| *Beleg*: Worauf stützen Sie sich? | Quelle, Theorie oder eigene Vermutung. Schreiben Sie dazu, was davon. |
+
+: Drei Fragen an jeden Pfeil von A nach B {#tbl-pfeil-fragen tbl-colwidths="[48,52]"}
+
+Eine Vermutung ist erlaubt, solange sie als Vermutung dasteht.
+Fragen Sie auch bei fehlenden Pfeilen: Sind Sie sicher, dass es dort keinen direkten Einfluss gibt?
+
+
+## Schritt 3: DAG mit dagitty prüfen
+
+[dagitty.net](https://dagitty.net/dags.html) ist kostenlos, läuft im Browser und braucht kein Konto [@textor_robust_2017].
+Es zeichnet Ihren DAG und sagt Ihnen, was Sie berücksichtigen müssen (Stand Dezember 2026, Version 3.1):
+
+1. Wählen Sie *Model > New model*. Die Zeichenfläche ist dann leer.
+2. Klicken Sie auf eine freie Stelle, geben Sie einen Namen ein, und bestätigen Sie mit *OK*. So legen Sie jede Variable an.
+3. Für einen Pfeil klicken Sie erst auf die *Start*-Variable, dann auf die *Ziel*-Variable. Dieselben zwei Klicks löschen den Pfeil wieder.
+4. Zeigen Sie mit der Maus auf Ihre Ursache, und drücken Sie `e` (*exposure*). Zeigen Sie auf Ihre Wirkung, und drücken Sie `o` (*outcome*).
+5. Lesen Sie rechts oben unter *Causal effect identification* das Ergebnis.
+6. Speichern Sie das Bild mit *Model > Export as PNG*. Kopieren Sie außerdem den Text aus dem Feld *Model code*, denn dagitty speichert Ihren DAG nicht für Sie.
+
+:::{.callout-important}
+### "Publish" heißt öffentlich
+Der Menüpunkt *Publish on dagitty.net* stellt Ihren DAG ins Netz.
+Zum Speichern brauchen Sie ihn nicht.$\square$
+:::
+
+Schneller geht es, wenn Sie den Code selbst schreiben.
+Fügen Sie diesen Text in das Feld *Model code* ein, und klicken Sie auf *Update DAG*:
+
+```
+dag {
+  Handy [exposure]
+  Konzentration [outcome]
+  Motivation -> Handy
+  Motivation -> Konzentration
+  "Müdigkeit" -> Konzentration
+  Handy -> "Gedanken ans Handy"
+  "Gedanken ans Handy" -> Konzentration
+  Handy -> Konzentration
+}
+```
+
+Namen mit Leerzeichen oder Umlauten gehören in gerade Anführungszeichen.
+
+| dagitty meldet | Das heißt |
+|:-----------|:---------------|
+| *Biasing paths are open. Minimal sufficient adjustment sets: Motivation* | Es gibt einen Umweg. Berücksichtigen Sie die Motivation, ist er geschlossen. |
+| *Correctly adjusted* | Sie haben die richtigen Variablen als berücksichtigt markiert (Taste `a`). |
+| *Incorrectly adjusted* | Sie haben eine falsche markiert, etwa die Gedanken ans Handy. |
+| *No open biasing paths. No adjustment is necessary* | Kein Umweg offen. Das sehen Sie, wenn Sie `Motivation -> Handy` durch `Zufall -> Handy` ersetzen. |
+| *No adjustment sets found* | So lässt sich der Effekt nicht schätzen, etwa weil Sie den Konfundierer nicht messen können (Taste `u`). |
+
+: Was dagitty zum Beispiel-DAG meldet (Texte gekürzt) {#tbl-dagitty-meldungen tbl-colwidths="[46,54]"}
+
+dagitty rechnet nur mit den Pfeilen, die Sie gezeichnet haben.
+Ob die Pfeile *stimmen*, weiß es nicht.
+
+
+## Schritt 4: KI nach Konfundierern fragen
+
+Eine KI kann Ihnen in Sekunden viele mögliche Konfundierer nennen, auch solche, an die Sie nicht gedacht haben.
+Zeichnen Sie trotzdem *zuerst* Ihren eigenen DAG.
+Forschungsfrage und DAG sind Ihre eigenen Texte, also *grün* in der KI-Ampel, s. @sec-ki-ampel.
+
+*Prompt 1: Konfundierer vorschlagen lassen*
+
+```
+Meine Forschungsfrage: "Verringert ein Handy auf dem Schreibtisch die
+Konzentration, verglichen mit einem Handy im Nebenraum?"
+Ursache: Ort des Handys. Wirkung: Konzentration.
+Nimm an, die Personen wählen selbst, wo ihr Handy liegt.
+
+Nenne höchstens sechs Variablen, die BEIDES beeinflussen könnten.
+Begründe für jede getrennt:
+1. Warum beeinflusst sie die Ursache?
+2. Warum beeinflusst sie die Wirkung?
+3. Liegt sie zeitlich vor der Ursache?
+Sag bei jedem Pfeil, ob er gut belegt oder nur plausibel ist.
+Erfinde keine Quellen.
+```
+
+*Prompt 2: Den eigenen DAG angreifen lassen*
+
+```
+Hier ist mein DAG als dagitty-Code: ...
+Ändere ihn nicht. Beantworte nur:
+1. Welcher Pfeil ist am schwächsten begründet?
+2. Welcher fehlende Pfeil ist am wenigsten glaubwürdig?
+3. Welche Variable könnte eine Folge der Ursache sein statt
+   ein Konfundierer?
+```
+
+
+### So prüfen Sie das Ergebnis
+
+Die KI schlägt vor, *Sie* zeichnen. Nehmen Sie keine Variable auf, bevor sie diese Prüfungen bestanden hat:
+
+- *Zwei Pfeile*: Ein Konfundierer braucht einen Pfeil zur Ursache *und* einen zur Wirkung. Prüfen Sie beide einzeln mit @tbl-pfeil-fragen. Fehlt einer, ist es kein Konfundierer.
+- *Reihenfolge*: Kommt die Variable erst *nach* der Ursache? Dann ist sie womöglich ein Mediator, und Sie dürfen sie nicht berücksichtigen, s. @sec-nicht-alles.
+- *Beleg*: Heißt es "gut belegt", suchen Sie selbst nach einer Quelle. Finden Sie keine, schreiben Sie "Vermutung" dazu.
+- *Kennzeichnung*: Markieren Sie Vorschläge der KI, die Sie übernehmen, mit `#ki`.
+
+
+## Schritt 5: Entscheiden, was Sie tun
+
+Gegen einen Konfundierer gibt es drei Mittel:
+
+| Mittel | Was Sie tun | Beispiel | Hilft gegen |
+|:------|:-----------|:-----------|:-----------|
+| *Losen* | Der Zufall teilt die Ursache zu | Ein Los entscheidet, wo das Handy liegt | alle Konfundierer, auch unbekannte |
+| *Konstant halten* | Alle haben denselben Wert | Alle nehmen morgens teil | diesen einen, aber das Ergebnis gilt dann zunächst nur für den Morgen |
+| *Messen und berücksichtigen* | Sie erheben ihn und nehmen ihn ins Modell auf | Sie fragen *vor* der Aufgabe nach der Müdigkeit | diesen einen, so gut Sie ihn gemessen haben |
+
+: Drei Mittel gegen Konfundierung {#tbl-drei-mittel tbl-colwidths="[18,26,28,28]"}
+
+Können Sie losen, dann losen Sie.
+Können Sie es nicht, muss alles, was Sie berücksichtigen wollen, in Ihren *Fragebogen*.
+Was dort fehlt, lässt sich später nicht mehr nachholen.
+
+Legen Sie im Vault eine Notiz `dag.md` an und verlinken Sie sie mit Ihrer Forschungsfrage:
+
+```markdown
+# DAG zu meiner Forschungsfrage
+
+Frage: [[forschungsfrage]]
+
+![[dag.png]]
+
+| Pfeil                       | Begründung                      | Beleg     |
+|-----------------------------|---------------------------------|-----------|
+| Motivation -> Handy         | Wer motiviert ist, räumt es weg | Vermutung |
+| Motivation -> Konzentration | Wer motiviert ist, strengt sich an | Vermutung |
+
+| Konfundierer | Was tue ich?                         |
+|--------------|--------------------------------------|
+| Motivation   | Losen, wo das Handy liegt            |
+
+## dagitty-Code
+(aus dem Feld "Model code" kopieren)
+```
+
+Für `dag.png` genügt auch ein Foto Ihrer Papierzeichnung. Legen Sie die Bilddatei in den Vault.
+
+
+## Aufgaben
+
+:::{#exr-dag-rollen}
+### Konfundierer, Mediator oder keins von beiden?
+
+Untersucht wird: Verbessert Sport (Ursache) die Stimmung (Wirkung)?
+Die Personen entscheiden selbst, ob sie Sport treiben.
+Welche Rolle könnten diese Variablen spielen, und sollte man sie berücksichtigen?
+
+a) Eine chronische Krankheit
+b) Wie gut man in der Nacht *nach* dem Sport schläft
+c) Eine gute Nachricht kurz vor der Befragung$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+a) *Konfundierer*: Sie kann vom Sport abhalten und auf die Stimmung drücken. Berücksichtigen.
+b) *Mediator*: Sport verbessert vielleicht den Schlaf und der Schlaf die Stimmung. Nicht berücksichtigen, wenn Sie wissen wollen, was Sport insgesamt bewirkt.
+c) *Keins von beiden*: Sie beeinflusst die Stimmung, aber vermutlich nicht, ob jemand Sport treibt. Es gibt also keinen Umweg.
+
+Andere Antworten sind möglich, wenn Sie die Pfeile gut begründen.
+:::
+
+:::{#exr-dag-tanil}
+### Noch ein Konfundierer
+
+Sehen Sie sich noch einmal den Befund "mehr Gedanken ans Handy, schlechtere Erinnerung" an.
+In der Studie lag das Handy bei der einen Gruppe auf dem Tisch, bei der anderen außer Sicht.
+
+1. Zeichnen Sie den DAG mit drei Variablen: Ort des Handys, Gedanken, Erinnerung. Warum könnte der *Ort* ein Konfundierer sein?
+2. [Tanil und Yong](https://doi.org/10.1371/journal.pone.0219233) berichten den Zusammenhang auch für jede Gruppe einzeln: $r_S = -.49$ mit Handy und $r_S = -.27$ ohne Handy. Was folgt daraus?
+3. Ist damit gezeigt, dass die Gedanken der Erinnerung schaden?$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+1. Der Ort könnte beeinflussen, wie oft man ans Handy denkt, *und* auf einem anderen Weg auch die Erinnerung. Dann ist er eine gemeinsame Ursache.
+2. Innerhalb einer Gruppe ist der Ort für alle gleich, er ist also berücksichtigt. Der Zusammenhang ist trotzdem da. Der Ort allein kann ihn daher nicht erklären.
+3. Nein. Müdigkeit könnte in jeder Gruppe für sich konfundieren, und auch die umgekehrte Richtung ist weiter möglich.
+:::
+
+:::{#exr-echter-effekt}
+### Wenn es doch einen Effekt gibt
+
+Ändern Sie die Simulation so, dass jeder Skalenpunkt Gedanken die Erinnerung wirklich um 0.5 Punkte senkt.
+Was finden die beiden Modelle, ohne und mit Müdigkeit?
+Welches kommt der Wahrheit näher?$\square$
+:::
+
+:::{.callout-tip collapse="true"}
+### Lösung
+
+```{r}
+#| echo: true
+set.seed(42)
+d2 <-
+  tibble(
+    muede = rep(c("wach", "müde"), each = n / 2),
+    gedanken = ifelse(muede == "müde", 4.5, 3) + rnorm(n, sd = 1),
+    # neu: "- 0.5 * gedanken"
+    erinnerung = ifelse(muede == "müde", 12, 16) - 0.5 * gedanken + rnorm(n, sd = 2.5)
+  )
+
+b2_ohne <- coef(lm(erinnerung ~ gedanken, data = d2))[["gedanken"]]
+b2_mit <- coef(lm(erinnerung ~ gedanken + muede, data = d2))[["gedanken"]]
+
+c(ohne = b2_ohne, mit = b2_mit) |> round(2)
+```
+
+Ohne Müdigkeit sieht der Effekt viel größer aus, als er ist (`r sprintf("%.2f", b2_ohne)`).
+Mit Müdigkeit liegt die Schätzung näher an der eingebauten Wahrheit von -0.5 (`r sprintf("%.2f", b2_mit)`).
+Konfundierung kann also nicht nur einen Effekt vortäuschen, sondern auch einen echten Effekt verzerren.
+:::
+
+:::{#exr-pfeil-streit}
+### Partnerübung: Streit um Pfeile
+
+1. Tauschen Sie Ihre DAGs. Erklären Sie Ihren *nicht*.
+2. Streichen Sie im fremden DAG den Pfeil, den Sie am wenigsten glauben, und zeichnen Sie einen ein, der fehlt.
+3. Tauschen Sie zurück. Verteidigen Sie Ihren Pfeil, oder geben Sie ihn auf.
+4. Vergleichen Sie mit den Vorschlägen der KI: Hat sie dieselbe Schwachstelle gefunden?$\square$
+:::
+
+
+## Ihr Produkt
+
+- [ ] DAG Ihrer Forschungsfrage, ohne und mit Zufall, als Foto oder PNG
+- [ ] Notiz `dag.md` im Vault, mit `forschungsfrage.md` verlinkt
+- [ ] Zu jedem Pfeil eine Begründung und der Vermerk "Quelle", "Theorie" oder "Vermutung"
+- [ ] Zu jedem Konfundierer eine Entscheidung: losen, konstant halten oder messen
+- [ ] Mindestens ein Vorschlag der KI geprüft und *verworfen*, mit Grund
+- [ ] Eintrag in `ki-protokoll.md`
+
+Heben Sie den DAG auf.
+Nächste Woche planen Sie damit Ihr Design, und in Woche 11 zeigt er Ihnen, was in Ihr Modell gehört.
+
+
+## Vertiefung
+
+- Ausführlicher und mit weiteren Beispielen: [Konfundierung](https://sebastiansauer.github.io/start-bayes/1150-konfundierung.html) im Buch *Start:Bayes*.
+- Das [Kapitel zur Kausalinferenz](075-kausal.qmd) erklärt, wann ein Kausaleffekt *identifiziert* ist, und nennt weitere Literatur.
+- @rohrer_thinking_2018 führt in DAGs für Beobachtungsdaten ein, mit Beispielen aus der Psychologie.
+- Warum das Experiment als Königsweg gilt, steht in @sec-exp.
