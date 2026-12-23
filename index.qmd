@@ -180,7 +180,7 @@ schreibt's sich auch schnell. Andernfalls ist es eine Qual. 🙅‍♀️ Don't 
 #| echo: false
 #| eval: false
 #| fig-cap: "Projektplan"
-#| label: fig-projektplan
+#| label: fig-projektplan-code
 library(DiagrammeR)
 
 mermaid("

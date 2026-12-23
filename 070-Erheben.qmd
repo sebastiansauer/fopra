@@ -69,7 +69,7 @@ Die Aufklärung sollte folgende Informationen enthalten: Zweck der Forschung, er
 >   Sie stellen sicher, dass durch die Forschung Würde und Integrität der teilnehmenden Personen nicht beeinträchtigt werden. Sie treffen alle geeigneten Maßnahmen, um Sicherheit und Wohl der an der Forschung teilnehmenden Personen zu gewährleisten, und versuchen, Risiken auszuschließen [@bdp_und_dpgs_berufsethische_2016].
 
 
-:::{#callout-note}
+:::{.callout-note}
 ### Unversehrtheit der Teilnehmer
 Die Probanden sollen (mindestens) genauso gut aus der Untersuchung heraus gehen, wie sie hinein gekommen sind.
 Das Wohl des Einzelnen geht im Zweifel über den Nutzen für die Forschung. Das Recht zur Selbstbestimmung ist ein sehr hohes Gut.
@@ -176,7 +176,7 @@ Ansonsten braucht es geeignete Garantien, z. B. Standardvertragsklauseln, oder i
 *Anonyme* Daten fallen nicht unter die DSGVO. *Pseudonymisierte* Daten dagegen bleiben in der Regel personenbezogen, denn mit Zusatzwissen lässt sich die Person wieder bestimmen ([Erwägungsgrund 26](https://gdpr-info.eu/recitals/no-26/)), s. @sec-anonym.
 
 
-:::{#callout-note}
+:::{.callout-note}
 Alle Angaben ohne Gewähr. Der Autor ist kein Rechtsanwalt^[sondern bestenfalls ein Nerd 🤓].
 Eine einfache Lösung lautet: Erheben Sie anonyme Daten.
 :::

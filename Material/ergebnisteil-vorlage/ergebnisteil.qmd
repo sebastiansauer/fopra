@@ -132,7 +132,7 @@ d |>
   geom_point(position = position_jitter(width = 0.12, height = 0, seed = 42),
              size = 2.5, alpha = 0.7) +
   stat_summary(fun = mean, geom = "crossbar", width = 0.4, color = "black") +
-  scale_color_manual(values = c("#E69F00", "#0072B2"), guide = "none") +
+  scale_color_manual(values = c("#0072B2", "#E69F00"), guide = "none") +
   scale_y_continuous(limits = c(1, 7), breaks = 1:7) +
   labs(x = "Ort des Handys", y = "Konzentration (1 bis 7)") +
   theme_minimal(base_size = 13)

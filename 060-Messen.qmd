@@ -129,7 +129,7 @@ dass die latente Variable die (einzige) Ursache der Werte (Streuung) in den Item
 
 
 
-:::{#exm-messmodell}
+:::{#exm-messmodell-dms}
 ### Deutschsprachige Drive for Muscularity Scale (DMS)
 Die DMS [@waldorf_deutschsprachige_2016] sich als Maß für Muskulösitätsstreben etabliert.
 Das Instrument besteht aus zwei (korrelierten) Skalen: 
@@ -487,7 +487,7 @@ also ein Instrument in eine andere Sprache zu übersetzen bzw. für diese neue S
 Bei @gudmundsson_guidelines_2009-1 finden sich Hinweise, 
 zum Übersetzen mit hohen Qualitätsstandards eines Instruments in eine andere Sprache übersetzt.
 
-:::{#callout-note}
+:::{.callout-note}
 Für die Zwecke einer Seminararbeit ist es ausreichend, Items (z.B. aus dem Englischen) zu übersetzen (z.B. ins Deutsche) und anhang einer Rückübersetzung die Qualität der Übersetzung zu überprüfen.$\square$
 :::
 

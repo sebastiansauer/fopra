@@ -79,13 +79,13 @@ Als Merkformel:
 
 $$\text{Agent} = \text{LLM} + \text{Harness}$$
 
-Der Agent arbeitet in einer Schleife, s. @fig-agent-schleife.
+Der Agent arbeitet in einer Schleife, s. @fig-harness-schleife.
 Das LLM schlägt einen Schritt vor, der Harness führt ihn aus und meldet das Ergebnis zurück.
 Das wiederholt sich, bis das LLM die Aufgabe für erledigt hält.
 
 ```{mermaid}
 %%| fig-cap: "Die Agenten-Schleife: Das LLM entscheidet, der Harness führt aus."
-%%| label: fig-agent-schleife
+%%| label: fig-harness-schleife
 
 flowchart TD
   P[Ihr Auftrag] --> L[LLM: Was ist der nächste Schritt?]

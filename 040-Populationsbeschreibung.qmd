@@ -547,7 +547,7 @@ etwa die von @Bortz2006, s. @fig-bortz-tab26.
 In @fig-bortz-tab26 ist $e$ als Anteil der Streuung von $\sigma$ dargestellt.
 
 
-:::{#exm-schaetz1}
+:::{#exm-schaetz2}
 ### Mittlere Daddelzeit 2
 Bei einem Fehler von 8 Minuten und einer Streuung von 20 Minuten ergäbe sich ein *relativer Schätzfehler* von 8/20 = 2/5 = .4 (unter der Annahme einer Normalverteilung und einer Zufallsstichprobe.)$\square$
 :::

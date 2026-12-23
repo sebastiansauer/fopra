@@ -265,7 +265,7 @@ Unter der Validität einer Studie versteht man die *Gültigkeit* in dem Sinne, o
 :::
 
 
-:::{#callout-note}
+:::{.callout-note}
 Fehlzuordnungen in den fünf Determinanten begrenzen die Gültigkeit (Validität) eines Effekts.$\square$
 :::
 
@@ -483,7 +483,7 @@ danach folgt für alle ein No-Name-Produkt. Vor der ersten, nach der ersten und 
 :::
 
 
-:::{#def-within}
+:::{#def-between-within}
 Bei einem *Between-Within-Subject-Design* durchläuft jede Versuchsperson *alle* Versuchsbedingungen,
 aber die Reihenfolge unterscheidet sich zwischen den Versuchspersonen, s. @fig-within2.$\square$
 :::
@@ -695,7 +695,7 @@ Auf diese Weise können wichtige Alternativerklärungen für den beobachteten Ef
 >    🤖 Randomisierung ist ein wichtiger Aspekt von Experimenten und bezieht sich auf den Prozess der zufälligen Zuweisung von Teilnehmern oder Einheiten zu den verschiedenen Behandlungsgruppen oder Bedingungen eines Experiments. Die Randomisierung soll sicherstellen, dass die Teilnehmer oder Einheiten jeder Gruppe ähnlich sind, bevor die experimentelle Behandlung durchgeführt wird. Durch die zufällige Zuweisung der Teilnehmer oder Einheiten zu den Gruppen wird sichergestellt, dass mögliche Störfaktoren oder Einflüsse, die die Ergebnisse beeinflussen könnten, gleichmäßig auf die verschiedenen Gruppen verteilt werden. Dadurch wird die interne Validität des Experiments gestärkt und die Wahrscheinlichkeit verringert, dass die Ergebnisse auf Zufälligkeiten oder systematischen Verzerrungen zurückzuführen sind. Die Randomisierung ist ein wichtiges Merkmal eines Experiments, da sie eine grundlegende Voraussetzung für die Interpretation der Ergebnisse und die Übertragbarkeit auf die Population darstellt. Ohne Randomisierung können Verzerrungen in der Stichprobe und eine Einschränkung der Generalisierbarkeit auftreten.^[ChatGTP, 2023-04-23, Prompt: "Erkläre Randomisieren als Merkmal eines Experiments".]
 
 
-:::{#def-exp}
+:::{#def-exp-kurz}
 ### Experiment
 Ein Experiment ist eine Interventionsstudie und hat daher Explikationsanspruch, meist kausaler Art; es zeichnet sich durch Kontrolle von Rauschen (Störvariablen)
  aus sowie durch Randomisieren.$\square$

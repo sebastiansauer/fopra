@@ -605,7 +605,7 @@ Findet man bei der Post-Messung einen Effekt, so kann es sein, dass dieser nicht
 :::
 
 
-:::{#callout-note}
+:::{.callout-note}
 Vergleicht man die Delta-Werte zwischen zwei Gruppen,
 berechnet man die Differenz zwischen den Gruppen der Delta-Werte.
 Man spricht daher von einer *Difference-in-Difference-Analyse*.$\square$
@@ -806,7 +806,7 @@ Gängige Forschungsfragen für Beobachtungsstudien sind im Skript [Start:Byes](h
 Eine Studie mit Vorher-Nachher-Messung setzt ein Within-Design um.
 
 
-:::{#exm-within1}
+:::{#exm-within-modell}
 ### Statisches Diagramm vs. animiertes Diagramm
 Ein Forschungsteam untersuch den Effekt der UV *Visualisierungsart* `V` (mit den zwei Stufen `V.1` *animiert* und `V.2` *statisch*) auf die Behaltensleistung (`y`) von Probanden.
 Nach jeder Bedingung wird die Behaltensleistung gemessen (anhand von 10 Wissensfragen, die jeweils als "richtig" oder "falsch" bewertet wurden), mit `y1` nach `V.1` und `y2` für `V.2`.$\square$

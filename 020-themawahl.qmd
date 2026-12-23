@@ -151,11 +151,11 @@ Vielmehr schält sich die Forschungsfrage im Zuge Ihrer Beschäftigung mit dem T
 ### Taxonomie von Forschungsfragen {#sec-taxo}
 
 
-Man kann Forschungsfragen in drei Arten gliedern, s. @fig-ziele. 
+Man kann Forschungsfragen in drei Arten gliedern, s. @fig-ziele-fragen. 
 
 ```{mermaid}
 %%| fig-cap: Zielarten einer Datenanalyse
-%%| label: fig-ziele
+%%| label: fig-ziele-fragen
 
 graph TD
   subgraph Ziele
@@ -1133,7 +1133,7 @@ was erst seid ein paar Jahren komfortabel möglich ist mittels moderner Computer
 ### Taxonomie von Hypothesen
 
 Man kann Hypothesen verschiedentlich gliedern, 
-etwa nach der epistemologischen Zielrichtung (s. @fig-ziele).
+etwa nach der epistemologischen Zielrichtung (s. @fig-ziele-fragen).
 Eine andere Art der Gliederung von Hypothesen ist nach ihrer Exaktheit (s. @fig-hyp-exp) in Sach-, O- oder statistische Hypothese, s. @fig-hyp2. 
 @tbl-hyps listet Beispiele für jede dieser Hypothesenarten auf.
 

@@ -35,7 +35,7 @@ library(rstanarm)
 In diesem Kapitel wird folgende Frage beantwortet: "Macht es überhaupt Sinn, Statistik zu bemühen und einen Effekt meiner UV auf die AV auszurechnen?".
 In der Regel untersucht Ihre Forschungsfrage eine Kausalfrage.
 Eine Kausalfrage fragt, ob X eine Auswirkung (einen "Effekt") auf Y hat,
-vgl. @sec-taxo und @fig-ziele.
+vgl. @sec-taxo und @fig-ziele-fragen.
 
 (Nur) wenn man aufgrund des DAGs sagen kann, dass der Effekt der UV (auf die AV) "rein" ist, 
 also nicht von anderen Variablen überlagert wird, ist der Effekt der UV *identifiziert*.

@@ -346,9 +346,9 @@ um das Navigieren im (elektronischen) Dokument zu erleichtern.
 :::{#exr-gliederung}
 ### Wie sieht eine gute Gliederung aus?
 
-Betrachten Sie @fig-gliederung! Diskutieren Sie Stärken und Schwächen dieser Gliederung.$\square$
+Betrachten Sie @fig-gliederung-beispiel! Diskutieren Sie Stärken und Schwächen dieser Gliederung.$\square$
 
-![Ein Beispiel für eine Gliederung](img/gliederung.jpg){#fig-gliederung}
+![Ein Beispiel für eine Gliederung](img/gliederung.jpg){#fig-gliederung-beispiel}
 :::
 
 

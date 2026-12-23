@@ -373,10 +373,10 @@ m1_frequentistisch <- lm(mpg ~ am, data = mtcars)
 ```
 
 Hier sind die Ergebnisse; schon ordentlich poliert für einen APA-Bericht, 
-s. @tbl-m1-params.
+s. @tbl-m1-params1.
 
 ```{r}
-#| label: tbl-m1-params
+#| label: tbl-m1-params1
 #| tbl-cap: Parameter für das Modell m1
 parameters(m1, prob = .95) %>% 
   print_md()
