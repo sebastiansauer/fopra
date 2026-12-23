@@ -9,11 +9,6 @@ execute:
 ```{r}
 #| include: false
 library(tidyverse)
-theme_set(
-  theme_minimal(base_size = 13) +
-    theme(panel.grid.minor = element_blank(),
-          panel.grid.major = element_line(color = "#D9D9D9", linewidth = 0.4))
-)
 prozent <- function(x) paste0(round(100 * x), " %")
 zahl <- function(x, stellen = 2) formatC(x, digits = stellen, format = "f")
 ```
