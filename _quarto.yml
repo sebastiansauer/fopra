@@ -69,6 +69,7 @@ book:
         - 073-generalprobe.qmd
         - 086-aufbereiten-praktisch.qmd
         - 091-modellieren-praktisch.qmd
+        - 102-ergebnisteil.qmd
 
     - part: "Nachschlagen: Theorie"
       chapters:
