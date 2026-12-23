@@ -11,8 +11,8 @@ Nach diesem Kapitel haben Sie
 
 :::{.callout-note}
 ### Format und Regeln der Prüfung
-Größe, Redezeit und Benotung gibt Ihre Lehrperson im Unterricht bekannt.
-Die Angaben in diesem Kapitel, etwa A1 oder drei Minuten, sind Vorschläge zum Üben.$\square$
+Größe, Redezeit und Benotung erfahren Sie im Unterricht.
+A1 und drei Minuten sind hier nur Vorschläge zum Üben.$\square$
 :::
 
 
@@ -20,26 +20,19 @@ Die Angaben in diesem Kapitel, etwa A1 oder drei Minuten, sind Vorschläge zum �
 
 Ein Poster ist kein Bericht, den man an die Wand hängt.
 Wer vorbeigeht, entscheidet in wenigen Sekunden, ob sich das Stehenbleiben lohnt [@erren_ten_2007].
-Planen Sie deshalb für drei Entfernungen:
-
-| Entfernung | Zeit | Was man mitnimmt |
-|:------|:-----|:---------------|
-| *Zwei Meter* | zehn Sekunden | die Kernaussage |
-| *Ein Meter* | eine Minute | Frage, Vergleich, Diagramm |
-| *Im Gespräch* | drei Minuten | Methode, Grenzen, Ihre Antworten |
-
-: Ein Poster, drei Entfernungen (Faustregel für diesen Kurs) {#tbl-entfernung tbl-colwidths="[24,24,52]"}
+Die Kernaussage muss deshalb aus zwei Metern wirken, Frage und Diagramm aus einem Meter.
+Alles Weitere klärt das Gespräch.
 
 Hilft eine große Kernaussage wirklich?
 @oronje_billboard_2024 haben solche Poster auf zwei Tagungen mit klassischen verglichen.
 Die meisten Befragten fanden die Hauptaussage damit leichter zu verstehen, Einzelheiten zur Studie aber auf dem klassischen Poster besser dargestellt.
 Gemessen wurden *Meinungen*, nicht was hängen blieb, und die Arbeit ist ein Preprint.
-Wir folgern vorsichtig: *große Kernaussage ja, aber die Methode bleibt auf dem Poster.*
+Unser Schluss: *große Kernaussage ja, aber die Methode bleibt auf dem Poster.*
 
 
 ## Schritt 1: Die Kernaussage
 
-Schreiben Sie *einen* Satz, bevor Sie irgendetwas gestalten.
+Schreiben Sie *einen* Satz, bevor Sie gestalten.
 Er nennt das Ergebnis, nicht das Thema:
 
 | Fassung | Problem |
@@ -56,8 +49,6 @@ Auch "offen" ist ein Ergebnis und darf groß auf dem Poster stehen.
 
 
 ## Schritt 2: Die Bausteine zusammensetzen
-
-Das meiste ist schon da:
 
 | Teil des Posters | Baustein aus | Umfang |
 |:--------|:------------------|:-----------|
@@ -95,13 +86,12 @@ Testen Sie ihn mit einem fremden Handy: Öffnet sich die Seite auch ohne Ihr Kon
 Dieselbe Studie, zwei Poster. Daten und Ergebnisse sind ausgedacht. Zum Vergrößern anklicken.
 :::
 
-Vergleichen Sie die beiden Fassungen in @fig-vorher-nachher: Welche verstehen Sie, ohne sie zu vergrößern?
-Das hat sich geändert:
+Welche Fassung in @fig-vorher-nachher verstehen Sie, ohne sie zu vergrößern? Das hat sich geändert:
 
 - *Aussage statt Thema*: Das Ergebnis steht oben und groß.
-- *Text gekürzt*: Stichpunkte statt Absätze. Was fehlt, erzählen Sie.
-- *Weißraum*: Breite Ränder und Abstände zeigen, was zusammengehört.
-- *Linksbündig statt Blocksatz*: Alles beginnt an wenigen gedachten Linien.
+- *Text gekürzt*: Stichpunkte statt Absätze.
+- *Weißraum*: Abstände zeigen, was zusammengehört.
+- *Linksbündig statt Blocksatz*: Die Zeilen beginnen an wenigen gedachten Linien.
 - *Diagramm mit Rohdaten*: Balken zeigen nur Mittelwerte. Ganz verschiedene Daten können denselben Balken ergeben [@weissgerber_beyond_2015].
 
 Fünf Regeln genügen für den Anfang:
@@ -116,9 +106,8 @@ Fünf Regeln genügen für den Anfang:
 
 : Fünf Gestaltungsregeln {#tbl-gestaltung tbl-colwidths="[34,66]"}
 
-Die Untergrenze von 24 pt stammt von @erren_ten_2007, die anderen Größen sind unsere Wahl aus der Vorlage.
-Blau und Orange gehören zu einer Palette, die auch Menschen mit Farbsehschwäche unterscheiden können [@wong_points_2011].
-Rot und Grün sind für viele von ihnen dagegen schwer auseinanderzuhalten.
+Die 24 pt stammen von @erren_ten_2007, die anderen Größen sind unsere Wahl.
+Blau und Orange können auch Menschen mit Farbsehschwäche unterscheiden [@wong_points_2011], Rot und Grün oft nicht.
 Mehr zu Abbildungen steht in @sec-abbildungen.
 
 :::{.callout-tip}
@@ -126,23 +115,17 @@ Mehr zu Abbildungen steht in @sec-abbildungen.
 Drucken Sie das Poster auf A4 aus, in Schwarz-Weiß.
 A1 schrumpft dabei auf rund 35 % der Länge.
 Ein A4-Blatt in 70 cm Entfernung wirkt also so groß wie das A1-Poster aus zwei Metern.
-Halten Sie es auf Armlänge: Was Sie dann nicht lesen können, liest auch vor dem Poster niemand.$\square$
+Was Sie dann nicht lesen können, liest auch vor dem Poster niemand.$\square$
 :::
 
 
 ## Schritt 4: Bauen
 
 Wählen Sie *einen* von zwei Wegen.
-Beide führen zu einem PDF in A1.
-Soll es A0 werden, lässt sich dasselbe PDF vergrößern, denn A1 und A0 haben das gleiche Seitenverhältnis.
+Beide führen zu einem PDF in A1, das sich ohne Verzerrung auf A0 vergrößern lässt.
 
-| | Quarto | Google Präsentationen |
-|:-----|:-----------|:-----------|
-| *Vorteil* | Zahlen und Diagramme kommen direkt aus Ihrem Code | Mit der Maus schieben, gemeinsam bearbeiten |
-| *Nachteil* | Aufbau liegt in der Vorlage fest | Jede Zahl wird von Hand übertragen |
-| *Passt, wenn* | Ihr Skript in Quarto läuft | Sie frei gestalten möchten |
-
-: Zwei Wege zum Poster {#tbl-poster-wege tbl-colwidths="[20,40,40]"}
+- *Quarto*, wenn Ihr Skript läuft: Zahlen und Diagramme kommen direkt aus Ihrem Code, der Aufbau liegt fest.
+- *Google Präsentationen*, wenn Sie frei gestalten möchten: Dafür übertragen Sie jede Zahl von Hand.
 
 
 ### Weg A: Quarto
@@ -154,38 +137,23 @@ Soll es A0 werden, lässt sich dasselbe PDF vergrößern, denn A1 und A0 haben d
 quarto render poster.qmd
 ```
 
-3. Es entsteht `poster.pdf`. Klappt das mit den Beispieldaten, ersetzen Sie die Angaben im Kopf der Datei:
-
-```yaml
-title: "Stört ein Handy, das nur auf dem Schreibtisch liegt?"
-kernaussage: "Mit 40 Personen bleibt offen, ob ..."
-hinweis: "BEISPIEL: Daten und Ergebnisse sind ausgedacht ..."
-```
-
+3. Es entsteht `poster.pdf`. Klappt das mit den Beispieldaten, ersetzen Sie im Kopf der Datei Titel, Kernaussage und Namen.
 4. Ersetzen Sie den Block "1. Daten" durch Ihren sauberen Datensatz und passen Sie Modell und Diagramme an.
 5. Löschen Sie die Zeile `hinweis`, aber erst, wenn *alle* Beispielzahlen verschwunden sind.
 
 Die Vorlage benutzt *Typst*, ein Satzprogramm, das in Quarto schon enthalten ist ([Dokumentation](https://quarto.org/docs/output-formats/typst.html)).
-Sie brauchen nur die R-Pakete `tidyverse` und `rstanarm`.
+Sie brauchen die R-Pakete `tidyverse` und `rstanarm`.
 
 *Typische Stolpersteine*:
 
 - *Zwei Seiten im PDF*: Zu viel Text. Kürzen Sie, statt die Schrift zu verkleinern.
-- *"unknown font family"*: harmlos. Auf Ihrem Rechner fehlt eine Schrift, Typst nimmt eine andere. Sehen Sie sich das Ergebnis trotzdem an.
-
-:::{.callout-note collapse="true"}
-### Warum nicht die offizielle Poster-Erweiterung?
-Quarto listet auch eine fertige [Poster-Vorlage](https://quarto.org/docs/output-formats/typst-custom.html).
-In unserem Test (Dezember 2026) nahm sie nur ganze Zoll als Maß an, also kein genaues A1.
-Außerdem ist ihr Fließtext fest auf 16 pt eingestellt; das ist uns zu klein.
-:::
-
+- *"unknown font family"*: harmlos. Typst nimmt eine andere Schrift. Sehen Sie sich das Ergebnis trotzdem an.
 
 ### Weg B: Google Präsentationen
 
-1. Legen Sie eine leere Präsentation an, angemeldet mit Ihrem Hochschulkonto. Nehmen Sie *Präsentationen* (Slides), nicht *Docs*, denn dort lassen sich Textfelder frei platzieren.
+1. Legen Sie eine leere Präsentation an, angemeldet mit Ihrem Hochschulkonto.
 2. Stellen Sie *zuerst* die Größe ein: *Datei > Seiteneinrichtung > Benutzerdefiniert*, 59.4 × 84.1 Zentimeter ([Anleitung](https://support.google.com/docs/answer/3447672?hl=de)).
-3. Bauen Sie den Aufbau aus @fig-poster-nachher mit Textfeldern nach. Es bleibt bei *einer* Folie.
+3. Bauen Sie den Aufbau aus @fig-poster-nachher mit Textfeldern nach.
 4. Speichern Sie Ihr Diagramm aus R in der Größe, in der es auf dem Poster steht:
 
 ```r
@@ -195,15 +163,14 @@ ggsave("ergebnis.png", width = 50, height = 24, units = "cm", dpi = 300)
 5. Fügen Sie das Bild ein und ziehen Sie es nur an den *Ecken* größer oder kleiner, sonst verzerrt es.
 6. Laden Sie das Poster über *Datei > Herunterladen* als PDF herunter.
 
-Die Schrift im Diagramm ist meist zu klein. `theme_minimal(base_size = 30)` hilft.
-Fügen Sie Diagramme nicht als Screenshot ein, denn auf A1 werden sie unscharf.
+Ist die Schrift im Diagramm zu klein, hilft `theme_minimal(base_size = 30)`.
+Screenshots werden auf A1 unscharf.
 
-Bei beiden Wegen gilt: Öffnen Sie das PDF, und prüfen Sie in den Dokumenteigenschaften Seitenzahl und Papiergröße.
+Prüfen Sie bei beiden Wegen im fertigen PDF Seitenzahl und Papiergröße.
 
 
 ## Schritt 5: Jede Zahl gegen den Code prüfen {#sec-poster-zahlen}
 
-Ein Zahlendreher auf dem Poster hängt groß an der Wand.
 Lassen Sie Ihr Skript in einer *frischen* R-Sitzung von vorn laufen und haken Sie jede Zahl ab:
 
 | Zahl auf dem Poster | Kommt aus | Stimmt? |
@@ -217,19 +184,18 @@ Lassen Sie Ihr Skript in einer *frischen* R-Sitzung von vorn laufen und haken Si
 Prüfen Sie dann die *Sätze*.
 In der Quarto-Vorlage rechnet R die Zahlen neu aus, aber nicht die Wörter:
 Aus "0.3 Punkte höher" kann mit neuen Daten "-0.2 Punkte höher" werden.
-Schreiben Sie deshalb dazu, was wovon abgezogen wird, und lesen Sie nach jeder Änderung alles noch einmal.
+Schreiben Sie dazu, was wovon abgezogen wird, und lesen Sie nach jeder Änderung alles noch einmal.
 
 
 ## Schritt 6: KI als kritische Betrachterin
 
-Kernaussage und Text stammen von Ihnen, die KI sucht Schwachstellen.
+Die KI sucht Schwachstellen, der Text stammt von Ihnen.
 Entfernen Sie vorher Ihre Namen.
 
 :::{.callout-important}
 ### Punkte sind Daten
-Zeigt Ihr Diagramm einzelne Versuchspersonen, dann laden Sie mit dem Poster auch deren Werte hoch.
-Das ist *gelb* in der KI-Ampel, s. @sec-ki-ampel.
-Laden Sie stattdessen die Fassung mit *simulierten* Daten hoch, oder geben Sie nur den Text ein.$\square$
+Zeigt Ihr Diagramm einzelne Versuchspersonen, ist es *gelb* in der KI-Ampel, s. @sec-ki-ampel.
+Laden Sie die Fassung mit *simulierten* Daten hoch, oder geben Sie nur den Text ein.$\square$
 :::
 
 *Prompt 1: Der erste Blick*
@@ -239,14 +205,13 @@ Du gehst an diesem Poster vorbei und kennst die Studie nicht.
 1. Nenne die Kernaussage in einem Satz.
 2. Was fällt dir zuerst auf, was zuletzt?
 3. Welche drei Stellen würdest du kürzen? Zitiere sie.
-4. Welche Beschriftung im Diagramm fehlt oder ist unklar?
-Schreibe das Poster NICHT um. Ist etwas gut, sage das.
+4. Was ist im Diagramm unklar beschriftet?
+Schreibe das Poster NICHT um.
 ```
 
 *Prompt 2: Passt der Schluss zu den Daten?*
 
 ```
-Hier ist der Text meines Posters.
 1. Zitiere jeden Satz, der mehr behauptet, als Methode und Ergebnis
    hergeben.
 2. Widersprechen sich Kernaussage, Ergebnis und Schluss?
@@ -260,11 +225,9 @@ Hier ist der Text: ...
 ### So prüfen Sie das Ergebnis
 
 - *Kernaussage*: Gibt die KI Ihren Satz richtig wieder? Wenn nicht, ist vielleicht der Satz unklar.
-- *Zitat*: Steht die bemängelte Stelle wirklich so auf dem Poster?
+- *Zitat*: Steht die Stelle wirklich so auf dem Poster?
 - *Zahlen*: Nennt die KI eine Zahl, vergleichen Sie sie mit Ihrem *Code*, nicht mit dem Poster.
 - *Sprache*: KI macht Schlüsse gern flotter. Wird aus "offen" ein "deutet darauf hin", lehnen Sie ab.
-
-Ob das Poster aus zwei Metern wirkt, kann die KI nicht sehen. Dafür gibt es den Probelauf.
 
 
 ## Woche 14: Der Probelauf {#sec-probelauf}
@@ -273,29 +236,27 @@ Ob das Poster aus zwei Metern wirkt, kann die KI nicht sehen. Dafür gibt es den
 
 | Zeit | Inhalt | Beispiel |
 |:---|:--------|:---------------|
-| 0:00 bis 0:30 | *Frage und Kernaussage* | "Stört ein Handy, das nur daliegt? Mit unseren 40 Personen bleibt das offen." |
-| 0:30 bis 1:15 | *Methode* | "Der Zufall entschied, wo das Handy lag. Alles andere war gleich." |
-| 1:15 bis 2:15 | *Diagramm erklären* | "Jeder Punkt ist eine Person. Die Linie zeigt den Mittelwert ..." |
+| 0:00 bis 0:30 | *Frage und Kernaussage* | "Stört ein Handy, das nur daliegt? Das bleibt offen." |
+| 0:30 bis 1:15 | *Methode* | "Der Zufall entschied, wo das Handy lag." |
+| 1:15 bis 2:15 | *Diagramm erklären* | "Jeder Punkt ist eine Person." |
 | 2:15 bis 3:00 | *Schluss und Grenzen* | "Wir können weder einen Effekt noch sein Fehlen belegen, weil ..." |
 
 : Fahrplan für drei Minuten {#tbl-drei-minuten tbl-colwidths="[20,28,52]"}
 
-Erklären Sie beim Diagramm erst die Achsen und dann das Ergebnis.
-Zeigen Sie auf das, worüber Sie sprechen.
-Lesen Sie das Poster nicht vor. Üben Sie laut und mit Stoppuhr.
+Erklären Sie beim Diagramm erst die Achsen, dann das Ergebnis.
+Lesen Sie das Poster nicht vor, und üben Sie mit Stoppuhr.
 
 
 ### Feedback im Kurs
 
-Hängen Sie die Entwürfe auf; A4 oder ein Bildschirm genügt.
-Jedes Poster bekommt Feedback von mindestens zwei Personen aus anderen Teams, mit dem [Feedback-Bogen](Material/poster-feedback.md){download="poster-feedback.md"}:
+Jedes Poster (A4 oder Bildschirm genügt) bekommt Feedback von mindestens zwei Personen aus anderen Teams, mit dem [Feedback-Bogen](Material/poster-feedback.md){download="poster-feedback.md"}:
 
 1. *Zehn Sekunden schauen*, umdrehen, Kernaussage aufschreiben. Das Team schweigt.
 2. *Zwei Minuten lesen* und Unklares notieren.
 3. *Drei Minuten zuhören*, dann mindestens eine Frage stellen.
-4. *Rückmelden*: eine Sache, die bleiben soll, und eine, die Sie zuerst ändern würden.
+4. *Rückmelden*: Was soll bleiben, was würden Sie zuerst ändern?
 
-Als Team hören Sie zu und schreiben mit. Verteidigen müssen Sie nichts.
+Als Team hören Sie zu und schreiben mit.
 Versteht jemand die Kernaussage falsch, ist das der wertvollste Hinweis des Tages.
 
 
@@ -309,12 +270,11 @@ Versteht jemand die Kernaussage falsch, ist das der wertvollste Hinweis des Tage
 | Was sagt dieses Intervall? | In eigenen Worten, mit dem kleinsten interessanten Unterschied | @tbl-ausgaenge |
 | Misst das wirklich Konzentration? | Herkunft der Items, Grenzen der Selbstauskunft | @sec-fragebogen-praktisch |
 | Was war vorher festgelegt? | Präregistrierung, und wo Sie davon abgewichen sind | Woche 8 |
-| Was würden Sie anders machen? | *Eine* konkrete Änderung mit Begründung | Ihre Grenzen |
 
 : Typische Fragen zum Poster {#tbl-fragen tbl-colwidths="[34,46,20]"}
 
 Dies sind Beispiele, keine Prüfungsliste.
-"Das wissen wir nicht, man könnte es so herausfinden: ..." ist eine gute Antwort. Raten ist keine.
+"Das wissen wir nicht" ist eine bessere Antwort als Raten.
 
 
 ## Aufgaben
@@ -352,18 +312,7 @@ Im Code steht als obere Grenze 0.46. Finden Sie zwei Fehler.$\square$
 ### Lösung
 1. *Vorzeichen*: "Um -0.2 höher" heißt *niedriger*. Klar wäre: "Unterschied (Nebenraum minus Schreibtisch): -0.2 Punkte".
 2. *Gerundet, dann geschlossen*: Das Intervall reicht nur bis 0.46 und enthält 0.5 *nicht*. Nach @tbl-ausgaenge spricht das *gegen* die Hypothese. Entscheiden Sie mit den ungerundeten Zahlen, und runden Sie erst fürs Poster.
-
-So nah an der Grenze sollten Sie das auch dazusagen.
 :::
-
-:::{#exr-poster-tausch}
-### Partnerübung: Zehn Sekunden
-
-1. Zeigen Sie Ihrer Nachbarin oder Ihrem Nachbarn Ihren Entwurf auf A4, zehn Sekunden lang, auf Armlänge.
-2. Drehen Sie das Blatt um. Was ist hängen geblieben?
-3. Lassen Sie eine KI Prompt 1 beantworten. Wer lag näher an dem, was Sie sagen wollten?$\square$
-:::
-
 
 ## Ihr Produkt
 
@@ -382,12 +331,10 @@ So nah an der Grenze sollten Sie das auch dazusagen.
 - [ ] Vorstellung einmal laut und mit Stoppuhr geübt
 - [ ] Mindestens zwei ausgefüllte Feedback-Bögen
 - [ ] Zu jedem Vorschlag notiert: "übernommen" oder "abgelehnt, weil ..."
-- [ ] Nach der letzten Änderung alle Zahlen noch einmal geprüft
-- [ ] Antworten auf die Fragen aus @tbl-fragen vorbereitet
+- [ ] Alle Zahlen noch einmal geprüft, Antworten auf @tbl-fragen vorbereitet
 
 
 ## Vertiefung
 
 - @erren_ten_2007 geben zehn kurze Regeln für Poster und ihre Präsentation (frei zugänglich, englisch).
-- Mehr zur Textgestaltung steht in @sec-formatierung.
-- Wie man Statistiken berichtet, steht in @sec-reportstats.
+- Mehr zur Textgestaltung steht in @sec-formatierung, mehr zum Berichten von Statistiken in @sec-reportstats.
