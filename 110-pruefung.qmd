@@ -82,11 +82,22 @@ Ein unklares Ergebnis oder eine kleine Stichprobe kostet keine Punkte, wenn Sie 
 :::
 
 
-## Arbeiten in der Gruppe
+## Arbeiten in der Gruppe {#sec-arbeitsteilung}
 
 - Alle tragen in ähnlichem Umfang bei.
 - Alle kennen die *ganze* Studie und können Fragen zu jedem Teil beantworten, nicht nur zum eigenen.
+- Jeder Arbeitsschritt hat *eine* hauptverantwortliche Person und eine zweite, die das Ergebnis prüft.
 - Klären Sie Konflikte zuerst in der Gruppe. Kommen Sie nicht weiter, sprechen Sie Ihre Lehrperson an.
+
+Legen Sie in der ersten Woche fest, wer welchen Arbeitsschritt übernimmt, von den Forschungsinstrumenten über die Stichprobengröße und die Datenanalyse bis zur Postergestaltung. 
+Dafür gibt es eine Vorlage:
+
+- [Arbeitsteilung im Word-Format](Material/arbeitsteilung.docx)
+- [Arbeitsteilung als Markdown-Datei](Material/arbeitsteilung.md){download="arbeitsteilung.md"} für Ihren Projektordner
+
+*Hauptverantwortlich* heißt: Die Person sorgt dafür, dass der Schritt rechtzeitig und sorgfältig erledigt wird. 
+Sie muss ihn nicht allein erledigen. 
+An der Bewertung ändert die Aufteilung nichts, s. @tbl-pruefung-kriterien.
 
 
 ## Allgemeine Prüfungshinweise
