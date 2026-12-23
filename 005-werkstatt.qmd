@@ -17,10 +17,10 @@ Die Prüfungsleistung ist ein *Poster* zu Ihrer eigenen Studie.$\square$
 
 | Woche | Werkstatt | Ihr Produkt | Zum Nachschlagen |
 |--:|:-----------|:-----------|:-----------|
-| 1 | KI-Agenten: Grundlagen und Ergebnisse prüfen; was darf in die KI? | Projektordner mit KI-Regeln | [KI-Agenten](006-ki-agenten.qmd), [Was darf in die KI?](072-recht-ethik.qmd#sec-ki-ampel) |
+| 1 | KI-Agenten: Grundlagen und Ergebnisse prüfen; was darf in die KI? | Projektordner mit KI-Regeln | [KI-Agenten](006-ki-agenten.qmd), [Was darf in die KI?](072-recht-ethik.qmd#sec-ki-ampel), [Agenten und Harness](015-ki-agenten.qmd) |
 | 2 | Second Brain mit Obsidian und KI | Notizsammlung mit drei Papers, Forschungsfrage | [Second Brain](022-second-brain.qmd), [Einlesen](020-themawahl.qmd) |
 | 3 | Papers kritisch beurteilen | Ein geprüftes Paper | [Papers beurteilen](024-papers-pruefen.qmd), [Leitfragen nach CONSORT](010-rahmen.qmd#sec-consort) |
-| 4 | Kausalinferenz: Konfundierung, Kollision und Co. | DAG Ihrer Forschungsfrage | [Kausalinferenz praktisch](026-kausalinferenz.qmd), [Konfundierung](https://sebastiansauer.github.io/start-bayes/1150-konfundierung.html), [Atome der Kausalität](https://sebastiansauer.github.io/start-bayes/1180-kausalatome.html) |
+| 4 | Kausalinferenz: Konfundierung, Kollision und Co. | DAG Ihrer Forschungsfrage | [Kausalinferenz praktisch](026-kausalinferenz.qmd), [Konfundierung](076-konfundierung.qmd), [Atome der Kausalität](077-kausalatome.qmd) |
 | 5 | Versuchsplanung | Design und Hypothese | [Versuchsplanung](052-versuchsplanung.qmd), [Erklären](050-Explikation.qmd) |
 | 6 | Messen und Fragebogen mit SoSci Survey | Lauffähiger Fragebogen mit Codebook | [Fragebogen praktisch](062-fragebogen.qmd), [Messen](060-Messen.qmd), [Erheben](070-Erheben.qmd) |
 | 7 | Wie groß muss die Stichprobe sein? | Begründete Stichprobengröße | [Stichprobengröße](064-stichprobengroesse.qmd), [Planung der Stichprobengröße](040-Populationsbeschreibung.qmd#sec-stichprobengroesse) |

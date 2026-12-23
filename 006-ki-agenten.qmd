@@ -343,6 +343,8 @@ Das Wichtigste in Kürze:
 ## Vertiefung
 
 - Recht: Was darf in die KI? S. @sec-ki-ampel
+- Kontext, Skills, Anschlüsse und Sicherheit bei Agenten: @sec-ki-harness
+- Wie ein Sprachmodell arbeitet und warum es Dinge erfindet: @sec-llm
 - Weitere Prüfungen für Ihre Daten finden Sie in @sec-checkdaten
 
 

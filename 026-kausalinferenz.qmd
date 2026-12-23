@@ -635,8 +635,8 @@ Das geht auch ohne dagitty:
 
 ### Zum Weiterlesen
 
-- [Konfundierung](https://sebastiansauer.github.io/start-bayes/1150-konfundierung.html) im Buch *Start:Bayes*: Warum dieselben Daten je nach Kausalmodell zu entgegengesetzten Entscheidungen führen.
-- [Die Atome der Kausalität](https://sebastiansauer.github.io/start-bayes/1180-kausalatome.html), ebenfalls in *Start:Bayes*: Kollision, Mediation, Nachfahre und Hintertüren ausführlich, mit Quizaufgaben.
+- @sec-konfundierung, übernommen aus dem Buch *Start:Bayes*: Warum dieselben Daten je nach Kausalmodell zu entgegengesetzten Entscheidungen führen.
+- @sec-kausalatome, ebenfalls aus *Start:Bayes*: Kollision, Mediation, Nachfahre und Hintertüren ausführlich, mit Quizaufgaben.
 - @rohrer_thinking_2018 führt in DAGs für Beobachtungsdaten ein.
 - Das [Kapitel zur Kausalinferenz](075-kausal.qmd) zum Nachschlagen nennt weitere Literatur, und warum das Experiment als Königsweg gilt, steht in @sec-exp.
 

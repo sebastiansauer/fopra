@@ -18,6 +18,7 @@
 
 ### Voraussetzungen
 
+Den Einstieg in Woche 1 bietet @sec-ki-agenten; dieses Kapitel vertieft ihn.
 Lesen Sie zuerst die Nutzungsregeln und die Grundlagen des Promptings in @sec-ki-arbeitsmittel.
 Wie ein LLM im Inneren arbeitet und warum es halluziniert, können Sie in @sec-llm nachschlagen; Pflicht ist das für dieses Kapitel nicht.
 
@@ -432,7 +433,7 @@ Auch wenn der Agent "auf Ihrem Rechner" läuft: Das LLM läuft in der Regel beim
 Was im Kontext liegt, wird dorthin übertragen.
 
 :::{.callout-important}
-Daten von Versuchspersonen gehören nur dann in den Zugriff eines Agenten, wenn sie anonymisiert sind oder Einwilligung und Datenschutzregeln Ihrer Hochschule das ausdrücklich abdecken.
+Daten von Versuchspersonen gehören nur dann in den Zugriff eines Agenten, wenn sie wirklich anonym sind *und* Sie es in der Einwilligung angekündigt haben, s. @sec-ki-ampel.
 Den Namen zu löschen reicht oft nicht: Alter, Studiengang und Wohnort zusammen können eine Person verraten.
 Fragen Sie im Zweifel Ihre Betreuungsperson. $\square$
 :::
