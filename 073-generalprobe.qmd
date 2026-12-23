@@ -9,18 +9,23 @@ execute:
 ```{r}
 #| include: false
 library(tidyverse)
-theme_set(
-  theme_minimal(base_size = 13) +
-    theme(panel.grid.minor = element_blank(),
-          panel.grid.major.y = element_blank(),
-          panel.grid.major.x = element_line(color = "#D9D9D9", linewidth = 0.4))
-)
 zahl <- function(x, stellen = 2) formatC(x, digits = stellen, format = "f")
 knitr::read_chunk("Material/daten-simulieren.R")
 ```
 
 
-## Ihr Auftrag
+## Lernsteuerung
+
+
+### Lernziele
+
+- Sie können aus einem Codebook einen Datensatz simulieren, der aussieht wie der echte Export, samt typischer Makel.
+- Sie können mit eingebauter Wahrheit prüfen, ob ein Auswertungsskript richtig rechnet.
+- Sie können erklären, wozu eine Präregistrierung dient, und eine schreiben, die eindeutig ist.
+- Sie können entscheiden, ob Ihre Studie startklar ist.
+
+
+### Ihr Auftrag
 
 Nach diesem Kapitel haben Sie
 
@@ -31,15 +36,33 @@ Nach diesem Kapitel haben Sie
 Danach darf die Erhebung starten, sofern Ihr Kurzantrag freigegeben ist, s. @sec-recht-ethik.
 
 
-## Warum eine Generalprobe?
+### Position im Lernpfad
 
-Nach der Erhebung ist es zu spät, eine vergessene Frage zu stellen.
-Und wer die Ergebnisse schon kennt, entscheidet nicht mehr unbefangen:
+Sie sind in Woche 8 des Kursplans, s. @sec-werkstatt.
+Sie brauchen Ihren Versuchsplan (Woche 5), Ihr Codebook (Woche 6) und Ihre Stichprobengröße (Woche 7).
+
+
+### Benötigte R-Pakete
+
+```{r}
+#| eval: false
+#| echo: true
+library(tidyverse)
+library(rstanarm)
+```
+
+
+## Einstieg
+
+Stellen Sie sich vor, die Erhebung ist vorbei, und Sie sitzen vor den Ergebnissen.
 Schließe ich diese Person aus? Nehme ich zwei Items oder drei?
+Sie probieren beides, und eine Fassung gefällt Ihnen besser.
+
 Solche Entscheidungen haben Forschende an vielen Stellen [@wicherts_degrees_2016].
 Wer sie erst beim Auswerten trifft, findet leicht Effekte, die es nicht gibt [@simmons_false-positive_2011].
+Und eine vergessene Frage lässt sich jetzt auch nicht mehr stellen.
 
-Die Generalprobe löst beide Probleme.
+Die *Generalprobe* löst beide Probleme:
 Sie spielen die Auswertung einmal ganz durch, solange noch keine echten Daten da sind.
 
 
@@ -469,6 +492,28 @@ Erst jetzt tragen Sie in SoSci Survey den *Befragungszeitraum* ein und verschick
 Während der Erhebung wird nur gezählt, nicht ausgewertet, s. @tbl-zeitplan.
 
 
+## Fazit
+
+Das Wichtigste in Kürze:
+
+- **Generalprobe**: Spielen Sie die Auswertung mit simulierten Daten durch, bevor die erste Versuchsperson antwortet.
+- **Abgleich**: Zu jedem Satz im Versuchsplan gehört eine Spalte im Codebook. Was jetzt fehlt, können Sie noch ergänzen.
+- **Makel**: Simulieren Sie auch Abbrüche, fehlende Antworten und nicht befolgte Anweisungen.
+- **Bekannte Wahrheit**: Ein gutes Skript findet in einer großen Probe den eingebauten Effekt und bei einem Effekt von null keinen.
+- **Offenes Ergebnis**: Findet das Skript in der geplanten Studie nichts Klares, kann das an der kleinen Stichprobe liegen.
+- **Präregistrierung**: Sie halten Ihren Plan vor der Erhebung fest, so eindeutig, dass andere damit dieselbe Auswertung schreiben könnten.
+- **Abweichungen**: Sie sind erlaubt, wenn Sie sie offen berichten.
+- **Startfreigabe**: Erst wenn jedes Kästchen abgehakt ist, beginnt die Erhebung.
+
+
+## Vertiefung
+
+- @nosek_preregistration_2018 erklären, warum man Vorhersage und nachträgliche Entdeckung trennen sollte, und was bei typischen Schwierigkeiten hilft.
+- @wicherts_degrees_2016 listen 34 Entscheidungen auf, die man vorher festlegen kann.
+- Speziell für die Psychologie bietet das Leibniz-Institut für Psychologie [PreReg in Psychology](https://prereg-psych.org/) an, mit Ablage im Archiv PsychArchives.
+- Weitere Prüfungen für Ihre Daten finden Sie in @sec-checkdaten.
+
+
 ## Aufgaben
 
 :::{#exr-drop-na}
@@ -562,11 +607,3 @@ Laden Sie die [Vorlage für die Präregistrierung](Material/praeregistrierung.md
 Heben Sie Datensatz und Skript auf.
 Nach der Erhebung tauschen Sie im Skript nur noch die Datei aus.
 Bis dahin üben Sie das Auswerten ab Woche 10 mit den simulierten Daten.
-
-
-## Vertiefung
-
-- @nosek_preregistration_2018 erklären, warum man Vorhersage und nachträgliche Entdeckung trennen sollte, und was bei typischen Schwierigkeiten hilft.
-- @wicherts_degrees_2016 listen 34 Entscheidungen auf, die man vorher festlegen kann.
-- Speziell für die Psychologie bietet das Leibniz-Institut für Psychologie [PreReg in Psychology](https://prereg-psych.org/) an, mit Ablage im Archiv PsychArchives.
-- Weitere Prüfungen für Ihre Daten finden Sie in @sec-checkdaten.
