@@ -269,7 +269,10 @@ stopifnot(
   entscheidung(haupt) == "ist offen", entscheidung(zusatz) == "ist offen",
   # Diese Anzahlen stehen im Beispiel als Wörter
   n_begonnen == 45, n_vorher == 2, n_vor_items == 2, n_nach_items == 1,
-  n_ohne_antwort == 1, n_anders == 4
+  n_ohne_antwort == 1, n_anders == 4,
+  sum(d$unterbrochen == 2 & !is.na(d$konz), na.rm = TRUE) == 6,
+  sum(is.na(d$unterbrochen) & !is.na(d$konz) & d$FINISHED == 0) == 1,
+  n_aus(d_ruhe) == 40 - 6 - 1
 )
 ```
 
@@ -291,7 +294,7 @@ Die Daten sind simuliert, die Studie ist ausgedacht.
 >
 > *Angekündigte Zusatzauswertung.* Vier Personen gaben an, dass ihr Handy nicht am zugeteilten Ort lag. Ohne sie betrug der Unterschied `{r} zahl(zusatz$schaetzung)` Punkte, `{r} intervall(zusatz)`, *n* = `{r} n_aus(d_ort)`.
 >
-> *Explorativ, nicht präregistriert.* Unter den Personen ohne Unterbrechung betrug der Unterschied `{r} zahl(explorativ$schaetzung)` Punkte, `{r} intervall(explorativ)`, *n* = `{r} n_aus(d_ruhe)`.$\square$
+> *Explorativ, nicht präregistriert.* Unter den Personen ohne Unterbrechung betrug der Unterschied `{r} zahl(explorativ$schaetzung)` Punkte, `{r} intervall(explorativ)`, *n* = `{r} n_aus(d_ruhe)`. Von den `{r} sum(gruppen$ausgewertet)` Ausgewerteten fehlen hier sechs, die unterbrochen wurden, und eine Person, die vor dieser Frage abbrach.$\square$
 :::
 
 Haben Sie nachgerechnet? `{r} zahl(nr$m)` minus `{r} zahl(st$m)` ergibt `{r} zahl(nr$m - st$m)`, nicht `{r} zahl(haupt$schaetzung)`.

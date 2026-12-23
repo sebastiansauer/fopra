@@ -86,6 +86,10 @@ zusatz <- unterschied(d_ort)
 d_ruhe <- d |> filter(unterbrochen == 1)
 explorativ <- unterschied(d_ruhe)
 
+# Wer fehlt in der explorativen Auswertung, obwohl er ausgewertet wurde?
+n_unterbrochen <- sum(d$unterbrochen == 2 & !is.na(d$konz), na.rm = TRUE)
+n_ohne_angabe <- sum(is.na(d$unterbrochen) & !is.na(d$konz))
+
 # ---- 5. Schreibweise und Regel ----
 zahl <- function(x) formatC(x, digits = 2, format = "f")
 intervall <- function(x) paste0("[", zahl(x$unten), ", ", zahl(x$oben), "]")
@@ -160,6 +164,7 @@ Nach der präregistrierten Regel gilt: Das Ergebnis `{r} entscheidung(haupt)`.
 *Angekündigt.* Ohne Personen, deren Handy nach eigener Angabe nicht am zugeteilten Ort lag, betrug der Unterschied `{r} zahl(zusatz$schaetzung)` Punkte, `{r} intervall(zusatz)`, *n* = `{r} n_aus(d_ort)`.
 
 *Explorativ, nicht präregistriert.* Unter den Personen ohne Unterbrechung betrug der Unterschied `{r} zahl(explorativ$schaetzung)` Punkte, `{r} intervall(explorativ)`, *n* = `{r} n_aus(d_ruhe)`.
+Von den `{r} sum(gruppen$ausgewertet)` Ausgewerteten fehlen hier alle mit Unterbrechung (*n* = `{r} n_unterbrochen`) und alle ohne Angabe dazu (*n* = `{r} n_ohne_angabe`).
 
 *Abweichungen von der Präregistrierung:* [ERGÄNZEN: keine, oder welche und warum]
 
