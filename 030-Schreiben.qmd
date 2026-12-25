@@ -1445,6 +1445,8 @@ Außerdem bieten solche Online-Dienste gute Kollaborationsmöglichkeiten (man ka
 Die Cool Kids schreiben ihre Thesis in Plain Text, d.h. *Markdown.*
 Git(hub) übernimmt dann die Versionierung und das Backup.
 
+Wie Sie im Team an einem Text schreiben, mit Google Docs oder mit Quarto und GitHub, steht in @sec-gemeinsam-schreiben.
+
 Denken Sie an die IT-Sicherheit: Erstellen Sie regelmäßige Backups von verschiedenen Versionen (Stand gestern, Stand heute, ...) Ihrer Arbeit.
 Markieren Sie die Versionen mit einer fortlaufenden Nummer (`Thesis_v_042`) oder mit Datum/Uhrzeit (`Thesis_2026-06-11_11:08`).
 [Meiden Sie `Thesis_final`](https://phdcomics.com/comics/archive.php?comicid=1531), das klappt sowieso nicht 😂.

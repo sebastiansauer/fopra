@@ -246,6 +246,7 @@ Das führt zu Stress gegen Ende der Projektlaufzeit - und mitunter zu (erheblich
 
 ### Kollaborationssoftware 
 
+Wie Sie zu viert an einem Bericht schreiben, steht in @sec-gemeinsam-schreiben.
 Hinweise zu Software zum gemeinsamen Bearbeiten von Dokumenten und Lernstrategien finden Sie [hier](https://hinweisbuch.netlify.app/130-hinweise-software#kolloboration).
 
 

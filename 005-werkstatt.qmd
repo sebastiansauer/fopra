@@ -78,7 +78,7 @@ In Woche 14 ist der Probelauf mit Ihrem Poster das Projekt, s. @sec-probelauf.
 ## Werkzeuge
 
 - *Positron* (oder RStudio) mit R für die Datenauswertung
-- *Quarto* für Bericht und Poster; Google Docs als Alternative
+- *Quarto* für Bericht und Poster; Google Docs als Alternative und zum gemeinsamen Schreiben, s. @sec-gemeinsam-schreiben
 - *Obsidian* für Notizen, *Zotero* für Literatur
 - *SoSci Survey* für den Fragebogen
 - *Google Gemini* und *Microsoft Copilot* als KI-Werkzeuge, die Sie selbst nutzen, angemeldet mit Ihrem Hochschulkonto
