@@ -429,6 +429,63 @@ Das Wichtigste in Kürze:
 - Alles zu Quarto steht in der [offiziellen Anleitung](https://quarto.org/docs/guide/).
 
 
+## Projekt im Unterricht: Schreibwerkstatt Methodenteil {#sec-projekt-schreibwerkstatt}
+
+Vier Personen, vier Abschnitte, eine Sitzung: Am Ende steht die erste vollständige Fassung Ihres Methodenteils.
+
+:::{.callout-note}
+### Auf einen Blick
+- *Dauer*: etwa 80 Minuten
+- *Team*: 4 Personen, dazu ein Partnerteam
+- *Material*: die [Vorlage](Material/methodenteil-vorlage.zip), Versuchsplan, Codebook, Präregistrierung
+- *Ergebnis*: ein gerenderter Methodenteil, den ein fremdes Team geprüft hat
+:::
+
+*1. Einrichten (10 Minuten)*
+
+- Jede Person übernimmt einen Abschnitt aus @tbl-methodenteil und schreibt ihn in eine *eigene* Datei, zum Beispiel `_stichprobe.qmd`. So überschreiben Sie sich nicht gegenseitig.
+- In `methodenteil.qmd` ersetzen Sie den Text unter jeder Überschrift durch einen Verweis auf die Datei:
+
+```markdown
+## Stichprobe
+
+{{{< include _stichprobe.qmd >}}}
+```
+
+- Rendern Sie einmal, *bevor* Sie schreiben. Dann wissen Sie, dass die Technik läuft.
+
+*2. Schreiben (20 Minuten)*
+
+- Zuerst Stichpunkte aus den Unterlagen, dann Sätze. Schreiben Sie im Präsens, was *geplant* ist.
+- Was fehlt, markieren Sie mit `[ERGÄNZEN: ...]`, was erst die Erhebung zeigt, mit `[OFFEN]`.
+- In dieser Phase nutzen Sie keine KI. Sie kennt Ihre Studie nicht.
+
+*3. Weitergeben (15 Minuten)*
+
+- Geben Sie Ihren Abschnitt im Kreis weiter, dreimal je fünf Minuten.
+- *Runde 1*: Streichen Sie jedes Wort, das nichts beiträgt.
+- *Runde 2*: Vergleichen Sie jede Angabe mit Versuchsplan, Codebook und Präregistrierung.
+- *Runde 3*: Prüfen Sie Übergänge und Begriffe. Heißt die Gruppe überall gleich?
+
+*4. Zusammensetzen (10 Minuten)*
+
+- Rendern Sie als HTML und als Word-Datei. Beheben Sie Fehlermeldungen gemeinsam an *einem* Bildschirm.
+- Mindestens eine Zahl kommt aus R-Code, mindestens eine Quelle aus Ihrer BibTeX-Datei.
+
+*5. Fremde Augen (15 Minuten)*
+
+- Tauschen Sie die gerenderten Fassungen mit dem Partnerteam.
+- Beantworten Sie *nur mit dem Text* die Fragen 2 bis 6 und 9 aus dem Prüfbogen. Schreiben Sie "nicht berichtet", wo Sie nichts finden.
+- Notieren Sie außerdem die eine Stelle, an der Sie beim Nachmachen der Studie raten müssten.
+
+*6. Besprechen (10 Minuten)*
+
+- Welche Angabe fehlte in den meisten Teams?
+- Haben Sie beim Schreiben Lücken in Ihrem *Versuchsplan* entdeckt? Notieren Sie sie mit Datum; ändert sich dadurch etwas an der Präregistrierung, gehört das offengelegt.
+
+Lassen Sie den Text erst danach von der KI kürzen, wie in Schritt 6, und vergleichen Sie mit Ihrer geprüften Fassung.
+
+
 ## Aufgaben
 
 :::{#exr-ki-ergaenzt}

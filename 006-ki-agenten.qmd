@@ -348,6 +348,65 @@ Das Wichtigste in Kürze:
 - Weitere Prüfungen für Ihre Daten finden Sie in @sec-checkdaten
 
 
+## Projekt im Unterricht: Wie oft irrt die KI? {#sec-projekt-ki-trefferquote}
+
+Liefert eine KI öfter ein richtiges Ergebnis, wenn der Auftrag gut geschrieben ist?
+Das finden Sie heute heraus, mit dem ganzen Kurs als Forschungsteam.
+
+:::{.callout-note}
+### Auf einen Blick
+- *Dauer*: etwa 60 Minuten
+- *Team*: 4 Personen, am Ende der ganze Kurs
+- *Material*: der Code für `d` aus @sec-ki-pruefen, Positron, Gemini oder Copilot
+- *Ergebnis*: eine Trefferquote für kurze und für gute Aufträge
+:::
+
+*1. Vorbereiten (10 Minuten)*
+
+- Erzeugen Sie alle den Datensatz `d` mit dem Code aus dem Kapitel. Er enthält die Umpolung und die -9.
+- Schreiben Sie als Team *einen* guten Auftrag mit den vier Bausteinen aus @tbl-ki-auftrag. Er soll den Mittelwert von `k1` bis `k3` je Person und den Unterschied der Gruppen liefern, *Nebenraum minus Schreibtisch*.
+- Der *kurze* Auftrag ist für alle gleich: "Berechne den Mittelwert von k1 bis k3 und vergleiche die Gruppen. Schreibe R-Code. Die Daten heißen d."
+- Schreiben Sie Ihre Vorhersage auf: Wie viele von zehn kurzen Aufträgen führen zum richtigen Ergebnis, wie viele von zehn guten?
+
+*2. Durchführen (20 Minuten)*
+
+- Jede Person wirft für jeden Versuch eine Münze: Kopf heißt kurzer Auftrag, Zahl heißt guter Auftrag. So entscheidet der Zufall und nicht Ihre Laune.
+- Öffnen Sie für jeden Versuch einen *neuen* Chat, geben Sie nur den Auftrag ein, und führen Sie den Code *unverändert* aus. Machen Sie mindestens drei Versuche pro Person.
+- Fragt die KI nach, antworten Sie nur mit dem, was im Auftrag steht, und notieren Sie die Rückfrage.
+- Halten Sie jeden Versuch in einer Zeile fest: Auftrag, KI-Dienst, Unterschied, Rückfrage ja oder nein.
+
+*3. Auswerten (15 Minuten)*
+
+- *Richtig* ist ein Versuch, wenn der Unterschied zwischen 0.9 und 1.1 Punkten liegt. Diese Regel steht fest, bevor Sie Ergebnisse sehen.
+- Tragen Sie alle Versuche des Kurses in eine gemeinsame Tabelle ein, und zählen Sie: Wie viele sind je Auftrag richtig?
+- Suchen Sie in jedem falschen Versuch die Ursache: Umpolung, -9 oder beides?
+
+*4. Besprechen (15 Minuten)*
+
+- Passt das Ergebnis zu Ihrer Vorhersage?
+- Hat die KI beim kurzen Auftrag darauf hingewiesen, dass ihr etwas fehlt?
+- Wie viele der falschen Ergebnisse hätten Sie *ohne* bekannte Wahrheit bemerkt? Mit welcher der vier Prüfungen?
+- Was müsste man ändern, um das Ergebnis auf andere Aufgaben oder andere KI-Dienste zu übertragen?
+
+:::{.callout-tip collapse="true"}
+### Welcher Fehler führt zu welchem Ergebnis?
+| Was der Code tut | Unterschied |
+|:---------------|--:|
+| Umgepolt und -9 behandelt | 0.99 |
+| Umgepolt, Personen mit -9 gelöscht | 0.98 |
+| Nur umgepolt, -9 als Zahl behandelt | 0.32 |
+| Nur -9 behandelt, nicht umgepolt | 0.26 |
+| Weder noch | -0.38 |
+
+: Nebenraum minus Schreibtisch, je nach Fehler {#tbl-projekt-ki-fehler tbl-colwidths="[75,25]"}
+
+Die zweite Zeile zählt nach unserer Regel als richtig, obwohl hier ganze Personen verschwinden.
+Eine Zahl, die stimmt, beweist also noch nicht, dass der Weg stimmt, s. @exr-ki-stiller-fehler.
+:::
+
+Legen Sie danach als Team den Projektordner für Ihre *eigene* Studie an, und speichern Sie Ihren guten Auftrag darin als Vorlage.
+
+
 ## Aufgaben
 
 :::{#exr-ki-auftrag}
