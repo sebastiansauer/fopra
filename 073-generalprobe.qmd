@@ -515,6 +515,68 @@ Das Wichtigste in Kürze:
 - Weitere Prüfungen für Ihre Daten finden Sie in @sec-checkdaten.
 
 
+## Projekt im Unterricht: Die versteckte Wahrheit {#sec-projekt-versteckte-wahrheit}
+
+Ein Team versteckt einen Effekt in simulierten Daten, ein anderes soll ihn finden.
+Schafft es Ihr Skript, wenn Sie die Lösung *nicht* kennen?
+
+:::{.callout-note}
+### Auf einen Blick
+- *Dauer*: etwa 75 Minuten
+- *Team*: 4 Personen, zwei Teams spielen gegeneinander
+- *Material*: das [Simulationsskript](Material/daten-simulieren.R){download="daten-simulieren.R"}, die Funktionen `aufbereiten()` und `unterschied()` aus dem Kapitel
+- *Ergebnis*: ein Skript, das eine blinde Probe bestanden hat, und eine Liste offener Punkte für Ihre Präregistrierung
+:::
+
+*1. Verstecken (15 Minuten)*
+
+- Einigen Sie sich *geheim* auf einen Effekt zwischen -1 und 1, in Schritten von 0.5. Auch 0 ist erlaubt.
+- Simulieren Sie eine große Studie, damit der Zufall kaum stört. Verwenden Sie einen eigenen Seed:
+
+```{r}
+#| echo: true
+#| eval: false
+# Vorher simuliere_export() aus daten-simulieren.R ausführen
+set.seed(1234)                                  # geheim
+geheim <- simuliere_export(n = 400, effekt = 0) # geheim
+write_csv(geheim, "blindprobe-team-1.csv", na = "")
+```
+
+- Bauen Sie *einen* zusätzlichen Makel ein, der auch in echten Daten vorkommen könnte, zum Beispiel doppelte Zeilen oder ein Codewert, der nicht im Codebook steht.
+- Schreiben Sie Effekt, Seed und Makel auf einen Zettel, und falten Sie ihn.
+
+*2. Festlegen (10 Minuten)*
+
+Schreiben Sie auf, *bevor* Sie die fremde Datei öffnen:
+
+- Welche Prüfungen führen Sie durch, und in welcher Reihenfolge?
+- Wann sagen Sie "Es gibt einen Effekt", wann "Es gibt keinen nennenswerten", wann "offen"?
+
+*3. Suchen (20 Minuten)*
+
+- Tauschen Sie nur die CSV-Dateien.
+- Lassen Sie Ihr Skript laufen, und suchen Sie den Makel. Ändern Sie das Skript, notieren Sie, was und warum.
+- Geben Sie einen Tipp ab: Schätzung mit Intervall, Richtung in Worten und der gefundene Makel.
+
+*4. Auflösen (10 Minuten)*
+
+- Öffnen Sie die Zettel. Einen Punkt gibt es für die richtige Größe des Effekts, einen für die richtige *Richtung*, einen für den Makel.
+- Lagen Sie daneben? Klären Sie, ob es am Skript, am Vorzeichen oder am Makel lag.
+
+*5. Dasselbe mit Ihrer eigenen Studie (20 Minuten)*
+
+- Teilen Sie Ihr Team in zwei Paare. Ein Paar versteckt den Effekt in den simulierten Daten *Ihrer* Studie, das andere wertet aus.
+- Jede Änderung am Skript und jede Frage, die dabei auftaucht, kommt auf eine Liste. Diese Punkte muss Ihre Präregistrierung beantworten.
+
+:::{.callout-tip collapse="true"}
+### Typische Stolpersteine
+- *Vorzeichen*: `effekt` heißt im Simulationsskript *Schreibtisch minus Nebenraum*, `unterschied()` gibt *Nebenraum minus Schreibtisch* aus. Eingebaute -0.5 erscheinen also als etwa 0.5.
+- *Große Effekte* fallen etwas kleiner aus als eingebaut, denn die Skala endet bei 1 und 7.
+- *Doppelte Zeilen* finden Sie mit `sum(duplicated(d$id))`, unbekannte Codes mit `count()` für jede Spalte.
+- *Ein Makel ohne Folgen*: Manche Makel verändern die Schätzung kaum. Finden sollten Sie sie trotzdem, denn beim nächsten Mal treffen sie vielleicht nur eine Gruppe.
+:::
+
+
 ## Aufgaben
 
 :::{#exr-drop-na}

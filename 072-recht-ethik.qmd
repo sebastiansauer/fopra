@@ -288,6 +288,54 @@ Das Wichtigste in Kürze:
 - Mehr zu Ethik, Datenschutz und Umfragetools in @sec-erheben
 
 
+## Projekt im Unterricht: Die Ethikkommission tagt {#sec-projekt-ethikkommission}
+
+Heute sitzen Sie auf beiden Seiten des Tisches: Sie stellen einen Antrag, und Sie entscheiden über einen fremden.
+
+:::{.callout-note}
+### Auf einen Blick
+- *Dauer*: etwa 75 Minuten
+- *Team*: 4 Personen; jedes Team ist einmal Antragsteller und einmal Kommission
+- *Material*: die [Vorlage für den Kurzantrag](Material/ethik-kurzantrag.docx), Ihr Versuchsplan, die Infoseite Ihres Fragebogens
+- *Ergebnis*: ein überarbeiteter Kurzantrag, den Sie Ihrer Lehrperson vorlegen können
+:::
+
+*1. Antrag schreiben (25 Minuten)*
+
+- Teilen Sie die sieben Punkte des Kurzantrags auf: Person 1 übernimmt Studie und Ablauf, Person 2 Versuchspersonen und Risiken, Person 3 Information und Einwilligung, Person 4 Daten und KI.
+- Lesen Sie danach den ganzen Antrag gemeinsam laut vor. Passt der Ablauf zur Infoseite?
+
+*2. Prüfen (15 Minuten)*
+
+Tauschen Sie die Anträge. Als Kommission verteilen Sie vier Rollen:
+
+| Rolle | Leitfrage |
+|:------|:-------------------|
+| *Versuchsperson* | Weiß ich, was auf mich zukommt? Könnte ich ohne Nachteil Nein sagen? |
+| *Datenschutz* | Könnte man mich mit Kurs, Alter und Uhrzeit zusammen doch erkennen? |
+| *Risiko* | Was wäre der schlimmste realistische Verlauf? Trifft eine rote Flagge zu? |
+| *Vorsitz* | Welche Angabe fehlt, um entscheiden zu können? |
+
+: Vier Rollen in der Kommission {#tbl-projekt-kommission tbl-colwidths="[24,76]"}
+
+Jede Rolle schreibt mindestens *eine* Frage auf und zitiert die Stelle, auf die sie sich bezieht.
+
+*3. Anhörung (20 Minuten, zehn pro Antrag)*
+
+- Das Team stellt seine Studie in einer Minute vor. Danach fragt die Kommission.
+- Die Kommission berät kurz und gibt ihr Votum ab: *zustimmen*, *zustimmen mit Auflagen* oder *zurück an das Team*. Jede Auflage ist so genau, dass man sie abhaken kann.
+
+*4. Überarbeiten und besprechen (15 Minuten)*
+
+- Arbeiten Sie die Auflagen ein. Lehnen Sie eine ab, schreiben Sie den Grund dazu.
+- Im Kurs: Welche Auflage kam am häufigsten vor? Welche Frage konnte niemand beantworten?
+
+:::{.callout-important}
+### Das Votum ist eine Übung
+Starten dürfen Sie erst, wenn Ihre *Lehrperson* den Kurzantrag freigegeben hat.$\square$
+:::
+
+
 ## Aufgaben
 
 :::{#exr-ampel}

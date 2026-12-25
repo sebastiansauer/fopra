@@ -447,7 +447,6 @@ Im Folgenden sind die Vorteile der oben genannten klickbasierten Software-Progra
 - kostenlos
 - aktueller
 - umfassend (klickbasierte Software kann nicht alles, was man braucht)
-- steilere Lernkurve
 
 *Beispiele:* [R](https://www.r-project.org/), [Python](https://www.python.org/)
 :::

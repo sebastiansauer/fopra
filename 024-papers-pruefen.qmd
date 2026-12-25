@@ -237,6 +237,60 @@ Das Wichtigste in Kürze:
 - Die Originalwerkzeuge RoB 2, ROBINS-I und ROBINS-E finden Sie auf [riskofbias.info](https://www.riskofbias.info/).
 
 
+## Projekt im Unterricht: Die Gutachterkonferenz {#sec-projekt-gutachten}
+
+Der ganze Kurs begutachtet dasselbe Paper.
+Danach zeigt sich, wie einig sich Gutachtende sind, wenn sie unabhängig voneinander urteilen.
+
+:::{.callout-note}
+### Auf einen Blick
+- *Dauer*: etwa 75 Minuten
+- *Team*: 4 Personen, zuerst in zwei Paaren
+- *Material*: der [Prüfbogen](Material/pruefbogen-paper.md){download="pruefbogen-paper.md"} und ein Paper für alle, z. B. die [Replikation von Ruiz Pardo und Minda](https://doi.org/10.1016/j.actpsy.2022.103717) [@ruizpardo_reexamining_2022]
+- *Ergebnis*: ein Teamgutachten auf einer Seite und die Urteile des ganzen Kurses im Vergleich
+:::
+
+*1. Aufteilen (5 Minuten)*
+
+- Legen Sie im Kurs fest, *welches Ergebnis* alle beurteilen. Schreiben Sie es an die Tafel.
+- Paar 1 und Paar 2 im Team arbeiten getrennt und sprechen sich nicht ab.
+
+*2. Begutachten (25 Minuten)*
+
+- Eine Person im Paar sucht die Fundstellen zu Teil 1 des Prüfbogens, *gut berichtet*.
+- Die andere beginnt mit Teil 2, *gut gemacht*. Nach der Hälfte der Zeit tauschen Sie und prüfen, was die andere Person gefunden hat.
+- Zu jedem Urteil gehört ein Satz Begründung mit Fundstelle.
+
+*3. Einigen (15 Minuten)*
+
+- Vergleichen Sie im Team die beiden Prüfbögen. Zählen Sie: In wie vielen der fünf Bereiche A bis E stimmen Sie überein?
+- Wo nicht, entscheidet die bessere Textstelle, nicht die lautere Stimme.
+- Schreiben Sie das Teamgutachten: Was ist die größte Stärke, was die größte Schwäche, und welchen Satz würden Sie nach dieser Studie *nicht* unterschreiben?
+
+*4. Konferenz (20 Minuten)*
+
+- Alle Teams tragen ihre Urteile zu A bis E in eine Tabelle an der Tafel ein.
+- Das Team mit dem strengsten und das mit dem mildesten Urteil begründen je zwei Minuten lang ihre Sicht.
+- Stimmen Sie danach noch einmal ab. Wer hat das Urteil geändert, und wegen welcher Textstelle?
+
+*5. KI dazuholen (10 Minuten)*
+
+- Prüfen Sie zuerst die Lizenz des Papers. Erlaubt sie es, lassen Sie die KI mit Prompt 1 urteilen, sonst nehmen Sie Prompt 2.
+- Wo liegt die KI im Vergleich zum Kurs? Suchen Sie jedes ihrer Zitate im PDF.
+
+:::{.callout-tip collapse="true"}
+### Worauf es bei der Besprechung ankommt
+Eine Musterlösung gibt es nicht. Auch Fachleute kommen bei solchen Urteilen nicht immer zum selben Ergebnis.
+Prüfen Sie bei jeder Abweichung, woher sie kommt:
+
+- *Übersehen*: Ein Team hat eine Angabe nicht gefunden. Das lässt sich klären.
+- *Verwechselt*: Ein Team hat "nicht berichtet" als "schlecht gemacht" gewertet.
+- *Anders gewichtet*: Beide kennen dieselbe Stelle und finden sie unterschiedlich schlimm. Dann zählt die Begründung.
+:::
+
+Wenden Sie das Gelernte danach auf ein Paper aus *Ihrer* Notizsammlung an.
+
+
 ## Aufgaben
 
 :::{#exr-bericht-oder-studie}

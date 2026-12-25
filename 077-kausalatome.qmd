@@ -329,7 +329,7 @@ eine Scheinkorrelation zwischen den Ursachen.
 
 *Ohne* Kontrolle von `date` entsteht *keine* Scheinkorrelation zwischen `Looks` und `Talent`. Der Pfad ("Fluss") von `Looks` über `date` nach `Talent` ist blockiert.
 
-Kontrolliert man `date`, so *öffnet* sich der Pfad `Looks -> date -> talent` und die Scheinkorrelation entsteht: Der Pfad ist nicht mehr "blockiert", die
+Kontrolliert man `date`, so *öffnet* sich der Pfad `Looks -> date <- talent` und die Scheinkorrelation entsteht: Der Pfad ist nicht mehr "blockiert", die
 Korrelation kann "fließen" -- was sie hier nicht soll,
 denn es handelt sich um Scheinkorrelation.
 
@@ -538,7 +538,7 @@ Wir sind v. a. interessiert an $G \rightarrow K$, dem *direkten kausalen* Effe
 ```{r}
 #| echo: false
 #| label: fig-dag-grannies
-#| fig-cap: "Der kausale Effekt von Großeltern auf Enkel. Ein verlorener Fall, zumindest was den DAG betrifft"
+#| fig-cap: "Der kausale Effekt von Großeltern auf Enkel. Kontrolliert man E, ist der direkte Effekt von G auf K in diesem DAG bestimmbar"
 #| fig-alt: "DAG mit drei Knoten: G links oben, E rechts oben, K rechts unten. Pfeile von G zu E, von E zu K und von G direkt zu K."
 zeichne_dag(
   tibble(name = c("G", "E", "K"), x = c(1, 2, 2), y = c(2, 2, 1)),
@@ -554,7 +554,7 @@ Aber was ist, wenn wir vielleicht eine *u*nbekannte Variable übersehen haben? (
 ### Der Gespenster-DAG
 
 Es gibt "unheilbare" DAGs, nennen wir sie "Gespenster-DAGs",
-in denen es nicht möglich ist, einen (unverzerrten) Kausaleffekt zu bestimmen,
+in denen es nicht möglich ist, den gesuchten Kausaleffekt (unverzerrt) zu bestimmen,
 s. @fig-dag-ghost.
 Letztlich sagt uns der DAG bzw. unsere Analyse zum DAG:
 "Deine Theorie ist nicht gut, zurück an den Schreibtisch und denk noch mal gut nach. 
@@ -565,7 +565,7 @@ Oder sammele mehr Daten."
 ```{r}
 #| echo: false
 #| label: fig-dag-ghost
-#| fig-cap: "Der Gespenster-DAG: Eine Identifikation der Kausaleffekt ist nicht (vollständig) möglich."
+#| fig-cap: "Der Gespenster-DAG: Der direkte Effekt von G auf K ist nicht identifizierbar."
 #| fig-alt: "DAG mit vier Knoten: Pfeile von G zu E, von G zu K und von E zu K. Ein zusätzlicher, farbig umrandeter ungemessener Knoten U rechts hat Pfeile zu E und zu K; E wird so zum Kollider zwischen G und U."
 #| out-width: "50%"
 
@@ -601,7 +601,9 @@ Die Großeltern wohnen woanders (in Spanien), daher wirkt die Nachbarschaft der 
 Wenn wir `E` kontrollieren, wird es den Pfad $G \rightarrow K$ verzerren, auch wenn wir niemals `U` messen.
 
 
-Die Sache ist in diesem Fall chancenlos. Wir müssen diesen DAG verloren geben, @mcelreath_statistical_2020, S. 180; ein Gespenster-DAG. 👻 
+Für den *direkten* Effekt $G \rightarrow K$ ist die Sache in diesem Fall chancenlos.
+Der *totale* Effekt von `G` auf `K` lässt sich hingegen schätzen, wenn man `E` *nicht* kontrolliert.
+Für unsere Frage nach dem direkten Effekt müssen wir diesen DAG aber verloren geben, @mcelreath_statistical_2020, S. 180; ein Gespenster-DAG. 👻 
 
 
 ## Die Hintertür schließen {.zentral}

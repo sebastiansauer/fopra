@@ -550,7 +550,7 @@ zeichne_dag(
 
 
 Dabei steht `lern` für "Lernzeit in Stunden",
-`mot` für "Motivation" und `lern` für "Lernerfolg".
+`mot` für "Motivation" und `erfolg` für "Lernerfolg".
 Die Operationalisierung der Variablen sollten im Methodenteil genauer beschrieben sein.
 
 
@@ -565,8 +565,8 @@ etwa so:
 
 $$
 \begin{aligned}
-\text{erfolg} &\sim N(\mu_i, \sigma) \qquad \text{Likelihood} \\
-\mu_i &= \beta_0 + \beta_1 \text{lern} + \beta_2 \text{mot} \qquad \text{lineares Modell} \\
+\text{erfolg}_i &\sim N(\mu_i, \sigma) \qquad \text{Likelihood} \\
+\mu_i &= \beta_0 + \beta_1 \text{lern}_i + \beta_2 \text{mot}_i \qquad \text{lineares Modell} \\
 \beta_0 &\sim N(0, 2.5)  \qquad \text{Prior Achsenabschnitt} \\
 \beta_1 &\sim N(0, 2.5)  \qquad \text{Prior Regressionsgewicht lern} \\
 \beta_2 &\sim N(0, 2.5)  \qquad \text{Prior Regressionsgewicht mot} \\
@@ -580,7 +580,11 @@ Wenn Sie das Modell mit STAN berechnen, also vermittelt über z.B. `rstanarm`,
 dann wählt `stan_glm()` für Sie folgende Priori-Werte:
 
 - $\beta$s: Normalverteilt mit Mittelwert 0 und SD 2.5
-- $\sigma$: Exponentialverteilt mit Streckung 1
+- $\sigma$: Exponentialverteilt mit Rate 1
+
+Diese Werte gelten so nur für z-standardisierte Variablen.
+Bei nicht standardisierten Variablen passt `stan_glm()` die Prioris an die Streuung Ihrer Daten an:
+Die SD des Regressionsgewichts ist dann $2.5 \cdot sd(y)/sd(x)$, der Prior des Achsenabschnitts^[bei zentrierten Prädiktoren] hat den Mittelwert $\bar{y}$ und die SD $2.5 \cdot sd(y)$, und $\sigma$ hat die Rate $1/sd(y)$.
 
 Die $\beta$s sind am einfachsten als z-Werte zu verstehen:
 Grob übersetzt sagt `rstanarm` "Mei, ich geh davon aus, dass der Effekt vermutlich 2.5-SD-Einheiten
@@ -589,7 +593,7 @@ Das nennt man einen "schwach informativen Prior":
 der erlaubt viel, aber den größten Quatsch schließt er aus.
 
 Praktischerweise müssten sie nicht mal ihre Variablen z-transformieren (aber Sie können ohne Schaden!),
-denn `rstanarm` macht das für Sie.
+denn `rstanarm` passt die Prioris an die Skalierung Ihrer Variablen an. Die Variablen selbst bleiben dabei unverändert.
 
 
 Tipp: Geben Sie an, dass Sie die Standardwerte (Voreinstellung) der von Ihnen verwendeten Software (wie `rstanarm`) verwendet haben.
@@ -694,7 +698,7 @@ Die von ihnen gemachten Angaben müssen ausreichen,
 um die beschriebene Untersuchung exakt zu wiederholen.
 Man sollte allgemein bekannte Verfahren (z.B. die Regressionsanalyse) nicht erläutern.
 
-Replizierbarkeit^[Man kann Ihre Analyse nachrechnen und kommt zum gleichen Ergebnis] Reproduzierbarkeit^[Man weiß, wie man Ihre Studie wiederholen könnte] sind wesentlich für die Wissenschaft. 
+Replizierbarkeit^[Man weiß, wie man Ihre Studie wiederholen könnte] und Reproduzierbarkeit^[Man kann Ihre Analyse nachrechnen und kommt zum gleichen Ergebnis] sind wesentlich für die Wissenschaft. 
 Im Methodenteil legen Sie die wesentlichen Grundlagen dafür.
 Daher ist der Methodenteil wesentlich für Ihre Arbeit.
 
@@ -1385,7 +1389,7 @@ Zulässig ist dies insbesondere,
 wenn einzelne Werke nach der Veröffentlichung in ein selbständiges wissenschaftliches Werk zur Erläuterung des Inhalts aufgenommen werden Letzter Absatz lässt sich so interpretieren,
 dass der Text ohne Bild verständlich sein muss.
 
-Hey, das hier ist keine Rechtsberatung 🤓🤪 Für Zwecke der Lehre gelten laxere Regeln (§ 60 UrhG).
+Hey, das hier ist keine Rechtsberatung 🤓🤪 Für Zwecke der Lehre gelten laxere Regeln (§ 60a UrhG).
 
 
 ### Plagiate

@@ -555,6 +555,109 @@ Das Wichtigste in Kürze:
 - `stan_glm()` beginnt mit voreingestellten, schwach informativen Priors. `prior_summary(modell)` zeigt sie Ihnen.
 
 
+## Projekt im Unterricht: Viele Teams, ein Datensatz {#sec-projekt-viele-teams}
+
+Kommen alle zum selben Ergebnis, wenn sie dieselben Daten auswerten?
+@silberzahn_many_2018 haben das mit 29 Forschungsteams ausprobiert, und die Antworten gingen auseinander.
+Heute sind Sie die Teams.
+
+:::{.callout-note}
+### Auf einen Blick
+- *Dauer*: etwa 80 Minuten
+- *Team*: 4 Personen, am Ende der ganze Kurs
+- *Material*: der Datensatz [`viele-teams.csv`](Material/viele-teams.csv){download="viele-teams.csv"}, Papier für den DAG
+- *Ergebnis*: die Schätzungen aller Teams in einem Diagramm und eine Erklärung, warum sie sich unterscheiden
+:::
+
+*Die Frage*: Um wie viele Punkte verbessert eine Lerngruppe das Ergebnis in der Klausur?
+Gesucht ist der *totale* Effekt, *mit minus ohne* Lerngruppe.
+Die 300 Studierenden haben selbst entschieden, ob sie in eine Lerngruppe gehen. Alle Daten sind ausgedacht.
+
+| Variable | Inhalt | Wann erhoben? |
+|:-----|:------------|:---------|
+| `lerngruppe` | In einer Lerngruppe: ja oder nein | Semesterbeginn |
+| `vorwissen` | Punkte im Eingangstest, 0 bis 20 | vor Semesterbeginn |
+| `stunden` | Lernstunden pro Woche | während des Semesters |
+| `zufrieden` | Zufriedenheit mit dem Semester, 1 bis 7 | nach der Klausur |
+| `punkte` | Punkte in der Klausur, 0 bis 90 | Semesterende |
+
+: Variablen im Datensatz {#tbl-projekt-teams-variablen tbl-colwidths="[22,48,30]"}
+
+*1. Festlegen (20 Minuten)*
+
+- Zeichnen Sie einen DAG mit allen fünf Variablen, und vergeben Sie die Rollen. Achten Sie auf die letzte Spalte der Tabelle.
+- Schreiben Sie *eine* Modellformel auf, und geben Sie sie ab, bevor Sie rechnen. Das ist Ihre Präregistrierung.
+
+*2. Auswerten (20 Minuten)*
+
+- Erst das Bild, dann das Modell. Notieren Sie Schätzung und 95%-Intervall.
+- Achtung: Welche Gruppe nimmt R als Vergleich? Drehen Sie das Vorzeichen, wenn nötig.
+- Schreiben Sie einen Satz für die Studienberatung: Soll sie Lerngruppen empfehlen?
+
+*3. Vergleichen (15 Minuten)*
+
+- Zeichnen Sie die Intervalle aller Teams untereinander an die Tafel, mit der Formel daneben.
+- Ordnen Sie sie nach der Größe der Schätzung. Welche Variable verschiebt das Ergebnis wohin?
+
+*4. Streiten (15 Minuten)*
+
+- Teams mit unterschiedlichen Formeln verteidigen ihren DAG. Erlaubt sind nur Argumente über *Ursachen und Zeitpunkte*, nicht über schmale Intervalle.
+- Stimmen Sie ab: Welcher Schätzung vertraut der Kurs?
+
+*5. Auflösen (10 Minuten)*
+
+- Öffnen Sie die Lösung. Hätte Ihnen irgendeine Zahl in der Modellausgabe das richtige Modell verraten?
+
+:::{.callout-tip collapse="true"}
+### Lösung
+```{r}
+#| include: false
+teams <- read_csv("Material/viele-teams.csv", show_col_types = FALSE) |>
+  mutate(lerngruppe = factor(lerngruppe, levels = c("nein", "ja")))
+team_formeln <- c("lerngruppe", "lerngruppe + vorwissen",
+                  "lerngruppe + vorwissen + stunden",
+                  "lerngruppe + vorwissen + zufrieden",
+                  "lerngruppe + vorwissen + stunden + zufrieden")
+team_ergebnis <- map(team_formeln, \(f) {
+  m <- stan_glm(as.formula(paste("punkte ~", f)), data = teams, refresh = 0, seed = 42)
+  p <- as.matrix(m)[, "lerngruppeja"]
+  tibble(formel = f, schaetzung = median(p),
+         unten = quantile(p, 0.025), oben = quantile(p, 0.975))
+}) |> list_rbind()
+stopifnot(
+  with(team_ergebnis, unten[2] < 6 & oben[2] > 6), team_ergebnis$oben[1] < 6,
+  team_ergebnis$oben[3] < 6, team_ergebnis$unten[3] < 3, team_ergebnis$oben[3] > 3,
+  team_ergebnis$schaetzung[4] < 0, team_ergebnis$oben[5] < 0
+)
+```
+
+Eingebaut sind *6 Punkte*: 3 direkt und 3, weil man in der Lerngruppe mehr Stunden lernt.
+
+```{r}
+#| echo: false
+#| label: tbl-projekt-teams-loesung
+#| tbl-cap: "Effekt der Lerngruppe (mit minus ohne) in fünf Modellen, eingebaut: 6 Punkte"
+team_ergebnis |>
+  transmute(
+    modell = paste0("`punkte ~ ", formel, "`"),
+    schaetzung = zahl(schaetzung, 1),
+    intervall = paste0("[", zahl(unten, 1), ", ", zahl(oben, 1), "]")
+  ) |>
+  knitr::kable(col.names = c("Modell", "Schätzung", "95%-Intervall"), align = "lrr")
+```
+
+- *Vorwissen* ist der Konfundierer: Wer wenig weiß, sucht sich hier eher eine Lerngruppe. Ohne Vorwissen im Modell sieht die Lerngruppe fast nutzlos aus.
+- *Stunden* sind ein Mediator. Mit ihnen im Modell bleibt nur der direkte Effekt von 3 Punkten übrig.
+- *Zufrieden* ist eine Kollision, denn Lerngruppe und Klausur machen beide zufrieden. Mit ihr im Modell verschwindet der Vorteil oder kehrt sich um.
+
+Das Modell mit *allen* Variablen liegt am weitesten daneben.
+Das richtige verrät keine Zahl in der Ausgabe, sondern nur der DAG.
+Das [Skript](Material/viele-teams-simulieren.R){download="viele-teams-simulieren.R"} zeigt, wie die Daten entstanden sind.
+:::
+
+Kehren Sie danach zu Ihrer *eigenen* Studie zurück: Welche Formel steht in Ihrer Präregistrierung, und könnten Sie jede Variable darin so verteidigen?
+
+
 ## Aufgaben
 
 :::{#exr-sicherheitshalber}

@@ -575,6 +575,102 @@ Das Wichtigste in Kürze:
 - Wer an der Studie teilnimmt, ist mindestens so wichtig wie die Anzahl: Eine große, aber einseitige Stichprobe liefert ein genaues und womöglich falsches Ergebnis, s. @sec-paper-pruefen.
 
 
+## Projekt im Unterricht: Der Kurs als Forschungswelt {#sec-projekt-forschungswelt}
+
+Heute führt jede Person im Kurs *dieselbe* kleine Studie durch, mit derselben Wahrheit.
+Die Ergebnisse werden trotzdem verschieden sein.
+Danach planen Sie Ihre eigene Stichprobe.
+
+:::{.callout-note}
+### Auf einen Blick
+- *Dauer*: etwa 75 Minuten
+- *Team*: erst allein, dann 4 Personen
+- *Material*: die Funktionen `eine_studie()` und `viele_studien()` aus dem Kapitel, eine Tafel mit Zahlenstrahl von -2 bis 1
+- *Ergebnis*: ein Diagramm mit allen Studien des Kurses und eine Planungstabelle für Ihre Studie
+:::
+
+*1. Jede Person eine Studie (10 Minuten)*
+
+Zählen Sie durch, sodass jede Person eine andere Nummer hat.
+Setzen Sie Ihre Nummer als Seed ein:
+
+```{r}
+#| echo: true
+#| eval: false
+set.seed(17)   # hier Ihre Nummer
+eine_studie(n = 20, effekt = -0.5)
+```
+
+Schreiben Sie einen Satz auf, als wäre das Ihre *echte* Studie: Was haben Sie herausgefunden?
+
+*2. Alles an die Tafel (15 Minuten)*
+
+- Zeichnen Sie Ihr Intervall und Ihre Schätzung über den Zahlenstrahl, eine Zeile pro Person. Es entsteht ein Bild wie in @fig-schwanken.
+- Zählen Sie: Wie viele Intervalle enthalten die Null nicht?
+- Nun spielen Sie Fachzeitschrift: Nur diese Studien werden "gedruckt". Die übrigen decken Sie ab.
+- Vergleichen Sie die mittlere Schätzung *aller* Studien mit der mittleren Schätzung der *gedruckten*. Was würde jemand glauben, der nur die Zeitschrift liest?
+
+*3. Das Budget (20 Minuten)*
+
+Jedes Team bekommt ein ausgedachtes Budget von 100 Punkten und soll die Teststärke möglichst hoch treiben.
+Zum Start ist `n = 20`, `effekt = -0.5` und `streuung = 1`. Kaufen können Sie:
+
+| Maßnahme | Preis | Wirkung |
+|:-------------------|--:|:-----------|
+| Eine Person mehr *pro Gruppe* | 2 | `n` steigt um 1 |
+| Drei weitere Items, also genauer messen | 40 | `streuung = 0.85` |
+| Störungen verringern: ruhiger Raum für alle | 35 | `streuung` sinkt um weitere 0.1 |
+| Längere Lesezeit, der Unterschied wird deutlicher | 50 | `effekt = -0.6` |
+
+: Was Teststärke kostet (Preise und Wirkungen sind ausgedacht) {#tbl-projekt-budget tbl-colwidths="[52,12,36]"}
+
+- Schätzen Sie erst, welcher Einkauf der beste ist. Simulieren Sie danach mindestens drei:
+
+```{r}
+#| echo: true
+#| eval: false
+set.seed(42)
+viele_studien(1000, n = 20, effekt = -0.5, streuung = 1) |>
+  summarise(teststaerke = mean(unten > 0 | oben < 0))
+```
+
+- Das Team mit der höchsten Teststärke verrät seinen Einkauf.
+
+*4. Ihre Studie (20 Minuten)*
+
+- Legen Sie Ihren kleinsten bedeutsamen Effekt und Ihre Annahme zur Streuung fest, jeweils mit Grund.
+- Füllen Sie eine Tabelle mit neun Feldern aus: drei Stichprobengrößen (pessimistisch, realistisch, optimistisch) mal drei Effekte (halb so groß, wie angenommen, doppelt so groß).
+- Teilen Sie die Simulationen im Team auf. Prüfen Sie ein Feld mit `power.t.test()` nach.
+
+*5. Besprechen (10 Minuten)*
+
+- Jedes Team nennt einen Satz: "Mit unserer Stichprobe können wir ..., aber nicht ..."
+- Welche Maßnahme aus dem Budgetspiel könnten Sie in Ihrer Studie wirklich umsetzen?
+
+:::{.callout-tip collapse="true"}
+### Was herauskommen sollte
+```{r}
+#| include: false
+ts <- function(n, delta, sd) prozent(power.t.test(n = n, delta = delta, sd = sd)$power)
+```
+
+- *Tafel*: Nur etwa ein Drittel der Studien findet den Unterschied, und die "gedruckten" überschätzen ihn deutlich. In einem kleinen Kurs können die Zahlen davon abweichen.
+- *Budget*: Zum Start beträgt die Teststärke `r ts(20, 0.5, 1)`. Die Tabelle zeigt vier mögliche Einkäufe:
+
+| Einkauf | n pro Gruppe | Teststärke |
+|:------------------|--:|--:|
+| Nur Personen | 70 | `r ts(70, 0.5, 1)` |
+| Längere Lesezeit und 25 Personen | 45 | `r ts(45, 0.6, 1)` |
+| Mehr Items und 30 Personen | 50 | `r ts(50, 0.5, 0.85)` |
+| Mehr Items, ruhiger Raum und 12 Personen | 32 | `r ts(32, 0.5, 0.75)` |
+
+: Teststärke für vier Einkäufe, berechnet mit `power.t.test()` {#tbl-projekt-budget-loesung tbl-colwidths="[56,22,22]"}
+
+Unter diesen vier Einkäufen liegen die Personen knapp vorn. In Ihrer Studie sind Personen oft das Teuerste, und dann lohnt sich genaueres Messen.
+Kleine Abweichungen Ihrer Simulation von der Tabelle sind Zufall.
+:::
+
+
 ## Aufgaben
 
 :::{#exr-n-pro-gruppe}

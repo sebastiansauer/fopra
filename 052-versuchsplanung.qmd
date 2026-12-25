@@ -414,6 +414,74 @@ Das Wichtigste in Kürze:
 - @lakens_equivalence_2018 zeigen, wie man begründet, welcher Unterschied einen noch interessiert, und wie man prüft, ob ein Effekt kleiner ist.
 
 
+## Projekt im Unterricht: Ein Experiment in 75 Minuten {#sec-projekt-experiment}
+
+Merkt man sich Wörter besser, wenn man sie sich *bildlich vorstellt*, als wenn man sie in Gedanken *wiederholt*?
+Der Kurs plant das Experiment, führt es an sich selbst durch und sucht danach die Schwachstellen.
+
+:::{.callout-note}
+### Auf einen Blick
+- *Dauer*: etwa 75 Minuten
+- *Team*: 4 Personen; Versuchspersonen sind alle, die mitmachen möchten
+- *Material*: eine Liste mit 20 Wörtern (hat Ihre Lehrperson), Anweisungszettel, Papier, Stoppuhr
+- *Ergebnis*: ein Versuchsplan, eigene Daten und eine Liste mit Verbesserungen
+:::
+
+:::{.callout-important}
+### Freiwillig und ohne Namen
+Das ist eine Übung unter Leitung Ihrer Lehrperson, keine Datenerhebung für Ihre Studie.
+Die Teilnahme ist freiwillig. Auf den Zetteln steht kein Name, und nach der Stunde werden sie vernichtet.
+Für Ihre eigene Studie gilt weiter: erst die Freigabe, dann die Erhebung, s. @sec-recht-ethik.$\square$
+:::
+
+*1. Planen (20 Minuten)*
+
+Jedes Team schreibt einen halbseitigen Plan. Entscheiden Sie:
+
+- *Hypothese*: Wer, welcher Vergleich, welche Messung, welche Richtung? Welches Ergebnis spräche dagegen?
+- *Anweisungen*: Schreiben Sie beide im Wortlaut auf. Sie dürfen sich nur in *einer* Sache unterscheiden.
+- *Zuteilung*: Wie entscheidet der Zufall für jede Person einzeln, wenn alle im selben Raum sitzen?
+- *Messung*: Was zählt als richtig erinnert? Was ist mit Schreibfehlern, Mehrzahl oder Wörtern, die gar nicht vorkamen?
+- *Ausfälle*: Was geschieht mit Personen, die die Anweisung nicht befolgt haben?
+
+*2. Einigen (5 Minuten)*
+
+- Zwei Teams stellen ihren Plan vor. Der Kurs übernimmt einen davon und ergänzt höchstens zwei Punkte.
+- Ab jetzt wird am Plan nichts mehr geändert.
+
+*3. Durchführen (15 Minuten)*
+
+1. Mischen Sie die Anweisungszettel, und teilen Sie sie verdeckt aus. Jede Person liest nur den eigenen.
+2. Ihre Lehrperson liest die 20 Wörter vor, alle drei Sekunden eines.
+3. Alle zählen eine Minute lang leise in Dreierschritten von 200 rückwärts.
+4. Alle schreiben zwei Minuten lang auf, woran sie sich erinnern.
+5. Tauschen Sie die Zettel, und zählen Sie die richtigen Wörter nach der vereinbarten Regel. Notieren Sie auch, ob die Anweisung befolgt wurde.
+
+*4. Auswerten (15 Minuten)*
+
+- Zeichnen Sie jede Person als Punkt an die Tafel, getrennt nach Gruppe.
+- Berechnen Sie die Mittelwerte und den Unterschied. Zählen Sie für jede Gruppe, wer fehlt.
+- Was sagt Ihre Hypothese dazu? Legen Sie sich auf "dafür", "dagegen" oder "offen" fest.
+
+*5. Angreifen (20 Minuten)*
+
+- Jedes Team nennt die *beste andere Erklärung* für das Ergebnis und einen Vorschlag, sie auszuschließen.
+- Wäre ein Vergleich *innerhalb* der Personen besser gewesen? Was müsste man dann an den Wörtern ändern?
+- Was hat bei der Durchführung nicht so geklappt, wie es im Plan stand?
+
+:::{.callout-tip collapse="true"}
+### Lösungsskizze: typische Schwachstellen
+- *Anweisung nicht befolgt*: Manche in der Gruppe "wiederholen" stellen sich die Wörter trotzdem vor. Das verkleinert den Unterschied. Wer sie aussortiert, vergleicht aber womöglich keine gleichwertigen Gruppen mehr.
+- *Erwartung*: Alle kennen die Hypothese. Wer wiederholen soll, strengt sich vielleicht weniger an.
+- *Zählen*: Wer auszählt, kennt womöglich die Gruppe. Besser ist es, nur die Liste der Wörter weiterzugeben.
+- *Material*: Alltagsgegenstände lassen sich leicht vorstellen. Für Wörter wie "Gerechtigkeit" kann das Ergebnis anders ausfallen.
+- *Innerhalb*: Man bräuchte zwei Wortlisten und eine zufällige Reihenfolge. Wer einmal gelernt hat, sich Bilder vorzustellen, tut es aber vielleicht auch beim zweiten Mal.
+- *Größe*: Ein Kurs ist eine kleine Stichprobe. Wie viel sie taugt, klären Sie in Woche 7.
+:::
+
+Übertragen Sie zum Schluss mindestens *eine* Lehre auf den Versuchsplan Ihrer eigenen Studie.
+
+
 ## Aufgaben
 
 :::{#exr-hypothese-pruefbar}

@@ -46,6 +46,35 @@ Außerdem können Sie mit simulierten Daten gefahrlos mit KI arbeiten.$\square$
 :::
 
 
+## Projekte im Unterricht {#sec-projekte}
+
+In jedem Werkstattkapitel gibt es ein *Projekt*, das Sie im Unterricht im Team bearbeiten.
+Es dauert etwa 60 bis 80 Minuten und endet mit etwas Greifbarem.
+Einige Projekte bringen direkt Ihre eigene Studie voran. In den anderen üben Sie an einem gemeinsamen Fall, was Sie danach auf Ihre Studie übertragen.
+Die kürzeren Aufgaben am Ende der Kapitel eignen sich zum Üben zu Hause.
+
+| Woche | Projekt | Ergebnis |
+|--:|:---------------|:-----------|
+| 1 | Wie oft irrt die KI?, s. @sec-projekt-ki-trefferquote | Trefferquote für kurze und gute Aufträge |
+| 2 | Literatursprint, s. @sec-projekt-literatursprint | Notiznetz und Forschungsfrage |
+| 3 | Die Gutachterkonferenz, s. @sec-projekt-gutachten | Teamgutachten zu einem Paper |
+| 4 | Eine Schlagzeile vor Gericht, s. @sec-projekt-schlagzeile | DAG, Urteil und bessere Studie |
+| 5 | Ein Experiment in 75 Minuten, s. @sec-projekt-experiment | Versuchsplan mit eigenen Daten |
+| 6 | Der Fragebogen auf Papier, s. @sec-projekt-papierfragebogen | Zweimal getesteter Prototyp |
+| 7 | Der Kurs als Forschungswelt, s. @sec-projekt-forschungswelt | Planungstabelle für Ihre Stichprobe |
+| 8 | Die Ethikkommission tagt, s. @sec-projekt-ethikkommission | Überarbeiteter Kurzantrag |
+| 8 | Die versteckte Wahrheit, s. @sec-projekt-versteckte-wahrheit | Skript, das eine blinde Probe bestanden hat |
+| 9 | Schreibwerkstatt Methodenteil, s. @sec-projekt-schreibwerkstatt | Geprüfter Methodenteil |
+| 10 | Die Datenklinik, s. @sec-projekt-datenklinik | Aufbereitungsskript mit Protokoll |
+| 11 | Viele Teams, ein Datensatz, s. @sec-projekt-viele-teams | Schätzungen aller Teams im Vergleich |
+| 12 | Begutachtung wie bei einer Zeitschrift, s. @sec-projekt-begutachtung | Überarbeiteter Ergebnisteil mit Antwortbrief |
+| 13 | Drei Entwürfe, zehn Sekunden, s. @sec-projekt-posterentwurf | Getesteter Papierentwurf |
+
+: Projekte im Unterricht {#tbl-projekte tbl-colwidths="[8,52,40]"}
+
+In Woche 14 ist der Probelauf mit Ihrem Poster das Projekt, s. @sec-probelauf.
+
+
 ## Werkzeuge
 
 - *Positron* (oder RStudio) mit R für die Datenauswertung
