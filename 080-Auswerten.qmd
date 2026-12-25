@@ -443,7 +443,6 @@ Im Folgenden sind die Vorteile der oben genannten klickbasierten Software-Progra
 - kostenlos
 - aktueller
 - umfassend (klickbasierte Software kann nicht alles, was man braucht)
-- steilere Lernkurve
 
 *Beispiele:* [R](https://www.r-project.org/), [Python](https://www.python.org/)
 :::
@@ -548,7 +547,7 @@ Mit `help(ggpubr)` bekommen Sie Einblick in die Hilfeseite von [ggpubr](https://
 gghistogram(extra, x = "extra_mean", add = "mean") +
   labs(x = "Extraversion (Mittelwert)",
        y = "Häufigkeit",
-       caption = "Die gestrichelte horizontale Linie zeigt den Mittelwert der Verteilung.")
+       caption = "Die gestrichelte vertikale Linie zeigt den Mittelwert der Verteilung.")
 ```
 
 
@@ -569,7 +568,7 @@ extra_no_na <-
 gghistogram(extra_no_na, x = "extra_mean", add = "mean", facet.by = "sex") +
   labs(x = "Extraversion (Mittelwert)",
        y = "Häufigkeit",
-       caption = "Die gestrichelte horizontale Linie zeigt den Mittelwert der Verteilung.")
+       caption = "Die gestrichelte vertikale Linie zeigt den Mittelwert der Verteilung.")
 ```
 
 Gerade bei vielen Gruppen kann aber ein Boxplot übersichtlicher sein.

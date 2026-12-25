@@ -493,11 +493,12 @@ Zweitens ist auch die **Richtung des Zusammenhangs** unklar. Selbst wenn zwei Va
 
 Drittens können Zusammenhänge auch **zufällig** entstehen, insbesondere bei kleinen Stichproben oder bei vielen getesteten Variablen.
 
-Um Kausalität nachzuweisen, sind daher strengere Forschungsdesigns erforderlich. Besonders wichtig sind **Experimente**, bei denen eine Variable gezielt manipuliert wird und andere Einflussfaktoren kontrolliert werden. Durch Randomisierung kann sichergestellt werden, dass sich Gruppen nur in der untersuchten Variable unterscheiden.
+Um Kausalität nachzuweisen, sind daher strengere Forschungsdesigns erforderlich. Besonders wichtig sind **Experimente**, bei denen eine Variable gezielt manipuliert wird und andere Einflussfaktoren kontrolliert werden. Durch Randomisierung unterscheiden sich die Gruppen *im Erwartungswert* nur in der untersuchten Variable; in einer einzelnen (vor allem kleinen) Stichprobe können zufällige Unterschiede bleiben.
 
 Zusammenfassend gilt: 
-**Korrelation ist eine notwendige, aber keine hinreichende Bedingung für Kausalität.**
+**Korrelation ist weder eine hinreichende noch eine notwendige Bedingung für Kausalität.**
 Nur weil zwei Variablen zusammenhängen, bedeutet das nicht, dass eine die Ursache der anderen ist.
+Umgekehrt kann ein Kausaleffekt vorliegen, ohne dass sich eine Korrelation zeigt, etwa wenn sich zwei Effekte gegenseitig aufheben oder der Zusammenhang nicht linear ist.
 
 :::
 ::::
@@ -928,14 +929,18 @@ Abgesehen davon muss eine hohe Zitationszahl eines Fachartikels auch kein Garant
 
 Einige renommierte Journale in der Wirtschaftspsychologie sind:
 
-- Journal of Applied Psychology Personnel 
-- Psychology Academy of Management 
-- Journal Academy of Management Review 
-- Organizational Behavior and Human Decision Processes 
-- Administrative Science Quarterly Journal of Management 
-- Psychological Bulletin 
-- Psychological Review Journal of Personality and Social Psychology 
-- Annual Review of Psychology Science (selten Beiträge aus Me-/WiPsy)
+- Journal of Applied Psychology
+- Personnel Psychology
+- Academy of Management Journal
+- Academy of Management Review
+- Organizational Behavior and Human Decision Processes
+- Administrative Science Quarterly
+- Journal of Management
+- Psychological Bulletin
+- Psychological Review
+- Journal of Personality and Social Psychology
+- Annual Review of Psychology
+- Science (selten Beiträge aus Me-/WiPsy)
 
 
 
@@ -1018,8 +1023,8 @@ Hier sind einige Gütekriterien für Hypothesen:
 
 #### Aussageform
 
-Ist eine Hypothese nicht in Aussagenform, so ist es gar keine Hypothese. E
-ine Aussage ist ein Satz, der wahr oder falsch sein kann^[einen "Wahrheitswert" besitzt]. Beispiele für eine Aussage sind "Paris ist die Hauptstadt von Spanien" oder "(Alle) Einhörner mögen rosa Pullis"^[Aussagen der Art "E sind r" sind (immer) zu verstehen als "Alle E sind r".] *Keine* Aussage wäre "Entweder ist x=1 oder nicht"^[eine Tautologie] oder "Hilft Lernen beim Studienerfolg?". Aussagen sind somit (prinzipiell) falsifizierbar.^[Karl Popper: "Ein empirisch-wissenschaftliches System muss an der Erfahrung scheitern können."]
+Ist eine Hypothese nicht in Aussagenform, so ist es gar keine Hypothese. 
+Eine Aussage ist ein Satz, der wahr oder falsch sein kann^[einen "Wahrheitswert" besitzt]. Beispiele für eine Aussage sind "Paris ist die Hauptstadt von Spanien" oder "(Alle) Einhörner mögen rosa Pullis"^[Aussagen der Art "E sind r" sind (immer) zu verstehen als "Alle E sind r".] *Keine* Aussage wäre "Hilft Lernen beim Studienerfolg?", denn eine Frage ist weder wahr noch falsch. Nicht jede Aussage taugt als Hypothese: "Entweder ist x=1 oder nicht" ist zwar eine Aussage, aber immer wahr^[eine Tautologie] und daher nicht falsifizierbar. Eine wissenschaftliche Hypothese muss hingegen (prinzipiell) falsifizierbar sein.^[Karl Popper: "Ein empirisch-wissenschaftliches System muss an der Erfahrung scheitern können."]
 
 #### Empirischer Gehalt
 
@@ -1068,7 +1073,7 @@ Schauen Sie sich einmal folgende Beispiele dazu an:
 
 
 :::{.callout-note}
-Im kritischen Rationalismus ist es nicht möglich, Hypothesen zu falsifizieren [@popper_logik_2013]. Das typische Beispiel lautet "Alle Schwäne sind weiß". 
+Im kritischen Rationalismus ist es nicht möglich, Hypothesen zu verifizieren [@popper_logik_2013]. Das typische Beispiel lautet "Alle Schwäne sind weiß". 
 Zwar ist die Hypothese gut zu falsifizieren, aber nicht leicht zu verifizieren. 
 Denn: hat man einige weiße Schwäne (aber keine andersfarbigen) gesehen, 
 kann man nicht sicher sein, dass es nicht andernorts solche Tiere gibt. 
@@ -1235,7 +1240,7 @@ hängt positiv zusammen mit dem Messwert der Frustrationsschwelle (F) nach Süß
 #### Statistische Hypothese
 
 Eine statistische Hypothese gibt die "Zahlenbasis" an, anhand derer die Bestätigung oder Widerlegung festmachen kann. Um die O-Hypothese von Ambiguität und Frustration zu einer statistischen Hypothese zu befördern, könnte man formulieren: $r(A,F) > 0$. 
-Das soll heißen, dass der (Pearson'sche) Korrelationskoeffizient zwischen den Größen $A$ und $A$ positiv ist, laut der Hypothese.
+Das soll heißen, dass der (Pearson'sche) Korrelationskoeffizient zwischen den Größen $A$ und $F$ positiv ist, laut der Hypothese.
 
 
 
@@ -1248,7 +1253,7 @@ Das soll heißen, dass der (Pearson'sche) Korrelationskoeffizient zwischen den G
 - $R^2 > 0.23$: "Die erklärte Varianz ($R^2$) ist größer als 23 %".
 - $\rho > 0$: "Es gibt einen positiven Zusammenhang (gemessen mit der Pearson-Korrelation)."
 - $\beta_1 > 0$: "Der Regressionskoeffizient beta 1 ist positiv". Das zugrundeliegende Regressionsmodell muss an anderer Stelle definiert sein.
-- $r(E, V) > 0$: "Es gibt eine positive Korrelation von negativer Erfahrung mit KI und Vertrauen in KI"
+- $r(E, V) < 0$: "Es gibt eine negative Korrelation von negativer Erfahrung mit KI und Vertrauen in KI"
 :::
 
 
@@ -1287,10 +1292,10 @@ Vorherzusagen, dass Männer in einem von vielen Kriterien einen höheren Mittelw
 Je höher der empirische Gehalt, desto falsifizierbarer die Hypothese (und desto wertvoller die Hypothese^[ceteris paribus, wie so oft]) und desto wertvoller.
 Je gewagter die Hypothese, desto leichter wäre sie zu falsifizieren, wenn sie falsch sein sollte.
 Eine häufige Form von Hypothesen ist (in geringer entwickelten Wissenschaftszweigen) ist daher die *Nullhypothese*: 
-Der Unterschied (im Mittelwert) zwischen Gruppe 1 und 2 ist gleich *Null*. In mathematischer Notation: $\bar{X_1} = \bar{X_2}$.
+Der Unterschied (im Mittelwert) zwischen Gruppe 1 und 2 ist gleich *Null*. In mathematischer Notation: $\mu_1 = \mu_2$.
 
 Die Forschungshypothese ist hingegen meist das logische Gegenteil der Nullhypothese: Das also ein Effekt vorliegt, das der Mittelwertsunterschied eben nicht Null ist.
-Etwa: Gruppe 1 hat einen höheren Mittelwert als Gruppe 2. In mathematischer Notation: $X_1 > X_2$.
+Etwa: Gruppe 1 hat einen höheren Mittelwert als Gruppe 2. In mathematischer Notation: $\mu_1 > \mu_2$.
 
 Die *Forschungshypothese* - Ihre Hypothese! -  ist fast immer das *Gegenteil* der Nullhypothese: Meist glaubt man, dass es einen Effekt gibt, dass ein Effekt eben nicht Null ist.
 Man prüft also, ob die Evidenz gegen die Nullhypothese bzw. zugunsten der Forschungshypothese spricht.
@@ -1313,7 +1318,7 @@ Man geht also davon aus, dass die wissenschaftliche Hypothese gilt oder zumindes
 
 Umgekehrt sagt man, wenn p < .05 ist, dass man die Nullhypothese verwirft (ablehnt).
 Praktisch heißt das in diesem Fall meist, man verhält sich so, als ob die Hypothese wahr sei.
- Studienergebnisse mit p > .05 werden als „nicht signifikant“ bezeichnet und die Hypothese verworfen. Man geht dann also davon aus, dass die Hypothese falsch ist.
+ Studienergebnisse mit p > .05 werden als „nicht signifikant“ bezeichnet: Die Nullhypothese wird nicht verworfen. Das heißt aber *nicht*, dass die Forschungshypothese falsch ist oder die Nullhypothese stimmt. Vielleicht war nur die Stichprobe zu klein, um einen Effekt zu entdecken. Fehlende Evidenz für einen Effekt ist keine Evidenz für das Fehlen eines Effekts.
 
 In der *Bayes-Statistik* könnte man analog z. B. prüfen, ob die Post-Verteilung zu 95% oberhalb  der Null liegt. Solches Schwarz-Weiß-Verhalten hat Vor- und Nachteile.
 

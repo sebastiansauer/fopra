@@ -171,7 +171,9 @@ Ein anderer Grund ist, dass Sie mit einer Skriptsprache (wie R) ein "Kochrezept"
 #### Zeilenweises zusammenführen
 
 :::{#exm-bind-rows}
-*Jede Versuchsperson* Ihrer Studie hat zwei (oder mehrere) Fragebögen ausgefüllt. In Datensatz A finden sich die ersten paar Variablen und in Datensatz B die restlichen Variablen. Aber in beiden Datensätzen kommen alle Personen vor. $\square$
+*Jede Gruppe* Ihrer Studie wurde getrennt befragt (z.B. weil Sie unterschiedliche experimentelle Gruppen untersucht haben). 
+Sie haben also zwei Datensätze mit unterschiedlichen Personen (nämlich in Datensatz A die Personen der Gruppe A und in Datensatz B die Personen der Gruppe B). 
+Aber in jedem Datensatz finden sich die gleichen Variablen. $\square$
 :::
 
 @fig-bind-rows veranschaulicht das zeilenweise Zusammenführen.
@@ -214,9 +216,7 @@ mtcars_gesamt <-  # Datensatz gesamt ist
 
 
 :::{#exm-bind-cols}
-*In jeder Gruppe* Ihrer Studie wurde ein anderer Fragebogen ausgefüllt (z.B. weil Sie unterschiedliche experimentelle Gruppen untersucht haben). 
-Sie haben also zwei Datensätze mit unterschiedlichen Personen (nämlich in Datensatz A die Personen der Gruppe A und in Datensatz B die Personen der Gruppe B). 
-Aber in jedem Datensatz finden sich die gleichen Variablen. $\square$
+*Jede Versuchsperson* Ihrer Studie hat zwei (oder mehrere) Fragebögen ausgefüllt. In Datensatz A finden sich die ersten paar Variablen und in Datensatz B die restlichen Variablen. Aber in beiden Datensätzen kommen alle Personen vor. $\square$
 :::
 
 
@@ -537,7 +537,7 @@ extra %>%
 recode_values(select = i02r,  # aus `easystats`
 recode = list(`1`=4, `2`=3, `3`=2, `4`=1), 
 append = TRUE) %>% 
-  select(i02, i02r) %>%  # zeige nur die beiden Item i02r und i02r_r
+  select(i02r, i02r_r) %>%  # zeige nur die beiden Item i02r und i02r_r
   head()
 ```
 
@@ -599,7 +599,7 @@ um die Sache zu illustrieren:
 ```{r}
 d <-
   tibble(person_nr = 1:3,
-         i01 = c("stimme überhaupt nicht zu", "stimmer eher zu", "stimme voll und ganz zu"))
+         i01 = c("stimme überhaupt nicht zu", "stimme eher zu", "stimme voll und ganz zu"))
 
 d
 ```
@@ -633,8 +633,13 @@ Was die ID-Spalte betrifft, sollte man aber fehlende Werte ersetzen, damit man j
 ```{r replace-na-in-id-col}
 extra_nona_in_id_col <-
   extra |> 
-  mutate(code = replace_na(code, "fehlt"))   # aus tidyverse
+  mutate(code = if_else(is.na(code), 
+                        paste0("fehlt_", row_number()),  # z.B. "fehlt_7"
+                        code))
 ```
+
+Durch die angehängte Zeilennummer bekommt jede Zeile mit fehlender ID einen *eigenen* Wert. 
+Würde man überall nur "fehlt" eintragen, könnte man diese Zeilen nicht auseinanderhalten.
 
 
 :::{#exr-nona-id}
@@ -858,12 +863,20 @@ etwa indem wir die Varianz berechnen.
 Eine Komplikation ist, dass Datensätze in R *spaltenweise* aufgebaut sind,
 wir aber das Ergebnis *pro Zeile* (Versuchsperson) haben möchten.
 
+Wichtig ist, dass wir die *ursprünglichen* Antworten betrachten, also *vor* dem Umpolen:
+Wer immer die erste Antwortoption ankreuzt, hat nach dem Umpolen einzelner Items unterschiedliche Werte und fiele nicht mehr auf.
+Im Datensatz `extra` sind die Items `i02r` und `i06r` schon umgepolt; wir machen das daher für diese Prüfung rückgängig.
+
 
 ```{r}
 extra2 <- 
 extra %>% 
+  mutate(i02 = 5 - i02r,  # Umpolen rückgängig machen
+         i06 = 5 - i06r) %>% 
   rowwise() %>% 
-  mutate(extra_var = var(c_across(i01:i10))) 
+  mutate(extra_var = var(c_across(c(i01, i02, i03:i05, i06, i07:i10)), 
+                         na.rm = TRUE)) %>%  # fehlende Antworten ignorieren
+  ungroup()
 
 extra2 %>% 
   select(extra_var) %>% 
@@ -1041,7 +1054,7 @@ Die Funktion `standardize()` z-standardisiert eine oder mehrere angegebene Spalt
 
 ```{r}
 extra_std %>% 
-  select(extra_mean) %>% 
+  select(extra_mean, extra_mean_z) %>% 
   slice_head(n = 3)
 ```
 

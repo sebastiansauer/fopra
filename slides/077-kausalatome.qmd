@@ -145,7 +145,7 @@ Kollision
 ::: {.fragment}
 **Ohne** Kontrolle von `date`: **keine** Scheinkorrelation — der Pfad ist blockiert.
 
-**Mit** Kontrolle von `date`: der Pfad `Looks → date → talent` öffnet sich — Scheinkorrelation entsteht.
+**Mit** Kontrolle von `date`: der Pfad `Looks → date ← talent` öffnet sich — Scheinkorrelation entsteht.
 :::
 
 ::: footer
@@ -221,12 +221,12 @@ Kollision
 
 ![](../_freeze/077-kausalatome/figure-html/fig-dag-ghost-1.png){width="35%"}
 
-- Es gibt "unheilbare" DAGs, in denen kein unverzerrter Kausaleffekt bestimmbar ist
+- Es gibt "unheilbare" DAGs, in denen der gesuchte Effekt nicht bestimmbar ist
 - `U`: unbeobachteter Einfluss (z. B. Nachbarschaft) auf `E` und `K`
 - `E` ist Kollisionsvariable auf diesem Pfad → Kontrolle von `E` verzerrt $G \rightarrow K$, selbst ohne `U` je zu messen
 
 ::: {.fragment}
-Fazit: Diesen DAG müssen wir verloren geben — zurück an den Schreibtisch, oder mehr Daten sammeln.
+Der *totale* Effekt von `G` auf `K` ist schätzbar (ohne Kontrolle von `E`), der *direkte* nicht. Dafür müssen wir den DAG verloren geben — zurück an den Schreibtisch, oder mehr Daten sammeln.
 :::
 
 ::: footer

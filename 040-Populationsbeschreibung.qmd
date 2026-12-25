@@ -613,7 +613,7 @@ Dabei gilt:
 
 - $\eta^2 = \frac{SS_{\text{Effekt}}}{SS_{\text{gesamt}}}$, in R `eta_squared(mein_aov_modell)`, aus dem Paket `easystats`
 
-- $f^2 = \frac{R^2}{1 - R^2}$, in R mit `r2(mein_lm)`, aus dem Paket `easystats` 
+- $f^2 = \frac{R^2}{1 - R^2}$; $R^2$ bekommt man in R mit `r2(mein_lm)`, aus dem Paket `easystats` 
 
 
 Auf dieser Basis leitet der Autor folgende (Mindest-)Stichprobengrößen ab,
@@ -622,10 +622,10 @@ s. @tbl-cohen2. Dabei typische Annahmen getroffen ($\alpha = .05$, $\beta=.2$).
 
 | Test                                | klein |    mittel |      groß |
 | ----------------------------------- | ----: | --------: | --------: |
-| **$t$-Test (unabhängig, zweiseitig)** |   394 |        64 |        26 |
+| **$t$-Test (unabhängig, zweiseitig), pro Gruppe** |   394 |        64 |        26 |
 | **$t$-Test (gepaart)**                |   199 |        34 |        15 |
 | **Korrelation ($r$)**                 |   783 |        85 |        29 |
-| **ANOVA (1 Faktor, 4 Gruppen)**     |   180 |        44 |        28 |
+| **ANOVA (1 Faktor, 4 Gruppen), pro Gruppe** |   274 |        45 |        19 |
 | **$\chi^2$-Test (df = 1)**              |   785 |        88 |        32 |
 
 : Mindestwerte des Stichprobenumfänge in Abhängigkeit der Effektstärke {#tbl-cohen2}
@@ -634,7 +634,7 @@ Für Regressionen hängt die Stichprobengröße nicht nur von der Effektgröße,
 
 | Prädiktoren \(k\) | klein | mittel | groß |
 |------------------:|------:|-------:|-----:|
-| 1 *(= r)*         |   783 |     85 |   29 |
+| 1                 |   395 |     55 |   25 |
 | 2                 |   481 |     67 |   30 |
 | 3                 |   547 |     76 |   34 |
 | 4                 |   599 |     84 |   38 |
@@ -670,7 +670,7 @@ Um die minimale Stichprobengröße für einen mittleren Effekt von $f^2$ zu bere
 kann man die Funktion `pwr.f2.test` verwenden, etwa so:
 
 ```{r}
-pwr.f2.test(u=5, f2=0.1/(1-0.1), sig.level=0.05, power = .8)
+pwr.f2.test(u=5, f2=0.15, sig.level=0.05, power = .8)
 ```
 
 Dabei gilt:
@@ -735,7 +735,7 @@ Nicht aufnehmen, wenn:
 Eine Kovariate sollte:
 
 1. zeitlich vor der UV liegen
-2. mit UV UND AV zusammenhängen können
+2. mit der AV zusammenhängen (hängt sie außerdem mit der UV zusammen, kann sie Confounding kontrollieren; hängt sie nur mit der AV zusammen, macht sie die Schätzung genauer)
 3. nicht durch die UV verursacht sein
 4. theoretisch begründet sein
 

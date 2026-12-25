@@ -133,8 +133,9 @@ Ein Effekt (eines Treatments $T$) ist hier definiert als der Unterschied im beob
 :::
 
 :::{#exm-kopfweh}
-Den Effekt des Ibuprofens (Treatment) auf den Kopfschmerz bezeichnen wir als $Y(1)$.
-Den Effekt der Gruppe ohne Treatment auf den Kopfschmerz bezeichnen wir als $Y(0)$.$\square$
+Den Kopfschmerz einer Person, wenn sie Ibuprofen (Treatment) nimmt, bezeichnen wir als $Y(1)$.
+Den Kopfschmerz derselben Person, wenn sie kein Ibuprofen nimmt, bezeichnen wir als $Y(0)$.
+Der Effekt des Ibuprofens ist die Differenz der beiden *potenziellen Ergebnisse*: $Y(1) - Y(0)$.$\square$
 :::
 
 :::{.callout-note}
@@ -144,10 +145,10 @@ Leider ist es unmöglich, einen Effekt direkt zu bestimmen.$\square$
 
 Leider ist es per definitionem unmöglich, zu messen, was der Fall wäre, wenn die Welt anders wäre bzw. wir eine andere Intervention angewendet hätten.
 Man spricht daher von einer kontrafaktischen Definition.
-Auf dieser Basis definiert man den mittleren Treatmenteffekt (average treatment effect, AVE) wie folgt (bei einer
+Auf dieser Basis definiert man den mittleren Treatmenteffekt (average treatment effect, ATE) wie folgt (bei einer
 Stichprobe oder Population der Größe N und für die AV Y).
 
-$$AVE = \sum_i^N[Y_i(1) - Y_i(0)]$$
+$$ATE = \frac{1}{N}\sum_{i=1}^N[Y_i(1) - Y_i(0)]$$
 
 
 
@@ -234,7 +235,7 @@ M[Messinstrument M] --> E
 
 
 1. *Treatment* (*Ursache* U) - *wie?*
-- ︎ Art und Menge des Treatment spielt natürlich eine Rolle (50 mg Ibuprofen wirken stärker  als 500 mg).
+- ︎ Art und Menge des Treatment spielt natürlich eine Rolle (500 mg Ibuprofen wirken stärker als 50 mg).
 
 2. *Versuchsperson* (bzw. ***O**bjekt*) O - *wer?*
 - Auf den Versuchsobjekten wird das Treatment angewendet und die Effekte gemessen.
@@ -693,6 +694,12 @@ Auf diese Weise können wichtige Alternativerklärungen für den beobachteten Ef
 >    👨‍🏫 Hey Bot, erkläre "Randomisierung".
 
 >    🤖 Randomisierung ist ein wichtiger Aspekt von Experimenten und bezieht sich auf den Prozess der zufälligen Zuweisung von Teilnehmern oder Einheiten zu den verschiedenen Behandlungsgruppen oder Bedingungen eines Experiments. Die Randomisierung soll sicherstellen, dass die Teilnehmer oder Einheiten jeder Gruppe ähnlich sind, bevor die experimentelle Behandlung durchgeführt wird. Durch die zufällige Zuweisung der Teilnehmer oder Einheiten zu den Gruppen wird sichergestellt, dass mögliche Störfaktoren oder Einflüsse, die die Ergebnisse beeinflussen könnten, gleichmäßig auf die verschiedenen Gruppen verteilt werden. Dadurch wird die interne Validität des Experiments gestärkt und die Wahrscheinlichkeit verringert, dass die Ergebnisse auf Zufälligkeiten oder systematischen Verzerrungen zurückzuführen sind. Die Randomisierung ist ein wichtiges Merkmal eines Experiments, da sie eine grundlegende Voraussetzung für die Interpretation der Ergebnisse und die Übertragbarkeit auf die Population darstellt. Ohne Randomisierung können Verzerrungen in der Stichprobe und eine Einschränkung der Generalisierbarkeit auftreten.^[ChatGTP, 2023-04-23, Prompt: "Erkläre Randomisieren als Merkmal eines Experiments".]
+
+:::{.callout-caution}
+### Hier irrt der Bot
+Das Randomisieren (zufälliges *Zuteilen* zu Gruppen) stärkt die *interne* Validität.
+Die Übertragbarkeit auf die Population wird dadurch *nicht* gesichert; dafür bräuchte es eine *Zufallsstichprobe*, also das zufällige *Ziehen* aus der Population. $\square$
+:::
 
 
 :::{#def-exp-kurz}

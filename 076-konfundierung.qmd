@@ -704,16 +704,15 @@ estimate_prediction(m2, data = tibble(bedrooms = 2, livingArea = 1200))
 ```
 
 
-Andere, aber ähnliche Frage: Wie viel kostet ein Haus mit sagen wir 4 Zimmern *gemittelt* über die verschiedenen Größen von `livingArea`?
-Stellen Sie sich alle Häuser mit 4 Zimmern vor (also mit verschiedenen Wohnflächen). 
-Wir möchten nur wissen, was so ein Haus "im Mittel" kostet.
-Wir möchten also die Mittelwerte pro `bedroom` schätzen, 
-gemittelt für jeden Wert von `bedroom` über `livingArea`.
+Andere, aber ähnliche Frage: Wie viel kostet ein Haus mit sagen wir 4 Zimmern, wenn es eine *mittlere* Wohnfläche (`livingArea`) hat?
+Stellen Sie sich Häuser mit verschiedener Zimmerzahl, aber gleicher (mittlerer) Wohnfläche vor.
+Wir möchten also pro Wert von `bedrooms` den *adjustierten* Mittelwert schätzen.
+Das ist nicht der mittlere Preis aller Häuser mit 4 Zimmern, denn diese haben im Schnitt auch mehr Wohnfläche.
 Die Ergebnisse stehen in @tbl-m2-estimate-pred2 und sind in @fig-m2-preds visualisiert.
 
 ```{r}
 #| label: tbl-m2-estimate-pred2
-#| tbl-cap: "Vorhersagen des Preises von Häusern mit verschiedener Zimmerzahl gemittelt über die verschiedenen Werte der Wohnfläche; basierend auf m2."
+#| tbl-cap: "Vorhersagen des Preises von Häusern mit verschiedener Zimmerzahl bei mittlerer Wohnfläche; basierend auf m2."
 estimate_means(m2, by = "bedrooms", length = 7)
 ```
 
@@ -723,7 +722,7 @@ estimate_means(m2, by = "bedrooms", length = 7)
 #| label: fig-m2-preds
 #| fig-asp: 0.3
 #| fig-cap: "Hauspreis als Funktion der Zimmerzahl, laut m2"
-#| fig-alt: "Flaches Liniendiagramm mit Punkten: x-Achse Anzahl Schlafzimmer, y-Achse vorhergesagter Hauspreis in USD laut m2, gemittelt über die Wohnfläche. Die Linie fällt gleichmäßig: Mehr Zimmer gehen bei gleicher Wohnfläche mit geringerem Preis einher."
+#| fig-alt: "Flaches Liniendiagramm mit Punkten: x-Achse Anzahl Schlafzimmer, y-Achse vorhergesagter Hauspreis in USD laut m2, bei mittlerer Wohnfläche. Die Linie fällt gleichmäßig: Mehr Zimmer gehen bei gleicher Wohnfläche mit geringerem Preis einher."
 estimate_means(m2, by = "bedrooms", length = 7) |>
   ggplot() +
   aes(x = bedrooms, y = Median) +
@@ -1072,12 +1071,13 @@ Kontrollieren Sie Konfundierer. $\square$
 
 
 
-### `m1` und `m2` passen nicht zu den Daten, wenn `km1` stimmt
+### `m2` spricht gegen `km1`
 
 
 Laut `km1` dürfte es keine Assoziation (Korrelation) zwischen `bedrooms` und `price` geben, wenn man `livingArea` kontrolliert, wie in @fig-km1 dargestellt.
 Es gibt aber noch eine Assoziation zwischen `bedrooms` und `price`, wenn man `livingArea` kontrolliert.
-Daher sind sowohl `m1` als auch `m2` nicht mit dem Kausalmodell `km1` vereinbar.
+Daher ist `m2` nicht mit dem Kausalmodell `km1` vereinbar.
+`m1` hingegen widerspricht `km1` nicht: Ohne Kontrolle von `livingArea` erwartet auch `km1` eine Assoziation zwischen `bedrooms` und `price`.
 
 
 ### Kausalmodell 2, `km2` 
@@ -1249,9 +1249,9 @@ Der DAG von `km1` ist in @fig-km1 zu sehen.
 ### Leider passen potenziell viele DAGs zu einer Datenlage
 
 
-Auf Basis der in Dons Modell dargestellten (Un-)Abhängigkeiten der Variablen sind noch weitere Kausalmodelle möglich.
+Auf Basis der in `km1` dargestellten (Un-)Abhängigkeiten der Variablen sind noch weitere Kausalmodelle möglich.
 
-In @fig-kms sind diese weiteren, möglichen Kausalmodelle für Dons Modell dargestellt. Dabei sind folgende Abkürzungen verwendet: `b`: bedrooms, `p`: price, `a` area (living area).
+In @fig-kms sind `km1` und diese weiteren, möglichen Kausalmodelle dargestellt. Dabei sind folgende Abkürzungen verwendet: `b`: bedrooms, `p`: price, `a` area (living area).
 
 Ja, der Job der Wissenschaft ist kein Zuckerschlecken.
 Aber wenn es einfach wäre, die Kausalstruktur der Phänomene zu entdecken,
@@ -1261,7 +1261,7 @@ wären sie längst erkannt, und alle Probleme der Menschheit gelöst.
 ```{r fig.width=9}
 #| echo: false
 #| label: fig-kms
-#| fig-cap: "Kausalmodelle, die potenziell geeignet sind für Dons Fragestellung"
+#| fig-cap: "Kausalmodelle mit denselben (Un-)Abhängigkeiten wie km1"
 #| fig-alt: "Drei nummerierte DAGs mit den Knoten a, b und p nebeneinander. 1: a ist Ursache von b und p. 2: p wirkt auf a, a wirkt auf b. 3: b wirkt auf a, a wirkt auf p. In allen dreien gibt es keinen Pfeil zwischen b und p."
 
 # dag_coords <-

@@ -164,7 +164,7 @@ Eine ausführlichere Darstellung des Messens findet sich z.B. bei @Eid2013.
 
 Ein Beispiel für diese "vernünftigen Regeln" ist:
 
-- Misst man zwei Stöcke A und C, wobei C länger ist als A ($C \succ A$), so muss die Zahl, die C zugeordnet wird ($Z(C)$) größer sein, als die Zahl, die Stock C zugeordnet wird ($Z(C)$): $C \succ A \Leftrightarrow Z(C) > Z(A)$, s. @fig-stoecke.
+- Misst man zwei Stöcke A und C, wobei C länger ist als A ($C \succ A$), so muss die Zahl, die C zugeordnet wird ($Z(C)$) größer sein, als die Zahl, die Stock A zugeordnet wird ($Z(A)$): $C \succ A \Leftrightarrow Z(C) > Z(A)$, s. @fig-stoecke.
 
 ![Drei Stöcke: A, B und C, wobei A und B gleich lang sind und C länger ist](img/stoekce.png){#fig-stoecke width="50%"}
 
@@ -548,16 +548,17 @@ Zwei denkbare Extrem-Szenarien sind︎
 ### Cronbachs Alpha
 Cronbachs Alpha ist ein gebräuchliches Maß der Reliabilität einer Skala,
 genauer der internen Konsistenz [@Buhner2011].
-Der Kennwert hat einen Wertebereich von 0 bis 1, wobei höhere Werte eine hörere Reliabilität anzeigen.
-Einfach ausgedrückt kann man den Kennwert als ein Maß der mittleren Korrelation der Items untereinander verstehen.
+Der Kennwert liegt meist zwischen 0 und 1, wobei höhere Werte eine höhere Reliabilität anzeigen.
+Negative Werte sind möglich; sie deuten oft darauf hin, dass Items nicht umgepolt wurden.
+Einfach ausgedrückt steigt der Kennwert mit der mittleren Korrelation der Items untereinander, aber auch mit der Anzahl der Items.
 Werte ab .7 werden mitunter als akzeptabel und ab .8 als gut eingeschätzt [@tavakol_making_2011].$\square$
 :::
 
-In der Regel macht es *wenig* Sinn, Cronbachs Alpha in der eigenen Stichprobe zu berechnen.
-Der Grund liegt in der kleineren Stichprobe Ihrer Studie im Vergleich zur Validierungsstichprobe des Messintruments.
-Würde man diesen (oder jeden beliebigen anderen) Kennwert in einer kleineren anstelle einer größeren Stichprobe berechnen, so erhielte man einen ungenaueren ("verrauschten") Kennwert.
+Berichten Sie Cronbachs Alpha für Ihre eigene Stichprobe.
+Der Grund ist, dass die Reliabilität keine feste Eigenschaft des Messinstruments ist, sondern für die Messwerte einer bestimmten Stichprobe gilt.
 
-Eine Ausnahme von dieser Regel ist, wenn Ihre Stichprobe groß ist oder wenn Sie ein bisher ungeprüftes Instrument verwenden.
+In einer kleinen Stichprobe ist der Kennwert allerdings ungenau ("verrauscht").
+Nennen Sie daher zusätzlich den Wert aus der (meist größeren) Validierungsstichprobe des Messinstruments, möglichst auch ein Konfidenzintervall.
 
 Eine statistisch aussagekräftigere Variante zu Cronbachs alpha ($\alpha$) ist McDonalds Omega ($\omega$) [@hayes_use_2020].
 
