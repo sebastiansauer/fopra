@@ -76,7 +76,7 @@ Die Darstellung zielt auf ein "so-geht's" ab, nicht auf eine vollständige Darst
 Praktisch gesehen heißt das, dass Sie ein Regressionsmodell der Art `AV ~ UV1 + UV2 + ...` aufstellen, s. @sec-overview-stats. 
 
 Welche bzw. wie viele UV sollte man in ein (Regressions-)Modell aufnehmen?
-Nehmen Sie alle Variablen auf, von denen Sie annehmen, dass sie Ursachen Ihrer AV sind.
+Nehmen Sie Ihre UV auf sowie weitere Variablen, von denen Sie annehmen, dass sie Ursachen Ihrer AV sind -- aber keine Variablen, die ihrerseits von der UV beeinflusst werden (wie Mediatoren).
 
 Berechnen Sie also *nicht* für jede UV ein eigenes Modell, sondern packen Sie alle UV in ein einziges Regressionsmodell. Das beinhaltet auch Konfundierungsvariablen und sonstige Ursachen der AV, die für Ihre Fragestellung nicht so interessant sind (wie Alter und Geschlecht), aber helfen, zu genaueren Schätzungen zu kommen.
 
@@ -106,7 +106,7 @@ Suchen Sie sich das Design heraus, das zu Ihrer Studie passt.
 
 ### Design
 
-@sauer_effect_2023 untersuchten in einer Querschnittsstudie den Effekt des Wirkstoffs *Bringtnixtin* auf die fluide Intelligenz. Die Autoren nahmen an, dass der Wirkstoff den individuellen Wert der abhängigen Variable erhöhen würde.
+@sauer_effect_2023 untersuchten in einem Experiment (mit einmaliger Messung der AV) den Effekt des Wirkstoffs *Bringtnixtin* auf die fluide Intelligenz. Die Autoren nahmen an, dass der Wirkstoff den individuellen Wert der abhängigen Variable erhöhen würde.
 
 
 Der Ablauf (aus Sicht der Probandis) ist in @fig-bringtnixtin-flow dargestellt.
@@ -226,7 +226,7 @@ d_bringtnixtin_summary
 ```
 
 Die deskriptiven Kennwerte sind in @fig-bringtnixtin-desk1 bzw. @fig-bringtnixtin-desk2 visualisiert.
-Das sieht nicht gerade nach einem großen Effekt aus ...^[Die Mittelwerte der beiden Gruppen sind praktisch identisch.]
+Der Mittelwert der Experimentalgruppe liegt etwa 0.76 z-Einheiten *unter* dem der Kontrollgruppe, also entgegen der Hypothese. Allerdings streuen die Werte innerhalb der Gruppen stark.
 
 ::::{.panel-tabset}
 
@@ -647,7 +647,8 @@ plot(graphLayout(mein_modell))
 ### Deskriptive Analyse
 
 Eine einfache (und sinnvolle) Art, solche Studiendesigns auszuwerten, ist die Bildung einer Differenz-Variable^[auch Delta-Variable genannt].
-Diese Differenzvariable gibt die Veränderung der fluiden Intelligenz durch die Intervention an.
+Diese Differenzvariable gibt an, wie sich die fluide Intelligenz einer Person von der Vorher- zur Nachher-Messung verändert hat.
+Der Effekt der Intervention ist erst der *Unterschied* dieser Veränderung zwischen den Gruppen, denn auch ohne Wirkstoff können sich die Werte verändern (z.B. durch Übung).
 Anders gesagt: Die Differenz ist der IQ-Wert einer Person *nach* der Intervention minus dem IQ-Wert *vor* der Intervention: $d = y_2 - y_1$:
 
 ```{r}
@@ -822,7 +823,7 @@ Forschungsfrage:
 >    Hat die Diagrammart einen Einfluss auf die Behaltensleistung? Anders gesagt: Unterscheiden sich die Diagrammarten in ihrem Einfluss auf die mittlere Behaltensleistung?
 
 
-Die zugehörige statistische Hypothese kann man so formulieren: $\bar{d} \ne 0$, wobei $d = y_1 - y_2$.
+Die zugehörige statistische Hypothese kann man so formulieren: $\mu_d \ne 0$, wobei $d = y_1 - y_2$ und $\mu_d$ der Mittelwert von $d$ in der Population ist.
 $d$ misst also den Unterschied der Behaltensleistung von animierten und statischen Diagrammen,
 wobei positive Werte zugunsten von statischen Diagrammen sprechen.
 
@@ -1025,8 +1026,8 @@ flowchart LR
 
 Da es zwei UVs gibt, gibt es auch zwei Hypothesen:
 
-1. H1: $\bar{d} < 0$, mit $d = y_1 - y_2$: Die mittlere Behaltensleistung ist in der Bedingung *animiert*  höher als in der Bedingung *statisch*.
-2. H2: $\bar{d}_{g.1} = \bar{d}_{g.2}$: Der Unterschied in der Behaltensleistung zwischen den zwei Bedingungen hängt nicht von der Reihenfolge der Darbietung ab.
+1. H1: $\mu_d < 0$, mit $d = y_1 - y_2$: Die mittlere Behaltensleistung ist in der Bedingung *animiert*  höher als in der Bedingung *statisch*.
+2. H2: $\mu_{d,g.1} = \mu_{d,g.2}$: Der Unterschied in der Behaltensleistung zwischen den zwei Bedingungen hängt nicht von der Reihenfolge der Darbietung ab.
 
 
 
@@ -1102,12 +1103,23 @@ Aber wir müssen inferenzstatistisch prüfen, wie groß der Einfluss ist.
 
 ### Inferenzanalyse
 
-Berechnen wir `m_within2`, das nicht nur den Intercept prüft (wie `m_within1`), 
+Berechnen wir `m_within2`, das nicht nur den Intercept prüft (wie `m_within`), 
 sondern auch zusätzlich den Effekt der Reihenfolge (`g`), vgl. @tbl-m_within2-params.
+
+Dabei gibt es eine Falle: In `d ~ g` wäre der Intercept nur der Mittelwert von `d` in der *Referenzgruppe* (Gruppe `A`), nicht der Mittelwert über beide Gruppen.
+Für H1 brauchen wir aber den Mittelwert über beide Gruppen.
+Daher *zentrieren* wir die Gruppenvariable: `A` bekommt den Wert -0.5 und `B` den Wert +0.5.
+Dann ist der Intercept der Mittelwert der beiden Gruppenmittelwerte, und der Koeffizient von `g_c` ist weiterhin der Unterschied zwischen den Gruppen.
+
+```{r}
+d_within <-
+  d_within %>% 
+  mutate(g_c = ifelse(g == "A", -0.5, 0.5))
+```
 
 ```{r m-within2}
 #| results: hide
-m_within2 <- stan_glm(d ~ g, 
+m_within2 <- stan_glm(d ~ g_c, 
                       data = d_within)
 ```
 
@@ -1123,20 +1135,20 @@ parameters(m_within2) %>%
 ```{r}
 #| echo: false
 #| label: p_m_within2
-#| fig-cap: "Für beide Kennwerte zeigt sich, dass die Null im Schätzbereich enthalten ist. Die Nullhypothese kann also jeweils nicht ausgeschlossen werden. Für H2 wäre es interessant, ob die Nullhypothese bestätigt werden kann; die Ergebnisse sprechen aber dagegen. Insgesamt ist die Befundlage uneindeutig."
+#| fig-cap: "Der Schätzbereich des Intercepts (mittlerer Unterschied d) enthält die Null nicht, der Schätzbereich der Reihenfolge (g_c) enthält sie. H1 wird also gestützt; für H2 ist die Befundlage uneindeutig."
 plot(parameters(m_within2), show_intercept = TRUE)
 ```
 
 
-Das CI für die Reihenfolge (Variable `gB`) beinhaltet die Null;
-daher kann ein Nulleffekt der Reihenfolge - also kein Effekt der Reihenfolge - nicht ausgeschlossen werden, `g=0` ist also im Bereich der plausiblen Werte.
+Das CI für die Reihenfolge (Variable `g_c`) beinhaltet die Null;
+daher kann ein Nulleffekt der Reihenfolge - also kein Effekt der Reihenfolge - nicht ausgeschlossen werden, Null ist also im Bereich der plausiblen Werte.
 
-Der Effekt für `d` (`(Intercept)`) zeigt ein Intervall, das die Null (knapp) enthält.
-Daher können wir die Nullhypothese nicht mit hoher Sicherheit ausschließen.
+Der Effekt für `d` (`(Intercept)`) zeigt ein Intervall, das komplett im negativen Bereich liegt und die Null nicht enthält.
+Daher können wir die Nullhypothese zu H1 ausschließen.
 
 In Summe:
 
-1. H1: (Höhere Behaltensleistung von *animiert*) konnte nicht bestätigt werden, aber tendenziell fand sich ein Effekt in erwarteter Richtung (zugunsten einer höheren Behaltensleistung von *animiert*).
+1. H1: (Höhere Behaltensleistung von *animiert*) wird von den Daten gestützt: Im Mittel über beide Reihenfolgen ist die Behaltensleistung bei *animiert* höher.
 2. H2: (Abwesenheit eines Reihenfolgeeffekts) konnte nicht bestätigt werden; die Ergebnislage war uneindeutig.
 
 
@@ -1261,6 +1273,12 @@ library(bmlm)
 jobs$id <- 1:nrow(jobs)
 ```
 
+:::{.callout-caution}
+`bmlm` ist für Daten mit *Messwiederholung* gedacht, also mit mehreren Zeilen pro Person.
+Im Datensatz `jobs` gibt es nur *eine* Zeile pro Person; die Unterschiede zwischen den Personen in den Pfaden lassen sich damit nicht schätzen.
+Das Beispiel zeigt daher nur die Syntax. Für Daten wie `jobs` nutzen Sie besser `mediation` oder `brms`. $\square$
+:::
+
 Achtung: Die Funktion `mlm` kann mehrere Minuten zum Durchlaufen benötigen.
 
 ```{r med_depress_mlm}
@@ -1324,8 +1342,8 @@ med_depress_brms <-
 
 
 `set_rescor(FALSE)` setzt die Korrelation der Residuen von M und Y auf Null: 
-Es sollte keinen Zusammenhang zwischen M und Y geben, der nicht durch X erklärt wird.
-Anders gesagt: Wir schließen Konfundierung durch unbeobachtete Variablen aus.
+Über den Pfad b ($M \rightarrow Y$) und die gemeinsame Ursache X hinaus soll es keinen Zusammenhang zwischen M und Y geben.
+Anders gesagt: Wir *nehmen an*, dass es keine Konfundierung von M und Y durch unbeobachtete Variablen gibt. Prüfen kann das Modell diese Annahme nicht.
 
 
 
@@ -1797,16 +1815,20 @@ d_long %>%
 
 
 ```{r}
-m_within3 <- stan_lmer(y ~ 1 + (1 | time), data = d_long, refresh = 0)
-summary(m_within3)
+m_within3 <- stan_lmer(y ~ time + (1 | id), data = d_long, 
+                       seed = 42, refresh = 0)
+summary(m_within3, pars = c("(Intercept)", "timey2", "timey3"))
 ```
 
-Die Schreibweise `(1 | time)` soll sagen, dass die Messwerte innerhalb von `time` verschachtelt sind und variieren. 
+Uns interessiert der Effekt der Zeit, daher ist `time` die UV.
+Die Schreibweise `(1 | id)` soll sagen, dass die Messwerte innerhalb von Personen (`id`) verschachtelt sind:
+Jede Person hat ihr eigenes Ausgangsniveau.
 Die `1` sagt, dass es sich bei der variierenden Größe um den Intercept handelt,
 nicht um eine UV.
+So berücksichtigt das Modell, dass die drei Messwerte einer Person voneinander abhängen.
 
 Ein "fixer" Effekt ist ein Effekt, für den kein Pooling stattfindet,
-das ist hier der Intercept.
+das sind hier der Intercept und die beiden Zeit-Effekte.
 
 Nur die festen (*fixed*) Effekte kann man sich so ausgeben lassen:
 
@@ -1815,25 +1837,27 @@ fixef(m_within3)
 ```
 
 
-Im Durchschnitt werden ca. 7.1 Fragen richtig beantwortet (Gesamtmittel);
-das ist die Information, die der Punktschätzer des Intercepts bietet.
+Der Intercept ist der (geschätzte) Mittelwert zum ersten Messzeitpunkt (`y1`).
+`timey2` und `timey3` geben an, wie stark sich der Mittelwert zum zweiten bzw. dritten Messzeitpunkt davon unterscheidet.
 
 
-Nur die Random-Effekte kann man sich so ausgeben lassen:
-
-```{r}
-ranef(m_within3)
-```
-
-Das sind jeweils die Abweichungen der Gruppenmittelwerte (y1, y2, y3) vom Gesamtmittel.
-Die Random-Effekte kann man sich visualisieren lassen, s. @fig-randef-m3.
+Nur die Random-Effekte kann man sich so ausgeben lassen (hier nur für die ersten Personen):
 
 ```{r}
-#| label: fig-randef-m3
-#| fig-cap: "95%-CI der Random-Effekte von `m_within3`"
-plot(m_within3)
+ranef(m_within3)$id |> head()
 ```
 
+Das sind jeweils die Abweichungen der einzelnen Personen vom mittleren Ausgangsniveau.
+Für die Forschungsfrage sind aber die Zeit-Effekte entscheidend, s. @fig-time-m3.
+
+```{r}
+#| label: fig-time-m3
+#| fig-cap: "95%-CI der Zeit-Effekte von `m_within3` (Veränderung gegenüber dem ersten Messzeitpunkt)"
+plot(m_within3, pars = c("timey2", "timey3"), prob_outer = .95)
+```
+
+Beide Schätzbereiche liegen deutlich über Null: Die Werte steigen im Laufe des Semesters.
+Die Hypothese, dass die Werte stabil bleiben, wird also nicht gestützt.
 
 
 

@@ -208,7 +208,7 @@ sollten definiert bzw. auf die Definition verwiesen werden, z.B. *pd*, *ROPE*.
 
 >   Die Reaktionszeit in der Experimentalbedingung war höher als in der Kontrollbedingung (Experimentalbedingung: *M* = 2.7, *SD* = 0.3; Kontrollbedingung: *M* = 0.1, *SD* = 0.4).
 
->   Es fand sich eine starke Korrelation zwischen Achtsamkeit und Lebenszufriedenheit, r(134) = .42, 95% CI [.32, .52].
+>   Es fand sich eine starke Korrelation zwischen Achtsamkeit und Lebenszufriedenheit, r(134) = .42, 95% CI [.27, .55].
 
 Hat man eine größere Zahl an Statistiken,
 so bietet es sich an, die Ergebnisse nicht im Fließtext, sondern in einer Tabelle zu berichten.
@@ -378,7 +378,7 @@ s. @tbl-m1-params1.
 ```{r}
 #| label: tbl-m1-params1
 #| tbl-cap: Parameter für das Modell m1
-parameters(m1, prob = .95) %>% 
+parameters(m1, ci = .95) %>% 
   print_md()
 ```
 
@@ -386,7 +386,7 @@ parameters(m1, prob = .95) %>%
 Wir bekommen ein 95%-Perzentilintervall (PI, kein HDI, ist aber auch ok, allerdings ist das HDI einen Tick besser).
 Es erlaubt uns zu sagen, dass der Unterschied im Spritverbrauch zwischen 3.6 und 11 Meilen (pro Gallone Sprit) liegt,
 laut dem Modell.
-Der Schalter `prob` erlaubt andere CI-Breiten, z.B. 97% zu wählen.
+Der Schalter `ci` erlaubt andere CI-Breiten, z.B. 97% zu wählen.
 
 
 Formulierungsvorschlag:
@@ -394,9 +394,11 @@ Formulierungsvorschlag:
 >    Der statistische Effekt der Getriebeart auf den Kraftstoffverbrauch wurde vom Modell auf 7.21 geschätzt, 95%-KI [3.72, 10.70]. Da die Null nicht im Intervall liegt, kann die Nullhypothese verworfen werden.
 
 
-Die APA würde noch den *t*- und den *p*-Wert erwarten:
+Haben Sie *frequentistisch* gerechnet (hier: `m1_frequentistisch`), würde die APA noch den *t*- und den *p*-Wert erwarten:
 
->    Der statistische Effekt der Getriebeart auf den Kraftstoffverbrauch wurde vom Modell auf 7.21 geschätzt, 95%-KI [3.72, 10.70]. Da die Null nicht im Intervall liegt, kann die Nullhypothese verworfen werden, t(30) = 4.11, p < .001.
+>    Der statistische Effekt der Getriebeart auf den Kraftstoffverbrauch wurde vom Modell auf 7.24 geschätzt, 95%-KI [3.64, 10.85]. Da die Null nicht im Intervall liegt, kann die Nullhypothese verworfen werden, t(30) = 4.11, p < .001.
+
+Vermischen Sie die beiden Ansätze nicht: Zu einem Bayes-Modell gehören kein *t*- und kein *p*-Wert.
 
 Ein HDI bekommen Sie, wenn Sie bei `ci_method` den Wert `"hdi"` wählen;
 oder wenn Sie gleich den Befehl `hdi(m1)` ausführen, s. @tbl-m1-params2.
@@ -404,7 +406,7 @@ oder wenn Sie gleich den Befehl `hdi(m1)` ausführen, s. @tbl-m1-params2.
 ```{r}
 #| label: tbl-m1-params2
 #| tbl-cap: Parameter für das Modell m1. Das Intervall ist ein HDI.
-parameters(m1, prob = .95, ci_method = "hdi") %>% print_md()  # oder: hdi(m1)
+parameters(m1, ci = .95, ci_method = "hdi") %>% print_md()  # oder: hdi(m1)
 ```
 
 
@@ -433,7 +435,8 @@ r2(m1)
 >   Das Modell erklärte 36 Prozent der Varianz (95% CI [0.100, 0.542]).
 
 
-Nur bei Bayes-Modellen kann man zusätzlich ein Konfidenzintervall zum Punktschätzer von $R^2$ angeben.
+Bei Bayes-Modellen gibt `r2()` das Intervall zum Punktschätzer von $R^2$ gleich mit aus.
+Bei frequentistischen Modellen fordert man es eigens an: `r2(m1_frequentistisch, ci = .95)`.
 
 
 Mit `apaTables` kann man sich eine Tabelle für ein frequentistisches Modell geben lassen.

@@ -494,6 +494,60 @@ Das Wichtigste in Kürze:
 - Wie man Abbildungen und Tabellen nach APA beschriftet, steht in @sec-abbildungen und @sec-formatierung-tabellen.
 
 
+## Projekt im Unterricht: Begutachtung wie bei einer Zeitschrift {#sec-projekt-begutachtung}
+
+Fachartikel erscheinen erst, wenn andere Forschende sie geprüft haben.
+Das spielen Sie heute durch: einreichen, begutachten, überarbeiten, antworten.
+
+:::{.callout-note}
+### Auf einen Blick
+- *Dauer*: etwa 80 Minuten
+- *Team*: 4 Personen; jedes Team schreibt und begutachtet
+- *Material*: Ihr Ergebnisteil als Entwurf *mit simulierten Daten*, Ihre Präregistrierung, @tbl-pruefbogen-selbst
+- *Ergebnis*: ein überarbeiteter Ergebnisteil und ein Antwortbrief an die Gutachtenden
+:::
+
+*1. Einreichen (20 Minuten)*
+
+- Stellen Sie Ihren Entwurf fertig, und rendern Sie ihn. Teilen Sie sich auf: Teilnahme und Beschreibung, Hauptergebnis, Entscheidung und weitere Auswertungen, Abbildung.
+- Schreiben Sie "SIMULIERTE DATEN" in die erste Zeile.
+- Geben Sie Text, Code *und* Präregistrierung an ein anderes Team weiter. Ohne die Präregistrierung kann niemand prüfen, ob Sie sich an Ihren Plan gehalten haben.
+
+*2. Begutachten (20 Minuten)*
+
+Zwei Personen prüfen die *Zahlen*, zwei den *Text*. Erst danach sprechen Sie miteinander.
+
+- *Zahlen*: Suchen Sie zu fünf Zahlen die Codezeile. Stimmen Richtung, Einheit, Intervall und Fallzahl?
+- *Text*: Passt die Entscheidung zur präregistrierten Regel? Steht irgendwo eine Deutung? Ist gekennzeichnet, was explorativ ist?
+
+Ihr Gutachten hat genau drei Teile: *eine* Stärke, höchstens *drei* Punkte, die geändert werden müssen, und beliebig viele Kleinigkeiten.
+Zu jedem Punkt gehört das Zitat aus dem Text.
+
+*3. Überarbeiten und antworten (20 Minuten)*
+
+- Gehen Sie jeden Punkt durch, und schreiben Sie einen Antwortbrief:
+
+| Punkt aus dem Gutachten | Unsere Antwort | Änderung im Text |
+|:-------------|:-------------|:-------------|
+| "Die Richtung des Unterschieds fehlt." | Stimmt. | "Nebenraum minus Schreibtisch" ergänzt |
+| "Schreiben Sie, dass das Handy nicht stört." | Abgelehnt: Das Intervall enthält auch unseren kleinsten interessanten Unterschied. | keine |
+
+: Antwortbrief (ausgedacht) {#tbl-projekt-antwortbrief tbl-colwidths="[36,36,28]"}
+
+- Auch Gutachtende irren sich. Lehnen Sie einen Punkt ab, wenn Sie es begründen können.
+
+*4. Entscheidung (10 Minuten)*
+
+- Das Gutachterteam liest Brief und neue Fassung und entscheidet: *annehmen* oder *noch einmal überarbeiten*.
+
+*5. Besprechen (10 Minuten)*
+
+- Welcher Fehler kam im Kurs am häufigsten vor?
+- Lassen Sie eine KI denselben Entwurf mit dem Prompt aus Schritt 6 prüfen. Was hat sie gefunden, was nur das andere Team, und was niemand?
+
+Heben Sie den Antwortbrief auf: Dieselben Einwände können in der Prüfung kommen, und die Antworten haben Sie dann schon.
+
+
 ## Aufgaben
 
 :::{#exr-ki-entwurf}

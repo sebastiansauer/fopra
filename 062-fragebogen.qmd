@@ -531,6 +531,64 @@ Das Wichtigste in Kürze:
 - Items formulieren, ausführlich: @porst_fragebogen_2014
 
 
+## Projekt im Unterricht: Der Fragebogen auf Papier {#sec-projekt-papierfragebogen}
+
+Bevor Sie in SoSci Survey klicken, bauen Sie Ihren Fragebogen auf Papier.
+Papier lässt sich in Sekunden ändern, und niemand hängt an einem Entwurf, der zehn Minuten alt ist.
+
+:::{.callout-note}
+### Auf einen Blick
+- *Dauer*: etwa 80 Minuten
+- *Team*: 4 Personen; zum Testen tauschen Sie Personen mit anderen Teams
+- *Material*: Ihr Versuchsplan, A5-Zettel, Stifte
+- *Ergebnis*: ein zweimal getesteter Papierfragebogen und ein Protokoll der Änderungen
+:::
+
+*1. Vom Plan zur Frageliste (15 Minuten)*
+
+- Legen Sie Ihren Versuchsplan daneben. Schreiben Sie jede Variable auf, die in Hypothese, Ausschlussregeln oder DAG vorkommt.
+- Notieren Sie zu jeder: gefundene Skala, eigenes Item oder vom Fragebogen selbst gespeichert, wie die Gruppe?
+- Streichen Sie alles, was in keiner Auswertung vorkommt.
+
+*2. Prototyp bauen (20 Minuten)*
+
+- Ein A5-Zettel ist *eine Bildschirmseite*. Zeichnen Sie alle Seiten, von der Begrüßung bis zum Dank, wie in @fig-fragebogen-ablauf.
+- Schreiben Sie Items und Antwortoptionen im *Wortlaut* auf, ebenso die Anweisung für jede Gruppe.
+- Schreiben Sie auf die Rückseite, welche Variable im Datensatz entsteht und welche Werte sie annehmen kann.
+
+*3. Test, Runde 1 (10 Minuten)*
+
+- Zwei Personen bleiben, zwei gehen als Testpersonen zu einem anderen Team.
+- Legen Sie einen Zettel nach dem anderen vor. Die Testperson denkt laut und zeigt mit dem Finger auf ihre Antwort.
+- Erklären Sie *nichts*. Jede Rückfrage ist ein Fund. Schreiben Sie sie wörtlich auf.
+- Testpersonen dürfen Antworten erfinden. Niemand muss etwas Persönliches preisgeben.
+
+*4. Überarbeiten (15 Minuten)*
+
+- Entscheiden Sie bei jedem Fund: ändern, streichen oder so lassen, mit Grund.
+- Schreiben Sie geänderte Seiten neu, und heben Sie die alten auf.
+
+*5. Test, Runde 2 (10 Minuten)*
+
+- Wiederholen Sie den Test mit *neuen* Personen.
+- Sind die alten Probleme weg? Sind neue dazugekommen?
+
+*6. Besprechen (10 Minuten)*
+
+- Jedes Team zeigt *ein* Item vorher und nachher. Der Kurs errät, was das Problem war.
+- Welche Schwächen kamen in mehreren Teams vor?
+
+| Seite | Was die Testperson sagte oder tat | Unsere Änderung |
+|:----|:----------------|:-------------|
+| Item 2 | "Meinen Sie jetzt gerade oder immer?" | Zeitraum ergänzt: "beim Lesen eben" |
+| Anweisung | Legt das Handy *umgedreht* auf den Tisch | Bild in die Anweisung eingefügt |
+
+: So kann Ihr Protokoll aussehen (ausgedacht) {#tbl-projekt-testprotokoll tbl-colwidths="[16,46,38]"}
+
+Bauen Sie erst danach den Fragebogen in SoSci Survey, Zettel für Zettel.
+Aus den Rückseiten wird Ihr `codebook.md`.
+
+
 ## Aufgaben
 
 :::{#exr-items-reparieren}

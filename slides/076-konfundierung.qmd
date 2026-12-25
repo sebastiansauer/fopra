@@ -343,11 +343,12 @@ Kontrollieren Sie Konfundierer.
 Konfundierung
 :::
 
-## `m1`/`m2` passen nicht zu `km1`
+## `m2` spricht gegen `km1`
 
 - Laut `km1` dürfte es **keine** Assoziation zwischen `bedrooms` und `price` geben, wenn `livingArea` kontrolliert wird
 - In den Daten gibt es aber noch eine Assoziation
-- Also: `m1` und `m2` sind **nicht** mit `km1` vereinbar
+- Also: `m2` ist **nicht** mit `km1` vereinbar
+- `m1` widerspricht `km1` nicht: *Ohne* Kontrolle von `livingArea` erwartet auch `km1` eine Assoziation
 
 ::: footer
 Konfundierung

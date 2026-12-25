@@ -133,8 +133,9 @@ Ein Effekt (eines Treatments $T$) ist hier definiert als der Unterschied im beob
 :::
 
 :::{#exm-kopfweh}
-Den Effekt des Ibuprofens (Treatment) auf den Kopfschmerz bezeichnen wir als $Y(1)$.
-Den Effekt der Gruppe ohne Treatment auf den Kopfschmerz bezeichnen wir als $Y(0)$.$\square$
+Den Kopfschmerz einer Person, wenn sie Ibuprofen (Treatment) nimmt, bezeichnen wir als $Y(1)$.
+Den Kopfschmerz derselben Person, wenn sie kein Ibuprofen nimmt, bezeichnen wir als $Y(0)$.
+Der Effekt des Ibuprofens ist die Differenz der beiden *potenziellen Ergebnisse*: $Y(1) - Y(0)$.$\square$
 :::
 
 :::{.callout-note}
@@ -693,6 +694,12 @@ Auf diese Weise können wichtige Alternativerklärungen für den beobachteten Ef
 >    👨‍🏫 Hey Bot, erkläre "Randomisierung".
 
 >    🤖 Randomisierung ist ein wichtiger Aspekt von Experimenten und bezieht sich auf den Prozess der zufälligen Zuweisung von Teilnehmern oder Einheiten zu den verschiedenen Behandlungsgruppen oder Bedingungen eines Experiments. Die Randomisierung soll sicherstellen, dass die Teilnehmer oder Einheiten jeder Gruppe ähnlich sind, bevor die experimentelle Behandlung durchgeführt wird. Durch die zufällige Zuweisung der Teilnehmer oder Einheiten zu den Gruppen wird sichergestellt, dass mögliche Störfaktoren oder Einflüsse, die die Ergebnisse beeinflussen könnten, gleichmäßig auf die verschiedenen Gruppen verteilt werden. Dadurch wird die interne Validität des Experiments gestärkt und die Wahrscheinlichkeit verringert, dass die Ergebnisse auf Zufälligkeiten oder systematischen Verzerrungen zurückzuführen sind. Die Randomisierung ist ein wichtiges Merkmal eines Experiments, da sie eine grundlegende Voraussetzung für die Interpretation der Ergebnisse und die Übertragbarkeit auf die Population darstellt. Ohne Randomisierung können Verzerrungen in der Stichprobe und eine Einschränkung der Generalisierbarkeit auftreten.^[ChatGPT, 2023-04-23, Prompt: "Erkläre Randomisieren als Merkmal eines Experiments".]
+
+:::{.callout-caution}
+### Hier irrt der Bot
+Das Randomisieren (zufälliges *Zuteilen* zu Gruppen) stärkt die *interne* Validität.
+Die Übertragbarkeit auf die Population wird dadurch *nicht* gesichert; dafür bräuchte es eine *Zufallsstichprobe*, also das zufällige *Ziehen* aus der Population. $\square$
+:::
 
 
 :::{#def-exp-kurz}
