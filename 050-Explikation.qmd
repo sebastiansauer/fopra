@@ -144,10 +144,10 @@ Leider ist es unmöglich, einen Effekt direkt zu bestimmen.$\square$
 
 Leider ist es per definitionem unmöglich, zu messen, was der Fall wäre, wenn die Welt anders wäre bzw. wir eine andere Intervention angewendet hätten.
 Man spricht daher von einer kontrafaktischen Definition.
-Auf dieser Basis definiert man den mittleren Treatmenteffekt (average treatment effect, AVE) wie folgt (bei einer
+Auf dieser Basis definiert man den mittleren Treatmenteffekt (average treatment effect, ATE) wie folgt (bei einer
 Stichprobe oder Population der Größe N und für die AV Y).
 
-$$AVE = \sum_i^N[Y_i(1) - Y_i(0)]$$
+$$ATE = \frac{1}{N} \sum_{i=1}^N[Y_i(1) - Y_i(0)]$$
 
 
 
@@ -234,7 +234,7 @@ M[Messinstrument M] --> E
 
 
 1. *Treatment* (*Ursache* U) - *wie?*
-- ︎ Art und Menge des Treatments spielt natürlich eine Rolle (50 mg Ibuprofen wirken stärker  als 500 mg).
+- ︎ Art und Menge des Treatments spielen natürlich eine Rolle (500 mg Ibuprofen wirken stärker als 50 mg).
 
 2. *Versuchsperson* (bzw. ***O**bjekt*) O - *wer?*
 - Auf den Versuchsobjekten wird das Treatment angewendet und die Effekte gemessen.

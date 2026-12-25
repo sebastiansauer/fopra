@@ -440,7 +440,7 @@ d_eignung |>
   ggplot(aes(x = fleiss, y = iq)) +
   geom_point(alpha = .3, color = dunkelgrau) +
   geom_smooth(method = "lm") +
-  labs(title = "Negativer Zusammenhang von Fleiß und IQ bei Studentis",
+  labs(title = "Negativer Zusammenhang\nvon Fleiß und IQ bei Studentis",
        subtitle = "Macht Fleiß blöd?")
 ```
 

@@ -171,7 +171,9 @@ Ein anderer Grund ist, dass Sie mit einer Skriptsprache (wie R) ein "Kochrezept"
 #### Zeilenweises Zusammenführen
 
 :::{#exm-bind-rows}
-*Jede Versuchsperson* Ihrer Studie hat zwei (oder mehrere) Fragebögen ausgefüllt. In Datensatz A finden sich die ersten paar Variablen und in Datensatz B die restlichen Variablen. Aber in beiden Datensätzen kommen alle Personen vor. $\square$
+*Jede Gruppe* Ihrer Studie hat den gleichen Fragebogen in einer eigenen Umfrage ausgefüllt (z.B. weil Sie unterschiedliche experimentelle Gruppen untersucht haben). 
+Sie haben also zwei Datensätze mit unterschiedlichen Personen (nämlich in Datensatz A die Personen der Gruppe A und in Datensatz B die Personen der Gruppe B). 
+Aber in jedem Datensatz finden sich die gleichen Variablen. $\square$
 :::
 
 @fig-bind-rows veranschaulicht das zeilenweise Zusammenführen.
@@ -214,9 +216,7 @@ mtcars_gesamt <-  # Datensatz gesamt ist
 
 
 :::{#exm-bind-cols}
-*In jeder Gruppe* Ihrer Studie wurde ein anderer Fragebogen ausgefüllt (z.B. weil Sie unterschiedliche experimentelle Gruppen untersucht haben). 
-Sie haben also zwei Datensätze mit unterschiedlichen Personen (nämlich in Datensatz A die Personen der Gruppe A und in Datensatz B die Personen der Gruppe B). 
-Aber in jedem Datensatz finden sich die gleichen Variablen. $\square$
+*Jede Versuchsperson* Ihrer Studie hat zwei (oder mehrere) Fragebögen ausgefüllt. In Datensatz A finden sich die ersten paar Variablen und in Datensatz B die restlichen Variablen. Aber in beiden Datensätzen kommen alle Personen vor. $\square$
 :::
 
 

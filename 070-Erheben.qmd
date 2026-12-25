@@ -115,7 +115,7 @@ Das sind v.a.
 - Beschreibung des Versuchsdesigns
 
 
-:::{#callout-important}
+:::{.callout-important}
 Veröffentlichen Sie niemals Daten, die einen Rückschluss auf einzelne Personen erlauben!
 Zu solchen Daten gehören u.a. Name, Adresse, E-Mail-Adressen, Fingerabdruck, Geburtsdatum, genetische Daten.
 :::
@@ -348,7 +348,7 @@ Eine Randomisierung können Sie relativ einfach mit SoSci-Survey erstellen.
 [Hier](https://www.soscisurvey.de/help/doku.php/de:create:randomization-einfaktoriell) ist eine Anleitung, wie man eine einfache Randomisierung in SoSci-Survey erstellt.
 Und [hier](https://youtu.be/piHPPGxvPOg) finden Sie ein Video-Tutorial dazu.
 
-Möchte man Bilder, Videos oder Audio-Dateien als Stimuli randomisieren, muss man diese Medien erst hochladen und dann einbinden. [In dieser Anleitung]() oder [diesem Video](https://youtu.be/RfdQ2TgxzWc) finden Sie eine Hilfestellung dazu.
+Möchte man Bilder, Videos oder Audio-Dateien als Stimuli randomisieren, muss man diese Medien erst hochladen und dann einbinden. [In dieser Anleitung](https://www.soscisurvey.de/help/doku.php/de:create:randomization-media) oder [diesem Video](https://youtu.be/RfdQ2TgxzWc) finden Sie eine Hilfestellung dazu.
 
 Eine ganze Liste an Videos findet sich [auf der SoSci-Seite](https://www.soscisurvey.de/de/privacy) und auf YouTube. Außerdem finden sich dort eine Menge Anleitungen inkl. des [Benutzerhandbuchs (aktuell v3.4.14)](https://www.soscisurvey.de/help/sosci.help.3.4.14.zip).
 

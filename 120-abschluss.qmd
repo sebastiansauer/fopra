@@ -11,7 +11,7 @@ Diese Arbeiten können als Vorbilder für Ihren eigenen Bericht dienen.
 Interessant ist z.B. die Arbeit zum Thema [Selbstwirksamkeit, Selbstregulation und Prokrastination – Überprüfung eines Mediationsmodells](https://forschung.fom.de/fileadmin/fom/forschung/iwp/Schriftenreihe/FOM-Forschung-iwp-Schriftenreihe-Band-11-Schuhmacher-Beatrice-Prokastination-2022.pdf) von @schuhmacher2022. Die Arbeit ist frei im Netz verfügbar.
 
 
-:::{callout-tip}
+:::{.callout-tip}
 Lernen Sie von anderen, vergleichbaren Arbeiten und nutzen Sie diese als Vorbild. $\square$
 :::
 

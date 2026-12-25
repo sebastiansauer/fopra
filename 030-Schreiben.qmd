@@ -705,12 +705,12 @@ In R lässt sich das leicht anhand des Befehls `parameters` umsetzen, s. @sec-mo
 ### Methodenteil
 
 In diesem Teil beschreiben Sie alle relevanten Verfahrensdetails – man sollte Ihre Studie „nachkochen“ können. 
-Ihre Studie sollte also reproduzierbar sein.
+Ihre Studie sollte also replizierbar sein.
 Die von Ihnen gemachten Angaben müssen ausreichen, 
 um die beschriebene Untersuchung exakt zu wiederholen.
 Man sollte allgemein bekannte Verfahren (z.B. die Regressionsanalyse) nicht erläutern.
 
-Replizierbarkeit^[Man kann Ihre Analyse nachrechnen und kommt zum gleichen Ergebnis] und Reproduzierbarkeit^[Man weiß, wie man Ihre Studie wiederholen könnte] sind wesentlich für die Wissenschaft. 
+Replizierbarkeit^[Man weiß, wie man Ihre Studie wiederholen könnte] und Reproduzierbarkeit^[Man kann Ihre Analyse nachrechnen und kommt zum gleichen Ergebnis] sind wesentlich für die Wissenschaft. 
 Im Methodenteil legen Sie die wesentlichen Grundlagen dafür.
 Daher ist der Methodenteil wesentlich für Ihre Arbeit.
 
@@ -1424,7 +1424,7 @@ Die neueste Variante von Markdown ist [Quarto](https://quarto.org/docs/tools/rst
 
 
 
-:::{.exr-word}
+:::{#exr-word}
 ### Word-Checkas
 
 Erläutern und demonstrieren Sie folgende Word-Formatierungsfunktionen:

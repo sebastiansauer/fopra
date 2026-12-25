@@ -609,7 +609,7 @@ cohens_d(mpg ~ am, data = mtcars) %>% print_md()
 
 Man gibt also die Regressionsformel und die Daten an.
 Zu beachten ist, 
-dass die AV zweistufig sein muss, sonst ist Cohens *d* nicht definiert.
+dass die UV zweistufig sein muss, sonst ist Cohens *d* nicht definiert.
 
 Praktischerweise kann man sich die Effektstärke auch gleich interpretieren lassen:
 

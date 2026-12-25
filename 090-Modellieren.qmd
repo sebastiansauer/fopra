@@ -116,7 +116,7 @@ Der Ablauf (aus Sicht der Probandis) ist in @fig-bringtnixtin-flow dargestellt.
 `outro` meint die Verabschiedung der Probanden sowie einige Fragen zur Compliance.
 
 
-Die Hypothese lautet: $\mu_{g.2} > \mu_{g.1}$. 
+Die Hypothese lautet: $\mu_{g.1} > \mu_{g.0}$. 
 
 In Worten:
 
@@ -225,7 +225,7 @@ d_bringtnixtin %>%
 d_bringtnixtin_summary
 ```
 
-Die deskriptiven Kennwerte sind in @fig-bringtnixtin-desk1 bzw. @fig-bringtnixtin-desk1 visualisiert.
+Die deskriptiven Kennwerte sind in @fig-bringtnixtin-desk1 bzw. @fig-bringtnixtin-desk2 visualisiert.
 Das sieht nicht gerade nach einem großen Effekt aus ...^[Die Mittelwerte der beiden Gruppen sind praktisch identisch.]
 
 ::::{.panel-tabset}
@@ -808,7 +808,7 @@ Eine Studie mit Vorher-Nachher-Messung setzt ein Within-Design um.
 
 :::{#exm-within-modell}
 ### Statisches Diagramm vs. animiertes Diagramm
-Ein Forschungsteam untersucht den Effekt der UV *Visualisierungsart* `V` (mit den zwei Stufen `V.1` *animiert* und `V.2` *statisch*) auf die Behaltensleistung (`y`) von Probanden.
+Ein Forschungsteam untersucht den Effekt der UV *Visualisierungsart* `V` (mit den zwei Stufen `V.1` *statisch* und `V.2` *animiert*) auf die Behaltensleistung (`y`) von Probanden.
 Nach jeder Bedingung wird die Behaltensleistung gemessen (anhand von 10 Wissensfragen, die jeweils als "richtig" oder "falsch" bewertet wurden), mit `y1` nach `V.1` und `y2` für `V.2`.$\square$
 :::
 
@@ -1190,7 +1190,7 @@ graph LR
 
 ### Fallbeispiel
 
-:::{exm-jobs1}
+:::{#exm-jobs1}
 Verringert ein Jobtraining (eine Intervention der Arbeitsagentur; `treat` als $X$) die Depressivität (`depress2` als $Y$) von Jobsuchenden vermittelt durch den Mediator Selbstwirksamkeit (`job_seek` als $M$), s. @fig-med-jobs? Die Daten sind dem Datensatz [`jobs`](https://vincentarelbundock.github.io/Rdatasets/doc/mediation/jobs.html) entnommen. 
 
 ```{r}

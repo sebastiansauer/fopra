@@ -1068,7 +1068,7 @@ Schauen Sie sich einmal folgende Beispiele dazu an:
 
 
 :::{.callout-note}
-Im kritischen Rationalismus ist es nicht möglich, Hypothesen zu falsifizieren [@popper_logik_2013]. Das typische Beispiel lautet "Alle Schwäne sind weiß". 
+Im kritischen Rationalismus ist es nicht möglich, Hypothesen zu verifizieren [@popper_logik_2013]. Das typische Beispiel lautet "Alle Schwäne sind weiß". 
 Zwar ist die Hypothese gut zu falsifizieren, aber nicht leicht zu verifizieren. 
 Denn: hat man einige weiße Schwäne (aber keine andersfarbigen) gesehen, 
 kann man nicht sicher sein, dass es nicht andernorts solche Tiere gibt. 

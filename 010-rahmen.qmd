@@ -343,7 +343,7 @@ Es hat sich herausgestellt, dass viele Phänomene des Universums kompliziert (od
 Modelle ermöglichen damit die Beschreibung, Erklärung und Vorhersage von Phänomenen (und damit auch die Einflussnahme).
 Modelle sind ähnlich zu Theorien, aber meist kleiner gefasst und die Analogie oder Metapher steht im Vordergrund.
 
-:::{exm-sciences-types}
+:::{#exm-sciences-types}
 ### Beispiele für Wissenschaften
 @tbl-sciences stellt Beispiele vor für Wissenschaften und ihre Einordnung. 
 
@@ -463,7 +463,7 @@ Habe den Mut, dich deines eigenen Verstandes zu bedienen! Das Motto Kants fasst 
 :::{#def-repro}
 ### Reproduzierbarkeit
 
-Reproduzierbarkeit ("Wiederholbarkeit") ist das Vermögen, eine Analyse durch Dritte zu wiederholen und zu einem ähnlichen (gleichen) Ergebnis wie in der ursprünglichen Analyse zu bekommen.  $\square$
+Reproduzierbarkeit ("Wiederholbarkeit") ist das Vermögen, eine Analyse durch Dritte zu wiederholen und zu einem ähnlichen (gleichen) Ergebnis wie in der ursprünglichen Analyse zu kommen.  $\square$
 :::
 
 Es handelt sich um ein Kernkriterium für wissenschaftliche Qualität.
