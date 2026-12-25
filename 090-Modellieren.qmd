@@ -61,10 +61,10 @@ Die Grundlagen der statistischen Modellierung mit einem Fokus auf Bayes-Modellen
 
 In einigen Playlists des Autors finden Sie Videos passend zu diesem Kapitel:
 
-- [Playlist "Forschungspraxis](https://youtube.com/playlist?list=PLRR4REmBgpIEh_YSXawzTs6jybXFcXJxM&si=R-YT9lsIOuW_vXP-)
+- [Playlist "Forschungspraxis"](https://youtube.com/playlist?list=PLRR4REmBgpIEh_YSXawzTs6jybXFcXJxM&si=R-YT9lsIOuW_vXP-)
 - [Playlist "ROPE"](https://www.youtube.com/playlist?list=PLRR4REmBgpIGKGnvnpno2Cc3kq294RQsl)
 - [Playlist "Bayes"](https://www.youtube.com/playlist?list=PLRR4REmBgpIFRDF5WvsNM9Bqj_bhYJLHG)
-- [Playlist "Regression](https://www.youtube.com/playlist?list=PLRR4REmBgpIFoiu3mVXF0zISTKzBOYfdy)
+- [Playlist "Regression"](https://www.youtube.com/playlist?list=PLRR4REmBgpIFoiu3mVXF0zISTKzBOYfdy)
 
 ### Überblick
 
@@ -75,8 +75,8 @@ Die Darstellung zielt auf ein "so-geht's" ab, nicht auf eine vollständige Darst
 *Modellierung* bedeutet, dass Sie Ihre Forschungsfrage(n) bzw. Hypothese(n) in ein *statistisches Modell* überführen.
 Praktisch gesehen heißt das, dass Sie ein Regressionsmodell der Art `AV ~ UV1 + UV2 + ...` aufstellen, s. @sec-overview-stats. 
 
-Welche bzw. wie viele UV sollte man in ein (Regressions-)modell aufnehmen?
-Nehmen Sie Ihre UV auf sowie weitere Variablen, von denen Sie annehmen, dass es Ursachen Ihrer AV sind -- aber keine Variablen, die ihrerseits von der UV beeinflusst werden (wie Mediatoren).
+Welche bzw. wie viele UV sollte man in ein (Regressions-)Modell aufnehmen?
+Nehmen Sie Ihre UV auf sowie weitere Variablen, von denen Sie annehmen, dass sie Ursachen Ihrer AV sind -- aber keine Variablen, die ihrerseits von der UV beeinflusst werden (wie Mediatoren).
 
 Berechnen Sie also *nicht* für jede UV ein eigenes Modell, sondern packen Sie alle UV in ein einziges Regressionsmodell. Das beinhaltet auch Konfundierungsvariablen und sonstige Ursachen der AV, die für Ihre Fragestellung nicht so interessant sind (wie Alter und Geschlecht), aber helfen, zu genaueren Schätzungen zu kommen.
 
@@ -107,14 +107,14 @@ Suchen Sie sich das Design heraus, das zu Ihrer Studie passt.
 
 ### Design
 
-@sauer_effect_2023 untersuchten in einem Experiment (mit einmaliger Messung der AV) den Effekt des Wirkstoff *Bringnixtin* auf die fluide Intelligenz. Die Autoren nahmen an, dass der Wirkstoff den individuellen Wert der abhängigen Variable erhöhen würde.
+@sauer_effect_2023 untersuchten in einem Experiment (mit einmaliger Messung der AV) den Effekt des Wirkstoffs *Bringtnixtin* auf die fluide Intelligenz. Die Autoren nahmen an, dass der Wirkstoff den individuellen Wert der abhängigen Variable erhöhen würde.
 
 
 Der Ablauf (aus Sicht der Probandis) ist in @fig-bringtnixtin-flow dargestellt.
 `Intro` fasst die Begrüßung der Probandis inkl. Informed Consent sowie Erfassung von soziodemografischen Variablen zusammen.
-`g.0` und `g.1` sind die zwei Stufen der UV (*g* wie Gruppe), wobei `g.0` die Kontrollgruppe kodiert (Placebo, also Zuckerpille, kein Wirkstoff,) und `g.1` die *zweite* Stufe, d.h. die Experimentalgruppe (hohe Dosis Bringtnixtin).
+`g.0` und `g.1` sind die zwei Stufen der UV (*g* wie Gruppe), wobei `g.0` die Kontrollgruppe kodiert (Placebo, also Zuckerpille, kein Wirkstoff) und `g.1` die *zweite* Stufe, d.h. die Experimentalgruppe (hohe Dosis Bringtnixtin).
 `y2` ist die Messung der AV (d.h. nach Gabe von Bringtnixtin), d.h. ein Maß der fluiden Intelligenz.
-`outro` meint die Verabschiedung der Probanden sowie einige Fragen zu Compliance.
+`outro` meint die Verabschiedung der Probanden sowie einige Fragen zur Compliance.
 
 
 Die Hypothese lautet: $\mu_{g.1} > \mu_{g.0}$. 
@@ -142,7 +142,7 @@ Der DAG des Experiments ist in @fig-bringtnixtin-dag dargestellt.
 
 ```{r out.width = "100%", fig.asp = .5}
 #| label: fig-bringtnixtin-dag
-#| fig-cap: "DAG für der Bringtnixtin-Studie"
+#| fig-cap: "DAG für die Bringtnixtin-Studie"
 #| echo: false
 
 mein_modell <- "dag{
@@ -226,7 +226,7 @@ d_bringtnixtin %>%
 d_bringtnixtin_summary
 ```
 
-Die deskriptiven Kennwerte sind in @fig-bringtnixtin-desk1 bzw. @fig-bringtnixtin-desk1 visualisiert.
+Die deskriptiven Kennwerte sind in @fig-bringtnixtin-desk1 bzw. @fig-bringtnixtin-desk2 visualisiert.
 Der Mittelwert der Experimentalgruppe liegt etwa 0.76 z-Einheiten *unter* dem der Kontrollgruppe, also entgegen der Hypothese. Allerdings streuen die Werte innerhalb der Gruppen stark.
 
 ::::{.panel-tabset}
@@ -295,7 +295,7 @@ ggboxplot(
 ```{r}
 #| label: fig-bringtnixtin-desk2
 #| echo: false
-#| fig-cap: "Fluide Intelligenz (y2) nach der Bringtnixtin-Intervention. g=0: Kontrollgruppe (Placebo), g=1: Experimentalgruppe (hohe Dosis).Die vertikale Linie zeigt die Stärke des Effekts (entspricht dem Unterschied in den Mittelwerten der Gruppen)"
+#| fig-cap: "Fluide Intelligenz (y2) nach der Bringtnixtin-Intervention. g=0: Kontrollgruppe (Placebo), g=1: Experimentalgruppe (hohe Dosis). Die vertikale Linie zeigt die Stärke des Effekts (entspricht dem Unterschied in den Mittelwerten der Gruppen)"
 ggboxplot(
   data = d_bringtnixtin,
   x = "g",
@@ -331,7 +331,7 @@ ggboxplot(
 ```{r}
 #| label: fig-bringtnixtin-desk3
 #| echo: false
-#| fig-cap: "Fluide Intelligenz (y2) nach der Bringtnixtin-Intervention. g=0: Kontrollgruppe (Placebo), g=1: Experimentalgruppe (hohe Dosis).Die vertikale Linie zeigt die Stärke des Effekts (entspricht dem Unterschied in den Mittelwerten der Gruppen)"
+#| fig-cap: "Fluide Intelligenz (y2) nach der Bringtnixtin-Intervention. g=0: Kontrollgruppe (Placebo), g=1: Experimentalgruppe (hohe Dosis). Die vertikale Linie zeigt die Stärke des Effekts (entspricht dem Unterschied in den Mittelwerten der Gruppen)"
 
 
 ggplot(data = d_bringtnixtin,
@@ -394,7 +394,7 @@ m1_high_ci <- m_bringtnixtin_hdi %>% filter(Parameter == "g") %>% pull(CI_high) 
 Der Gruppenunterschied wird auf das `r round(coef(m_bringtnixtin)[2], 2)` geschätzt;
 das ist der *Punktschätzer* der UV `g`.
 Wenn wir nur eine Zahl nennen dürften zu unserem Wissen zum Effekt von `g`, so wäre das unsere Zahl.
-Die Grenzen eines 95%-CI für die UV liegen bei `r m1_lo_ci` bzw. `r m1_high_ci`; diese beiden Werten markieren die Grenzen des *Intervallschätzers.*
+Die Grenzen eines 95%-CI für die UV liegen bei `r m1_lo_ci` bzw. `r m1_high_ci`; diese beiden Werte markieren die Grenzen des *Intervallschätzers.*
 Dieser Bereich enthält die Null, vgl. @fig-m1-params.
 
 Daher kann nicht ausgeschlossen werden,
@@ -403,8 +403,8 @@ Anders gesagt: Die (strenge) Nullhypothese kann *nicht* verworfen werden. Der We
 
 
 :::{.callout-note}
-- Ist der Wert Null NICHT im 95%-Schätzintervall enthalten, so heißt das, dass die Null(hypothese) verworfen werden. 
-- Ist der Wert Null im 95%-Schätzintervall enthalten, so heißt das, dass die Null(hypothese) NICHT verworfen werden. 
+- Ist der Wert Null NICHT im 95%-Schätzintervall enthalten, so heißt das, dass die Null(hypothese) verworfen wird. 
+- Ist der Wert Null im 95%-Schätzintervall enthalten, so heißt das, dass die Null(hypothese) NICHT verworfen wird. 
 $\square$
 :::
 
@@ -413,7 +413,7 @@ Die Punkt- und Intervallschätzer (95%-ETI) für Achsenabschnitt und Regressions
 
 :::{.callout-note}
 Zur Erinnerung: Ein Punktschätzer schätzt einen (unbekannten) Wert in der Population auf einen einzelnen Wert (daher "Punkt").
-Ein *Interschätzer* schätzt einen Wertebereich für diesen unbekannten Wert. $\square$
+Ein *Intervallschätzer* schätzt einen Wertebereich für diesen unbekannten Wert. $\square$
 :::
 
 ```{r}
@@ -445,11 +445,11 @@ parameters(m_bringtnixtin) %>% plot(show_intercept = TRUE) +
 
 :::{#def-rope}
 ### Praktisch-Null-Hypothese (ROPE)
-Kurz gesagt wird beim ROPE geprüft, welcher Anteil des Posteriori-Intervalls zu einem Bereich "vernachlässigbar kleiner" Parameterwerte bewegt [@kruschke_rejecting_2018]. $\square$
+Kurz gesagt wird beim ROPE geprüft, welcher Anteil des Posteriori-Intervalls sich in einem Bereich "vernachlässigbar kleiner" Parameterwerte bewegt [@kruschke_rejecting_2018]. $\square$
 :::
 
 Mit dem ROPE-Verfahren kann man eine "Praktisch-Null-Hypothese" testen, 
-also ob ein Bereich *um die Null herum*, also "Null plus-minus ein bisschen" im Hauptbereich im Hauptbereich (95%-KI) enthalten ist.
+also ob ein Bereich *um die Null herum*, also "Null plus-minus ein bisschen" im Hauptbereich (95%-KI) enthalten ist.
 
 Schauen wir uns die Umsetzung in R anhand des Beispiels zu *Bringtnixtin* an: `rope(m_bringtnixtin)`, s. @tbl-m1-rope und @fig-m1-rope.
 
@@ -463,10 +463,10 @@ Schauen wir uns die Umsetzung in R anhand des Beispiels zu *Bringtnixtin* an: `r
 rope(m_bringtnixtin) %>% print_md()
 ```
 
-@tbl-m1-rope zeigt uns, dass 3% des 95%-HDIs im ROPE-Bereich liegt.
+@tbl-m1-rope zeigt uns, dass 3% des 95%-HDIs im ROPE-Bereich liegen.
 Das ist nicht viel; aber streng genommen heißt das als Fazit:
 
->    Wir können nicht ausschließen, dass der Effekt von `g` ein praktisch unbedeutsamen Wert hat,
+>    Wir können nicht ausschließen, dass der Effekt von `g` einen praktisch unbedeutsamen Wert hat,
 also sehr klein und nahe der Null ist. Diese Wahrscheinlichkeit ist allerdings nicht hoch. Es ist somit *keine* klare Entscheidung möglich.
 
 Ist man sich nicht sicher, wie der ROPE-Wert zu interpretieren ist,
@@ -495,7 +495,7 @@ rope(m_bringtnixtin) %>% plot()
 plot(rope(m_bringtnixtin)) + scale_fill_okabeito() 
 ```
 
-[`scale_fill_okabeito()`](https://malcolmbarrett.github.io/ggokabeito/reference/scale_okabe_ito.html) ist eine Funktion aus dem Metapaket `{easystats}`.^[Genauer gesagt aus dem Paket `{see}`, das ein Teil des Metapakets `{easystasts}` ist.]
+[`scale_fill_okabeito()`](https://malcolmbarrett.github.io/ggokabeito/reference/scale_okabe_ito.html) ist eine Funktion aus dem Metapaket `{easystats}`.^[Genauer gesagt aus dem Paket `{see}`, das ein Teil des Metapakets `{easystats}` ist.]
 Das [Farbschema nach Okabe und Ito](https://jfly.uni-koeln.de/color/) ist gut geeignet, um nominal skalierte Farben zu kodieren (s. Details [hier](https://sebastiansauer.github.io/data_se/2023/06/30/farbpaletten/)).
 
 Da sich das 95%-CI mit dem ROPE überlappt, kann die Nullhypothese bzw. das ROPE (kein praktisch bedeutsamer Effekt) *nicht* ausgeschlossen werden.
@@ -517,7 +517,7 @@ Der Wert für `g` liegt bei ca. `r m1_pd`.
 
 <!-- Das Modell ist sich nicht sehr sicher, in welche Richtung der Effekt von Bringtnixtin zeigt. -->
 <!-- Das Modell neigt eher zur Meinung, dass der Effekt von `g` (in der Population) *negativ* ist. Ganz sicher ist sich aber das Modell nicht. -->
-Das Modell ist sicher *ziemlich* sicher, dass der Effekt von `g` (in der Population) *negativ* ist. 
+Das Modell ist sich *ziemlich* sicher, dass der Effekt von `g` (in der Population) *negativ* ist. 
 Aber eine kleine Chance, dass der Effekt von `g` doch (ungefähr) Null oder sogar positiv ist, bleibt.
 
 >   👨‍🏫 Frau Professor Lustig, oh je! Unser Wirkstoff Bringtnixtin bringt anscheinend gar nix!
@@ -535,7 +535,7 @@ Aber eine kleine Chance, dass der Effekt von `g` doch (ungefähr) Null oder soga
 #### Hat die Zylinderzahl einen Praktisch-Null-Effekt auf den Spritverbrauch?
 
  
-@fig-mpg-rope illustriert ein Rope für die Forschungsfrage "Hat die Zylinderzahl einen Praktisch-Null-Effekt auf den Spritverbrauch". Anders formuliert "Ist der Effekt der Zylinderzahl (auf den Spritverbrauch) vernachlässigbar klein?"^[Gemessen wird der Verbrauch über die Reichweite `mpg` (Meilen pro Gallone): Je höher der Wert, desto geringer der Verbrauch.]
+@fig-mpg-rope illustriert ein ROPE für die Forschungsfrage "Hat die Zylinderzahl einen Praktisch-Null-Effekt auf den Spritverbrauch". Anders formuliert "Ist der Effekt der Zylinderzahl (auf den Spritverbrauch) vernachlässigbar klein?"^[Gemessen wird der Verbrauch über die Reichweite `mpg` (Meilen pro Gallone): Je höher der Wert, desto geringer der Verbrauch.]
 Genauer gesagt ist die Posteriori-Verteilung für den (Regressions-)Effekt, $\beta$, des Parameters `cyl` gezeigt (Datensatz `mtcars`).
 Wie man sieht, ist die Posteriori-Verteilung (roter Bereich; glockenförmige Verteilung) komplett außerhalb des
 Bereichs "sehr kleiner" Werte (ROPE; blaues Rechteck rechts).
@@ -579,7 +579,7 @@ r2(m_bringtnixtin)
 
 Also etwa 9% erklärte Varianz.
 Aber ist das viel oder wenig?
-Fragen wir Herr Cohen, der hat sich dazu mal Gedanken gemacht.
+Fragen wir Herrn Cohen, der hat sich dazu mal Gedanken gemacht.
 
 ```{r}
 interpret_r2(.09)
@@ -599,10 +599,10 @@ Daher haben sie sowohl vor der Intervention (`t1`) als auch nach der Interventio
 
 
 :::{.callout-note}
-Eine Vorher-Nachher-Messung hat den Verteil, dass sie - im Gegensatz zur Nur-Nachher-Messung - unterschiedliche Ausgangswerte in der AV herausrechnet.
+Eine Vorher-Nachher-Messung hat den Vorteil, dass sie - im Gegensatz zur Nur-Nachher-Messung - unterschiedliche Ausgangswerte in der AV herausrechnet.
 Damit kommt man oft zu belastbareren, also besseren, Ergebnissen.
 Bei großen Gruppen wird sich bei einer randomisierten Zuweisung zu den Gruppen der Ausgangswert der AV angleichen. Bei nicht so großen Gruppen kann aber auch bei Randomisierung ein - mitunter erheblicher - Unterschied zwischen den Gruppen verbleiben.
-Findet man bei der Post-Messung einen Effekt, so kann es sein, dass dieser nicht auf die Intervention beruht, sondern auf die von vornherein vorhandenen Unterschieden zwischen den Gruppen.$\square$
+Findet man bei der Post-Messung einen Effekt, so kann es sein, dass dieser nicht auf der Intervention beruht, sondern auf den von vornherein vorhandenen Unterschieden zwischen den Gruppen.$\square$
 :::
 
 
@@ -629,12 +629,12 @@ flowchart LR
   y2 --> outro
 ```
 
-DAG des Experiments ist in @fig-bringtnixtin-dag2 dargestellt.
+Der DAG des Experiments ist in @fig-bringtnixtin-dag2 dargestellt.
 
 
 ```{r out.width = "100%", fig.asp = .5}
 #| label: fig-bringtnixtin-dag2
-#| fig-cap: "DAG für der Bringtnixtin-Studie"
+#| fig-cap: "DAG für die Bringtnixtin-Studie"
 #| echo: false
 
 mein_modell <- "dag{
@@ -647,10 +647,10 @@ plot(graphLayout(mein_modell))
 
 ### Deskriptive Analyse
 
-Eine einfache (und sinnvolle) Art, solche Studiendesigns auszuwerten ist die Bildung einer Differenz-Variable^[auch Delta-Veriable genannt].
+Eine einfache (und sinnvolle) Art, solche Studiendesigns auszuwerten, ist die Bildung einer Differenz-Variable^[auch Delta-Variable genannt].
 Diese Differenzvariable gibt an, wie sich die fluide Intelligenz einer Person von der Vorher- zur Nachher-Messung verändert hat.
 Der Effekt der Intervention ist erst der *Unterschied* dieser Veränderung zwischen den Gruppen, denn auch ohne Wirkstoff können sich die Werte verändern (z.B. durch Übung).
-Anders gesagt: Die Differenz ist die IQ-Wert einer Person *nach* der Intervention minus dem IQ-Wert *vor* der Intervention: $d = y_2 - y_1$:
+Anders gesagt: Die Differenz ist der IQ-Wert einer Person *nach* der Intervention minus dem IQ-Wert *vor* der Intervention: $d = y_2 - y_1$:
 
 ```{r}
 d_bringtnixtin <-
@@ -745,10 +745,10 @@ parameters(m_bringtnixtin2) %>%
 ```
 
 
-@fig-bringtnixtin2-params zeigt die Parameterwerte für `m_bringtnixtin2`,
+@fig-bringtnixtin2-params zeigt die Parameterwerte für `m_bringtnixtin2`.
 
 ```{r}
-#| fig-cap: "Parameterwerte von m_bringtnixtin2 (Intercept ist nicht dargestellt), 95%-ETI; die Null ist nicht enthalten, der Mittelwert ist negativ. ROPE ist als blaues Balken eingezeichnet. Wir können die exakte und die praktische Nullhypothese ausschließen."
+#| fig-cap: "Parameterwerte von m_bringtnixtin2 (Intercept ist nicht dargestellt), 95%-ETI; die Null ist nicht enthalten, der Mittelwert ist negativ. ROPE ist als blauer Balken eingezeichnet. Wir können die exakte und die praktische Nullhypothese ausschließen."
 #| label: fig-bringtnixtin2-params
 #| echo: false
 plot(parameters(m_bringtnixtin2)) +
@@ -774,7 +774,7 @@ Null Prozent des 95%-HDI liegt im ROPE.
 
 ```{r}
 #| label: fig-rope-m_bringtnixtin2
-#| fig-cap: "95%-HDI und ROPE überlappt nicht: Wir verwerfen die ROPE Hypothese"
+#| fig-cap: "95%-HDI und ROPE überlappen nicht: Wir verwerfen die ROPE-Hypothese"
 plot(rope(m_bringtnixtin2)) + scale_fill_okabeito()
 ```
 
@@ -795,7 +795,7 @@ in der Einsamkeit experimentell induziert wird und dann der Effekt auf wahrgenom
 
 ## Beobachtungsstudien
 
-Gängige Forschungsfragen für Beobachtungsstudien sind im Skript [Start:Byes](https://start-bayes.netlify.app/) aufgeführt, schauen Sie mal [hier]https://start-bayes.netlify.app/1000-metrische-av).
+Gängige Forschungsfragen für Beobachtungsstudien sind im Skript [Start:Bayes](https://start-bayes.netlify.app/) aufgeführt, schauen Sie mal [hier](https://start-bayes.netlify.app/1000-metrische-av).
 
 
 
@@ -810,7 +810,7 @@ Eine Studie mit Vorher-Nachher-Messung setzt ein Within-Design um.
 
 :::{#exm-within-modell}
 ### Statisches Diagramm vs. animiertes Diagramm
-Ein Forschungsteam untersuch den Effekt der UV *Visualisierungsart* `V` (mit den zwei Stufen `V.1` *statisch* und `V.2` *animiert*) auf die Behaltensleistung (`y`) von Probanden.
+Ein Forschungsteam untersucht den Effekt der UV *Visualisierungsart* `V` (mit den zwei Stufen `V.1` *statisch* und `V.2` *animiert*) auf die Behaltensleistung (`y`) von Probanden.
 Nach jeder Bedingung wird die Behaltensleistung gemessen (anhand von 10 Wissensfragen, die jeweils als "richtig" oder "falsch" bewertet wurden), mit `y1` nach `V.1` und `y2` für `V.2`.$\square$
 :::
 
@@ -836,7 +836,7 @@ Der Ablauf der Studie (aus Sicht der Probandis) ist in @fig-diagrammart-flow dar
 
 ```{mermaid}
 %%| label: fig-diagrammart-flow
-%%| fig-cap: "Ablauf der Studie zur Behaltensleistung y2 in Abhängigkeit der Visualisierungsart V (Within-UV mit zwei Stufen, V.1 und V.2). V.1 und V.2 sind jeweils Interventionen und damit Stufen der UV. Alle Versuchspersonen laufen dieselben beiden Interventionen (V.1 und V.2)."
+%%| fig-cap: "Ablauf der Studie zur Behaltensleistung y2 in Abhängigkeit der Visualisierungsart V (Within-UV mit zwei Stufen, V.1 und V.2). V.1 und V.2 sind jeweils Interventionen und damit Stufen der UV. Alle Versuchspersonen durchlaufen dieselben beiden Interventionen (V.1 und V.2)."
 flowchart LR
   V.1 --> y1 --> V.2 --> y2
 ```
@@ -849,7 +849,7 @@ Der DAG des Experiments ist in @fig-diagrammarten-dag dargestellt.
 
 ```{r out.width = "100%", fig.asp = .5}
 #| label: fig-diagrammarten-dag 
-#| fig-cap: "DAG für die Studie zur Behaltensleistung y2 in Abhängigkeit des Visualiserungstyp V"
+#| fig-cap: "DAG für die Studie zur Behaltensleistung y2 in Abhängigkeit des Visualisierungstyps V"
 #| echo: false
 
 mein_modell <- "dag{
@@ -986,13 +986,13 @@ Sonst gibt es eine Fehlermeldung.$\square$
 Wie man sieht, ist die Null nicht im CI enthalten. Wir können daher resümieren,
 dass es einen Unterschied zwischen den Bedingungen (statisch vs. animiert) gibt hinsichtlich `y2` (Behaltensleistung). Die Behaltensleistung animierter Diagramme ist der von statischen Diagrammen überlegen (laut diesem Modell).
 Die exakte Nullhypothese ist zu verwerfen.
-Natürlich könnte man jetzt noch ein Rope berechnen.
+Natürlich könnte man jetzt noch ein ROPE berechnen.
 
 
 ### Vertiefung
 
 
-In [diesem Blog-Post](https://sebastiansauer.github.io/data_se/2022/06/04/vorher-nachher-messung-und-vergleich-zwischen-gruppen/) findet eine kleine Fallstudie zur Analyse von "Vorher-Nachher-Daten".
+In [diesem Blog-Post](https://sebastiansauer.github.io/data_se/2022/06/04/vorher-nachher-messung-und-vergleich-zwischen-gruppen/) findet sich eine kleine Fallstudie zur Analyse von "Vorher-Nachher-Daten".
 
 
 ## 1 within-Variable, 1 between-Variable
@@ -1034,7 +1034,7 @@ Da es zwei UVs gibt, gibt es auch zwei Hypothesen:
 
 Die Modellformel lautet: `y ~ 1 + g`.
 Das kann man synonym so schreiben: `y ~ g`.
-Dabei meint `y` meint die Behaltensleistung;
+Dabei meint `y` die Behaltensleistung;
 statistisch erfassen wir den *Effekt* auf `y` anhand des Differenzmaßes `d`.
 
 
@@ -1073,7 +1073,7 @@ head(d_within)
 
 
 
-Wir berechnen `d`, der Unterschied zwischen den beiden Bedingungen:
+Wir berechnen `d`, den Unterschied zwischen den beiden Bedingungen:
 
 ```{r}
 d_within <-
@@ -1142,7 +1142,7 @@ plot(parameters(m_within2), show_intercept = TRUE)
 
 
 Das CI für die Reihenfolge (Variable `g_c`) beinhaltet die Null;
-Daher kann ein Nulleffekt der Reihenfolge - also kein Effekt der Reihenfolge - nicht ausgeschlossen werden, Null ist also im Bereich der plausiblen Werte.
+daher kann ein Nulleffekt der Reihenfolge - also kein Effekt der Reihenfolge - nicht ausgeschlossen werden, Null ist also im Bereich der plausiblen Werte.
 
 Der Effekt für `d` (`(Intercept)`) zeigt ein Intervall, das komplett im negativen Bereich liegt und die Null nicht enthält.
 Daher können wir die Nullhypothese zu H1 ausschließen.
@@ -1157,7 +1157,7 @@ In Summe:
 
 ### Grundlagen
 
-Die Mediatoranalyse fragt, *wodurch* wird ein Effekt von $X$ auf $Y$ übertragen (s. @fig-simple-med)? 
+Die Mediatoranalyse fragt, *wodurch* ein Effekt von $X$ auf $Y$ übertragen wird (s. @fig-simple-med). 
 Das ist eine Stufe komplexer, als zu fragen, ob $X$ einen Effekt auf $Y$ hat (s. @fig-simple-xy).
 
 Ein Mediatormodell besteht also aus drei Variablen:
@@ -1203,7 +1203,7 @@ graph LR
 
 ### Fallbeispiel
 
-:::{exm-jobs1}
+:::{#exm-jobs1}
 Verringert ein Jobtraining (eine Intervention der Arbeitsagentur; `treat` als $X$) die Depressivität (`depress2` als $Y$) von Jobsuchenden vermittelt durch den Mediator Selbstwirksamkeit (`job_seek` als $M$), s. @fig-med-jobs? Die Daten sind dem Datensatz [`jobs`](https://vincentarelbundock.github.io/Rdatasets/doc/mediation/jobs.html) entnommen. 
 
 ```{r}
@@ -1261,7 +1261,7 @@ summary(med_depress_freq)
 - ACME (Average Causal Mediation Effect): der *indirekte* Effekt 
 - ADE (Average Direct Effect): Der *direkte* Effekt
 - Total Effect: Die Summe von indirektem und direktem Effekt
-- Prop. Mediated: Der Anteil des indirekten Effekt (ACME) am Gesamteffekt (Total Effect)
+- Prop. Mediated: Der Anteil des indirekten Effekts (ACME) am Gesamteffekt (Total Effect)
 
 
 Wie man sieht, ist im ACME die Null enthalten. Wir können also einen Nulleffekt nicht ausschließen.
@@ -1787,7 +1787,7 @@ p_y123_b
 ```
 
 
-Berechnen wir die Mittelwerte von `y` pro Messzeitpunkte sowie die Veränderung von t1 zu t2 bzw. von t2 zu t3, s. @tbl-d123.
+Berechnen wir die Mittelwerte von `y` pro Messzeitpunkt sowie die Veränderung von t1 zu t2 bzw. von t2 zu t3, s. @tbl-d123.
 
 ```{r}
 #| eval: false
@@ -1800,7 +1800,7 @@ d_long %>%
 
 ```{r}
 #| label: tbl-d123
-#| tbl-cap: "Mittelwerte von `y` pro Messzeitpunkte (`y_mean`) sowie die Veränderung von t1 zu t2 bzw. von t2 zu t3 (`d`)"
+#| tbl-cap: "Mittelwerte von `y` pro Messzeitpunkt (`y_mean`) sowie die Veränderung von t1 zu t2 bzw. von t2 zu t3 (`d`)"
 #| echo: false
 d_long %>% 
   group_by(time) %>% 

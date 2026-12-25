@@ -42,7 +42,7 @@ library(ggpubr)  # Visualisierung
 ```
 
 
-Wir arbeiten mit dem Datensatz `extra`, aus dem Paket [pradadata](https://sebastiansauer.github.io/pradadata/). in dem Datensatz werden Korrelate zum Persönlichkeitsmerkmal Extraversion untersucht.
+Wir arbeiten mit dem Datensatz `extra`, aus dem Paket [pradadata](https://sebastiansauer.github.io/pradadata/). In dem Datensatz werden Korrelate zum Persönlichkeitsmerkmal Extraversion untersucht.
 Ein Codebook findet sich [hier](https://sebastiansauer.github.io/pradadata/reference/extra.html).
 
  
@@ -71,9 +71,9 @@ Was jetzt?
 
 ### Wozu ist das gut?
 
-Würden Sie einem Medikament trauen, von dem es heißt, das Forschungsteam hatten keinen Bock, Statistik ist zu stressig, aber die Typen aus dem Forschungsteam hätten da so ein Gefühl, könnte schon was bringen, die Pille, immer rein damit.
-Was?! Sie zögern sich das Medikament einzuwerfen?
-Sie wüssten es lieber genauer, sicherer, belastbarer? Es ginge schließlich um ihre Gesundheit?
+Würden Sie einem Medikament trauen, von dem es heißt, das Forschungsteam hätte keinen Bock, Statistik ist zu stressig, aber die Typen aus dem Forschungsteam hätten da so ein Gefühl, könnte schon was bringen, die Pille, immer rein damit.
+Was?! Sie zögern, sich das Medikament einzuwerfen?
+Sie wüssten es lieber genauer, sicherer, belastbarer? Es ginge schließlich um Ihre Gesundheit?
 
 Also gut, Sie haben es so gewollt: Gehen Sie geradeaus weiter zur Statistik.
 
@@ -107,19 +107,19 @@ Die sieben ~~Siegel~~ Brücken der Datenanalyse
 In etwas mehr Detail sieht der Fortgang Ihrer Datenanalyse so aus:
 
 
-1. *Einlesen und Aufbereiten*: Nachdem Sie die Daten in R importiert haben, bereiten Sie sie auf. Das klingt läppisch, langweilig fast und nicht so cool wie Modellieren. Schon richtig. Fakt ist aber, dass dieser Teil der Analyse häufig ein Großteil  der Zeit benötigt. Wahr ist: Das Daten aufbereiten ist enorm wichtig. Typische Beispiele für solche Tätigkeiten sind das Behandeln fehlender Werte, das Umformen von Tabellen und das Zähmen von Extremwerten
+1. *Einlesen und Aufbereiten*: Nachdem Sie die Daten in R importiert haben, bereiten Sie sie auf. Das klingt läppisch, langweilig fast und nicht so cool wie Modellieren. Schon richtig. Fakt ist aber, dass dieser Teil der Analyse häufig einen Großteil der Zeit benötigt. Wahr ist: Das Datenaufbereiten ist enorm wichtig. Typische Beispiele für solche Tätigkeiten sind das Behandeln fehlender Werte, das Umformen von Tabellen und das Zähmen von Extremwerten.
 
-2. *Zusammenfassen*: Nachdem Sie die in Ordnung gebracht haben, fassen Sie sie zusammen, um zentrale Trends zu verstehen. Praktisch gesprochen berechnen Sie Maße der Lage, der Streuung und des Zusammenhangs.
+2. *Zusammenfassen*: Nachdem Sie die Daten in Ordnung gebracht haben, fassen Sie sie zusammen, um zentrale Trends zu verstehen. Praktisch gesprochen berechnen Sie Maße der Lage, der Streuung und des Zusammenhangs.
 
 3. *Visualisieren*: Der Mensch ist halt ein Augentier. So ein schönes Diagramm macht einfach was her und besticht auch den strengsten Gutachter.
 
-3. *Modellieren*: Ah, hier kommt der Teil, in dem der Connaisseur seine Muskeln spielen lassen kann: Bayes-Inferenz, multiple Regression, Moderation, Mediation, Kausalanalyse... Ich weiß, Sie können Ihre Freude kaum noch zügeln, aber geduldigen Sie sich noch einen kleinen Augenblick.
+3. *Modellieren*: Ah, hier kommt der Teil, in dem der Connaisseur seine Muskeln spielen lassen kann: Bayes-Inferenz, multiple Regression, Moderation, Mediation, Kausalanalyse... Ich weiß, Sie können Ihre Freude kaum noch zügeln, aber gedulden Sie sich noch einen kleinen Augenblick.
 
 
 4. *Inferieren*: Jetzt kommt die Inferenzstatistik ins Spiel (entweder in der Variante "Bayes" oder in der Variante "Frequentismus"). Ein Hauptzweck der Inferenzstatistik ist es, Schätzbereiche für die untersuchten Größen ("Parameter") anzugeben.
 
 4. *Diskutieren*: So ein Modell bzw. die entsprechende Funktion in R spuckt einige Zahlen aus. Aber was sagt uns das jetzt? Das würden Sie auch gerne wissen? Prima! Finden wir es zusammen raus: Diskutieren wir die Ergebnisse. Das beinhaltet auch, die Ergebnisse auf ihre Stichhaltigkeit hin abzuklopfen. Wie sicher kann man sich sein, dass die Ergebnisse der Analyse mit der Hypothese/Forschungsfrage bzw. mit der Realität konform sind? Jede Studie hat Schwächen.
-Niemand hat bislang den goldenen Gral gefunden. Okay, aber bisher haben Sie sich auch noch nicht an der Sache versucht! Jedenfalls bricht niemanden (auch nicht mir oder Ihnen) ein Zacken aus der Krone, wenn man aufzeigt, wo noch Forschungslücken sind, auch nach der eigenen Studie. Oder sogar, welche Schwächen die eigene Studie bzw. Analyse hat und was man beim nächsten Mal noch besser machen könnte.
+Niemand hat bislang den goldenen Gral gefunden. Okay, aber bisher haben Sie sich auch noch nicht an der Sache versucht! Jedenfalls bricht niemandem (auch nicht mir oder Ihnen) ein Zacken aus der Krone, wenn man aufzeigt, wo noch Forschungslücken sind, auch nach der eigenen Studie. Oder sogar, welche Schwächen die eigene Studie bzw. Analyse hat und was man beim nächsten Mal noch besser machen könnte.
 
 6. *Amüsieren*: So, irgendwann ist auch gut. Jetzt belohnen Sie sich mal für die ganze harte Arbeit des Studierens.
 
@@ -133,8 +133,8 @@ Niemand hat bislang den goldenen Gral gefunden. Okay, aber bisher haben Sie sich
 
 
 :::{.callout-important}
-Transparenz (vgl. @def-repro) ist ein zentrales oder das zentrale Gütemaße der Wissenschaft.
-Darum sollten Sie alles dran setzen, dass Ihre Studie bzw. die Analyse Ihrer Daten nachvollziehbar ist. $\square$
+Transparenz (vgl. @def-repro) ist ein zentrales oder das zentrale Gütemaß der Wissenschaft.
+Darum sollten Sie alles daransetzen, dass Ihre Studie bzw. die Analyse Ihrer Daten nachvollziehbar ist. $\square$
 :::
 
 Wesentliche Faktoren für Reproduzierbarkeit sind:
@@ -161,13 +161,13 @@ Ein Teil der Dokumentation ist ein Codebook (auch Data-Dictionary genannt). Ein 
 ## Wir brauchen brave Daten
 
 Wie muss eine Tabelle aufgebaut sein,
-damit man sie gut in R importieren kann, bzw. gut damit weiterarbeiten kann?
+damit man sie gut in R importieren kann bzw. gut damit weiterarbeiten kann?
 
 
 
 Im Überblick sollten Sie auf Folgendes achten:
 
-- Wenn Sie händisch Daten eintragen, hacken Sie das einfach in Excel o.Ä. sein.
+- Wenn Sie händisch Daten eintragen, hacken Sie das einfach in Excel o.Ä. ein.
 - CSV-Dateien bieten sich als Datenformat an.
 - Alternativ kann man auch Excel-Dateien in R importieren.
 - Es muss genau *eine* Kopfzeile geben.
@@ -183,11 +183,11 @@ Beachten Sie das Prinzip von "tidy data":
 
 - In jeder Zeile steht *eine Beobachtung*.
 - In jeder Spalte steht *eine Variable*.
-- In jeder Zelle steht *eine Wert*. $\square$
+- In jeder Zelle steht *ein Wert*. $\square$
 :::
 
 
-[Hier ist eine gute Quelle](https://www.tandfonline.com/doi/full/10.1080/00031305.2017.1375989) für weitere Erläuterung zu diesem Thema.
+[Hier ist eine gute Quelle](https://www.tandfonline.com/doi/full/10.1080/00031305.2017.1375989) für weitere Erläuterungen zu diesem Thema.
 
 
 
@@ -255,7 +255,7 @@ In @tbl-checkliste-datenanalyse sehen Sie im Überblick die Schritte, die in vie
 ### Rostlöser
 
 Ihre R-Skills sind etwas eingerostet? Flutscht nicht so?
-Keine Sorge! Es gibt Rostlöser, der Sie schnell wieder in Schwung bringt.
+Keine Sorge! Es gibt einen Rostlöser, der Sie schnell wieder in Schwung bringt.
 🧴
 
 #### Grundlagen der Statistik
@@ -307,7 +307,7 @@ Typische Kennwerte der Deskriptivstatistik sind:
 
 
 
-@fig-scatter-interactive zeigt interaktive Beispiele für einen Kennwert des Deskriptivstatistik: (lineare) Korrelation^[Quelle: <https://observablehq.com/d/bb7ad3ecfb1ac2a6>]. 
+@fig-scatter-interactive zeigt interaktive Beispiele für einen Kennwert der Deskriptivstatistik: (lineare) Korrelation^[Quelle: <https://observablehq.com/d/bb7ad3ecfb1ac2a6>]. 
 
 
 
@@ -331,7 +331,7 @@ Interaktives Beispiel für Zusammenhangsdiagramme.
 
 ### Inferenzstatistik
 
-@fig-samples-for-inference veranschaulicht die Daaseinsberechtigung der Inferenzstatistik: 
+@fig-samples-for-inference veranschaulicht die Daseinsberechtigung der Inferenzstatistik: 
 Eine einzelne Stichprobe schätzt den Mittelwert der Population ($\mu$) ungenau (je kleiner die Stichprobe, 
 desto ungenauer, ceteris paribus). 
 Daher brauchen wir eine Angabe, wie (un)genau unser Mittelwert wohl den "wahren" Mittelwert 
@@ -344,7 +344,7 @@ Genau das macht die Inferenzstatistik!
 #| echo: false
 #| warning: false
 #| label: fig-samples-for-inference 
-#| fig-cap: "Inferenzstatistik veranschaulicht: Einzelne Stichproben schätzen den Mittelwert der Populationswert (mu) nur ungenau. Daher brauchen eine Quantifizierung der Schätz(un)genauigkeit des Mittelwerts der Population."
+#| fig-cap: "Inferenzstatistik veranschaulicht: Einzelne Stichproben schätzen den Mittelwert der Population (mu) nur ungenau. Daher brauchen wir eine Quantifizierung der Schätz(un)genauigkeit des Mittelwerts der Population."
 source("img/samples-for-inference.R")
 p_infence_with_samples
 ```
@@ -365,9 +365,9 @@ Der Speck muss weg, sozusagen. Das Wesentliche bleibt.
 
 Auf die Statistik bezogen heißt das,
 dass man einen Datensatz dabei so zusammenfasst,
-damit man das Wesentliche erkennt.
+dass man das Wesentliche erkennt.
 Was ist das "Wesentliche"? Oft interessiert man sich für die Ursachen eines Phänomens. 
-Etwa: "Wie kommt es bloß, dass ich ohne zu lernen die Klausur so gut bestanden habe?"^[Das ist natürlich nur ein fiktives, komplett unrealistisches Beispiel, das auch unklaren Ursachen den Weg auf diese Seite gefunden hat.]
+Etwa: "Wie kommt es bloß, dass ich ohne zu lernen die Klausur so gut bestanden habe?"^[Das ist natürlich nur ein fiktives, komplett unrealistisches Beispiel, das aus unklaren Ursachen den Weg auf diese Seite gefunden hat.]
 Noch allgemeiner ist man dabei häufig am Zusammenhang von `X ` und `Y` interessiert, s. @fig-xy, 
 die ein Sinnbild von statistischen Modellen wiedergibt.
 
@@ -400,7 +400,7 @@ oben: Sinnbild eines statistischen Modells; unten: Sinnbild eines statistischen 
 Man kann grob zwei Arten von Software-Programmen für Datenanalyse unterscheiden:
 
 1. *Skriptbasierte*: Man schreibt seine Befehle in einer Programmiersprache (z.B. R oder Python)
-2. *Klickbasierte*: Man klickt in einer Gui, um Befehle auszulösen (z.B. Jamovi oder JASP)
+2. *Klickbasierte*: Man klickt in einer GUI, um Befehle auszulösen (z.B. Jamovi oder JASP)
 
 Die gängigen Beispiele für skriptbasierte Software für Datenanalyse sind R und Python.
 
@@ -417,7 +417,7 @@ Einige empfehlenswerte(re) Programme für die klickbasierte Datenanalyse sind:
 
 
 
-Im Folgenden sind die Vorteile der oben genannten klickbasierten Software-Programmen den Vorteilen der oben genannten skriptbasierten Software-Programmen gegenüber gestellt
+Im Folgenden sind die Vorteile der oben genannten klickbasierten Software-Programme den Vorteilen der oben genannten skriptbasierten Software-Programmen gegenübergestellt.
 
 ::::{.columns}
 
@@ -606,7 +606,7 @@ extra |>
 ```
 
 Zur Visualisierung von Häufigkeiten bieten sich Balkendiagramme an.
-Nutzt man `ggpubr` muss man zuerst selber die Anzahl der Werte auszählen (lassen),
+Nutzt man `ggpubr`, muss man zuerst selber die Anzahl der Werte auszählen (lassen),
 das geht z.B. mit `count`.
 
 ```{r}
@@ -634,7 +634,7 @@ extra |>
   drop_na(sex, age) |>  # fehlende Werte entfernt
   group_by(age > 20) |> 
   data_tabulate(sex) |> 
-  print_md()  # erstelle eine schicke HTML-Tabelel
+  print_md()  # erstelle eine schicke HTML-Tabelle
 ```
 
 
@@ -712,7 +712,7 @@ extra %>%
 
 
 Sie möchten das Ergebnis als normalen R-Dataframe? 
-Sie haben keine Lust auf dieses Rumgetue, sondern wollen das lieber als selber geradeziehen.
+Sie haben keine Lust auf dieses Rumgetue, sondern wollen das alles lieber selber geradeziehen.
 Also gut:
 
 
