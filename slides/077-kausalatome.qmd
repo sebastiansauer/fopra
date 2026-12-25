@@ -238,7 +238,7 @@ Kollision
 ## Definition: Hintertür
 
 ::: {.callout-note title="Definition: Hintertür"}
-Eine **Hintertür** ist ein nicht-kausaler Pfad zwischen einer UV und einer AV. Ein Hintertürpfad entsteht, wenn es eine alternative Route über eine oder mehrere Variablen gibt, die UV mit AV verbindet. Dieser Pfad verzerrt die Schätzwerte des kausalen Einflusses, wenn er nicht kontrolliert wird.
+Eine **Hintertür** ist ein nicht-kausaler Pfad zwischen einer UV und einer AV. Ein Hintertürpfad beginnt mit einem Pfeil *in die UV hinein* und führt über eine oder mehrere Variablen zur AV. Ist er offen, verzerrt er die Schätzwerte des kausalen Einflusses; man muss ihn dann durch Kontrollieren schließen.
 :::
 
 ::: footer

@@ -51,7 +51,7 @@ In diesem Kapitel benötigen Sie R (mit RStudio und einigen Paketen, s.u.), Word
 Wissenschaftliches Schreiben ist ein Teilgebiet des wissenschaftlichen Arbeitens.
 Daher ist es nützlich, entsprechende Bücher zu konsultieren.
 "Konsultieren" soll hier andeuten, dass Sie nicht einfach alle Bücher zu dem Thema von vorne nach hinten lesen, sondern dass Sie sich einen intelligenten Überblick verschaffen.
-Ein Weg dazu ist, ein Mindmap der Gliederung (bzw. ihrer wesentlichen Punkte) eines Buches zu erstellen.
+Ein Weg dazu ist, eine Mindmap der Gliederung (bzw. ihrer wesentlichen Punkte) eines Buches zu erstellen.
 Das ist Ihre Aufgabe in dieser Übung.
 
 Recherchieren Sie ein Buch zum wissenschaftlichen Arbeiten und erstellen Sie eine Gliederung! 
@@ -108,14 +108,14 @@ ist die Schwerarbeit bereits getan: Das Denken.
 Sie werden sich also (verhältnismäßig) leicht tun mit dem Schreiben.
 
 Ein nicht zu unterschätzender Nutzen des Schreibens ist,
-dass er die Gedanken sortiert. 
+dass es die Gedanken sortiert. 
 Man könnte zugespitzt sagen: Der Nutzen des Schreibens ist nicht das Schreiben,
 sondern das Unterstützen beim Denken.
 
 
 ### Horror vacui: Die Angst vor dem leeren Blatt
 
-Beim Schreiben ist es nicht unüblich, vor dem "leeren Blatt" zu sitzen,
+Beim Schreiben ist es nicht unüblich, vor dem "leeren Blatt" zu sitzen
 und keinen Anfang zu finden: Das Blatt ist leer, bleibt leer und schaut einen noch dazu vorwurfsvoll an. Eine schreiende Stille, gewissermaßen, s. @fig-blatt.
 Es ist offenbar schwer, den Anfang zu finden, wenn man einen Text schreiben will.
 Vielleicht ist auch nicht nur der Anfang schwer, sondern der ganze Weg?
@@ -147,12 +147,12 @@ Die Teilaufgaben des Schreibens sind:
 8. Die Formatierung des Textes muss ansprechend sein
 
 Diese Teilaufgaben alle *gleichzeitig* ableisten zu wollen,
-muss in der Überforderung führen.
+muss in die Überforderung führen.
 Bei allen Schreibenden.
 Alle Teilaufgaben gleichzeitig anzugehen ist der sichere Weg zum leeren, leer bleibenden Blatt.
 
 Der Weg zum Erfolg besteht darin, diese Teilaufgaben oder Anforderungen des Schreibens nacheinander anzugehen, sie zu *sequenzieren*.
-Verzichten Sie komplett auf "Alles auf Einmal", auf gleichzeitiges (parallels) Arbeiten.
+Verzichten Sie komplett auf "Alles auf einmal", auf gleichzeitiges (paralleles) Arbeiten.
 
 
 
@@ -181,7 +181,7 @@ flowchart LR
   - Forschungsstand (Theorien, Befunde) zu den Hypothesen
   - Darstellung von Theorie, Belegen (Forschungsbefunden) und Ihrer Bewertung
 3. Methode
-  - Alles empirisches "Handwerkszeug", das man braucht, um die Studie nachzuvollziehen (reproduzieren)
+  - Alles empirische "Handwerkszeug", das man braucht, um die Studie nachzuvollziehen (reproduzieren)
 4. Ergebnisse
   - Deskriptive Ergebnisse
   - Modellierung und Inferenzstatistik
@@ -196,7 +196,7 @@ flowchart LR
 
 
 
-Ein fünfschrittiger Ablauf, die klassische Gliederung sozusagen, die auch für eine studentische Arbeit (empirisch, quantitativ, sozialwissenschaftlich) empfehlenswert ist. Für jeden der fünf Schritte ist grob angegeben, was man in jeweiligen Teil schreien kann.
+Ein fünfschrittiger Ablauf, die klassische Gliederung sozusagen, die auch für eine studentische Arbeit (empirisch, quantitativ, sozialwissenschaftlich) empfehlenswert ist. Für jeden der fünf Schritte ist grob angegeben, was man im jeweiligen Teil schreiben kann.
 
 
 Aber der Hauptteil macht nicht die ganze Arbeit aus, er ist sozusagen in einen Vorspann und Nachspann eingebettet:
@@ -215,7 +215,7 @@ Aber der Hauptteil macht nicht die ganze Arbeit aus, er ist sozusagen in einen V
 
 >   🧑‍🎓  Wie groß ist der Teil XYZ?
 
->   👨‍🏫  @tbl-aufteilung @tbl-aufteilung gibt Ihnen eine grobe Richtlinie, wie groß der Anteil der verschiedenen Kapitel des Hauptteils sind.
+>   👨‍🏫  @tbl-aufteilung gibt Ihnen eine grobe Richtlinie, wie groß der Anteil der verschiedenen Kapitel des Hauptteils ist.
 
 ```{r}
 #| echo: false
@@ -284,7 +284,7 @@ Die Titelseite beinhaltet ...
 Der Titel ist das Wichtigste; stellen Sie ihn in den Fokus: 
 groß, zentral platziert mit Platz außen herum; das Zweitwichtigste ist Ihr Name. 
 Stellen Sie alles andere in den Hintergrund.
-@fig-titelseite-pos-neg gibt ein Beispiel für eine gute und eine schlecht(er) formatierte Titelseite.
+@fig-titelseite-pos-neg gibt ein Beispiel für eine gut und eine schlecht(er) formatierte Titelseite.
 
 
 
@@ -303,16 +303,16 @@ Beispiel für eine gut bzw. schlecht formatierte Titelseite
 ### Abstract
 
 
-Ihr Arbeit soll einen Abstract aufweisen.
+Ihre Arbeit soll einen Abstract aufweisen.
 Der Abstract ist eine stark verkürzte, prägnante und wertfreie Darstellung der wissenschaftlichen Arbeit.
 Der Umfang beträgt ca. 150 bis 250 Wörter.
 Der Abstract steht zu Beginn der Arbeit (nach dem Deckblatt).
 Der Abstract erscheint nicht in der Gliederung.
-die bedeutsamsten Informationen aller Einzelabschnitte werden so knapp wie möglich, 
+Die bedeutsamsten Informationen aller Einzelabschnitte werden so knapp wie möglich, 
 jedoch klar und verständlich dargestellt:
 
 
--︎ Forschungsfag︎e
+- Forschungsfrage
 - Theorie 
 - Hypothesen 
 - Stichprobe 
@@ -331,14 +331,14 @@ Dabei hat der Grad der Untergliederung der einzelnen Gliederungspunkte ausgewoge
 ︎ Unterpunkte eines Kapitels dürfen übergeordnete Punkte nicht wiederholen.
 Gliederungspunkte dürfen nicht zu 100 % identisch formuliert werden.
 
-Gemäß dem Grundsatz der Proportionalität sollten die Hauptkapitel 
-in etwa den gleichen Seitenumfang aufweisen.︎
+Gemäß dem Grundsatz der Proportionalität sollte der Umfang der Hauptkapitel 
+ihrer Bedeutung für die Arbeit entsprechen; eine grobe Richtlinie gibt @tbl-aufteilung.
 Jede Gliederungsstufe muss mindestens zwei Punkte enthalten. 
 Wird also ein Kapitel 3.2.1 eingeführt, muss es auch ein Kapitel 3.2.2 geben; 
 sollte nach 3.2.1 unmittelbar 3.3 folgen, wird die Logik der Gliederung nicht erfüllt.
  Bei der Formulierung der Gliederungspunkte ist darauf zu achten, entweder keine oder immer Artikel zu verwenden.
 
-Der optische Aufbau sollte den logischen Aufbau der Gliederung widerspiegeln z. B. durch räumliche Nähe von zusammengehörigen Abschnitten und Platz zwischen unterschiedlichen Themen. Der optische Eindruck sollte Übersichtlichkeit vermitteln.
+Der optische Aufbau sollte den logischen Aufbau der Gliederung widerspiegeln, z. B. durch räumliche Nähe von zusammengehörigen Abschnitten und Platz zwischen unterschiedlichen Themen. Der optische Eindruck sollte Übersichtlichkeit vermitteln.
 Nutzen Sie Links im Inhaltsverzeichnis, 
 um das Navigieren im (elektronischen) Dokument zu erleichtern.
 
@@ -364,7 +364,7 @@ Wie man in @fig-glied-link sieht (links), sind die Kapitel (und offenbar Unterka
 ### Einleitung
 
 Die Einleitung stellt die Forschungsfrage vor und erläutert ihre Relevanz. Sonst  passiert in der Einleitung nichts, s. @fig-einleitung. 
-Ausnahme: Es kann ein *Hintergrund* zur Forschungsfrage angeführt werden oder anders zur Forschungsfrage *hingeleitet* werden z. B. durch einen aktuellen Bezug oder persönliches Interesse. 
+Ausnahme: Es kann ein *Hintergrund* zur Forschungsfrage angeführt werden oder anders zur Forschungsfrage *hingeleitet* werden, z. B. durch einen aktuellen Bezug oder persönliches Interesse. 
 Spielt Letzteres eine Rolle, so ist es die *einzige Stelle* in der Arbeit, in der ein persönlicher Bezug auftaucht.
 Die Forschungsfrage darf noch etwas vage und nicht wohldefiniert sein. Fachbegriffe etc. werden ja erst im Theorieteil eingeführt.
 
@@ -391,12 +391,12 @@ Im Theorieteil steht alles, was für die Forschungsfrage von Belang ist – *son
 Insofern kann der Theorieteil als Ausformulierung der Forschungsfrage verstanden werden.
 
 Als „Zuhörer“ sollte ein Fachkollege vorgestellt werden. 
-Beispiel: Bei einer Studie zur Frage, ob die individuelle Ausprägung von Impression Management mit höherer Neigung zum Tragen von Luxusuhren einher geht, sollte auf aktuellen Modelle zu diesem Zusammenhang sowie den beiden einzelnen Konstrukten eingegangen werden. Erschöpft sich der Theorieteil auf die Diskussion von „Persönlichkeit“ auf dem Niveau eines Einführungskapitels im Lehrbuch, so wird der Theorieteil seiner Anforderung nicht gerecht.
+Beispiel: Bei einer Studie zur Frage, ob die individuelle Ausprägung von Impression Management mit höherer Neigung zum Tragen von Luxusuhren einhergeht, sollte auf aktuelle Modelle zu diesem Zusammenhang sowie den beiden einzelnen Konstrukten eingegangen werden. Erschöpft sich der Theorieteil in der Diskussion von „Persönlichkeit“ auf dem Niveau eines Einführungskapitels im Lehrbuch, so wird der Theorieteil seiner Anforderung nicht gerecht.
 
 Die (Sach-)Hypothesen können am Ende des Theorieteils platziert werden.
 
 :::{.callout-caution}
-Ein häufiger Fehler ist, dass der Theorieteil über alles mögliche berichtet, aber nicht über die Bestandteile der Forschungsfrage.
+Ein häufiger Fehler ist, dass der Theorieteil über alles Mögliche berichtet, aber nicht über die Bestandteile der Forschungsfrage.
 Verzichten Sie auf Abschnitte wie "Die Geschichte des Konstrukts X in den letzten 300 Jahren".
 Merke: Im Theorieteil wird die Forschungsfrage erläutert (detailliert), sonst nichts.$\square$
 :::
@@ -475,7 +475,7 @@ Eine Gliederung könnte so aussehen:
 $\square$
 :::
 
-Da den Hypothesen eine hohe Bedeutung zukommt, sollten Sie im Text gut auffindbar sein, z.B. in einem eigenen Abschnitt oder optisch vom übrigen Textfluss hervorgehoben.
+Da den Hypothesen eine hohe Bedeutung zukommt, sollten sie im Text gut auffindbar sein, z.B. in einem eigenen Abschnitt oder optisch vom übrigen Textfluss hervorgehoben.
 
 
 #### Testen oder Schätzen?
@@ -495,7 +495,7 @@ Eine (aus Sicht verschiedener Statistiker) bessere Methode ist es, "Praktisch-Nu
 Dabei testet man nicht, ob der Parameterwert *exakt* Null ist (0,00000000...), sondern *ungefähr* Null, also vielleicht z.B. von -0.1 bis 0.1. Den Bereich von Werten, die praktisch bedeutungslos klein bzw. bedeutungslos sind, bezeichnen wir als "praktisch Null".
 Eine technische Umsetzung ist das ROPE-Konzept.
 
-Parameterschätzung fragt nicht *ob*, sondern *wieviel*. 
+Parameterschätzung fragt nicht *ob*, sondern *wie viel*. 
 Nicht viel komplizierter, aber nuancierter.
 Außerdem enthält das Parameterschätzen auch das Hypothesentesten:
 Ist die Null im Schätz-Intervall nicht enthalten,
@@ -511,13 +511,13 @@ Am besten Sie machen beides: Hypothesen testen und Parameter schätzen. Einfach 
 #### Kausal- vs. Korrelationsmodell
 
 
-Sie wollten weiterhin angeben,
+Sie sollten weiterhin angeben,
 ob Ihre Forschungsfrage ein kausales Modell annimmt oder ein deskriptives (korrelatives).
 Bei einem kausalen Modell sollen dann die Pfeile Wirkungsrichtungen, 
 also Ursache-Wirkungs-Beziehungen angeben.
 
 
-Auch wenn ihre Studie nicht die "Kraft" hat,
+Auch wenn Ihre Studie nicht die "Kraft" hat,
 Kausalbeziehungen (in Gänze) aufzudecken,
 ist es trotzdem meistens sinnvoll,
 ein Kausalmodell aufzustellen,
@@ -530,8 +530,8 @@ nicht ein deskriptives.
 
 #### Kausalmodell definieren
 
-Hat Ihr Studie ein *Erklärungsziel*, also ein kausales Erkenntnisziel, 
-so bietet sich an, Ihr Kausalmodell mit einem Pfaddiagramm bzw. *DAG* zu visualisieren,
+Hat Ihre Studie ein *Erklärungsziel*, also ein kausales Erkenntnisziel, 
+so bietet es sich an, Ihr Kausalmodell mit einem Pfaddiagramm bzw. *DAG* zu visualisieren,
 z.B. so, s. @fig-dagmodell1.
 
 
@@ -551,7 +551,7 @@ zeichne_dag(
 
 Dabei steht `lern` für "Lernzeit in Stunden",
 `mot` für "Motivation" und `erfolg` für "Lernerfolg".
-Die Operationalisierung der Variablen sollten im Methodenteil genauer beschrieben sein.
+Die Operationalisierung der Variablen sollte im Methodenteil genauer beschrieben sein.
 
 
 
@@ -587,12 +587,12 @@ Bei nicht standardisierten Variablen passt `stan_glm()` die Prioris an die Streu
 Die SD des Regressionsgewichts ist dann $2.5 \cdot sd(y)/sd(x)$, der Prior des Achsenabschnitts^[bei zentrierten Prädiktoren] hat den Mittelwert $\bar{y}$ und die SD $2.5 \cdot sd(y)$, und $\sigma$ hat die Rate $1/sd(y)$.
 
 Die $\beta$s sind am einfachsten als z-Werte zu verstehen:
-Grob übersetzt sagt `rstanarm` "Mei, ich geh davon aus, dass der Effekt vermutlich 2.5-SD-Einheiten
-um den Mittelwert rum liegt, könnten auch etwas mehr sein, aber mehr als 5-SD-Einheiten sind schon echt unwahrscheinlich".
+Grob übersetzt sagt `rstanarm` "Mei, ich geh davon aus, dass der Effekt vermutlich 2.5 SD-Einheiten
+um den Mittelwert rum liegt, könnte auch etwas mehr sein, aber mehr als 5 SD-Einheiten sind schon echt unwahrscheinlich".
 Das nennt man einen "schwach informativen Prior":
 der erlaubt viel, aber den größten Quatsch schließt er aus.
 
-Praktischerweise müssten sie nicht mal ihre Variablen z-transformieren (aber Sie können ohne Schaden!),
+Praktischerweise müssten Sie nicht mal Ihre Variablen z-transformieren (aber Sie können ohne Schaden!),
 denn `rstanarm` passt die Prioris an die Skalierung Ihrer Variablen an. Die Variablen selbst bleiben dabei unverändert.
 
 
@@ -605,8 +605,8 @@ Mit `prior_summary(mein_model)` bekommt man einen Überblick über die Prioriwer
 die im Modell `mein_modell` verwendet wurden.
 
 
-Es macht Sinn, zu begründen, warum sie das Modell so gewählt haben,
-wie sie es gewählt haben.
+Es macht Sinn, zu begründen, warum Sie das Modell so gewählt haben,
+wie Sie es gewählt haben.
 Wenn Sie eine Normalverteilung für die Priori-Verteilungen wählen,
 haben Sie Argumentationslinien: epistemologisch und ontologisch.
 Epistemologisch können Sie argumentieren, dass die Normalverteilung die Entropie maximiert,
@@ -615,7 +615,7 @@ dass die gesuchte Verteilung über eine endliche Varianz und einen endlichen Mit
 Ontologisch können Sie argumentieren, dass z.B. Körpergröße (innerhalb eines Geschlechts zumindest)
 hinreichend normalverteilt ist.
 
-Die Begründung für das lineare Modelle erschließt sich aus der Theorie,
+Die Begründung für das lineare Modell erschließt sich aus der Theorie,
 nämlich dass z.B. die gewählten UV den gesuchten Effekt gut beschreiben.
 
 
@@ -630,7 +630,7 @@ eine Behauptung einer empirisch-rationalen Prüfung zu unterziehen.
 Es bietet sich an, eine Hypothese zu wählen,
 wenn der Stand der Theorie dies erlaubt,
 idealerweise mehr als nur eine Null-Effekt-Hypothese, 
-etwas $\beta=0$.
+etwa $\beta=0$.
 Dass nämlich ein Effekt *exakt* Null ist,
 erscheint für die meisten Situationen der Sozialwissenschaften reichlich unplausibel.
 
@@ -668,8 +668,8 @@ der einen Nullwert beinhaltet, bietet sich das ROPE-Verfahren an, vgl. @kruschke
 
 
 Bei einer Parameterschätzung formulieren Sie ein Modell,
-genau wie beim Hypothesen testen, nur eben ohne Hypothesen.
-Es geht Ihnen dann nicht um die Frage, *ob* irgend ein Sachverhalt der Fall ist (das ist Hypothesen prüfen).
+genau wie beim Hypothesentesten, nur eben ohne Hypothesen.
+Es geht Ihnen dann nicht um die Frage, *ob* irgendein Sachverhalt der Fall ist (das ist Hypothesenprüfen).
 Stattdessen interessieren Sie sich für die Frage, *wie sehr* etwas der Fall ist:
 
 - "Wie stark ist der Zusammenhang von Lernzeit und Prüfungserfolg?"
@@ -679,9 +679,9 @@ Stattdessen interessieren Sie sich für die Frage, *wie sehr* etwas der Fall ist
 Auch hier ist es erlaubt und sinnvoll, eine sprachliche Frage, die oft vage ist,
 schon aufgrund der natürlichen Ambiguität der Sprache, mit Hilfe mathematischer Notation zu präzisieren:
 
-- "Der Zusammenhang $\beta$ ist definiert als das Regressionsgewicht der Variable `lern` im Modell `m1`.
-- "Operationalisiert wurde die Einparkgeschwindigkeit als die Dauer der Durchführung in Sekunden nach Instruktion wie im Abschnitt XYZ beschrieben. Unser Modell (`m1`) schätzte den Parameter `s`.
-- "Der statistische Effekt ist definiert als das Regressionsgewicht der experimentellen Bedingung (binäre Variable `group`) im Modell `m1`.
+- "Der Zusammenhang $\beta$ ist definiert als das Regressionsgewicht der Variable `lern` im Modell `m1`."
+- "Operationalisiert wurde die Einparkgeschwindigkeit als die Dauer der Durchführung in Sekunden nach Instruktion wie im Abschnitt XYZ beschrieben. Unser Modell (`m1`) schätzte den Parameter `s`."
+- "Der statistische Effekt ist definiert als das Regressionsgewicht der experimentellen Bedingung (binäre Variable `group`) im Modell `m1`."
 
 Geben Sie weiter an, welches Intervall Sie berichten, z.B. "Die Parameterschätzungen werden anhand eines 95%-HDI berichtet".
 
@@ -693,8 +693,8 @@ In R lässt sich das leicht anhand des Befehls `parameters` umsetzen, s. @sec-mo
 ### Methodenteil
 
 In diesem Teil beschreiben Sie alle relevanten Verfahrensdetails – man sollte Ihre Studie „nachkochen“ können. 
-Ihre Studie sollte also reproduzierbar sein.
-Die von ihnen gemachten Angaben müssen ausreichen, 
+Ihre Studie sollte also replizierbar sein.
+Die von Ihnen gemachten Angaben müssen ausreichen, 
 um die beschriebene Untersuchung exakt zu wiederholen.
 Man sollte allgemein bekannte Verfahren (z.B. die Regressionsanalyse) nicht erläutern.
 
@@ -721,16 +721,16 @@ Folgende Unterkapitel bieten sich an:
 
 - Erläuterung des *Versuchsablaufs* von der Instruktion bis zur abschließenden  Aufklärung der  Untersuchungsteilnehmer nach Abschluss der Datenerhebung
 - Beschreibung der räumlichen und zeitlichen *Untersuchungsbedingungen*
-- *Versuchsplan* (Design): Benennen Sie explizit UV(s) und AV(s) sowie die Designart, z. B. *querschnittliche Beobachtungsstudie* oder *randomsiertes Between-Group-Experiment mit 2 UV und insgesamt 6 Gruppen*.
+- *Versuchsplan* (Design): Benennen Sie explizit UV(s) und AV(s) sowie die Designart, z. B. *querschnittliche Beobachtungsstudie* oder *randomisiertes Between-Group-Experiment mit 2 UV und insgesamt 6 Gruppen*.
 - Abbildungen, die den Versuchsaufbau erläutern, können diesen Abschnitt bereichern.
 
 
 #### Analyse
 
 - Skizzierung der *Analyse* in Bezug auf das statistische Vorgehen (wie z.B. Bayes-Methode, ggf. mit ROPE [@kruschke_rejecting_2018] oder Hinweise auf das Signifikanzniveau bei einer frequentistischen Analyse)
-- Erklären Sie (kurz), warum Sie sich für Bayes oder ggf. für die Frequentistische Methode entschieden haben^[Eine ehrliche Antwort wäre zwar, "mein Dozent wollte es so, was bleibt mir groß übrig",
+- Erklären Sie (kurz), warum Sie sich für Bayes oder ggf. für die frequentistische Methode entschieden haben^[Eine ehrliche Antwort wäre zwar, "mein Dozent wollte es so, was bleibt mir groß übrig",
 aber es gibt (vermutlich?!) auch fachliche Gründe (z.B.: Eine Priori-Annahme zur Wahrscheinlichkeit eines Parameters wird durch Daten zu einer Wahrscheinlichkeit verschoben).
-Die sollten sie anführen.]
+Die sollten Sie anführen.]
 - Führen Sie (kurz) an, ob Sie an einer Parameterschätzung oder einer Hypothesentestung interessiert sind oder an beidem
 - Verwendete Analyse-*Software* (idealerweise mit Versionsnummer) wie R^[RStudio ist nur eine Benutzeroberfläche und daher irrelevant für die Ergebnisse] und (idealerweise) die R-Pakete
 - Software, die zur Reproduzierbarkeit nicht von Relevanz ist, braucht nicht angegeben zu werden (z.B. Word oder RStudio)
@@ -746,7 +746,7 @@ Anders gesagt: Im Ergebnisteil spricht man *von* den Ergebnissen.
 In der Diskussion spricht man *über* die (bzw. die Bedeutung der) Ergebnisse. 
 Insofern spricht man in der Diskussion über "Meinungen", 
 besser gesagt, man interpretiert die Untersuchungsergebnisse, 
-man ordnet sie in in die Literatur ein, überlegt ihre Implikationen und inwieweit sie die Forschungsfrage beantworten.
+man ordnet sie in die Literatur ein, überlegt ihre Implikationen und inwieweit sie die Forschungsfrage beantworten.
 
 In quantitativen Studien werden primär die Ergebnisse zu den Hypothesen bzw. den Forschungsfragen berichtet (sofern es keine explorative Arbeit ist). 
 Hierbei bietet es sich an, zuerst einfache (deskriptive) Ergebnisse zu berichten und danach komplexere (z.B. von multiplen Regressionen). 
@@ -788,7 +788,7 @@ Sie können Ihren Ergebnisteil in folgende Abschnitte gliedern:
 ``` 
 
 
-Im Ergebnisteil berichten Sie die Ergebnisse Ihrer empirischer Studie, statistische Kennzahlen in den meisten Fällen.
+Im Ergebnisteil berichten Sie die Ergebnisse Ihrer empirischen Studie, statistische Kennzahlen in den meisten Fällen.
 Es gibt drei Formate, Statistiken zu berichten: im Text, in einer Tabelle, mit einer Abbildung.
 
 #### Formatierung von Tabellen {#sec-formatierung-tabellen}
@@ -802,16 +802,16 @@ Ein Beispiel für eine Tabelle zur Untersuchung von Korrelation, die nach APA (V
 ![Ein Beispiel für eine Korrelationstabelle, formatiert nach APA7](img/tab-corr.jpg){#fig-corr1 width="50%"}
 
 Wenn Sie nach der Bayes-Methode arbeiten, so sind "Sternchen" oder p-Werte nicht nötig. 
-Stattdessen sind Konfidenzintervalle ausreichend (die die Information des p-Werts im Übrigen abdecken).
+Stattdessen sind Kredibilitätsintervalle (Bayes-Schätzbereiche) ausreichend.
 
 Die APA (v7) empfiehlt, die Einträge der Spalten i.d.R. zu zentrieren;
 eine Ausnahme ist die linke Spalte, deren Einträge linksbündig sein sollen.
 Außerdem sollten die Tabellen keine "Gitterstäbe" (vertikale Linien) aufweisen und 
-auch nur drei horizontale Linienn, s. #fig-corr1 als Beispiel.
+auch nur drei horizontale Linien, s. @fig-corr1 als Beispiel.
 
 Zentral bei der Gestaltung von Tabellen sind drei Prinzipien: 1) Übersichtlichkeit, 2) Konsistenz und 3) Ehrlichkeit.
 
-Man kann solche Tabellen von "Hand" erstellen, oder man nutzt Hilfen wie z.B. das [R-Paket `apaTables`](https://dstanley4.github.io/apaTables/index.html), welche Tabellen im APA-Format erstellt und in Word exportiert.
+Man kann solche Tabellen von "Hand" erstellen, oder man nutzt Hilfen wie z.B. das [R-Paket `apaTables`](https://dstanley4.github.io/apaTables/index.html), welches Tabellen im APA-Format erstellt und in Word exportiert.
 
 Betrachten wir ein Beispiel anhand des Datensatzes `mtcars`^[schon in R fest eingebaut, mit dem Befehl `data(mtcars)` können Sie den Datensatz "aktivieren".], wie man mit `apaTables` eine Korrelationstabelle erstellt.
 
@@ -824,7 +824,7 @@ apa.cor.table(mtcars, filename = "apa_cor_tab_mtcars.doc", table.number = 2)
 
 
 :::{#exr-tab-apa}
-### Merkmale eine Tabelle nach APA7
+### Merkmale einer Tabelle nach APA7
 
 Betrachten Sie [dieses Beispiel](https://apastyle.apa.org/style-grammar-guidelines/tables-figures/sample-tables#correlation) für eine Tabelle! 
 Arbeiten Sie die wesentlichen Merkmale der Formatierung heraus.$\square$
@@ -847,7 +847,7 @@ Zur Formatierung von Tabellen und Abbildungen laut APA finden sich online viele 
 :::{.callout-caution}
 ### Häufiger Fehler
 Tabellen sollten nie als Screenshot in einen Bericht eingefügt werden.
-Häufig leider die optische Qualität (pixelig) und es ist nicht möglich, Werte aus der Tabelle zu kopieren.$\square$
+Häufig leidet die optische Qualität (pixelig) und es ist nicht möglich, Werte aus der Tabelle zu kopieren.$\square$
 ::::
 
 
@@ -858,7 +858,7 @@ Formulierungsvorschläge für Ihren Ergebnisteil finden Sie in @sec-statistik-er
 
 #### Abbildungen {#sec-abbildungen}
 
-Abbildungen sollten nur verwendet werden, wenn sie einen Mehrwert bieten.^[Bilder von lachenden Modells, die sich die Hände schütteln, haben in der Regel keinen Platz in wissenschaftlichen Berichten. Falls aber doch Photos ergänzt werden sollten, so sind (u.a.) unbedingt die Urheberrechte zu beachten. Hier sind einige Quellen für Bilder/Photos mit (teilweise) permissiven Nutzungsbedinungen: [Pixabay](https://pixabay.com/service/license-summary/), [Unsplash](https://unsplash.com/plus/license), [Flickr](https://www.flickr.com/creativecommons/) oder [Wikimedia](https://commons.wikimedia.org/wiki/Category:Images)]
+Abbildungen sollten nur verwendet werden, wenn sie einen Mehrwert bieten.^[Bilder von lachenden Models, die sich die Hände schütteln, haben in der Regel keinen Platz in wissenschaftlichen Berichten. Falls aber doch Fotos ergänzt werden sollten, so sind (u.a.) unbedingt die Urheberrechte zu beachten. Hier sind einige Quellen für Bilder/Fotos mit (teilweise) permissiven Nutzungsbedingungen: [Pixabay](https://pixabay.com/service/license-summary/), [Unsplash](https://unsplash.com/plus/license), [Flickr](https://www.flickr.com/creativecommons/) oder [Wikimedia](https://commons.wikimedia.org/wiki/Category:Images)]
 Für eine einzelne Zahl oder für wenige Zahlen lohnt sich meist eine Abbildung nicht; es reicht, die Zahlen im Text anzuführen.
 
 Nach APA7 steht die Nummer der Abbildung über der Abbildung, z.B. "Abbildung 1"; es folgt kein Punkt.
@@ -869,7 +869,7 @@ Hilfreich ist es zudem, wenn die Ungewissheit in den Kennzahlen durch Fehlerbalk
 @fig-apa verdeutlicht diese Aspekte der Formatierung einer Abbildung (in englischer Sprache in diesem Fall).
 
 :::{#fig-apa layout-ncol=2}
-![Bestandteile des APA-Format für Abbildungen](img/fig-apa.jpeg){#fig-apa-format}
+![Bestandteile des APA-Formats für Abbildungen](img/fig-apa.jpeg){#fig-apa-format}
 
 ![Ein Beispiel für eine Abbildung, formatiert nach APA7](img/fig-linegraph-apa.jpg){#fig-linegraph-apa width="50%"}
 
@@ -877,7 +877,7 @@ Beispiel-Datendiagramme formatiert nach APA
 :::
 
 [Quelle der Abbildung](https://apastyle.apa.org/style-grammar-guidelines/tables-figures/sample-figures#bar), 
-[Urspüngliche Quelle der Abbildung](https://psycnet.apa.org/doiLanding?doi=10.1037%2Fxhp0000553)
+[Ursprüngliche Quelle der Abbildung](https://psycnet.apa.org/doiLanding?doi=10.1037%2Fxhp0000553)
 
 Eine nützliche Hilfe zur Erstellung von hochwertigen Diagrammen sind die R-Pakete [ggpubr](https://rpkgs.datanovia.com/ggpubr/index.html) und [ggstatsplot](https://indrajeetpatil.github.io/ggstatsplot/), s. @fig-ggpubr-ggstatsplot.
 
@@ -891,7 +891,7 @@ R-Pakete zur Erstellung hochwertiger Diagramme
 :::
 
 Die Nummer der Abbildung fügen Sie von "Hand" hinzu (z.B. in Word).
-Zu beachten ist, dass die Statistiken in @fig-ggstatsplot1 laut APA als Anmerkung unter der Abbildung gestellt werden müssen, vgl. @fig-apa-format. Weitere Hinweise finden Sie [hier](https://apastyle.apa.org/style-grammar-guidelines/tables-figures/figures).
+Zu beachten ist, dass die Statistiken in @fig-ggstatsplot1 laut APA als Anmerkung unter die Abbildung gestellt werden müssen, vgl. @fig-apa-format. Weitere Hinweise finden Sie [hier](https://apastyle.apa.org/style-grammar-guidelines/tables-figures/figures).
 
 
 
@@ -910,16 +910,16 @@ verbannen Sie ihn in den Anhang (es sei denn, der Quellcode bzw. die Entwicklung
 
 ### Diskussion
 
-Die Diskussion beinhaltet den Kommentar des Autors (neutral formuliert) zu seinen Ergebnissen im Bezug zum in der Einleitung beschriebenen aktuellen theoretischem und empirischem Wissensstand.
+Die Diskussion beinhaltet den Kommentar des Autors (neutral formuliert) zu seinen Ergebnissen in Bezug zum in der Einleitung beschriebenen aktuellen theoretischen und empirischen Wissensstand.
 Der besondere wissenschaftliche Beitrag der durchgeführten Untersuchung wird dargestellt.
-Zu Beginn der Diskussion sollten eine kritische Zusammenfassung der hypothesenbezogenen Hauptergebnisse gegeben werde und diese Befunde mit anderen Untersuchungsergebnissen verglichen werden.
+Zu Beginn der Diskussion sollte eine kritische Zusammenfassung der hypothesenbezogenen Hauptergebnisse gegeben werden und diese Befunde mit anderen Untersuchungsergebnissen verglichen werden.
 
 Ein psychologisch (theoretisch) sinnvoller Erklärungsansatz für die Hauptbefunde sollte dargestellt werden und die Ergebnisse auch im Hinblick auf andere Erklärungsversuche diskutiert werden.
 Ggf. müssen (mögliche) Gründe angegeben werden, warum die Ergebnisse die Hypothesen nicht bestätigen bzw. nur tendenziell.
 Wichtig ist die Diskussion der Schwächen (Limitationen) der vorliegenden Studie; widmen Sie diesem Punkt einen eigenen Absatz.
 
 Als Abschluss der Diskussion sollten Verbesserungsvorschläge für eine nochmalige Durchführung der Untersuchung beschrieben werden sowie Vorschläge für weitere Untersuchungsansätze gegeben werden.
-Erörtern Sie Ihre Ergebnisse auch vor den Hintergrund anderer Studien/der Literatur, d. h. Die Ergebnisse sollten in die Literatur rückbezogen werden. 
+Erörtern Sie Ihre Ergebnisse auch vor dem Hintergrund anderer Studien/der Literatur, d. h. die Ergebnisse sollten in die Literatur rückbezogen werden. 
 
 
 
@@ -931,11 +931,11 @@ Das Literaturverzeichnis sollte linksbündig formatiert sein.
 Bei mehrzeiligen Einträgen wird ab der 2. Zeile eingerückt (5-7 Leerzeichen).
 
 Die Qualität der Quellen ist eine wichtige Beurteilungsgrundlage des Literaturverzeichnisses:
-Bücher wie @Dobelli2011 sind nicht hohes Niveau (aber gut geeignet, um ins Thema einzufinden und sich zu inspirieren).
-kahneman2012schnelles ist hingegen ein akzeptabler (guter) Vertreter eines Buchs aus dem Genre des Popscience.
+Bücher wie @Dobelli2011 sind nicht auf hohem Niveau (aber gut geeignet, um ins Thema einzufinden und sich zu inspirieren).
+@kahneman2012schnelles ist hingegen ein akzeptabler (guter) Vertreter eines Buchs aus dem Genre des Popscience.
 Hochwertige Literaturstellen sind zumeist/hauptsächlich Fachartikel oder Review-Artikel.
 
-Da die meiste (95%?) der relevanten Literatur in Englisch verfasst wird, ist davon auszugehen, dass ein rein deutschsprachiges Literaturverzeichnis den Forschungsstand schlecht (in nicht akzeptabler Weise) abbildet. Daher sollten englischsprachige Artikel reichhaltig verwendet werden.
+Da der größte Teil (95%?) der relevanten Literatur in Englisch verfasst wird, ist davon auszugehen, dass ein rein deutschsprachiges Literaturverzeichnis den Forschungsstand schlecht (in nicht akzeptabler Weise) abbildet. Daher sollten englischsprachige Artikel reichhaltig verwendet werden.
 
 
 :::{.callout-note}
@@ -949,7 +949,7 @@ Nutzen Sie sie reichlich.$\square$
 
 Im Anhang stehen Details zu Ihrer Studie.
 Die einzelnen Teile des Anhangs werden durchnummeriert.
-Alle Inhalte des Anhangs müssen im Haupttext referenziert werden („Der Interviewleitfaden findet sich im Anhang B“.) und vice versa.
+Alle Inhalte des Anhangs müssen im Haupttext referenziert werden („Der Interviewleitfaden findet sich im Anhang B.“) und vice versa.
 Typische Inhalte des Anhangs sind: 
 
 - Details zu Messinstrumenten, 
@@ -973,14 +973,14 @@ Auch wenn Sie im Anhang "nur" auf Dateien verweisen, sollte im Anhang aufgeführ
 :::{#exr-aufbau-peerteaching}
 ### "Wander-Übung": Diskutieren Sie mit Ihren Mitstudis den Aufbau einer Forschungsarbeit!
 
-In dieser Übung erarbeitet je eine von mehreren Gruppen einen der in @sec-abschnitte dargestellten Abschnitt einer Forschungsarbeit und *diskutiert* ihn dann den anderen Gruppen. Dabei soll *nicht* präsentiert werden. Stattdessen sind nur *Dialoge* in Form von Frage-Antwort-Sequenzen erlaubt.
+In dieser Übung erarbeitet je eine von mehreren Gruppen einen der in @sec-abschnitte dargestellten Abschnitte einer Forschungsarbeit und *diskutiert* ihn dann mit den anderen Gruppen. Dabei soll *nicht* präsentiert werden. Stattdessen sind nur *Dialoge* in Form von Frage-Antwort-Sequenzen erlaubt.
 
 - Schritt 1: Die Studentis finden sich in 10 Gruppen zusammen, s. @fig-peer1.
 - Schritt 2: Gruppe 1 & 2 gehen zu einem Team zusammen, 3 & 4 genauso, etc.
-- Schritt 3: Während der *Lernphase* (15 Min.) arbeitet jedes Team die beiden zugewiesenen Abschnitte.
-- Schritt 4: Danach folgt die *gerade Wanderphase*, s. @fig-peer2a. Dafür "wandern" alle Gruppen mit *geraden* Nummern zur Gruppe mit der nächst höheren (also ungeraden) Nummer. Die gastgebende Gruppe erläutert - im Frage-Antwort-Dialog - das Thema ihrer Gruppe. Dann wandert die gerade Gruppe wieder weiter. Das Wandern wiederholt sich, bis die wanderne Gruppe alle (vier) gastgebenden Gruppen besucht hat und wieder beim eigenen Team ankommt.
-- Schritt 5: Nun folgt die *Wanderphase für die UNgeraden Gruppen*, s. @fig-peer2b. Dafür "wandern" alle Gruppen mit *UNgeraden* Nummern zur Gruppe mit der nächst niedrigeren (also geraden) Nummer. Die gastgebende Gruppe erläutert - im Frage-Antwort-Dialog - das Thema ihrer Gruppe. Dann wandert die wandernde Gruppe wieder weiter. Das Wandern wiederholt sich, bis die wanderne Gruppe alle (vier) gastgebenden Gruppen besucht hat und wieder beim eigenen Team ankommt. 
-- Schritt 5: Puh, fertig! $\square$
+- Schritt 3: Während der *Lernphase* (15 Min.) erarbeitet jedes Team die beiden zugewiesenen Abschnitte.
+- Schritt 4: Danach folgt die *gerade Wanderphase*, s. @fig-peer2a. Dafür "wandern" alle Gruppen mit *geraden* Nummern zur Gruppe mit der nächsthöheren (also ungeraden) Nummer. Die gastgebende Gruppe erläutert - im Frage-Antwort-Dialog - das Thema ihrer Gruppe. Dann wandert die gerade Gruppe wieder weiter. Das Wandern wiederholt sich, bis die wandernde Gruppe alle (vier) gastgebenden Gruppen besucht hat und wieder beim eigenen Team ankommt.
+- Schritt 5: Nun folgt die *Wanderphase für die UNgeraden Gruppen*, s. @fig-peer2b. Dafür "wandern" alle Gruppen mit *UNgeraden* Nummern zur Gruppe mit der nächstniedrigeren (also geraden) Nummer. Die gastgebende Gruppe erläutert - im Frage-Antwort-Dialog - das Thema ihrer Gruppe. Dann wandert die wandernde Gruppe wieder weiter. Das Wandern wiederholt sich, bis die wandernde Gruppe alle (vier) gastgebenden Gruppen besucht hat und wieder beim eigenen Team ankommt. 
+- Schritt 6: Puh, fertig! $\square$
 :::
 
 
@@ -1026,7 +1026,7 @@ flowchart LR
 ```{mermaid}
 %%| label: fig-peer2b
 %%| echo: false
-%%| fig-cap: "Wanderphase 1: Die Gruppen mit *UNgeraden* Nummern wandern eine Gruppe 'zurück'"
+%%| fig-cap: "Wanderphase 2: Die Gruppen mit *UNgeraden* Nummern wandern eine Gruppe 'zurück'"
 flowchart LR
 
   G2((Gruppe 2))
@@ -1070,7 +1070,7 @@ Eine *Behauptung* ist ein Satz, der eine (vermeintliche) Tatsache angibt.
 - Die Qualität der Quellen im Literaturverzeichnis von Müller (2023) ist gering.
 :::
 
-Eine *Bewertung* stellt eine Behauptung in eine Kontiuum eines Erstrebenswert.
+Eine *Bewertung* stellt eine Behauptung in ein Kontinuum des Erstrebenswerten.
 Anders gesagt: Eine Bewertung verortet eine Behauptung zwischen den Polen "gut" und "schlecht".
 
 
@@ -1080,7 +1080,7 @@ Wissenschaftlicher Schreibstil verlangt dreierlei:
 
 1. Sie sind sich wohl bewusst, ob Sie behaupten oder bewerten.
 2. Sie belegen Ihre Behauptungen.
-3. Ihre Aussagen (sowohl Behauptungen und Bewertungen) sind fundiert und präzise.
+3. Ihre Aussagen (sowohl Behauptungen als auch Bewertungen) sind fundiert und präzise.
 
 Ein *Beleg* liefert Gründe für eine Behauptung.
 
@@ -1089,12 +1089,12 @@ Ein *Beleg* liefert Gründe für eine Behauptung.
 :::{#exm-beleg}
 ### Beleg
 
-- Die Entwicklung der Bevölkerungszahlen von Deutschland sind bei Schmidt (2023)  nachzulesen.
+- Die Entwicklung der Bevölkerungszahlen von Deutschland ist bei Schmidt (2023)  nachzulesen.
 - Wie in Tabelle 1 zu sehen ist, sind die von Meier (2022) aufgestellten Qualitätskriterien mehrheitlich nicht erfüllt in der Studie von Müller (2023).
-- Die Qualität der Quellen ist gering; es wurden nur nur nichtwissenschaftliche Quellen zitiert.
+- Die Qualität der Quellen ist gering; es wurden nur nichtwissenschaftliche Quellen zitiert.
 :::
 
-Eine gängige Art, einen Beleg zu präsentieren ist der Verweis auf eine geeignete Literaturquelle, die den Beleg untermauert.
+Eine gängige Art, einen Beleg zu präsentieren, ist der Verweis auf eine geeignete Literaturquelle, die den Beleg untermauert.
 Alternativ liefert man ein Argument, das die eigene Behauptung stützt.
 
 
@@ -1118,7 +1118,7 @@ Schwafeln ist eine wortreiche und/oder wenig präzise Darstellung mit wenig Info
 :::
 
 :::{#exm-schwafel}
-### Beispiele für Schwafel aus studentischer Feder^[Das heißt nicht, das Profs nicht auch Schwafeln würden -- vermutlich sogar mehr!]
+### Beispiele für Schwafel aus studentischer Feder^[Das heißt nicht, dass Profs nicht auch schwafeln würden -- vermutlich sogar mehr!]
 
 
 1. Beispiel
@@ -1163,17 +1163,17 @@ Schwafeln ist eine wortreiche und/oder wenig präzise Darstellung mit wenig Info
 
 ### Titel
 
-Der Titel Ihrer Arbeit präzise sein, d.h. konkret genug und passend gewählt sein muss, dass die damit von Ihnen angekündigte Fragestellung auch beantwortet werden kann
+Der Titel Ihrer Arbeit muss präzise sein, d.h. so konkret und passend gewählt, dass die damit von Ihnen angekündigte Fragestellung auch beantwortet werden kann.
 Andererseits sollte ein Titel auch interessant sein, also Lust machen, die Arbeit zu lesen.
-Häufig ist es sinnvoll, Ihrer Forschungsfrage (zugespitzt) zu formulieren und Hinweise zur Art der empirischen Studie zu geben (z.B. querschnittliche Beobachtungsstudie).
+Häufig ist es sinnvoll, Ihre Forschungsfrage (zugespitzt) zu formulieren und Hinweise zur Art der empirischen Studie zu geben (z.B. querschnittliche Beobachtungsstudie).
 
 
 :::{#exm-titel}
 ### Beispiele für gute Titel von Forschungsarbeiten
 
 1. Der Einfluss von Autonomie am Arbeitsplatz auf Arbeitsmotivation – eine Moderatoranalyse unter besonderer Berücksichtigung des Bedürfnisses nach Autonomie
-2. Der Zusammenhang von flexibler Arbeit, selbstbestimmte Arbeitsmotivation und Wohlbefinden – eine quantitative empirische Untersuchung 
-3. Selbstbestimmte Arbeitsmotivation und Work Engagement als Prädiktoren für das habituelle Wohlbefinden – eine randomisiertes Feldexperiment$\square$ 
+2. Der Zusammenhang von flexibler Arbeit, selbstbestimmter Arbeitsmotivation und Wohlbefinden – eine quantitative empirische Untersuchung 
+3. Selbstbestimmte Arbeitsmotivation und Work Engagement als Prädiktoren für das habituelle Wohlbefinden – ein randomisiertes Feldexperiment$\square$ 
 :::
 
 
@@ -1189,8 +1189,9 @@ Häufig ist es sinnvoll, Ihrer Forschungsfrage (zugespitzt) zu formulieren und H
   - „Ausgehend von den bisherigen Forschungsbefunden ist zu vermuten …“ 
   - „Als theoretisches Fundament dient die Theorie von …“.
 
-- Eher Aktiv statt passiv:
-  - „In der vorliegenden Studie werden Effekte des … untersucht“. „Die zentrale Hypothese ist …“   - „Die Analyse von Blickbewegungsdaten offenbart …“.
+- Eher aktiv statt passiv:
+  - „In der vorliegenden Studie werden Effekte des … untersucht“. „Die zentrale Hypothese ist …“
+  - „Die Analyse von Blickbewegungsdaten offenbart …“.
   - „Die Analyse von Blickbewegungen offenbart, dass …“.
 
 
@@ -1212,8 +1213,8 @@ Verben statt Nomen verwenden (gut: überprüfen; weniger gut: Überprüfung)
 
 *Vergangenheitsform* als Zeitform zum Berichten von Befunden anderer Autoren und zur Beschreibung des methodischen Vorgehens
 
-- „Voss, Rothermund, und Brandstätter (2008) untersuchten mit einer Farbfeldaufgabe den Einfluss von Motiven auf die Bewertung von Farbanteilen…“.
-- „Der Anker wurde variiert indem…“.
+- „Voss, Rothermund und Brandstätter (2008) untersuchten mit einer Farbfeldaufgabe den Einfluss von Motiven auf die Bewertung von Farbanteilen…“.
+- „Der Anker wurde variiert, indem…“.
 - „Frauen parkten im Mittel schneller aus als Männer“.
 
 
@@ -1226,9 +1227,10 @@ Verben statt Nomen verwenden (gut: überprüfen; weniger gut: Überprüfung)
 - Nach Meinung/Auffassung von Müller ist ...
 - Meier vertritt dabei die Position ...
 - So akzentuiert der Autor^[Damit sind nicht Sie gemeint, als Autor:in einer studentischen Arbeit, sondern der Mann, der den Text geschrieben hat, den Sie gerade zitieren], dass …
--..., so der Autor, ...
+- ..., so der Autor, ...
 - Dieser Umstand sei …
-- Der Autor betont nach hier vertretener Auffassung zu Recht die Perspektive, dass ..., denn … - - Ohne dies zu begründen, stellt der Autor die These auf, dass ...
+- Der Autor betont nach hier vertretener Auffassung zu Recht die Perspektive, dass ..., denn …
+- Ohne dies zu begründen, stellt der Autor die These auf, dass ...
 - Allerdings verzichtet der Autor darauf, zu explizieren, dass ...
 - Implizit bringt Smith hiermit seine eigene Ansicht zum Ausdruck, dass ...
 - Anhand dieser Kernaussage wird deutlich, dass ihre Einstellung zu …
@@ -1252,15 +1254,15 @@ Englische Begriffe im Fließtext sollten i. A. nicht als Zitate gesetzt sein, so
 
 Bei mehrteiligen Substantiven und substantivischen Aneinanderreihungen werden das erste Wort und die substantivischen Bestandteile großgeschrieben (Duden D40): Der Status quo, der Duty-free-Shop, die Multiple-Choice-Aufgabe, das Small-N-large-Problem, Browser, Download, Mindmap, Meeting, Fastfood, Mountainbike, Deadline.
 
-Zusammengesetzte Fremdwörter werden zusammengeschrieben (Duden D41). Besteht die Zusammensetzung aus Substantiven, kann zur besseren Lesbarkeit ein Bindestrich gesetzt werden: Desktop-Publishing, Business-Case, Turnaround, E-Mail, AssessmentCenter, Human-Resources-Manager, Burn-out-Syndrom, Chill-out-Room, Changemanagement.
+Zusammengesetzte Fremdwörter werden zusammengeschrieben (Duden D41). Besteht die Zusammensetzung aus Substantiven, kann zur besseren Lesbarkeit ein Bindestrich gesetzt werden: Desktop-Publishing, Business-Case, Turnaround, E-Mail, Assessment-Center, Human-Resources-Manager, Burn-out-Syndrom, Chill-out-Room, Changemanagement.
 
 ABER 1: Ist der erste Bestandteil ein Adjektiv, so gilt in Anlehnung an die Herkunftssprache Getrenntschreibung: Hot Spot, Top Ten, Electronic Banking, Digital Rights, Human Resources, Private Equity, New Economy, Happy Hour, Open Air, Social Media, Open Source.
 
-ABER 2: Namen aus mehreren Teilen werden auseinander geschrieben: Hells Angels, New York.
+ABER 2: Namen aus mehreren Teilen werden auseinandergeschrieben: Hells Angels, New York.
 
-Bei Substantivierungen aus dem Englischen, die auf eine Verbindung aus Verb und Partikel (Adverb) zurückgehen, setzt man gewöhnlich einen Bindestrich; daneben ist auch Zusammenschreibung möglich: Black-out, Count-Down, Kick-off, Check-in, Makeup.
+Bei Substantivierungen aus dem Englischen, die auf eine Verbindung aus Verb und Partikel (Adverb) zurückgehen, setzt man gewöhnlich einen Bindestrich; daneben ist auch Zusammenschreibung möglich: Black-out, Count-down, Kick-off, Check-in, Make-up.
 
-Aneinanderreihungen und Zusammensetzungen mit Wortgruppen schreibt man mit Bindestrich (Duden D42): R-Syntax, Knew-it-allalong-Effekt, Due-Dilligence-Prüfung.
+Aneinanderreihungen und Zusammensetzungen mit Wortgruppen schreibt man mit Bindestrich (Duden D42): R-Syntax, Knew-it-all-along-Effekt, Due-Diligence-Prüfung.
 
 
 
@@ -1278,7 +1280,7 @@ bei der ersten Verwendung eine entsprechende Fußnote anzufügen.
 Beachten Sie auch die Hinweise im [Hinweisbuch, Kapitel zu Formatierung](https://hinweisbuch.netlify.app/060-hinweise-pruefung-projektarbeit-frame#formatierung).
 
 
-Sie können Ihre Arbeit als *paginiertes* oder *nicht-paginiertes* Dokument einreichen. Paginiert bedeutet  "mit Seiten", also, die auf einem Blatt Papier gedruckt werden soll.
+Sie können Ihre Arbeit als *paginiertes* oder *nicht-paginiertes* Dokument einreichen. Paginiert bedeutet  "mit Seiten", also Dokumente, die auf einem Blatt Papier gedruckt werden sollen.
 Typische paginierte Dokumenttypen sind Word- oder PDF-Dokumente.
 
 Nicht-paginierte Dokumente, wie HTML-Dokumente, sind dagegen in aller Regel nicht paginiert,
@@ -1294,12 +1296,12 @@ Mit paginierten Dokumenten kann man das Layout hingegen nicht auf ein Display an
 
 ### Seitenränder und Satzspiegel
 
-Seitenränder, Satzspiegel und andere typografische Elemente sind zumeist nur für paginierte Dokumenten relevant.
+Seitenränder, Satzspiegel und andere typografische Elemente sind zumeist nur für paginierte Dokumente relevant.
 
 
 :::{#def-typografie}
 ### Typografie
-Die Typografie ist die Lehre der ästhetischen und funktionalen Gestaltung der Gestaltung von Schriftwerken z.B. des Satzspiegels, der Buchstaben, Satzzeichen und Schriften [@gulbins_mut_2000].$\square$
+Die Typografie ist die Lehre der ästhetischen und funktionalen Gestaltung von Schriftwerken, z.B. des Satzspiegels, der Buchstaben, Satzzeichen und Schriften [@gulbins_mut_2000].$\square$
 :::
 
 :::{#def-satzspiegel}
@@ -1309,7 +1311,7 @@ Der Satzspiegel definiert die Nutzfläche einer Seite (im Gegensatz zum Gesamtpl
 
 Ein Satzspiegel wird v.a. dann als ästhetisch empfunden, wenn sich (selbst-)ähnliche Proportionen wiederfinden.
 Die Länge einer Zeile sollte sich nach der optimalen Lesbarkeit ausrichten, für die ca. 65 Zeichen angenommen werden.
-Papierseiten nach Din-Normen haben ein Seitenverhältnis von ca. 1:1.4. Ein Satzspiegel im gleichen Verhältnis ist ästhetisch.
+Papierseiten nach DIN-Normen haben ein Seitenverhältnis von ca. 1:1.4. Ein Satzspiegel im gleichen Verhältnis ist ästhetisch.
 Ein weiterer klassischer Satzspiegel ist nach dem Goldenen Schnitt aufgebaut.
 
 
@@ -1318,14 +1320,14 @@ Ein weiterer klassischer Satzspiegel ist nach dem Goldenen Schnitt aufgebaut.
 @fig-seitenrand stellt die Namen der "Seitenränder", der sog. *Stege* vor.
 
 
-![Die Bezeichnung der Stege eines Druckseite, die u.a. die Seitenränder definieren](img/seitenrand.png){#fig-seitenrand}
+![Die Bezeichnung der Stege einer Druckseite, die u.a. die Seitenränder definieren](img/seitenrand.png){#fig-seitenrand}
 
 
 Eine mögliche (und optisch ansprechende) Aufteilung der Seite ist die *Rasterteilung*, s. @fig-raster.
 Üblich sind 9 x 9 Felder, die sog. *Neunerteilung*.
 Diese Aufteilung liefert fast die gleichen Maßstäbe wie eine Aufteilung nach dem Goldenen Schnitt.
 Eine A4-Seite hat folgende Maße: 210mm x 297mm (21cm x 29,7cm).
-Bei der Neuneraufteilung hat ein Feld also folgend Größe: 23mm x 33mm (2,33cm x 3,3cm).
+Bei der Neuneraufteilung hat ein Feld also folgende Größe: 23mm x 33mm (2,33cm x 3,3cm).
 
 
 ![Die Neunerteilung: Eine typografisch ansprechende Gestaltung des Satzspiegels](img/neunerteilung.png){#fig-raster}
@@ -1354,14 +1356,14 @@ Die zehn Gebote der Textformatierung:
 
 1. Du sollst nicht auseinanderreißen die Worte, die zusammengehören.
 2. Du sollst den guten Abstand wahren (ein kurzes Leerzeichen) zwischen Kürzeln wie z.&thinsp;B., u.&thinsp;a., etc. oder vor X&thinsp;% (falsch: z. B., richtig: z.&thinsp;B.).
-3. Du sollst den Unterschied zwischen Bindestrich (-) und Gedankenstrich (–) in Ehren halten. Meide den amerikanischen Geviert-Strich (–).
-4. Du sollst der deutschen Rechtschreibung keine Gewalt antun, indem du das Apostroph falsch einsetzt (falsch: Sebastian’s Bar, falsch: Geht`s gut?).
+3. Du sollst den Unterschied zwischen Bindestrich (-) und Gedankenstrich (–) in Ehren halten. Meide den amerikanischen Geviert-Strich (—).
+4. Du sollst der deutschen Rechtschreibung keine Gewalt antun, indem du den Apostroph falsch einsetzt (falsch: Sebastian’s Bar, falsch: Geht`s gut?).
 5. Ein Ästhet verstehe sich mit den Ligaturen.
 6. Du sollst eines Absatzes letzte Zeile nicht auf der Folgeseite vereinsamen lassen; du sollst die erste Zeile eines Absatzes nicht als letzte Zeile unten auf der Seite beginnen lassen.
-7. Du sollst eine Seite nicht aufschreien lassen in der Agonie vollgequetschten Textes. Lass ihr Luft zum Atmen auf dass sie sich ihres Daseins erfreue.
-8. Teile und herrsche durch räumliche Nähe; lass zusammen die Gedanken, die zusammen gehören (Absätze) und teile die, die nicht eines Fleisches sind (verschiedene Gedanken). Ein Absatz weise ca. 5-15 Zeilen auf.
+7. Du sollst eine Seite nicht aufschreien lassen in der Agonie vollgequetschten Textes. Lass ihr Luft zum Atmen, auf dass sie sich ihres Daseins erfreue.
+8. Teile und herrsche durch räumliche Nähe; lass zusammen die Gedanken, die zusammengehören (Absätze) und teile die, die nicht eines Fleisches sind (verschiedene Gedanken). Ein Absatz weise ca. 5-15 Zeilen auf.
 9. Der gute Hirt eines Textes gliedere den Satzspiegel wohl; den goldenen Schnitt habe er stets im Hinterkopf.
-10. Meister der Kunst wissen um die Nähe einzelner Buchstaben und sorgen für das rechte Maße an Nähe und Ferne (vgl. Unterschneidung, engl. kerning).
+10. Meister der Kunst wissen um die Nähe einzelner Buchstaben und sorgen für das rechte Maß an Nähe und Ferne (vgl. Unterschneidung, engl. kerning).
 
 
 [Hier](https://www.slideshare.net/zeichenschatz/11-tdliche-typosnden) findet sich mehr zum Thema Typographie.
@@ -1371,14 +1373,14 @@ Die zehn Gebote der Textformatierung:
 
 Sofern Sie in einem nicht-paginierten Format schreiben,
 nutzen Sie die von der Lehrkraft bereitgestellte Vorlage.
-Alternative können Sie der Lehrkraft Ihre eigene Vorlage vorstellen.
+Alternativ können Sie der Lehrkraft Ihre eigene Vorlage vorstellen.
 
 
 ### Urheberrecht
 
 
 Prüfen Sie die Nutzungsrechte bzw. die Nutzungslizenzen eines Werkes, 
-bevor Sie es übernehmen. Urheberrechtlich geschützten Werken (wie Abbildungen) dürfen Sie nicht ohne schriftliche Genehmigung des Inhabers des Urheberrechts einer Abbildung übernehmen – auch nicht in leicht abgeänderter Form.
+bevor Sie es übernehmen. Urheberrechtlich geschützte Werke (wie Abbildungen) dürfen Sie nicht ohne schriftliche Genehmigung des Inhabers des Urheberrechts einer Abbildung übernehmen – auch nicht in leicht abgeänderter Form.
 
 Bei permissiven Nutzungslizenzen wie CC-BY ist die Nutzung hingegen erlaubt.
 Es empfiehlt sich für wissenschaftliche Zwecke, Werke mit permissiven Nutzungsrechten zu nutzen.
@@ -1386,16 +1388,16 @@ Es empfiehlt sich für wissenschaftliche Zwecke, Werke mit permissiven Nutzungsr
 Es gibt zwar ein Zitatrecht für Bilder (§51 UrhG), doch ist es im Einzelfall nicht einfach, korrekt anzuwenden:︎
 Zulässig ist die Vervielfältigung, Verbreitung und öffentliche Wiedergabe eines veröffentlichten Werkes zum Zweck des Zitats, sofern die Nutzung in ihrem Umfang durch den besonderen Zweck gerechtfertigt ist. 
 Zulässig ist dies insbesondere, 
-wenn einzelne Werke nach der Veröffentlichung in ein selbständiges wissenschaftliches Werk zur Erläuterung des Inhalts aufgenommen werden Letzter Absatz lässt sich so interpretieren,
+wenn einzelne Werke nach der Veröffentlichung in ein selbständiges wissenschaftliches Werk zur Erläuterung des Inhalts aufgenommen werden. Letzter Absatz lässt sich so interpretieren,
 dass der Text ohne Bild verständlich sein muss.
 
-Hey, das hier ist keine Rechtsberatung 🤓🤪 Für Zwecke der Lehre gelten laxere Regeln (§ 60a UrhG).
+Hey, das hier ist keine Rechtsberatung 🤓🤪. Für Zwecke der Lehre gelten laxere Regeln (§ 60a UrhG).
 
 
 ### Plagiate
 
 
->   Psychologinnen und Psychologen präsentieren keine Arbeiten oder Daten anderer als ihre eigenen, auch nicht, wenn diese Quelle zitiert wird.[@bdp_und_dpgs_berufsethische_2016]
+>   Psychologinnen und Psychologen präsentieren keine Arbeiten oder Daten anderer als ihre eigenen, auch nicht, wenn diese Quelle zitiert wird [@bdp_und_dpgs_berufsethische_2016].
 
 
 ### Schreibprogramme
@@ -1404,13 +1406,13 @@ Der Klassiker für Software zur Erstellung von Texten ist vermutlich MS Word.
 Es gibt aber Alternativen, die sich für kollaboratives Schreiben besser eignen,
 etwa Google Docs. Google Docs unterstützt auch ein Zotero-Plugin,
 was für wissenschaftliche Dokumente ein Muss ist.
-Technikfreunde mit Zukunftsblick schreiben vielleicht Ihr Dokument mit [Markdown](https://de.wikipedia.org/wiki/Markdown). 
+Technikfreunde mit Zukunftsblick schreiben vielleicht ihr Dokument mit [Markdown](https://de.wikipedia.org/wiki/Markdown). 
 Die neueste Variante von Markdown ist [Quarto](https://quarto.org/docs/tools/rstudio.html).
 
 
 
 
-:::{.exr-word}
+:::{#exr-word}
 ### Word-Checkas
 
 Erläutern und demonstrieren Sie folgende Word-Formatierungsfunktionen:
@@ -1436,12 +1438,12 @@ Erläutern und demonstrieren Sie folgende Word-Formatierungsfunktionen:
 
 ## IT-Tools
 
-Neben Old-School-Word-Software wie MS *Word* oder Libre Office kann ein Online-Tool* Google Docs* eine sinnvolle Alternative sein, um ihre Arbeit zu verschriftlichen.
+Neben Old-School-Word-Software wie MS *Word* oder Libre Office kann ein Online-Tool wie *Google Docs* eine sinnvolle Alternative sein, um Ihre Arbeit zu verschriftlichen.
 Google Docs bietet ein Zotero-Plugin, was ein Killer-Feature ist.
-Außerdem bieten solche Online-Dienste gute Kolloborationsmöglichkeiten (man kann also gut gemeinsam an einem Paper arbeiten).
+Außerdem bieten solche Online-Dienste gute Kollaborationsmöglichkeiten (man kann also gut gemeinsam an einem Paper arbeiten).
 
-Die Cool Kids schreiben Ihre Thesis in Plain Text, d.h. *Markdown.*
-Git(hub) übernimmt dann die Vesionierung und das Backup.
+Die Cool Kids schreiben ihre Thesis in Plain Text, d.h. *Markdown.*
+Git(hub) übernimmt dann die Versionierung und das Backup.
 
 Denken Sie an die IT-Sicherheit: Erstellen Sie regelmäßige Backups von verschiedenen Versionen (Stand gestern, Stand heute, ...) Ihrer Arbeit.
 Markieren Sie die Versionen mit einer fortlaufenden Nummer (`Thesis_v_042`) oder mit Datum/Uhrzeit (`Thesis_2026-06-11_11:08`).

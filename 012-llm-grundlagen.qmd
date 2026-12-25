@@ -338,7 +338,7 @@ flowchart TD
 Im *Vortraining* (engl. *pretraining*) bekommt das Modell Texte aus dem Internet, aus Büchern, aus Programmcode und anderen Quellen.
 Es sagt jeweils das nächste Token vorher und vergleicht mit dem Token, das tatsächlich folgt.
 Dann werden alle Parameter ein klein wenig so verschoben, dass der Fehler kleiner wird.
-Das wiederholt sich viele Milliarden Mal.
+Das geschieht für viele Textstücke gleichzeitig und wiederholt sich sehr oft, bis das Modell Milliarden bis Billionen Token gesehen hat.
 
 Menschen müssen dafür nichts beschriften, denn die richtige Lösung steht schon im Text.
 Man nennt das *selbstüberwachtes Lernen*.

@@ -49,9 +49,9 @@ Explikation ist (hier) synonym zu *Erklärung*.
 
 :::{#def-explikation}
 ### Explikation
-Unter Explikation versteht man das Erkenntnis des Erklärens eines wissenschaftlich untersuchten Sachverhalts.
+Unter Explikation versteht man das Erkenntnisziel des Erklärens eines wissenschaftlich untersuchten Sachverhalts.
 In den meisten Fällen ist damit das Identifizieren einer (oder mehrerer) Ursachen eines Phänomens gemeint.
-In diesem Sinne kann man sagern: 
+In diesem Sinne kann man sagen: 
 Hat man eine oder gar alle Ursachen eines Phänomens erkannt, so hat man das Phänomen "erklärt".$\square$
 :::
 
@@ -73,9 +73,9 @@ sondern auch "gemacht" wird.
 
 :::{#def-interventionsstudie}
 ### Interventionelle Studie
-Eine Interventionelle Studie (Interventionsstudie, Treatmentstudie) ist eine Studie, im Zuge derer die Versuchsobjekte auf eine Form (oder mehrere Formen) behandelt werden.
+Eine interventionelle Studie (Interventionsstudie, Treatmentstudie) ist eine Studie, im Zuge derer die Versuchsobjekte in einer Form (oder mehreren Formen) behandelt werden.
 Es werden also nicht nur Informationen vom Forschungsgegenstand erhoben,
-sondern die Forschis wirken auch auf das System, d.h. die Versuchsobjekte ein.
+sondern die Forschis wirken auch auf das System, d.h. die Versuchsobjekte, ein.
 Häufig verfolgt so eine Studie das Ziel, die Wirkung der Einwirkung auf die Versuchsobjekte zu untersuchen.$\square$
 :::
 
@@ -87,7 +87,7 @@ Interventionelle Studien werden in der Regel mit dem Ziel der *Explikation*,^[au
 
 :::{#def-beob}
 ### Beobachtungsstudie
-Nicht-Interventionelle bezeichnet man auch als *Beobachtungsstudien*, da man "nichts macht", im Sinne von keine Ausprägungen von Variablen aktiv ändert, sondern nur beobachtet bzw. den Wert der (interessierenden) Variablen misst.$\square$
+Nicht-interventionelle Studien bezeichnet man auch als *Beobachtungsstudien*, da man "nichts macht", im Sinne von keine Ausprägungen von Variablen aktiv ändert, sondern nur beobachtet bzw. den Wert der (interessierenden) Variablen misst.$\square$
 :::
 
 
@@ -95,7 +95,7 @@ Nicht-Interventionelle bezeichnet man auch als *Beobachtungsstudien*, da man "ni
 
 :::{#def-treatment}
 ### Treatment
-Ein Treatment (synonym: Intervention) nennt man die Behandlung, die eine Gruppe von Versuchsteilnehmis im Rahmen einer Studie erfährt [@reichardt_quasi-experimentation_2019].$\square$
+Treatment (synonym: Intervention) nennt man die Behandlung, die eine Gruppe von Versuchsteilnehmis im Rahmen einer Studie erfährt [@reichardt_quasi-experimentation_2019].$\square$
 :::
 
 :::{#exm-ibu}
@@ -109,7 +109,7 @@ Eine Interventionsstudie wird verwendet, um den Effekt von Ibuprofen auf (die Re
 %%| label: fig-ablauf-interv
 %%| fig-cap: Einfaches Schema des Ablaufs einer Interventionsstudie
 graph LR
-A[Begrüßung der Versuchsteilneher:innen] --> B1[Bedingung A: Ibuprofen]
+A[Begrüßung der Versuchsteilnehmer:innen] --> B1[Bedingung A: Ibuprofen]
 A --> B2[Bedingung 2: Placebo]
 B1 --> C[Messung des Kopfschmerzes]
 B2 --> C
@@ -119,7 +119,7 @@ B2 --> C
 :::{#def-exp-kontrollgruppe}
 ### Experimental- vs. Kontrollgruppe
 Die Bedingung (Gruppe), in der das eigentliche Treatment verabreicht wird, nennt man auch Experimentalbedingung (Experimentalgruppe).
-Eine Bedingung (Gruppe), in der nur ein Treatment als Referenzwert verabreicht wird, nennt man auch Kontrollbegingung (Kontrollgruppe). Häufig ist der Referenzwert "kein Treatment" oder ein Placebo.$\square$
+Eine Bedingung (Gruppe), in der nur ein Treatment als Referenzwert verabreicht wird, nennt man auch Kontrollbedingung (Kontrollgruppe). Häufig ist der Referenzwert "kein Treatment" oder ein Placebo.$\square$
 :::
 
 ## Effekt
@@ -129,7 +129,7 @@ Eine Bedingung (Gruppe), in der nur ein Treatment als Referenzwert verabreicht w
 
 :::{#def-effekt}
 ### Effekt
-Ein Effekt (eines Treatments $T$) ist hier definiert als der Unterschied im beobachteten (gemessenen) Ergebnis zwischen was passiert ist, nachdem das Treatment verabreicht wurde und was passiert wäre, wenn stattdessen eine andere Intervention verabreicht worden wäre, unter der Annahme, dass sonst alles andere gleich gewesen wäre^[ceteris paribus] [@reichardt_quasi-experimentation_2019].$\square$
+Ein Effekt (eines Treatments $T$) ist hier definiert als der Unterschied im beobachteten (gemessenen) Ergebnis zwischen dem, was passiert ist, nachdem das Treatment verabreicht wurde, und dem, was passiert wäre, wenn stattdessen eine andere Intervention verabreicht worden wäre, unter der Annahme, dass sonst alles andere gleich gewesen wäre^[ceteris paribus] [@reichardt_quasi-experimentation_2019].$\square$
 :::
 
 :::{#exm-kopfweh}
@@ -148,7 +148,7 @@ Man spricht daher von einer kontrafaktischen Definition.
 Auf dieser Basis definiert man den mittleren Treatmenteffekt (average treatment effect, ATE) wie folgt (bei einer
 Stichprobe oder Population der Größe N und für die AV Y).
 
-$$ATE = \frac{1}{N}\sum_{i=1}^N[Y_i(1) - Y_i(0)]$$
+$$ATE = \frac{1}{N} \sum_{i=1}^N[Y_i(1) - Y_i(0)]$$
 
 
 
@@ -159,8 +159,8 @@ Man kann bei einer bestimmten Person nur entweder $Y_i(1)$ oder $Y_i(0)$ beobach
 
 :::{#exm-signal1}
 @fig-signal-noise zeigt die Körpergrößen einiger Studentinnen (female) und Studenten (male) eines Studiengangs der Wirtschaftspsychologie.
-Hintergrund ist eine (fiktive) Studie, die nach dem *Unterschied der mittleren Körpergrößen*, $d$ von Studentis fragt.
-In dem Beispiel ist $d$ der Effekt, auch *Signal* genannt. Die einzelnen Datenpunkten,
+Hintergrund ist eine (fiktive) Studie, die nach dem *Unterschied der mittleren Körpergrößen*, $d$, von Studentis fragt.
+In dem Beispiel ist $d$ der Effekt, auch *Signal* genannt. Die einzelnen Datenpunkte,
 also die Körpergrößen der einzelnen Personen (als Punkte dargestellt) sind *Rauschen*.
 Genauer gesagt: Die Streuung innerhalb der Gruppen "übertönt" den Effekt $d$,
 diese Streuung nennt man Rauschen oder Fehlerstreuung.$\square$
@@ -240,20 +240,20 @@ M[Messinstrument M] --> E
 
 
 1. *Treatment* (*Ursache* U) - *wie?*
-- ︎ Art und Menge des Treatment spielt natürlich eine Rolle (500 mg Ibuprofen wirken stärker als 50 mg).
+- ︎ Art und Menge des Treatments spielen natürlich eine Rolle (500 mg Ibuprofen wirken stärker als 50 mg).
 
 2. *Versuchsperson* (bzw. ***O**bjekt*) O - *wer?*
 - Auf den Versuchsobjekten wird das Treatment angewendet und die Effekte gemessen.
 - Die Effekte können also zwischen den Versuchsobjekten variieren.
 
 3. *Zeit* Z - *wann?*
-- Der Effekt hängt vom Zeit des Treatments ab und von der Periode zwischen Applikation und Messung des Effekts.
+- Der Effekt hängt von der Zeit des Treatments ab und von der Periode zwischen Applikation und Messung des Effekts.
 
 4. *Rahmen* R - *wo?*
 - Eine Kopfschmerztablette wirkt vielleicht besser, wenn sie während eines entspannenden Bades an einem ruhigen Abend zuhause eingenommen wird (als während eines stressigen Projektmeetings).
 
 5. *Messinstrument* M - *was?*
-- Je nach verwendeten Messinstrument oder Zielvariablen können die Effekte des Treatments deutlicher oder weniger deutlich zum Tragen kommen.
+- Je nach verwendetem Messinstrument oder verwendeter Zielvariable können die Effekte des Treatments deutlicher oder weniger deutlich zum Tragen kommen.
 
 
 Prägnant zusammengefasst, kann man sagen, dass die Effektstärke (die Größe eines Effekts) eine Funktion der fünf "ZURMO-Determinanten" ist:
@@ -267,7 +267,7 @@ $$ES = f(ZURMO)$$
 
 :::{#def-validitaet}
 ### Validität
-Unter der Validität einer Studie versteht man die *Gültigkeit* in dem Sinne, ob die fünf Determinanten korrekt erkannt/beurteilt sind. In dem Maße wie sie falsch beurteilt sind, ist die Validität einbeschränkt.$\square$
+Unter der Validität einer Studie versteht man die *Gültigkeit* in dem Sinne, ob die fünf Determinanten korrekt erkannt/beurteilt sind. In dem Maße, wie sie falsch beurteilt sind, ist die Validität eingeschränkt.$\square$
 :::
 
 
@@ -304,15 +304,15 @@ da er nicht auf die in der Studie angenommene Ursache, das Treatment, zurückzuf
 
 
 Die interne Validität kann als Spezialfall der Konstruktvalidität gesehen werden.
-Die interne Validität fragt, inwieweit der Determinant der *Ursache* korrekt bekannt ist: Ist die angenommene Ursache tatsächlich auch die Ursache der beobachten Effekte?
+Die interne Validität fragt, inwieweit die Determinante der *Ursache* korrekt bekannt ist: Ist die angenommene Ursache tatsächlich auch die Ursache der beobachteten Effekte?
 
 :::{#def-int-val}
 ### Interne Validität
-Die interne Validität betrifft die korrekte Spezifikation des Determinanten *Ursache*.$\square$
+Die interne Validität betrifft die korrekte Spezifikation der Determinante *Ursache*.$\square$
 :::
 
 
-Bedrohungen bzw. Einschränkungen der internen Validität beziehen sich nur bestimmte Fehlbeschreibungen beim Determinanten der Ursache (U): Störvariablen, die auch *ohne das Treatment zu einen Effekt* führen würden.
+Bedrohungen bzw. Einschränkungen der internen Validität beziehen sich nur auf bestimmte Fehlbeschreibungen bei der Determinante der Ursache (U): Störvariablen, die auch *ohne das Treatment zu einem Effekt* führen würden.
 
 
 
@@ -321,12 +321,12 @@ Bedrohungen bzw. Einschränkungen der internen Validität beziehen sich nur best
 - Allein schon durch diese Zuordnung zeigte sich ein Effekt; das Treatment war unwirksam.
 
 3. *Zeit* Z - *wann?*
-- Zur Messung von Stress wird Speichel-Kortisol entnommen. Die Proben der Experimentalgruppe bleiben aber zulange der Raumtemperatur und Sauerstoff ausgesetzt (im Gegensatz zu den Proben der Kontrollgruppe).
+- Zur Messung von Stress wird Speichel-Kortisol entnommen. Die Proben der Experimentalgruppe bleiben aber zu lange der Raumtemperatur und Sauerstoff ausgesetzt (im Gegensatz zu den Proben der Kontrollgruppe).
 - Das Treatment hatte keinen Effekt, aber allein durch die unterschiedliche Exposition mit Sauerstoff fand sich ein Effekt.
 
 4. *Rahmen* R - *wo?*
 - Die Verabreichung des neuen Medikaments fand in einer Wellness-Klinik statt. Das alte Medikament im Keller des alten Krankenhauses.
-- Das Treatment (neues Medikament) hatte keinen Effekt, aber allein der Rahmenbedingung fand sich ein Effekt zugunsten des neuen Medikaments.
+- Das Treatment (neues Medikament) hatte keinen Effekt, aber allein durch die Rahmenbedingung fand sich ein Effekt zugunsten des neuen Medikaments.
 
 5. *Messinstrument* M - *was?*
 - In der Kontrollgruppe wurde ein erfahrener Beobachter zur Analyse des Assessment-Centers eingesetzt, in der Treatmentgruppe aber der Praktikant, der von Tuten und Blasen keine Ahnung hatte.
@@ -346,7 +346,7 @@ Externe Validität fragt, wie gut ein Effekt verallgemeinert werden kann, z.B. a
 
 
 1. *Treatment* T (*Ursache* U) - *wie?*
-- Eine Forscherin hat nur einen Teil eines neuen Coachingskonzepts in einem Treatment umgesetzt. Sind die Ergebnisse jetzt auf das ganze Coachingkonzept verallgemeinerter?
+- Eine Forscherin hat nur einen Teil eines neuen Coachingkonzepts in einem Treatment umgesetzt. Sind die Ergebnisse jetzt auf das ganze Coachingkonzept verallgemeinerbar?
 
 
 2. *Versuchsperson* (bzw. *Versuchsobjekt*) O - *wer?*
@@ -364,7 +364,7 @@ Externe Validität fragt, wie gut ein Effekt verallgemeinert werden kann, z.B. a
 
 ### UV und AV
 
-Die Unabhängige Variable (UV) entspricht dem Treatment und damit der angenommenen Ursache des Effekts. 
+Die unabhängige Variable (UV) entspricht dem Treatment und damit der angenommenen Ursache des Effekts. 
 Die UV hängt von keiner anderen Variablen ab, in dem Sinne, dass dis Forschi selber bestimmt, welche Versuchspersonen welche Ausprägung in der UV zugewiesen bekommen (oder selber entscheidet, den Zufall entscheiden zu lassen).
 
 Häufig hat die UV zwei Stufen:
@@ -372,8 +372,8 @@ Häufig hat die UV zwei Stufen:
 - Treatment
 - Kein Treatment
 
-Die Abhängige Variable (AV) bezeichnet die Variable, die den Effekt misst, die Wirkung des Treatments.
-Die Forschungsfrage formuliert, dass die AV von der UV kausal und statsistisch abhängig ist.
+Die abhängige Variable (AV) bezeichnet die Variable, die den Effekt misst, die Wirkung des Treatments.
+Die Forschungsfrage formuliert, dass die AV von der UV kausal und statistisch abhängig ist.
 
 ```{mermaid}
 graph LR
@@ -412,7 +412,7 @@ aber wenn möglich sollte man oft zu einem Within-Subject-Design tendieren.
 #### Between-Subject-Designs
 
 :::{#def-between}
-Bei einem *Between-Subject-Design* werden die Versuchspersonen genauer einer von zwei (oder mehreren) Gruppen (Bedingung) zugeordnet. Jede Person durchläuft nur eine Bedingung.$\square$
+Bei einem *Between-Subject-Design* werden die Versuchspersonen genau einer von zwei (oder mehreren) Gruppen (Bedingung) zugeordnet. Jede Person durchläuft nur eine Bedingung.$\square$
 :::
 
 
@@ -490,14 +490,15 @@ danach folgt für alle ein No-Name-Produkt. Vor der ersten, nach der ersten und 
 
 
 :::{#def-between-within}
-Bei einem *Between-Within-Subject-Design* durchläuft jede Versuchsperson *alle* Versuchsbedingungen,
-aber die Reihenfolge unterscheidet sich zwischen den Versuchspersonen, s. @fig-within2.$\square$
+Bei einem *ausbalancierten Within-Subject-Design* (auch *Crossover-Design*) durchläuft jede Versuchsperson *alle* Versuchsbedingungen,
+aber die Reihenfolge unterscheidet sich zwischen den Versuchspersonen, s. @fig-within2.
+Davon zu unterscheiden ist das *gemischte Design* (Mixed Design, Between-Within-Design): Dort gibt es mindestens einen Between- und mindestens einen Within-Faktor.$\square$
 :::
 
 
 ```{mermaid}
 %%| label: fig-within2
-%%| fig-cap: Beispiel für ein Between-Within-Subject-Design
+%%| fig-cap: Beispiel für ein ausbalanciertes Within-Subject-Design (Crossover-Design)
 graph LR
   M1[Messung 1 der Konzentration] --> R[Zuweisung zu den Reihenfolge-Gruppen]
   R --> G1[Treatment 1]
@@ -522,17 +523,17 @@ Within- und Between-Subject-Designs haben jeweils Stärken und Schwächen:
 
 - *Stärke* des Between-Subject-Designs: Manche Forschungsfragen erlauben keine wiederholte Intervention an den gleichen Versuchspersonen. Dann sind nur Between-Subject-Designs möglich. 
 
-- *Schwäche* des Within-Subject-Designs: Reihenfolge-Effekte können auftreten, diese sollten kontrolliert werden anhand des Between-Within-Subject-Designs.
+- *Schwäche* des Within-Subject-Designs: Reihenfolge-Effekte können auftreten, diese sollten kontrolliert werden anhand eines ausbalancierten Within-Subject-Designs.
 
 :::{#exm-no-within}
-Eine Forschinerin untersucht den Effekt der UV "Witz erzählen mit und ohne Lacher abgespielt im Hintergrund" auf die wahrgenommenen Lustigkeit eines Witzes.
+Eine Forscherin untersucht den Effekt der UV "Witz erzählen mit und ohne Lacher abgespielt im Hintergrund" auf die wahrgenommene Lustigkeit eines Witzes.
 Einen Witz zum zweiten Mal zu hören, wird die Lustigkeit gegen Null gehen lassen.
 Daher ist in diesem Fall ein Within-Subject-Design kaum möglich.$\square$
 :::
 
 
 :::{.callout-tip}
-Wenn möglich sollte ein Within-Subject-Design - in der Variante mit Kontrolle der Reihenfolge (also Between-Within-Subject-Design) - bevorzugt werden.$\square$
+Wenn möglich, sollte ein Within-Subject-Design - in der Variante mit Kontrolle der Reihenfolge (also ausbalanciertes Within-Subject-Design) - bevorzugt werden.$\square$
 :::
 
 
@@ -561,7 +562,7 @@ Wann immer Experimente ethisch unbedenklich bzw. vertretbar und praktisch durchf
 
 
 :::{#exm-Experimente}
-Zu den berühmtesten Experimente in der Psychologie zählen (u.a.) [Milgrams Experiment zum Autoritäteneinfluss](https://de.wikipedia.org/wiki/Stanley_Milgram), [Pavlovs Experimente zur klassischen Konditionierung](https://en.wikipedia.org/wiki/Ivan_Pavlov), [Aschs Konformitätsstudien](https://en.wikipedia.org/wiki/Asch_conformity_experiments) oder [Libets Experiment zum freien Willen](https://de.wikipedia.org/wiki/Benjamin_Libet).^[Bei [Wikipedia](https://en.wikipedia.org/wiki/Category:Psychology_experiments) findet sich eine Liste bekannter psychologischer Experimente.]
+Zu den berühmtesten Experimenten in der Psychologie zählen (u.a.) [Milgrams Experiment zum Autoritäteneinfluss](https://de.wikipedia.org/wiki/Stanley_Milgram), [Pavlovs Experimente zur klassischen Konditionierung](https://en.wikipedia.org/wiki/Ivan_Pavlov), [Aschs Konformitätsstudien](https://en.wikipedia.org/wiki/Asch_conformity_experiments) oder [Libets Experiment zum freien Willen](https://de.wikipedia.org/wiki/Benjamin_Libet).^[Bei [Wikipedia](https://en.wikipedia.org/wiki/Category:Psychology_experiments) findet sich eine Liste bekannter psychologischer Experimente.]
 :::
 
 
@@ -612,12 +613,12 @@ Achtung: Die Wahl von Extremgruppen birgt die Gefahr von Trivialergebnissen.
 Sorge dafür, dass systematische Fehler (bekannte Störvariablen) in allen Gruppen gleich wirken und/oder bestimme deren Einfluss:
 
   - Nutze einer Coverstory
-  - Verblinde die Versuchspersonen und -durchführende
+  - Verblinde die Versuchspersonen und -durchführenden
   - Halte Störfaktoren konstant
   - Randomisiere die Versuchspersonen
   - Wandle Störfaktoren in UV um
   - Schalte Störfaktoren aus (z.B. mittels eines schalldichten Raums)
-  - Balanciere die Gruppen aus (in jeder Versuchsbedingung z. B. die Hälfte in den lauten und die Hälfte in leisen Raum)
+  - Balanciere die Gruppen aus (in jeder Versuchsbedingung z. B. die Hälfte in den lauten und die Hälfte in den leisen Raum)
   - Rechne nachträglich das Rauschen heraus mittels statistischer Verfahren (Kovarianzanalyse)
 
 
@@ -645,9 +646,9 @@ Leider scheint das einige Probanden zu stören, sie fühlen sich sichtlich unwoh
 so kabelbehangen.^[Das Abrasieren von Haarstellen für bessere Haftung der EEG-Elektroden musste er aufgeben.]
 Es ist davon auszugehen, dass das "Verkabeln" einen Effekt auf die Versuchspersonen bzw. deren Verhalten hat. 
 Das Verhalten der Versuchspersonen, bzw. die Variabilität in ihrem Verhalten, steigt:
-Je nach dem wie sehr sich jemand vom Verkabeln gestört fühlt, wird sie oder er anders reagieren.
+Je nachdem, wie sehr sich jemand vom Verkabeln gestört fühlt, wird sie oder er anders reagieren.
 Damit sind die eigentlichen Effekte (des Treatments, Handynutzung) weniger gut oder weniger einfach festzustellen, da sie durch zusätzliche Einflüsse stärker übertönt werden.
-Der Versuchsleiter täte gut daran, behutsamer mit den Vesuchspersonen umzugehen.$\square$
+Der Versuchsleiter täte gut daran, behutsamer mit den Versuchspersonen umzugehen.$\square$
 :::
   
 Ziel: Effekte von „Nicht-UVn“, die als Störvariablen einen systematischen Einfluss haben können, bestmöglich unter Kontrolle halten. 
@@ -672,10 +673,10 @@ Kontrolltechniken:
 - Doppelte Dateneingabe, um (Tipp-)Fehler zu vermeiden
 - Messwiederholungsdesign
 
-Ziel: Auswirkungen von unbekannten Störvariablen und (Daten-) Fehlern so klein wie möglich halten
+Ziel: Auswirkungen von unbekannten Störvariablen und (Daten-)Fehlern so klein wie möglich halten
 
 
-Eine zentrale Rolle, um Rauschen zu minimieren, ist die Instruktion:
+Eine zentrale Rolle, um Rauschen zu minimieren, spielt die Instruktion:
 Die Information, die die Versuchspersonen vom Versuchsleiter erhalten,
 damit die Versuchspersonen wissen, was sie tun sollen.
 Die Instruktion im weiteren Sinne umfasst nicht nur den verbalen Anweisungsteil, sondern alle Versuchsumstände: die Umgebung, das Verhalten des Versuchsleiters, usw.
@@ -690,7 +691,7 @@ Die Instruktion sollte daher möglichst schriftlich ausformuliert und standardis
 :::{#def-randomisieren}
 ### Randomisieren
 Randomisieren ist das zufällige Zuteilen von Versuchsobjekten (z.B. Versuchspersonen) zu Versuchsbedingungen einer interventionellen Studie.
-Durch das Randomisieren sollen die alle personengebundenen Variablen in den Versuchsbedingungen gleiche Verteilungen erlangen, z.B. gleiche Mittelwerte.
+Durch das Randomisieren sollen alle personengebundenen Variablen in den Versuchsbedingungen gleiche Verteilungen erlangen, z.B. gleiche Mittelwerte.
 Wenn dies gewährleistet ist, sind Unterschiede zwischen den Versuchsbedingungen in der AV nicht mehr auf personenbezogene Unterschiede zurückzuführen.
 Auf diese Weise können wichtige Alternativerklärungen für den beobachteten Effekt ausgeschlossen werden.$\square$
 :::
@@ -698,7 +699,7 @@ Auf diese Weise können wichtige Alternativerklärungen für den beobachteten Ef
 
 >    👨‍🏫 Hey Bot, erkläre "Randomisierung".
 
->    🤖 Randomisierung ist ein wichtiger Aspekt von Experimenten und bezieht sich auf den Prozess der zufälligen Zuweisung von Teilnehmern oder Einheiten zu den verschiedenen Behandlungsgruppen oder Bedingungen eines Experiments. Die Randomisierung soll sicherstellen, dass die Teilnehmer oder Einheiten jeder Gruppe ähnlich sind, bevor die experimentelle Behandlung durchgeführt wird. Durch die zufällige Zuweisung der Teilnehmer oder Einheiten zu den Gruppen wird sichergestellt, dass mögliche Störfaktoren oder Einflüsse, die die Ergebnisse beeinflussen könnten, gleichmäßig auf die verschiedenen Gruppen verteilt werden. Dadurch wird die interne Validität des Experiments gestärkt und die Wahrscheinlichkeit verringert, dass die Ergebnisse auf Zufälligkeiten oder systematischen Verzerrungen zurückzuführen sind. Die Randomisierung ist ein wichtiges Merkmal eines Experiments, da sie eine grundlegende Voraussetzung für die Interpretation der Ergebnisse und die Übertragbarkeit auf die Population darstellt. Ohne Randomisierung können Verzerrungen in der Stichprobe und eine Einschränkung der Generalisierbarkeit auftreten.^[ChatGTP, 2023-04-23, Prompt: "Erkläre Randomisieren als Merkmal eines Experiments".]
+>    🤖 Randomisierung ist ein wichtiger Aspekt von Experimenten und bezieht sich auf den Prozess der zufälligen Zuweisung von Teilnehmern oder Einheiten zu den verschiedenen Behandlungsgruppen oder Bedingungen eines Experiments. Die Randomisierung soll sicherstellen, dass die Teilnehmer oder Einheiten jeder Gruppe ähnlich sind, bevor die experimentelle Behandlung durchgeführt wird. Durch die zufällige Zuweisung der Teilnehmer oder Einheiten zu den Gruppen wird sichergestellt, dass mögliche Störfaktoren oder Einflüsse, die die Ergebnisse beeinflussen könnten, gleichmäßig auf die verschiedenen Gruppen verteilt werden. Dadurch wird die interne Validität des Experiments gestärkt und die Wahrscheinlichkeit verringert, dass die Ergebnisse auf Zufälligkeiten oder systematischen Verzerrungen zurückzuführen sind. Die Randomisierung ist ein wichtiges Merkmal eines Experiments, da sie eine grundlegende Voraussetzung für die Interpretation der Ergebnisse und die Übertragbarkeit auf die Population darstellt. Ohne Randomisierung können Verzerrungen in der Stichprobe und eine Einschränkung der Generalisierbarkeit auftreten.^[ChatGPT, 2023-04-23, Prompt: "Erkläre Randomisieren als Merkmal eines Experiments".]
 
 :::{.callout-caution}
 ### Hier irrt der Bot
@@ -721,7 +722,7 @@ das erhöht die Schätzgenauigkeit der Populationsparameter.$\square$
 
 
 
-Laut @Saint-Mont2015 kann man sich auf den Segen der Randomisieren erst bei hohen^[vierstelligen] Stichprobengrößen verlassen.
+Laut @Saint-Mont2015 kann man sich auf den Segen der Randomisierung erst bei hohen^[vierstelligen] Stichprobengrößen verlassen.
 Eine Vorab-Prüfung der AV, um die Vergleichbarkeit der Gruppen zu prüfen, bietet sich daher an.
 
 
@@ -748,20 +749,20 @@ Eine Variable, die die AV beeinflusst, aber nicht die UV ist und nicht gemessen 
 
 
 Störvariablen mögen selbst theoretisch interessant sein, in einem Experiment versucht man jedoch, sie unter Kontrolle zu bringen, 
-um den Einfluss der interessierenden UV untersuchen zu können
+um den Einfluss der interessierenden UV untersuchen zu können.
 Kontrolliert man Störvariablen nicht, kann eine Veränderung in AV nicht eindeutig auf UV zurückgeführt werden, ein Kausalschluss ist dann *nicht* möglich.
 Beobachtungsstudien haben meist weniger Kontrolle über Störvariablen als Studien mit Intervention.
 Studien in kontrolliertem Umfeld sind meist in geringerem Maße Störvariablen ausgesetzt als Studien in „freier Wildbahn“.
 Studien mit Randomisierung umgehen das Problem der personengebundenen Störvariablen (wenn die Fallzahl groß genug ist).
 
 
-Wird eine Störvariable kontrolliert, so spricht von von einer *Kontrollvariablen*.
+Wird eine Störvariable kontrolliert, so spricht man von einer *Kontrollvariablen*.
 
 
 
 :::{#exr-stoervar}
 ### Nenne Beispiele von Störvariablen
-Fragen Sie ChatGTP nach Beispielen von Störvariablen und diskutieren Sie die Qualität der Antwort.$\square$
+Fragen Sie ChatGPT nach Beispielen von Störvariablen und diskutieren Sie die Qualität der Antwort.$\square$
 :::
 
 
@@ -794,7 +795,7 @@ graph LR
 
 Teilt man die Versuchspersonen in zwei Gruppen ein (idealerweise durch Randomisierung),
 misst zunächst (zum ersten Mal) die AV,
-wendet dann die Intervention an und misst abschließend die AV (zum zweiten MAl),
+wendet dann die Intervention an und misst abschließend die AV (zum zweiten Mal),
 so spricht man von einem *Zwei-Gruppen-Vorher-Nachher-Messung-Design*, s. @fig-design2.
 
 
@@ -840,7 +841,7 @@ Das Wichtigste in Kürze:
 
 Bei @reichardt_quasi-experimentation_2019 findet sich eine umfassende Erläuterung des Handwerks der interventionellen Forschung.
 Ein Klassiker ist @Bortz2006, in dem sich viel Essenzielles zur Versuchsplanung findet.
-Einen zugänglichen Einstieg (allerdings auf englischer Sprache), der kostenlos und frei verfügbar ist, bieten @jhangiani_research_2019.
+Einen zugänglichen Einstieg (allerdings in englischer Sprache), der kostenlos und frei verfügbar ist, bieten @jhangiani_research_2019.
 Recht nützlich ist auch der Überblick von @peters_planen_2019.
 
 

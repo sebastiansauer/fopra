@@ -8,7 +8,7 @@
 ### Lernziele
 
 
-- Sie können Ihre Forschungfrage mit Methoden der Inferenzstatistik nach Bayes auswerten.
+- Sie können Ihre Forschungsfrage mit Methoden der Inferenzstatistik nach Bayes auswerten.
 
 
 
@@ -21,7 +21,7 @@ Behalten Sie Ihren Fortschritt im Projektplan im Blick, s. @fig-projektplan.
 
 ### Überblick
 
-In diesem Kapitel wird folgende Frage beantwortet: "Wie man die Ergebnisse einer Bayes-Analyse berichtet"
+In diesem Kapitel wird folgende Frage beantwortet: "Wie berichtet man die Ergebnisse einer Bayes-Analyse?"
 
 
 ### Benötigte R-Pakete
@@ -54,7 +54,7 @@ Die Versuchung ist daher immer gegeben, beim Berichten einer Analyse wichtige As
 unerwähnt oder unerklärt zu lassen.
 Lässt man aber wichtige Informationen aus, steigt die Gefahr,
 dass die Analyse nicht nachvollziehbar ist.
-Am schönsten ist dieses Problem im [Cartoon mit den zwei Wissenschaftlern von einer Tafel (von Sidney Harris)](http://www.sciencecartoonsplus.com/pages/gallery.php) dargestellt.
+Am schönsten ist dieses Problem im [Cartoon mit den zwei Wissenschaftlern vor einer Tafel (von Sidney Harris)](http://www.sciencecartoonsplus.com/pages/gallery.php) dargestellt.
 
 
 :::{.callout-important}
@@ -84,42 +84,42 @@ So wird ei Lesi die Erklärung der Zusammensetzung der Stichprobe nicht im Disku
 und sich zu Recht wundern, im Methodenteil nichts zur Stichprobe zu finden.
 
 - *Priorisierung*: Das *dritte* Prinzip lautet, dass man priorisiert. 
-Wichtiges in den Hauptteil, Details in den Anhang (bzw. in ergänzende Datein, "supplementary files").
-Detaillreiche Statistiken berichtet man eher in Tabellen;
+Wichtiges in den Hauptteil, Details in den Anhang (bzw. in ergänzende Dateien, "supplementary files").
+Detailreiche Statistiken berichtet man eher in Tabellen;
 geht es um einen Überblick, bietet sich häufig ein Diagramm an.
 Berichtet man im Text, so schreibt man auf "gut Deutsch" die Aussage in den Satz,
 und die Zahlen eher in Klammern dahinter.
 
 - *Konsistenz*: Das *vierte* Prinzip lautet, konsistent zu sein. 
 Es gibt viele Wege nach Rom, bzw. viele Ansätze, nützlich und effektiv -
-mithin "richtig" - zu berichten. Wichtiger als die Wahl einer bestimmten Art und Weise,
+mithin "richtig" - zu berichten. Wichtiger als die Wahl einer bestimmten Art und Weise
 ist es, konsistent zu sein, ähnlich wie beim Zitieren.
 
 - *Transparenz*: Das *fünfte* Prinzip, könnte man sagen,  ist so selbstverständlich,
-dass es keiner Erwähnung bedarfe, aber die Realität lehrt uns leider mitunter das Gegenteil.
+dass es keiner Erwähnung bedarf, aber die Realität lehrt uns leider mitunter das Gegenteil.
 Es lautet Transparenz, Lauterkeit oder Rechtschaffenheit.
 Kennzahlen bewusst falsch zu berichten rangiert irgendwo zwischen Straftat und beruflichem Fehlverhalten,
-je nach Kontext und kann harte Bestrafung verdienen.
+je nach Kontext, und kann harte Bestrafung verdienen.
 Gängiger sicherlich sind subtilere Arten, dieses Prinzip zu verletzen.
-Dazu ist als erstes das selektive Berichten zu nennen: Unliebsame Befunde werden verschwiegen,
+Dazu ist als Erstes das selektive Berichten zu nennen: Unliebsame Befunde werden verschwiegen,
 hypothesenkonforme hingegen nach vorne gestellt.
-Das ist zwar dann nicht gelogen aber die Irreführung wird bewusst in Kauf genommen.
+Das ist zwar dann nicht gelogen, aber die Irreführung wird bewusst in Kauf genommen.
 
 Die *gute* Nachricht für alle Studentis: Es gibt für Sie keinen Anreiz,
 die Ergebnisse "aufzuhübschen" (im Gegensatz zu Berufswissenschaftlis). 
-Ihre Note wird nicht daran gemessen, ob Sie einen neuen [Expoplaneten](https://de.wikipedia.org/wiki/Exoplanet)
+Ihre Note wird nicht daran gemessen, ob Sie einen neuen [Exoplaneten](https://de.wikipedia.org/wiki/Exoplanet)
 entdecken, 
 oder sonstige "starke" Ergebnisse aufweisen können.
 Nein! Unklare, nicht-bestätigende oder unerwartete Ergebnisse sind genauso gut -
-auch wissenschaftlich übrigens haben sie die gleiche Daseinsberechtigung,
+auch wissenschaftlich übrigens haben sie die gleiche Daseinsberechtigung
 wie die Ergebnisse, die im "Journal of Flashy Results" für Presseberichte sorgen.
-Für ihre Note ist es unerheblich, wie "signifikant", "effektstark", "präzise" oder "hypothesenkonform"
-ihre Ergebnisse sind.
+Für Ihre Note ist es unerheblich, wie "signifikant", "effektstark", "präzise" oder "hypothesenkonform"
+Ihre Ergebnisse sind.
 
 
 Die APA hat eine [Checkliste bzw. Richtlinie herausgegeben zum Berichten von Statistik](https://www.apa.org/pubs/authors/jars.pdf) [vgl. @cooper_reporting_2020].
-Die lesenswerten Schwesterbüch von @peters_planen_2019 bzw. @peters_abschlussarbeiten_2015 geben nicht nur Formulierungshilfen,
-sondern erläutern, wie man eine sinnvolle Gliederung erstellt und welche Inhalte in welchem Abschnitt gehören.
+Die lesenswerten Schwesterbücher von @peters_planen_2019 bzw. @peters_abschlussarbeiten_2015 geben nicht nur Formulierungshilfen,
+sondern erläutern, wie man eine sinnvolle Gliederung erstellt und welche Inhalte in welchen Abschnitt gehören.
 
 
 
@@ -137,21 +137,21 @@ bekannten, vielleicht sogar verbreiteten Nomenklatur bzw. Vorgehensweise zu rich
 Für Bayes-Analysen gibt es dazu Richtlinien und Checklisten; 
 die folgenden Hinweise orientieren sich an @kruschke_bayesian_2021, genannt *BARG* (Bayesian Analysis Reporting Guidelines);
 der Volltext ist [hier](https://www.nature.com/articles/s41562-021-01177-7) zugänglich.
-Auch die APA (American Psychological Assocation) hat eine [Checkliste herausgegeben](https://sebastiansauer.github.io/data_se/2022/01/27/warum-bayes/),
+Auch die APA (American Psychological Association) hat eine [Checkliste herausgegeben](https://sebastiansauer.github.io/data_se/2022/01/27/warum-bayes/),
 wie Bayes-Statistik berichtet werden sollte.
 
 
 Die wichtigsten Ergebnisse der BARG sind [in dieser Tabelle ausgelegt](https://www.nature.com/articles/s41562-021-01177-7/tables/1).
-Im folgenden wird eine Auswahl der BARG vorgestellt.
+Im Folgenden wird eine Auswahl der BARG vorgestellt.
 Das Ziel ist nicht eine umfassende Darstellung mit einer hohen Tiefe der Exposition.
 Vielmehr soll - angepasst an den Kenntnisstand von Bachelor-Studentis - ein
-angemessener Überblick ausgewählt werden.
-Ambitionierte Studentis sind aufgefordert, breite und tiefer als in der folgenden Ausführung erläutert,
+angemessener Überblick gegeben werden.
+Ambitionierte Studentis sind aufgefordert, breiter und tiefer als in der folgenden Ausführung erläutert,
 zu berichten.
 Die folgende Ausführung orientiert sich an der Standardgliederung wissenschaftlicher Berichte.
 
 Lesis seien verwiesen auf das Buch von  @jhangiani_research_2019,
-die einen hervorragenden Überblick über die Materie vermitteln.
+das einen hervorragenden Überblick über die Materie vermittelt.
 
 
 
@@ -170,9 +170,9 @@ Einen Gliederungsvorschlag für Ihren Ergebnisteil finden Sie in @sec-ergebniste
 
 ### Datenaufbereitung
 
-Falls Sie die Daten aufbereiten mussten in einem Maße, dass übliche, notwendige Operationen übersteigt, 
+Falls Sie die Daten aufbereiten mussten in einem Maße, das übliche, notwendige Operationen übersteigt, 
 sollten Sie kurz berichten, was Sie getan haben. 
-Wenn Sie lediglich die Daten mit Operationen wie Scores berechnet oder Variablen zentriert aufbereitet haben, 
+Wenn Sie lediglich die Daten mit Operationen wie der Berechnung von Scores oder dem Zentrieren von Variablen aufbereitet haben, 
 müssen Sie nichts weiter berichten. 
 Sie sollten dabei keine Syntax (z.B. R-Code) aufführen; dafür ist ggf. Platz im Anhang.
 
@@ -187,10 +187,10 @@ vor dem Fußballspiel wärmt man sich ja auch erstmal auf.
 Dazu bieten sich die *deskriptiven Statistiken* zu Ihren Daten an.
 
 Häufig wird man ein Maß der zentralen Tendenz (Mittelwert oder Median) sowie 
-ein dazu passendes Streuungsmaß berichten (z.B. SD) berichten.
+ein dazu passendes Streuungsmaß (z.B. SD) berichten.
 Evtl. kann man ein Maß zur Präzision des Mittelwerts angeben (SE).
 Bei schiefen Verteilungen greift man meist auf robuste Kennwerte zurück;
-bei normalverteilten Verteilungen ist Mittelwert und SD die Statistik der Wahl.
+bei normalverteilten Verteilungen sind Mittelwert und SD die Statistiken der Wahl.
 Die Stichprobengröße sollte klar berichtet sein; 
 liegen fehlende Werte vor, so sollte pro Kennzahl jeweils die effektive Stichprobengröße berichtet sein.
 Ansonsten reicht es, die Stichprobengröße an einer Stelle (im Text) anzuführen.
@@ -198,7 +198,7 @@ Ansonsten reicht es, die Stichprobengröße an einer Stelle (im Text) anzuführe
 
 Gängige statistische Symbole sollen nicht definiert werden, 
 z.B. *M*, *SD*, *F*, *t*, *df*, *N*, *n*, *OR*.  
-Andere statistischen Abkürzungen, die weniger gebräuchlich sind,
+Andere statistische Abkürzungen, die weniger gebräuchlich sind,
 sollten definiert bzw. auf die Definition verwiesen werden, z.B. *pd*, *ROPE*.
 
 
@@ -222,7 +222,7 @@ zusätzlich zu den univariaten Statistiken noch Zusammenhangskoeffizienten (Korr
 
 Im Folgenden sind Möglichkeiten aufgezeigt, wie Sie Tabellen mit R für Ihren Bericht erstellen können.
 Bitte behalten Sie im Blick, dass in einem deutschsprachigen Bericht die Variablen- und Kennzahlennamen in deutscher Sprache erscheinen sollten.
-Auf "technisch" anmutenden Abkürzungen (z.B. `mpg_sd`) sollten man verzichten zugunsten "sprechenderer" Formulierengen (z.B. *SD Spritverbrauch*, oder *SD MPG*, wenn "MPG" in der Fußnote der Tabelle definiert ist).
+Auf "technisch" anmutende Abkürzungen (z.B. `mpg_sd`) sollte man verzichten zugunsten "sprechenderer" Formulierungen (z.B. *SD Reichweite*, oder *SD MPG*, wenn "MPG" in der Fußnote der Tabelle definiert ist).
 Tabellen sollten für sich selber verständlich sein, ohne Bezug zum Text.
 
 Mit gängigen R-Methoden kann man sich deskriptive Statistiken ausgeben lassen, s. @tbl-desk1.
@@ -234,18 +234,18 @@ mtcars %>%
   summarise(mpg_avg = mean(mpg),
             mpg_sd = sd(mpg),
             cor_mpg_hp = cor(mpg, hp)) %>% 
-  rename(`MW Spritverbrauch` = mpg_avg,
-         `SD Spritverbrauch`= mpg_sd,
-         `Korrelation Spritverbrauch mit PS-Zahl` = cor_mpg_hp) |> 
+  rename(`MW Reichweite` = mpg_avg,
+         `SD Reichweite`= mpg_sd,
+         `Korrelation Reichweite mit PS-Zahl` = cor_mpg_hp) |> 
           tt() |> 
           format_tt(digits = 2, num_fmt = "decimal", num_mark_dec = ",")
 ```
 
 
 
-Alternativ zu selbsterstellten Tabellen kann "Statistik-Fast-Food" konsumieren 
-und lässt sich einen Haufen Zahlen auf einmal ausgeben.
- R-Pakete wie `r_statix`, `skimr` oder `easystats` helfen dabei, s. als Beispiel @tbl-desk2.
+Alternativ zu selbsterstellten Tabellen kann man "Statistik-Fast-Food" konsumieren 
+und sich einen Haufen Zahlen auf einmal ausgeben lassen.
+ R-Pakete wie `rstatix`, `skimr` oder `easystats` helfen dabei, s. als Beispiel @tbl-desk2.
 
 
 ```{r}
@@ -272,8 +272,8 @@ describe_distribution(mtcars) %>%
 ```
 
 
-Tabellen mit `flextable` oder `tinytable` kann man sich eine schicke Tabelle (im HTML- oder PDF-Format) ausgeben lassen,
-die man dann per Copy-Paste in Word, d.h. den eigene Forschungsbericht, übernehmen kann.
+Mit `flextable` oder `tinytable` kann man sich eine schicke Tabelle (im HTML- oder PDF-Format) ausgeben lassen,
+die man dann per Copy-Paste in Word, d.h. den eigenen Forschungsbericht, übernehmen kann,
 s. @tbl-gt1.
 
 
@@ -291,9 +291,9 @@ meine_tab <-
 meine_tab
 ```
 
-Aus APA-Sicht würde vermutlich MW und SD genüge tun (sofern man von normalverteilten Variablen) ausgeht.
+Aus APA-Sicht würde vermutlich MW und SD Genüge tun (sofern man von normalverteilten Variablen ausgeht).
 Allerdings schadet es auch nicht, zusätzliche Kennwerte anzugeben.
-Verzichten sollte man aber vermutlcih - in diesem Fall - auf die Spalte `n_Missing`,
+Verzichten sollte man aber vermutlich - in diesem Fall - auf die Spalte `n_Missing`,
 da die Spalte keine Information birgt.
 
 
@@ -317,7 +317,7 @@ Mit `print_md` erreicht man, dass die Tabelle in schönerem Markdown-Format gedr
 Da Markdown sich problemlos in HTML- oder Word-Format konvertieren lässt, kann man auf diese Art schöner formatierte Tabellen erhalten (als mit dem Standard von `describe_distribution` and friends). `gt` ist allerdings schon von Natur aus schön.$\square$
 :::
 
-Möchte man eine *quadratische* Korrelationstabelle (was der üblicheren Berichtsform entspricht) kann man das so bekommen:
+Möchte man eine *quadratische* Korrelationstabelle (was der üblicheren Berichtsform entspricht), kann man das so bekommen:
 
 ```{r}
 summary(meine_cor_tab) %>% 
@@ -325,7 +325,7 @@ summary(meine_cor_tab) %>%
   format_tt(digits = 2, num_fmt = "decimal", num_mark_dec = ",")
 ```
 
-Vergessen Sie nicht, das Tabellen (genau wie Abbildungen) im Text zu referenzieren sind.
+Vergessen Sie nicht, dass Tabellen (genau wie Abbildungen) im Text zu referenzieren sind.
 
 
 :::{.callout-note}
@@ -360,10 +360,10 @@ Die Syntax ist sehr ähnlich.
 #### Umsetzung in R
 
 :::{.callout-note}
-Detailliertere Hinweise zur Modellierung finden Sie @sec-modellieren. $\square$
+Detailliertere Hinweise zur Modellierung finden Sie in @sec-modellieren. $\square$
 :::
 
-Sie können eine Posteriori-Verteilung z.B. für ihr Modell berechnen:
+Sie können eine Posteriori-Verteilung z.B. für Ihr Modell berechnen:
 
 ```{r results='hide'}
 library(rstanarm)
@@ -384,23 +384,23 @@ parameters(m1, ci = .95) %>%
 
 
 Wir bekommen ein 95%-Perzentilintervall (PI, kein HDI, ist aber auch ok, allerdings ist das HDI einen Tick besser).
-Es erlaubt uns zu sagen, dass der Unterschied im Spritverbrauch zwischen 3.6 und 11 Meilen (pro Gallone Sprit) liegt,
+Es erlaubt uns zu sagen, dass Autos mit Schaltgetriebe im Mittel zwischen 3.7 und 10.7 Meilen pro Gallone Sprit weiter fahren als Autos mit Automatikgetriebe (also *weniger* verbrauchen),
 laut dem Modell.
 Der Schalter `ci` erlaubt andere CI-Breiten, z.B. 97% zu wählen.
 
 
 Formulierungsvorschlag:
 
->    Der statistische Effekt der Getriebeart auf den Kraftstoffverbrauch wurde vom Modell auf 7.21 geschätzt, 95%-KI [3.72, 10.70]. Da die Null nicht im Intervall liegt, kann die Nullhypothese verworfen werden.
+>    Der statistische Effekt der Getriebeart auf die Reichweite wurde vom Modell auf 7.21 Meilen pro Gallone geschätzt (zugunsten des Schaltgetriebes), 95%-KI [3.72, 10.70]. Da die Null nicht im Intervall liegt, kann die Nullhypothese verworfen werden.
 
 
 Haben Sie *frequentistisch* gerechnet (hier: `m1_frequentistisch`), würde die APA noch den *t*- und den *p*-Wert erwarten:
 
->    Der statistische Effekt der Getriebeart auf den Kraftstoffverbrauch wurde vom Modell auf 7.24 geschätzt, 95%-KI [3.64, 10.85]. Da die Null nicht im Intervall liegt, kann die Nullhypothese verworfen werden, t(30) = 4.11, p < .001.
+>    Der statistische Effekt der Getriebeart auf die Reichweite wurde vom Modell auf 7.24 Meilen pro Gallone geschätzt (zugunsten des Schaltgetriebes), 95%-KI [3.64, 10.85]. Da die Null nicht im Intervall liegt, kann die Nullhypothese verworfen werden, t(30) = 4.11, p < .001.
 
 Vermischen Sie die beiden Ansätze nicht: Zu einem Bayes-Modell gehören kein *t*- und kein *p*-Wert.
 
-Ein HDI bekommen Sie, wenn Sie bei `ci_method` den Wert `"hdi` wählen;
+Ein HDI bekommen Sie, wenn Sie bei `ci_method` den Wert `"hdi"` wählen;
 oder wenn Sie gleich den Befehl `hdi(m1)` ausführen, s. @tbl-m1-params2.
 
 ```{r}
@@ -432,7 +432,7 @@ r2(m1_frequentistisch)
 r2(m1)
 ```
 
->   Das Modell erklärte 36 Prozent der Varianz (95% CI [0.100, 0.542]).
+>   Das (Bayes-)Modell erklärte 35 Prozent der Varianz (95% CI [0.100, 0.542]).
 
 
 Bei Bayes-Modellen gibt `r2()` das Intervall zum Punktschätzer von $R^2$ gleich mit aus.
@@ -462,8 +462,8 @@ Der Schalter `show_intercept` regelt, ob der Schätzwert für den Achsenabschnit
 
 
 
-Möchte man verschiedenen Regressionsgewichte vergleichen,
-bietet es an, diese vorab zu standardisieren mit der z-Transformation.
+Möchte man verschiedene Regressionsgewichte vergleichen,
+bietet es sich an, diese vorab zu standardisieren mit der z-Transformation.
 
 
 Mehr zur Analyse mit `rstanarm` findet sich z.B. [hier](http://mc-stan.org/rstanarm/articles/rstanarm.html) oder bei @gelman_regression_2021.
@@ -480,7 +480,7 @@ plot(hdi(m1)) + scale_fill_okabeito(order = c(5, 1))
 
 Sieht auch ganz schick aus; im Hintergrund wird `{easystats}` zum Plotten verwendet.
 Praktischerweise ist es ein ggplot-Diagramm, 
-man kann also mit bekannten (ggplot-)Methoden nachpolieren, z.B s. @fig-m1-hdi.
+man kann also mit bekannten (ggplot-)Methoden nachpolieren, z.B. s. @fig-m1-hdi.
 
 ```{r}
 #| label: fig-m1-hdi
@@ -506,7 +506,7 @@ nämlich dass ein Effekt so klein ist, dass er praktisch keine Bedeutung hat.
 
 Diesem Konzept liegt die Überlegung zugrunde,
 dass es in der freien Wildbahn kaum oder keine Effekte gibt,
-die *exakt* Null sind, also "0,0000000000000000000000000 ..." und so weiter bis alle Unendlichkeit.
+die *exakt* Null sind, also "0,0000000000000000000000000 ..." und so weiter bis in alle Unendlichkeit.
 
 Sinnvoller ist es daher zu prüfen, ob ein Effekt *vernachlässigbar klein* ist für
 praktische Belange.
@@ -520,7 +520,7 @@ und sie ist subjektiv in dem Sinne, dass die Antwort von persönlichen Präferen
 die letztlich nicht objektiv zu begründen sind.
 
 
-So kann man in R ein ROPE berechnen (lassen):‚
+So kann man in R ein ROPE berechnen (lassen):
 
 ```{r out.width = "70%", fig.asp = .5}
 library(easystats)
@@ -575,14 +575,14 @@ Wobei man schon im Methodenteil ROPE definieren sollte, dann müsste man das hie
 Merkhilfe zur Entscheidung mit ROPE:
 
 
->   Schneidet ROPE mit dem Berg, dem roten, dann Verwerfen ist verboten!
+>   Schneidet sich ROPE mit dem Berg, dem roten, dann Verwerfen ist verboten!
 
 
 Mit "Verwerfen" ist das Verwerfen der "Praktisch-Null-Hypothese" gemeint.
 
 Das ROPE ist eine nette Sache: Man kann eine "Praktischnullhypothese" testen. 
 *Besser* ist aber die Schätzung eines Konfidenzintervalls: Es beinhaltet
-die Informationen eines ROPE aber noch mehr.
+die Informationen eines ROPE, aber noch mehr.
 
 
 ####  Effektstärke
@@ -600,7 +600,7 @@ Demnach sprechen die Ergebnisse von `m1` deutlich gegen einen kleinen Effekt und
 
 
 Vergleicht man Gruppen und ist z.B. die AV wenig anschaulich (etwa ein Summenscore),
-so bietet es sich, standardisierte Maße des Gruppenunterschieds anzugeben.
+so bietet es sich an, standardisierte Maße des Gruppenunterschieds anzugeben.
 Man nennt sie auch Maße der Effektstärke.
 
 Bei Gruppenvergleichen ist *Cohens d* ein bekanntes Maß.
@@ -645,7 +645,7 @@ Interessant könnte für Sie auch das Paket `qwraps2` sein,
 das u.a. einen Formulierungsvorschlag erstellt,
 wie man Statistiken im Fließtext anführt.
 Betrachten wir ein Beispiel mit `mtcars`.
-Sagen wir, wir möchten den mittleren Spritverbrauch berichten.
+Sagen wir, wir möchten die mittlere Reichweite (Meilen pro Gallone) berichten.
 
 ```{r}
 library(qwraps2)
@@ -654,7 +654,7 @@ mean_sd(mtcars$mpg)
 ```
 
 Das Zeichen `$\\pm$` steht für "Plus-Minus" ± (im Formelmodus).
-In Word sollten Sie es händisch durch den Glyphen (das Zeichen) "±" ersetzen.^[In Markdown-Formaten mit Quarto etc. wird es automatisch ersetzt durch das Plus-Minus-Zeichen.]
+In Word sollten Sie es händisch durch die Glyphe (das Zeichen) "±" ersetzen.^[In Markdown-Formaten mit Quarto etc. wird es automatisch ersetzt durch das Plus-Minus-Zeichen.]
 
 
 
@@ -662,14 +662,14 @@ In Word sollten Sie es händisch durch den Glyphen (das Zeichen) "±" ersetzen.^
 ### R-Paket `report`
 
 Vielleicht ist das R-Paket `report` für Sie nützlich. Ich bin nicht ganz sicher,
-denn das Paket ist noch sehr neu und berichtet recht viel Informationen.
+denn das Paket ist noch sehr neu und berichtet recht viele Informationen.
 Aber vielleicht wollen Sie es ja mal ausprobieren.
 
 ```{r}
 library(easystats)
 ```
 
-`report` lieft z.B. eine Beschreibung der Stichprobe:
+`report` liefert z.B. eine Beschreibung der Stichprobe:
 
 ```{r}
 mtcars %>% 
@@ -686,7 +686,7 @@ report(m1)
 
 
 `report` berichtet Statistiken nach dem sog. SEXIT-Konzept @makowski_indices_2019.
-Wenn Ihnen einige Statistiken nicht geläufig sind, ignorieren Sie sich einfach
+Wenn Ihnen einige Statistiken nicht geläufig sind, ignorieren Sie sie einfach
 oder lesen Sie sie nach.
  
 
@@ -694,7 +694,7 @@ oder lesen Sie sie nach.
 
 
 Der Geist der Wissenschaft heißt *Transparenz.*
-Also machen Sie ihre Arbeit nachprüfbar und legen Sie die zentralen Schritte offen:
+Also machen Sie Ihre Arbeit nachprüfbar und legen Sie die zentralen Schritte offen:
 
 - Reichen Sie die *Daten* ein; legen Sie ein *Data-Dictionary* (Codebook) bei.
 - Reichen Sie die *Syntax* ein.
@@ -712,7 +712,7 @@ m1 <- stan_glm(av ~ uv, data = meine_daten, seed = 42)
 
 
 Der genaue Wert bei `seed` ist nicht entscheidend;
-aber ein *bestimmter*  Seed-Wert wird immer die gleichen Zufallszahlen zielen und damit immer die gleichen Parameterwerte im Modell nach sich ziehen 
+aber ein *bestimmter*  Seed-Wert wird immer die gleichen Zufallszahlen ziehen und damit immer die gleichen Parameterwerte im Modell nach sich ziehen 
 (leider können sich die Werte zwischen verschiedenen Computern unterscheiden).
 
 

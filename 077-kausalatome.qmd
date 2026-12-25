@@ -129,7 +129,7 @@ Alternativ können Sie ihn hier herunterladen:
 
 ### Kein Zusammenhang von Intelligenz und Schönheit (?)
 
-Gott ist gerecht (?) [@thetweetofgod2021gerecht]
+Gott ist gerecht (?) [@thetweetofgod2021gerecht].
 Zumindest findet sich in folgenden Daten kein Zusammenhang von Intelligenz (`talent`) und Schönheit (`looks`),
 wie @fig-iq-schoen illustriert.
 Für geringe Intelligenzwerte gibt es ein breites Spektrum von Schönheitswerten
@@ -312,7 +312,7 @@ Sei Z = X + Y, wobei X und Y unabhängig sind.
 Wenn ich Ihnen sage, X = 3, lernen Sie nichts über Y, da die beiden Variablen unabhängig sind.
 Aber: Wenn ich Ihnen zuerst sage, Z = 10, und dann sage, X = 3, wissen Sie sofort, was Y ist (Y = 7).
 
-Also: X und Y sind abhängig, gegeben Z: $X \not\indep Y \,|\, Z$.^[Der horizontale Balken "|" bedeutet "gegeben, dass". Ein Beispiel lautet $Pr(A|B)$: "Die Wahrscheinlichkeit von A, gegeben, dass B der Fall ist.]
+Also: X und Y sind abhängig, gegeben Z: $X \not\indep Y \,|\, Z$.^[Der horizontale Balken "|" bedeutet "gegeben, dass". Ein Beispiel lautet $Pr(A|B)$: "Die Wahrscheinlichkeit von A, gegeben, dass B der Fall ist."]
 
 
 ### Durch Kontrollieren entsteht eine Verzerrung bei der Kollision
@@ -336,19 +336,19 @@ denn es handelt sich um Scheinkorrelation.
 Das Kontrollieren von `date` erfolgt zumeist durch das Bilden einer Teilgruppe (Auswahl).
 
 
-### IQ, Fleiss und Eignung fürs Studium
+### IQ, Fleiß und Eignung fürs Studium
 
 
-Sagen wir, über die *Eignung* für ein Studium würden nur (die individuellen Ausprägungen) von Intelligenz (IQ) und Fleiss entscheiden, s. den DAG in @fig-coll3-dag.
+Sagen wir, über die *Eignung* für ein Studium würden nur (die individuellen Ausprägungen von) Intelligenz (IQ) und Fleiß entscheiden, s. den DAG in @fig-coll3-dag.
 
 ```{r}
 #| echo: false
 #| label: fig-coll3-dag
-#| fig-cap: Kollisionsstruktur im Dag zur Studiumseignung
-#| fig-alt: "DAG mit drei Knoten: Pfeile von Fleiss zu Studium und von Intelligenz zu Studium; zwischen Fleiss und Intelligenz kein Pfeil."
+#| fig-cap: Kollisionsstruktur im DAG zur Studiumseignung
+#| fig-alt: "DAG mit drei Knoten: Pfeile von Fleiß zu Studium und von Intelligenz zu Studium; zwischen Fleiß und Intelligenz kein Pfeil."
 zeichne_dag(
-  tibble(name = c("Fleiss", "Intelligenz", "Studium"), x = c(0, 2, 1), y = c(1, 1, 0)),
-  tibble(von = c("Fleiss", "Intelligenz"), nach = "Studium")
+  tibble(name = c("Fleiß", "Intelligenz", "Studium"), x = c(0, 2, 1), y = c(1, 1, 0)),
+  tibble(von = c("Fleiß", "Intelligenz"), nach = "Studium")
 )
 ```
 
@@ -362,7 +362,7 @@ Bei positiver `eignung` wird ein Studium aufgenommen (`studium = 1`), ansonsten 
 `eignung` (fürs Studium) sei definiert als die Summe von `iq` und `fleiss`, plus etwas Glück.
 
 ```{r d-eignung, echo = TRUE}
-#| lst-cap: Eignung ist die Summe von Fleiss und Intelligenz, plus ein Quentchen Glück
+#| lst-cap: Eignung ist die Summe von Fleiß und Intelligenz, plus ein Quäntchen Glück
 set.seed(42)  # Reproduzierbarkeit
 N <- 1e03  
 
@@ -377,7 +377,7 @@ tibble(
   )
 ```
 
-Laut unserem Modell setzt sich Eignung zur Hälfte aus Intelligenz und zur Hälfte aus Fleiss zusammen, plus etwas Glück.
+Laut unserem Modell setzt sich Eignung zur Hälfte aus Intelligenz und zur Hälfte aus Fleiß zusammen, plus etwas Glück.
 
 
 
@@ -400,7 +400,7 @@ hdi(m_eignung)
 ```
 
 ```{r}
-#| tbl-cap: "Zum Zusammenhang von Fleiss und Talent"
+#| tbl-cap: "Zum Zusammenhang von Fleiß und Talent"
 #| label: tbl-m-eignung
 #| echo: false
 hdi(m_eignung) |> display()
@@ -412,15 +412,15 @@ hdi(m_eignung) |> display()
 ```{r}
 #| echo: false
 #| label: fig-eignung
-#| fig-cap: "Macht Fleiss blöd? Negativer Zusammenhang von Fleiss und IQ bei Studentis"
-#| fig-alt: "Streudiagramm nur der Studierenden mit Fleiss auf der x-Achse und IQ auf der y-Achse. Die blaue Regressionsgerade fällt deutlich: Bei Studierenden geht mehr Fleiß mit geringerem IQ einher."
+#| fig-cap: "Macht Fleiß blöd? Negativer Zusammenhang von Fleiß und IQ bei Studentis"
+#| fig-alt: "Streudiagramm nur der Studierenden mit Fleiß auf der x-Achse und IQ auf der y-Achse. Die blaue Regressionsgerade fällt deutlich: Bei Studierenden geht mehr Fleiß mit geringerem IQ einher."
 
 d_eignung |>
   filter(studium == 1) |>
   ggplot(aes(x = fleiss, y = iq)) +
   geom_point(alpha = .3, color = dunkelgrau) +
   geom_smooth(method = "lm") +
-  labs(x = "Fleiss (z-Wert)", y = "IQ (z-Wert)")
+  labs(x = "Fleiß (z-Wert)", y = "IQ (z-Wert)")
 ```
 
 
@@ -455,12 +455,12 @@ Nur durch das Stratifizieren (Aufteilen in Subgruppen, Kontrollieren, Adjustiere
 #| out-width: "100%"
 #| fig-asp: 0.5
 #| fig-width: 9
-#| fig-alt: "Zwei Streudiagramme von IQ gegen Fleiss. A: alle Personen als runde Punktwolke mit flacher Regressionsgerade, also kein Zusammenhang. B: dieselben Daten nach kein Studium und Studium durch Farbe und Symbol getrennt; die Gruppen liegen links unten bzw. rechts oben einer Diagonale, und in beiden Gruppen fällt die Regressionsgerade."
+#| fig-alt: "Zwei Streudiagramme von IQ gegen Fleiß. A: alle Personen als runde Punktwolke mit flacher Regressionsgerade, also kein Zusammenhang. B: dieselben Daten nach kein Studium und Studium durch Farbe und Symbol getrennt; die Gruppen liegen links unten bzw. rechts oben einer Diagonale, und in beiden Gruppen fällt die Regressionsgerade."
 p1 <- d_eignung |>
  ggplot(aes(x = fleiss, y = iq)) +
   geom_point(alpha = .15, color = dunkelgrau) +
   geom_smooth(method = "lm") +
-  labs(x = "Fleiss (z-Wert)", y = "IQ (z-Wert)")
+  labs(x = "Fleiß (z-Wert)", y = "IQ (z-Wert)")
 
 d_eignung2 <-
   d_eignung |>
@@ -497,7 +497,7 @@ d_eignung2 |>
   # Gruppen zusätzlich per Symbol, Schlüssel im y-Titel
   scale_color_manual(values = farben_studium) +
   scale_shape_manual(values = formen_studium) +
-  labs(x = "Fleiss (z-Wert)",
+  labs(x = "Fleiß (z-Wert)",
        y = paste0("IQ (z-Wert); ", gruppen_schluessel(names(farben_studium),
                                              farben_studium, formen_studium))) +
   theme(legend.position = "none")
@@ -614,8 +614,8 @@ Für unsere Frage nach dem direkten Effekt müssen wir diesen DAG aber verloren 
 ### Hintertür
 
 Eine "Hintertür"  ist ein nicht-kausaler Pfad zwischen einer UV und einer AV. 
-Ein Hintertürpfad entsteht, wenn es eine alternative Route über eine oder mehrere Variable gibt, die UV mit der AV verbindet. 
-Dieser Pfad verzerrt die Schätzwerte des kausalen Einflusses, wenn er nicht kontrolliert wird. $\square$
+Ein Hintertürpfad beginnt mit einem Pfeil, der *in die UV hinein* zeigt (UV $\leftarrow$ ...), und führt über eine oder mehrere Variablen zur AV. 
+Ist dieser Pfad offen, so verzerrt er die Schätzwerte des kausalen Einflusses; man muss ihn dann durch Kontrollieren schließen. $\square$
 :::
 
 
@@ -672,7 +672,7 @@ Gäbe es nur den zweiten Pfad und wir würden `b` ändern, so würde sich `p` *n
 @fig-dag-tuer-zu zeigt eine erfreuliche Situation:
 Die "Hintertür" zu unserer UV (Zimmerzahl) ist geschlossen!
 
-Ist die Hintertür geschlossen -- führen also keine Pfeile in unserer UV --
+Ist die Hintertür geschlossen -- führen also keine Pfeile zu unserer UV --
 so kann eine Konfundierung ausgeschlossen werden.
 
 ```{r}
@@ -700,11 +700,11 @@ Wenn wir den Häusern zufällig (randomisiert) eine Anzahl von Schlafzimmern (`b
 würde sich der Graph so ändern.
 Das Experiment *entfernt* den Einfluss von `a` auf `b`.
 Wenn wir selber die Werte von `b` einstellen im Rahmen des Experiments, so kann `a` keine Wirkung auf `b` haben.
-Damit wird der zweite Pfad, $b \leftarrow a \rightarrow p$ geschlossen ("blockiert").
+Damit wird der zweite Pfad, $b \leftarrow a \rightarrow p$, geschlossen ("blockiert").
 
 
 ::: callout-important
-Die Stärke von (gut gemachten) Experimente ist, dass sie kausale Hintertüren schließen. Damit erlauben sie (korrekte) Kausalaussagen. $\square$
+Die Stärke von (gut gemachten) Experimenten ist, dass sie kausale Hintertüren schließen. Damit erlauben sie (korrekte) Kausalaussagen. $\square$
 :::
 
 
@@ -712,7 +712,7 @@ Die Stärke von (gut gemachten) Experimente ist, dass sie kausale Hintertüren s
 ### Hintertür schließen auch ohne Experimente
 
 Konfundierende Pfade zu blockieren zwischen der UV und der AV nennt man auch *die Hintertür schließen* (backdoor criterion).
-Wir wollen die Hintertüre schließen, da wir sonst nicht den wahren, kausalen Effekt bestimmen können.
+Wir wollen die Hintertür schließen, da wir sonst nicht den wahren, kausalen Effekt bestimmen können.
 
 Zum Glück gibt es neben Experimenten noch andere Wege, die Hintertür zu schließen, wie die Konfundierungsvariable `a` in eine Regression mit aufzunehmen.
 
@@ -722,7 +722,7 @@ Kontrollieren Sie Konfundierer, um kausale Hintertüren zu schließen. $\square$
 
 
 Warum blockt das Kontrollieren von `a` den Pfad $b \leftarrow a \rightarrow p$?
-Stellen Sie sich den Pfad als eigenen Modell vor.
+Stellen Sie sich den Pfad als eigenes Modell vor.
 Sobald Sie `a` kennen, bringt Ihnen Kenntnis über `b` kein zusätzliches Wissen über `p`.
 Wissen Sie hingegen nichts über `a`, lernen Sie bei Kenntnis von `b` auch etwas über `p`.
 Konditionieren ist wie "gegeben, dass Sie `a` schon kennen...".
@@ -808,7 +808,7 @@ wobei die Pfeile von UV zu Mediator und von Mediator zur AV zeigen, nennt man *M
 Der *Mediator* ist die Variable zwischen UV und AV [@pearl_causal_2016, p. 38]. $\square$
 :::
 
-Die *Mediation* (synonym: Wirkkette, Rohr, Kette, chain) beschreibt Pfade, in der die Kanten (eines Pfades) die gleiche Wirkrichtung haben: $x \rightarrow m \rightarrow y$. 
+Die *Mediation* (synonym: Wirkkette, Rohr, Kette, chain) beschreibt Pfade, in denen die Kanten (eines Pfades) die gleiche Wirkrichtung haben: $x \rightarrow m \rightarrow y$. 
 Anders gesagt: Eine Mediation ist eine Kausalabfolge der Art $x \rightarrow m \rightarrow y$, s. @fig-med1.
 Die Variable in der Mitte $m$ der Kette wird auch *Mediator* genannt,
 weil sie die Wirkung von X auf Y "vermittelt" oder überträgt.
@@ -864,7 +864,7 @@ Den (kausalen) Effekt über den Mediatorpfad (von $X$ über $M$ zu $Y$) nennt ma
 
 :::{#def-dir-eff}
 ### Direkter Effekt
-Ein Effekt, der nur aus dem Pfad $x\rightarrow y$ besteht, also ohne Zwischenglieder, nennt man in Abgrenzung zum indirekten Effekt, *direkten (kausalen) Effekt*. $\square$
+Einen Effekt, der nur aus dem Pfad $x\rightarrow y$ besteht, also ohne Zwischenglieder, nennt man in Abgrenzung zum indirekten Effekt *direkten (kausalen) Effekt*. $\square$
 :::
 
 
@@ -897,7 +897,7 @@ gg_fancy_dag(dag)
 
 :::{#def-Nachfahre}
 ### Nachfahre
-Ein *Nachfahre* (engl. descendent) ist eine Variable, die von einer anderen Variable beeinflusst^[beeinflussen ist grundsätzlich kausal zu verstehen] wird, s. @fig-dag-nachfahre. $\square$
+Ein *Nachfahre* (engl. descendant) ist eine Variable, die von einer anderen Variable beeinflusst^[beeinflussen ist grundsätzlich kausal zu verstehen] wird, s. @fig-dag-nachfahre. $\square$
 :::
 
 Kontrolliert man einen Nachfahren `d`, so kontrolliert man damit zum Teil den Vorfahren (die Ursache), `m`.
@@ -958,7 +958,7 @@ Schließen Sie immer offene Hintertüren, um Verzerrungen der Kausaleffekte zu v
 
 ### Beispiel `bsp1`: DAG mit ungemessener Variable
 
-UV: $X$, AV: $Y$, drei Kovariaten (A, B, C) und ein ungemessene Variable, U
+UV: $X$, AV: $Y$, drei Kovariaten (A, B, C) und eine ungemessene Variable, U
 
 
 ```{r out.width="50%"}
@@ -1039,7 +1039,7 @@ Auch wenn die Daten nicht sagen können, welcher DAG der richtige ist,
 können wir zumindest lernen, welcher DAG falsch ist.
 Die vom Modell implizierten bedingten Unabhängigkeiten geben uns Möglichkeiten, 
 zu prüfen, ob wir einen DAG verwerfen (ausschließen) können.
-Bedingte Unabhängigkeit zwischen zwei Variablen sind Variablen,
+Bedingt unabhängige Variablen sind Variablen,
 die nicht assoziiert (also stochastisch unabhängig) sind, 
 wenn wir eine bestimmte Menge an Drittvariablen kontrollieren.
 
@@ -1074,12 +1074,12 @@ impliedConditionalIndependencies(dag_6.2)
 Wie (und sogar ob) Sie statistische Ergebnisse (z. B. eines Regressionsmodells) interpretieren können, hängt von der *epistemologischen Zielrichtung* der Forschungsfrage ab:
 
 - Bei *deskriptiven* Forschungsfragen können die Ergebnisse (z. B. Regressionskoeffizienten) direkt interpretiert werden. Z. B. "Der Unterschied zwischen beiden Gruppen beträgt etwa ...". Allerdings ist eine kausale Interpretation nicht zulässig.
-- Bei *prognostischen* Fragestellungen (Vorhersagen) spielen die Modellkoeffizienten keine Rolle, stattdessen geht es um vorhergesagten Werte, $\hat{y}_i$, z. B. auf Basis der PPV. Kausalaussagen sind zwar nicht möglich, aber auch nicht von Interesse.
+- Bei *prognostischen* Fragestellungen (Vorhersagen) spielen die Modellkoeffizienten keine Rolle, stattdessen geht es um die vorhergesagten Werte, $\hat{y}_i$, z. B. auf Basis der PPV. Kausalaussagen sind zwar nicht möglich, aber auch nicht von Interesse.
 - Bei *kausalen* Forschungsfragen dürfen die Modellkoeffizienten nur auf Basis eines Kausalmodells (DAG) oder eines (gut gemachten) Experiments interpretiert werden.
     
 Modellkoeffizienten ändern sich (oft), wenn man Prädiktoren zum Modell hinzufügt oder wegnimmt.
 Entgegen der verbreiteten Annahme ist es falsch, möglichst viele Prädiktoren in das Modell aufzunehmen, wenn das Ziel eine Kausalaussage ist.
-Kenntnis der "kausalen Atome" ist Voraussetzung zur Ableitung von Kausalschlüsse in Beobachtungsstudien.
+Kenntnis der "kausalen Atome" ist Voraussetzung zur Ableitung von Kausalschlüssen in Beobachtungsstudien.
 
 
 ### Ausstieg
@@ -1095,7 +1095,7 @@ Kenntnis der "kausalen Atome" ist Voraussetzung zur Ableitung von Kausalschlüss
 Der Kreativitätsforscher Edward de Bono hat verschiedene "Denkmethoden" vorgestellt, die helfen sollen, Probleme besser zu lösen.
 Eine Methode ist die "PMI-Methode". 
 PMI steht für *Plus*, *Minus*, *Interessant*. 
-Bei Plus und Minus soll man eine Bewertung von Positiven bzw. Negativen bzgl. eines Sachverhaltes anführen. 
+Bei Plus und Minus soll man eine Bewertung von Positivem bzw. Negativem bzgl. eines Sachverhaltes anführen. 
 Bei *Interessant* verzichtet man aber explizit auf eine Bewertung (im Sinne von "gut" oder "schlecht") 
 und fokussiert sich auf Interessantes, Überraschendes, Bemerkenswertes.
 

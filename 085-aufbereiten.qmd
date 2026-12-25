@@ -31,7 +31,7 @@ Behalten Sie Ihren Fortschritt im Projektplan im Blick, s. @fig-projektplan.
 
 
 
-### Benötigte R-Pakete und Daten^[Haben ich eigentlich schon einmal erwähnt, dass Sie ggf. die Pakete zuerst (einmalig) installieren müssen, bevor Sie sie verwenden können?]
+### Benötigte R-Pakete und Daten^[Habe ich eigentlich schon einmal erwähnt, dass Sie ggf. die Pakete zuerst (einmalig) installieren müssen, bevor Sie sie verwenden können?]
 
 ```{r}
 #| messagen: false
@@ -96,7 +96,7 @@ sosci1_BAD_DONT_DO_THIS_AT_HOME
 
 
 
-## Typische Schritte beim Daten aufbereiten
+## Typische Schritte beim Datenaufbereiten
 
 
 
@@ -132,7 +132,7 @@ data_raw <- read_csv2("data/sosci-beispiel01.csv")  # aus dem Paket `tidyverse`
 ```{r}
 #| echo: false
 #| label: tbl-sosci_good
-#| tbl-cap: Beispiel für einen Datensatz von Sosci-Survey
+#| tbl-cap: Beispiel für einen Datensatz von SoSci-Survey
 
 
 kable(data_raw)
@@ -155,8 +155,8 @@ Sie müssen *alle* Teiltabellen in *eine* Tabelle (Datensatz) bringen.
 Dazu kann man zwei Fälle unterscheiden: 
 
 
-1. Zeilenweises zusammenführen
-2. Spaltenweises zusammenführen
+1. Zeilenweises Zusammenführen
+2. Spaltenweises Zusammenführen
 
 
 Das kann man in Excel-Programmen erledigen,
@@ -164,11 +164,11 @@ aber auch in R.
 
 Um es in R zu erledigen, müssen Sie erst eine Idee verstehen und dann etwas Syntax lernen. Warum sollten Sie die vielleicht 10 Minuten Lernaufwand investieren?
 
-Ein Grund ist, dass es sinnvoll für Ihre berufliche Entwicklung ein Kernkonzept der Datenaufbereitung zu verstehen.
+Ein Grund ist, dass es sinnvoll für Ihre berufliche Entwicklung ist, ein Kernkonzept der Datenaufbereitung zu verstehen.
 
-Ein anderer Grund ist, dass Sie mit einer Skriptsprache (wie R) ein "Kochrezept" erstellen, dass Sie ohne Zusatzaufwand wiederholt durchlaufen lassen können. Und, glauben Sie mir, in einer Datenanalyse passiert es oft, dass man mehrere (viele!) Durchläufe braucht, bis man mit dem Ergebnis zufrieden ist. Außerdem dokumentiert so ein Kochrezept Ihr Vorgehen transparent. Reproduzierbarkeit ist zentral für die Wissenschaft (und Technik).
+Ein anderer Grund ist, dass Sie mit einer Skriptsprache (wie R) ein "Kochrezept" erstellen, das Sie ohne Zusatzaufwand wiederholt durchlaufen lassen können. Und, glauben Sie mir, in einer Datenanalyse passiert es oft, dass man mehrere (viele!) Durchläufe braucht, bis man mit dem Ergebnis zufrieden ist. Außerdem dokumentiert so ein Kochrezept Ihr Vorgehen transparent. Reproduzierbarkeit ist zentral für die Wissenschaft (und Technik).
 
-#### Zeilenweises zusammenführen
+#### Zeilenweises Zusammenführen
 
 :::{#exm-bind-rows}
 *Jede Gruppe* Ihrer Studie wurde getrennt befragt (z.B. weil Sie unterschiedliche experimentelle Gruppen untersucht haben). 
@@ -251,7 +251,7 @@ mtcars_gesamt <-
 :::{.callout-caution}
 *Achtung* Diese Art des Zusammenfügens prüft *nicht*, 
 ob die Sortierung der Tabellen identisch ist:
-Ob also die Zeile für "Schorsch" aus Tabelle 1 auch mit Schorschs Zeile aus Tabelle 2 zusammengefügt werden (und nicht etwas mit denen von Alois).
+Ob also die Zeile für "Schorsch" aus Tabelle 1 auch mit Schorschs Zeile aus Tabelle 2 zusammengefügt wird (und nicht etwa mit denen von Alois).
 Sie müssen also selber dafür sorgen,
 dass die Sortierung richtig ist.
 Alternativ könnten Sie mit einem `join` arbeiten,
@@ -265,7 +265,7 @@ der die korrekte Sortierung für Sie übernimmt. $\square$
 
 :::{#def-join}
 #### Join zweier Tabellen
-Das spaltenweise Zusammenführen zweier Tabellen unter der Beachtung der Sortierung nennt man einen "Join". Genauer gesagt versteht man unter "Sortierung" die Beachtung der Werte einer ID-Spalte (auch "Key-Spalte") genannt. $\square$
+Das spaltenweise Zusammenführen zweier Tabellen unter der Beachtung der Sortierung nennt man einen "Join". Genauer gesagt versteht man unter "Sortierung" die Beachtung der Werte einer ID-Spalte (auch "Key-Spalte" genannt). $\square$
 :::
 
 ![Das "Joinen" zweier Tabellen](img/full-join.gif){#fig-full-join width=50%}
@@ -281,7 +281,7 @@ Kennen Sie das? Sie haben eine Umfrage durchgeführt, Daten sind erhoben, puh, b
 
 Jetzt haben Sie die Daten in R importiert,
 aber müssen zu Ihrem Schrecken feststellen,
-dass die Spalten (Variablen) die eigentlich Zahlen sein sollten, 
+dass die Spalten (Variablen), die eigentlich Zahlen sein sollten, 
 als `character`, Text also, formatiert sind in R.
 
 Anstelle der Zahl `5` steht in der Spalte also `"5"` (man beachte die Anführungszeichen, die anzeigen, dass es sich um einen Text handelt).
@@ -318,7 +318,7 @@ Stellen Sie sich vor, die Tabelle ist ein Auszug aus Ihrer Umfrage,
 wobei `i01` das erste Item (Frage) Ihres Fragebogens darstellt, etc.
 
 Wie kann man R beibringen, 
-dass die fraglichen Spalte `i01` doch "in Wirklichkeit" Zahlen sind und kein Text?
+dass die fragliche Spalte `i01` doch "in Wirklichkeit" Zahlen enthält und keinen Text?
 
 Welcher R-Befehl hilft hier? 
 
@@ -340,7 +340,7 @@ So würde es *in einigen Fällen* auch gehen:
 d %>% mutate(i01_r = as.numeric(i01))
 ```
 
-Aber wenn `i01` als `factor` formatiert ist, dann funtioniert `as.numeric` nicht unbedingt; `parse_number` hingegen schon.
+Aber wenn `i01` als `factor` formatiert ist, dann funktioniert `as.numeric` nicht unbedingt; `parse_number` hingegen schon.
 
 ```{r}
 d %>% mutate(i02_KAPUTT = as.numeric(factor(i02)))
@@ -381,7 +381,7 @@ d %>% mutate(i03_IN_ORDNUNG = parse_number(as.character(i03)))
 
 :::{#def-schleife}
 #### Schleife
-Eine Schleife ist ein Operation, die einen Befehl (im Rahmen der computergestützten Datenanalyse) mehrfach (wiederholt) ausführt. Da im Kontext der Datenanalyse oft mit Tabellen gearbeitet wird, bezieht sich die Wiederholung oft auf eine Spalten-Operation, die dann für mehrere Spalten wiederholt wird. $\square$
+Eine Schleife ist eine Operation, die einen Befehl (im Rahmen der computergestützten Datenanalyse) mehrfach (wiederholt) ausführt. Da im Kontext der Datenanalyse oft mit Tabellen gearbeitet wird, bezieht sich die Wiederholung oft auf eine Spalten-Operation, die dann für mehrere Spalten wiederholt wird. $\square$
 :::
 
 
@@ -469,7 +469,7 @@ names(umfrage_lange_spaltennamen) <-
 ### Items umpolen
 
 In Fragebogen kommt es vor, dass einzelne Items *negativ* kodiert sind. 
-Das bedeutet, dass sie gegenteilig zum messenden Konstrukt formuliert sind. 
+Das bedeutet, dass sie gegenteilig zum zu messenden Konstrukt formuliert sind. 
 Ist das Konstrukt *Extraversion*, so würde ein negatives Item im Sinne von *Introversion* kodiert sein. Ein Beispiel-Item für negative Kodierung bei Extraversion wäre: "Ich bin ein Couch-Potato" oder "Ich bleibe am liebsten alleine zuhause."
 
 Zuerst müssen wir die Anzahl der Antwortstufen wissen; diese Information findet sich in der Dokumentation der Skala (im "Manual" auch "Testdokumentation" oder "Benutzerhandbuch" genannt). 
@@ -479,9 +479,9 @@ ob auch alle möglichen Antworten ausgeschöpft wurden.
 Im vorliegenden Fall ist der Dokumentation des Instruments zu entnehmen, 
 dass jedes Item vier Antwortstufen (Likertformat) aufweist. 
 Likert-skalierte Items zeichnen sich dadurch aus, dass sie so formuliert sind, 
-dass höhere Werte in der Antwortstufe mit höherer Ausprägung des zu messenden Konstrukts einher gehen.  
+dass höhere Werte in der Antwortstufe mit höherer Ausprägung des zu messenden Konstrukts einhergehen.  
 
-Beim Umpolen wird das Item "auf den Kopf gestellt" oder "umgedreht": Der höchste Wert wird der kleinste, der zwei kleinste wird der zweitgrößte und so weiter. Im Schema sieht dies so aus:
+Beim Umpolen wird das Item "auf den Kopf gestellt" oder "umgedreht": Der höchste Wert wird der kleinste, der zweitkleinste wird der zweitgrößte und so weiter. Im Schema sieht dies so aus:
   
   
 ```
@@ -526,7 +526,7 @@ Ansonsten wird auf `Prüfung2` getestet, etc.
 Vergessen Sie dann nicht, das Ergebnis (die resultierende Tabelle) als (neuen) Datensatz zu speichern.
 
 
-#### Vertiefung: Umkodieren mit `recoce_values`
+#### Vertiefung: Umkodieren mit `recode_values`
 
 
 Zum Umkodieren der Werte negativ kodierter Items bietet sich die Funktion `recode_values` aus `easystats` an.
@@ -537,11 +537,11 @@ extra %>%
 recode_values(select = i02r,  # aus `easystats`
 recode = list(`1`=4, `2`=3, `3`=2, `4`=1), 
 append = TRUE) %>% 
-  select(i02r, i02r_r) %>%  # zeige nur die beiden Item i02r und i02r_r
+  select(i02r, i02r_r) %>%  # zeige nur die beiden Items i02r und i02r_r
   head()
 ```
 
-In diesem Fall ist das Item `i02r` bereits umkodiert -- genau wie alle Items im Datensatz die mit dem Suffix `r` gekennzeichnet sind. 
+In diesem Fall ist das Item `i02r` bereits umkodiert -- genau wie alle Items im Datensatz, die mit dem Suffix `r` gekennzeichnet sind. 
 Daher war das Umkodieren hier nicht nötig -- sogar *falsch*, um genau zu sein. 
 Das diente nur zu Übungszwecken.
 In anderen Situationen kann es aber nötig sein, Items umzukodieren. 
@@ -576,7 +576,7 @@ head()
 
 Eine ähnliche Sache wie das Umpolen von Items ist folgende Situation: 
 Ihre Umfrage-Software spuckt als Item-Antworten die "Ankertexte" oder "Itemlabels" aus wie *stimme überhaupt nicht zu* oder *stimme voll und ganz zu*.
-Da man bekanntlich (höchstens) mit Zahlen aber nicht mit Texten rechnen kann,
+Da man bekanntlich (höchstens) mit Zahlen, aber nicht mit Texten rechnen kann,
 möchten Sie diese Itemlabels in Zahlen umwandeln.
 Das sieht dann ähnlich zu folgendem Wenn-Dann-Regel-Schema aus:
 
@@ -620,7 +620,7 @@ d %>%
 
 
 
-Eine alternativer Weg des Umkodierens ist `recode_value()` aus `easystats` zu nutzen.
+Ein alternativer Weg des Umkodierens ist, `recode_values()` aus `easystats` zu nutzen.
 
 
 ### Fehlende Werte ersetzen
@@ -685,7 +685,7 @@ extra_kurz <-
 
 
 
-Falls die ID-Spalte (`code`) fehlende Werte hat, könnten Sie sich wundern: `extra |> filter(code != "HSC")` hätte zwar die Zeile, in der bei `code` der Wert `HSC` steht entfernt, aber *auch* *alle* Zeilen, in denen bei `code` `NA` steht. 
+Falls die ID-Spalte (`code`) fehlende Werte hat, könnten Sie sich wundern: `extra |> filter(code != "HSC")` hätte zwar die Zeile, in der bei `code` der Wert `HSC` steht, entfernt, aber *auch* *alle* Zeilen, in denen bei `code` `NA` steht. 
 Darum haben wir die fehlenden Werte explizit drinnen gelassen. 
 Die technischen Details für dieses vorsichtige Verhalten von `filter()` finden sich [hier](https://stackoverflow.com/questions/28857653/removing-na-observations-with-dplyrfilter).
 
@@ -737,9 +737,9 @@ Ein paar typische Probleme, die man immer wieder findet, und die wir gelöst hab
 
 
 
-#### Auf Dublikate prüfen
+#### Auf Duplikate prüfen
 
-Betrachten wir der Einfachheit halber folgenden Datensatz, in dem die erste und zweite Zeile identisch sind; die zweite Zeile ist also eine Dublette (Dublikat).
+Betrachten wir der Einfachheit halber folgenden Datensatz, in dem die erste und zweite Zeile identisch sind; die zweite Zeile ist also eine Dublette (Duplikat).
 Die dritte Zeile ist unique.
 
 
@@ -752,7 +752,7 @@ df <-
 df
 ```
 
-Genau genommen hat `df` keine Dublikate, aber wenn wir die Spalte  `id` ausklammern, dann schon:
+Genau genommen hat `df` keine Duplikate, aber wenn wir die Spalte  `id` ausklammern, dann schon:
 
 ```{r}
 df |> 
@@ -760,7 +760,7 @@ df |>
 ```
 
 
-Dann kann man `distinct()`, nutzen, um Dublikate zu entfernen:
+Dann kann man `distinct()` nutzen, um Duplikate zu entfernen:
 
 ```{r}
 df |> 
@@ -769,7 +769,7 @@ df |>
 ```
 
 
-Man kann `distinct()` auch nutzen, um nur in bestimmten Spalten auf Dublikate zu suchen:
+Man kann `distinct()` auch nutzen, um nur in bestimmten Spalten auf Duplikate zu suchen:
 
 ```{r}
 df |> 
@@ -820,8 +820,8 @@ df2
 
 
 
-Als Nächstes prüfen wir, ob `y`, eine metrische (numerische) Variable den richtigen Wertebereich hat.
-Sagen wir, Es sind nur positive Werte nicht größer als 5 erlaubt, also `0<x<=5`.
+Als Nächstes prüfen wir, ob `y`, eine metrische (numerische) Variable, den richtigen Wertebereich hat.
+Sagen wir, es sind nur positive Werte nicht größer als 5 erlaubt, also `0<x<=5`.
 
 
 ```{r}
@@ -834,14 +834,14 @@ df %>%
 
 `case_when` arbeitet die Prüfbedingungen *zeilenweise* ab.
 Ist die erste Zeile (`0<y & y<=5`) nicht erfüllt, dann können wir R sagen: "Immer nicht okay", 
-das erreichen wir mit `TRUE` (`TRUE` ist immer wahr) `~ FALSE` (`y_check_okay` wird auf `FALSE`) gesetzt.
+das erreichen wir mit `TRUE` (`TRUE` ist immer wahr) `~ FALSE` (`y_check_okay` wird auf `FALSE` gesetzt).
 
 Im Anschluss könnten wir wieder die "bösen Zeilen" herausfiltern.
 
 
 #### Geringe Eingabequalität
 
-Vielleicht hätte ihr Fragebogen nicht so lang sein sollen, 60 Minuten Befragung war dann wohl doch etwas viel.
+Vielleicht hätte Ihr Fragebogen nicht so lang sein sollen, 60 Minuten Befragung war dann wohl doch etwas viel.
 
 Erfahrungsgemäß verliert man pro Seite Fragebogen substanziell Versuchspersonen.
 Zehn Minuten sind für viele Menschen schon eine lange Befragung.
@@ -887,10 +887,10 @@ extra2 %>%
 
 :::{.callout-note}
 `c_across()` hat das gleiche Ziel wie `c()`.
-Da aber `c()` bei zeilenweisen Operationen nicht verwendet kann (das checkt `c()` leider nicht), greifen wir auf seinen Cousin, `c_across()` zurück, der das kann. $\square$
+Da aber `c()` bei zeilenweisen Operationen nicht verwendet werden kann (das checkt `c()` leider nicht), greifen wir auf seinen Cousin, `c_across()` zurück, der das kann. $\square$
 :::
 
-Aber was ist viel und was ist weniger Varianz in diesem Zusammenhang?
+Aber was ist viel und was ist wenig Varianz in diesem Zusammenhang?
 
 Am besten schauen wir uns mal die typische Varianz der Itemantworten für diesen Datensatz an.
 
@@ -936,7 +936,7 @@ Die Zusammenfassung der Itemwerte eines Konstrukts zu einem Mittelwert oder eine
 
 
 
-Ein einfaches Beispiel zur Berechnung des Extraversion-Summenscore:
+Ein einfaches Beispiel zur Berechnung des Extraversion-Summenscores:
   
 ```{r extra-bsp1, echo = TRUE}
 extra_bsp <- extra %>%
@@ -958,7 +958,7 @@ extra_bsp <- extra_bsp %>%
 
 
 ```{r}
-#| tbl-cap: Extraversion-Score berechen
+#| tbl-cap: Extraversion-Score berechnen
 #| echo: false
 #| label: tbl-extra-score-mean
 extra_bsp %>% 
@@ -967,7 +967,7 @@ extra_bsp %>%
 
  Praktischerweise gibt es Funktionen, die die Berechnung eines Scores noch weiter vereinfachen, 
  zum Beispiel im Paket `easystats`: `row_means()` (Mittelwert pro Person). 
- Da Respondenten (meist Personen) in *Zeilen* stehen heißen die Befehle `row_XXX()`.
+ Da Respondenten (meist Personen) in *Zeilen* stehen, heißen die Befehle `row_XXX()`.
  Fragt sich noch, ob es mehr Sinn macht, einen Summenscore oder einen Mittelwert zu berechnen. 
  Kurz gesagt macht es keinen großen Unterschied, solange es keine fehlenden Werte gibt. 
  Gibt es aber fehlende Werte, sollte man Mittelwerte statt Summenwerte vorziehen.
@@ -976,10 +976,10 @@ extra_bsp %>%
 #### Vertiefung: Summen- vs. Mittelwertscores
 
 Dazu ein erläuterndes Beispiel. 
-Alois habe in einem Persönlichkeitstest mit 3 Items nur Item 1 beantwortet und zwar mit "3", wobei Antwortstufen von 1 bis 4 vorgegeben waren. Vermutlich ist der Gesamtwert im Form des Summenscores von 3 zu klein, unterschätzt als Alois' Wert. 
+Alois habe in einem Persönlichkeitstest mit 3 Items nur Item 1 beantwortet und zwar mit "3", wobei Antwortstufen von 1 bis 4 vorgegeben waren. Vermutlich ist der Gesamtwert in Form des Summenscores von 3 zu klein, unterschätzt also Alois' Wert. 
   Schließlich hat er beim ersten Item die Antwort "3" gewählt, insofern ist es plausibel, dass er bei den anderen auch diese Option gewählt hätte. 
-  Somit hätte er insgesamt 9 Punkte (nicht 3) erzielt. Würden wir 3 als Gesamtwert (Summenscore) annehmen, so bedeutet das, das wir davon ausgehen, dass er im Schnitt "1" gewählt hat - 
-  Eine Annahme, die nicht sehr plausibel erscheint.
+  Somit hätte er insgesamt 9 Punkte (nicht 3) erzielt. Würden wir 3 als Gesamtwert (Summenscore) annehmen, so bedeutet das, dass wir davon ausgehen, dass er im Schnitt "1" gewählt hat - 
+  eine Annahme, die nicht sehr plausibel erscheint.
 
 
 Vergleichen wir das mit dem Mittelwert-Score. Jetzt lassen wir R die Rechenarbeit machen:
@@ -1042,14 +1042,14 @@ extra |>
 
 
 
-Man kann die Aussagekraft eines Mittelwerts noch erhöhen, in dem man ihn standardisiert, z.B. mit der z-Transformation. Das geht zum Beispiel so:
+Man kann die Aussagekraft eines Mittelwerts noch erhöhen, indem man ihn standardisiert, z.B. mit der z-Transformation. Das geht zum Beispiel so:
 
 ```{r}
 extra_std <- extra %>% 
   standardize(select = extra_mean, append = TRUE)
 ```
 
-Die Funktion `standardize()` z-standardisiert eine oder mehrere angegebene Spalten. Setzt man den Schatler `append` auf `TRUE`,  werden neue Spalten erzeugt, deren Namen gleich dem alten Namen plus dem Suffix `_z` entspricht. Betrachten wir die ersten drei Zeilen:
+Die Funktion `standardize()` z-standardisiert eine oder mehrere angegebene Spalten. Setzt man den Schalter `append` auf `TRUE`,  werden neue Spalten erzeugt, deren Namen dem alten Namen plus dem Suffix `_z` entsprechen. Betrachten wir die ersten drei Zeilen:
 
 
 ```{r}
@@ -1084,7 +1084,7 @@ Eine Checkliste für die gesamte Auswertung finden Sie in @sec-checkdaten.
 ## Aufgaben
 
 Im Folgenden ist eine Auswahl an Aufgaben zur praktischen Datenanalyse vorgestellt. Das sind genau die Probleme, auf die Sie treffen (könnten), wenn Sie Ihre eigenen Daten auswerten, jetzt oder bei einer späteren Analyse.
-Hier ist eine Auwahl an Aufgaben auf dem Bereich "Datenjudo":
+Hier ist eine Auswahl an Aufgaben aus dem Bereich "Datenjudo":
 
 
 - [tidy1](https://datenwerk.netlify.app/posts/tidy1/tidy1)

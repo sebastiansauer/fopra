@@ -227,7 +227,7 @@ Konfundierung
 
 ## Punktschätzer vs. Schätzintervalle
 
-- `predict()` / `point_estimate()`: nur ein **Punktschätzer**, kein Intervall
+- `predict()`: nur ein **Punktschätzer**, kein Intervall
 - `estimate_prediction()`: **Vorhersageintervall** — zwei Quellen der Ungewissheit (Parameter + Strukturmodell)
 - `estimate_expectation()`: **Konfidenzintervall** — nur eine Quelle (Parameter)
 
