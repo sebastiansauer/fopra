@@ -88,7 +88,8 @@ print(km1)
 
 Gute Nachricht: Ein *schwacher* konfundierender Einfluss darf als "marginal" deklariert und ignoriert werden.
 Fragt sich nur, ab wann ist schwach schwach? 
-Eine Antwort darauf ist, wenn der entsprechende Regressionskoeffizient kleiner ist als 5% der Streuung (SD) der AV [@kruschke_rejecting_2018].
+Eine Antwort darauf ist, wenn der entsprechende *standardisierte* Regressionskoeffizient kleiner ist als 0.05 [@kruschke_rejecting_2018], also 5% der Streuung (SD) der AV pro SD des Prädiktors.
+Wie stark eine Konfundierung verzerrt, hängt allerdings von *beiden* Pfaden ab: vom Einfluss des Konfundierers auf die UV und von seinem Einfluss auf die AV. Ist einer der beiden (nahezu) Null, so ist auch die Verzerrung (nahezu) Null.
 
 
 :::{.callout-note}

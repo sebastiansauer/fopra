@@ -124,7 +124,7 @@ Zu solchen Daten gehören u.a. Name, Adresse, E-Mail-Adressen, Fingerabdruck, Ge
 >    🧑‍🎓 Warum ist "open data" eigentlich so wichtig?
 
 
->   👩‍🎤 Nullius in verba^[Motto der Royal Society, der ältesten Wissenschaftsgesellschaft] 
+>   👩‍🎤 Nullius in verba^[Motto der Royal Society, einer der ältesten Wissenschaftsgesellschaften] 
 
 -- Glaube etwas nicht bloß deshalb, weil jemand es behauptet.
 Stattdessen: Wissenschaft ist auf Nachprüfbarkeit gebaut, nicht auf blindem Glauben.
@@ -265,16 +265,17 @@ Informieren Sie zum Datenschutz: Geben Sie an, wie Sie mit persönlichen Daten u
 
 ### Pseudonyme: Geheime Codes
 
-Um Daten aus mehreren Versuchen bzw. Versuchsteilen zusammenführen zu können (unter Wahrung der Anonymität), bietet sich die Verwendung eines anonymen Codes an.
+Um Daten aus mehreren Versuchen bzw. Versuchsteilen zusammenführen zu können, ohne Namen zu erheben, bietet sich die Verwendung eines selbst erzeugten Codes (Pseudonyms) an.
+Solche Daten sind *pseudonym*, nicht anonym: Mit Zusatzwissen (z. B. über Geburtsort und Familie) ließe sich die Person womöglich bestimmen. Die DSGVO gilt also in der Regel weiterhin.
 
 Ein “geheimer Code”” ist ein „Deckname“, der die Identität des Nutzers/der Nutzerin verbirgt, also nur dieser Person bekannt ist.
 
-Idealerweise sollte ein anonymer Code so kurz wie möglich sein (der Einfachheit halber), aber so lang wie möglich, um Duplikate zu vermeiden.
+Idealerweise sollte ein solcher Code so kurz wie möglich sein (der Einfachheit halber), aber so lang wie möglich, um Duplikate zu vermeiden.
 
-So könnte eine Anweisung aussehen, um einen anonymen Code zu erstellen:
+So könnte eine Anweisung aussehen, um einen solchen Code zu erstellen:
 
 
->    Bitte erstellen Sie jetzt Ihren “Decknamen”. Wir nutzen diesen Code, um Ihre Daten aus mehreren Studien zusammen zu stellen. Ihre Anonymität bleibt dabei gewährleistet, aber Sie (und nur Sie) wissen, dass es Ihre Daten sind. Bitte erstellen Sie Ihren Code nach folgendem Schema:
+>    Bitte erstellen Sie jetzt Ihren “Decknamen”. Wir nutzen diesen Code, um Ihre Daten aus mehreren Studien zusammen zu stellen. Ihren Namen erfragen wir nicht; Ihre Daten werden unter diesem Pseudonym gespeichert. Bitte erstellen Sie Ihren Code nach folgendem Schema:
 
 Anfangsbuchstabe des Mädchennamen Ihrer Mutter Anfangsbuchstabe des Vornamens Ihres Großvaters (väterlicherseits) Anfangsbuchstabe Ihres Geburtstorts Tag (1-31) im Monat Ihrer Geburt (bitte zweistellig eingeben) Beispiel: Ihre Mutter hat den Mädchenname „Altmann“, Ihr Großvater heißt „Berthold“ und Sie wurden in „Coburg“ geboren, am 1.12., so lautet Ihr Pseudonym: „ABC01“.
 

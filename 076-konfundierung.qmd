@@ -620,7 +620,7 @@ Zur Erinnerung: "4e+05" ist die Kurzform der wissenschaftlichen Schreibweise und
 ### R-Funktionen, um Beobachtungen vorhersagen 
 
 
-`predict(m1, dons_new_house)` oder `point_estimate(m1, dons_new_house)` sagt einen *einzelnen Wert* vorher (den sog. Punktschätzer der Vorhersage).^[Bei `predict` ist dieser Wert der Median der Post-Verteilung; bei `point_estimate` kann man sich aussuchen, ob der Median, der Mittelwert oder der wahrscheinlichste Wert der Post-Verteilung als Schätzwert verwendet wird.]  Ein Intervall wird *nicht* ausgegeben.
+`predict(m1, dons_new_house)` sagt einen *einzelnen Wert* vorher (den sog. Punktschätzer der Vorhersage).^[Dieser Wert ist der Mittelwert der Post-Verteilung. Nicht verwechseln mit `point_estimate(m1)`: Dieser Befehl gibt die Punktschätzer der *Modellparameter* zurück, keine Vorhersage.]  Ein Intervall wird *nicht* ausgegeben.
 
 `estimate_prediction(m1, dons_new_house)` erstellt *Vorhersageintervalle*, berücksichtigt also *zwei Quellen* von Ungewissheit:
 

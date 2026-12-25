@@ -996,7 +996,8 @@ Zuerst waren Ärzte und Forscher ratlos, aber nach einiger Zeit wurde entdeckt, 
 Eine vorherrschende Theorie (als Erklärung der Ursache) war „schlechte Luft“ (bad air), die sog. „Miasma-Theorie“.
 
 Erste Hygienebemühungen führten leider dazu, dass noch mehr (schmutzige) Abwässer in die Themse gerieten, Londons Trinkwasser-Versorgung.
-John Snow schlug 1848 vor, dass Cholera durch Keime im Wasser verbreitet wurde. Sein Paper stieß aber auf wenig Interesse.
+John Snow schlug 1849 vor, dass Cholera durch verunreinigtes Wasser verbreitet wird. Seine Schrift stieß aber auf wenig Interesse.
+Beim Ausbruch von 1854 prüfte er seine Hypothese: Die Todesfälle häuften sich rund um eine Wasserpumpe in der Broad Street, wie es seine Theorie erwarten ließ.
 1866 wurde seine Theorie schließlich anerkannt.
 :::
 

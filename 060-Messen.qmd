@@ -174,7 +174,7 @@ Wenn Stöcke A und B gleich lang sind und zusammen so lang wie Stock C sind, s. 
 - Bedingung der Nominalskala: Gleichheit - $Z(A) = Z(B)$
 - Bedingung der Nominalskala:  Ungleichheit - $Z(A) \ne Z(C)$
 - Bedingung der Ordinalskala: Rangfolge - $Z(A) < Z(C), Z(B) < Z(C)$
-- Bedingung der metrischen Skala: Additivität - $Z(A) + Z(B) = Z(C)\square$
+- Bedingung der Verhältnisskala (nicht schon der Intervallskala): Additivität - $Z(A) + Z(B) = Z(C)\square$
 
 
 
@@ -607,7 +607,7 @@ Eine Messung eines psychologischen Konstrukts, die erhalten wird, während die z
 
 #### Der Implizite Assoziationstest
 
-Der *Implizite Assoziationstest* (IAT) [@Greenwald1995] ist ein Verfahren zur Messung unbewusster Assoziation zwischen mentalen Repräsentationen von Objekten.
+Der *Implizite Assoziationstest* (IAT) [@Greenwald1998] ist ein Verfahren zur Messung unbewusster Assoziation zwischen mentalen Repräsentationen von Objekten.
 Typische Anwendung ist die Messung von Vorurteilen.
 
 
@@ -796,7 +796,7 @@ Nehmen wir hier als Beispiel die Daten von `gapminder`.^[Das hat auch den Hinter
 
 
 Zunächst erstellen wir wieder ein statisches Diagramm,
-das die Veränderung im Zeitverlauf der Lebenserwartung in Abhängigkeit des Bruttosozialprodukts für viele Länder zeigt, s. @fig-plotly1.
+das die Veränderung im Zeitverlauf der Lebenserwartung in Abhängigkeit des Bruttoinlandsprodukts (BIP) pro Kopf für viele Länder zeigt, s. @fig-plotly1.
 
 
 ```{r}

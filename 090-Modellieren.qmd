@@ -83,7 +83,8 @@ Berechnen Sie also *nicht* für jede UV ein eigenes Modell, sondern packen Sie a
 Variablen mit anderen kausalen Funktionen, wie Mediatorvariablen, sollten *nicht* in Ihr Modell aufgenommen werden, mit dem Sie den Effekt der UV auf die AV untersuchen.
 
 
-*Inferenzstatistik* ordnet den Hypothesen eine Wahrscheinlichkeit zu und weist Punktschätzern einen Schätzbereich zu, s. @sec-overview-stats. 
+*Inferenzstatistik* weist Punktschätzern einen Schätzbereich zu und prüft Hypothesen, s. @sec-overview-stats. 
+Einer Hypothese eine Wahrscheinlichkeit zuordnen kann dabei nur die Bayes-Statistik; der p-Wert der frequentistischen Statistik ist *nicht* die Wahrscheinlichkeit einer Hypothese.
 Kurz gesagt: Inferenzstatistik bestimmt die Ungewissheit einer Schätzung.
 
 Praktisch ist nicht viel zu tun für die Inferenzstatistik: Ihr Modellierungsbefehl (wie `stan_glm` oder `lm`) bereitet schon die Inferenzstatistik für Sie vor.
@@ -534,7 +535,7 @@ Aber eine kleine Chance, dass der Effekt von `g` doch (ungefähr) Null oder soga
 #### Hat die Zylinderzahl einen Praktisch-Null-Effekt auf den Spritverbrauch?
 
  
-@fig-mpg-rope illustriert ein Rope für die Forschungsfrage "Hat die Zylinderzahl einen Praktisch-Null-Effekt auf den Spritverbrauch". Anders formuliert "Ist der Effekt der Zylinderzahl (auf den Spritverbrauch) vernachlässigbar klein?"
+@fig-mpg-rope illustriert ein Rope für die Forschungsfrage "Hat die Zylinderzahl einen Praktisch-Null-Effekt auf den Spritverbrauch". Anders formuliert "Ist der Effekt der Zylinderzahl (auf den Spritverbrauch) vernachlässigbar klein?"^[Gemessen wird der Verbrauch über die Reichweite `mpg` (Meilen pro Gallone): Je höher der Wert, desto geringer der Verbrauch.]
 Genauer gesagt ist die Posteriori-Verteilung für den (Regressions-)Effekt, $\beta$, des Parameters `cyl` gezeigt (Datensatz `mtcars`).
 Wie man sieht, ist die Posteriori-Verteilung (roter Bereich; glockenförmige Verteilung) komplett außerhalb des
 Bereichs "sehr kleiner" Werte (ROPE; blaues Rechteck rechts).
@@ -594,7 +595,7 @@ Nach dieser Einschätzung ist der Effekt von `g` also schwach.
 ### Design
 
 @sauer_effect_2023 fiel auf, dass es sinnvoller ist, zuerst die AV mittels eines Vortests zu messen, dann die Intervention anzuwenden, und dann nachher (Posttest) die AV wieder zu messen.
-Daher haben sie sowohl vor der Intervention (`t1`) als auch nach der Intervention (Gabe von Bringtnixtin), `t2`, die AV (`y`, Behaltensleistung) gemessen.
+Daher haben sie sowohl vor der Intervention (`t1`) als auch nach der Intervention (Gabe von Bringtnixtin), `t2`, die AV (`y`, fluide Intelligenz) gemessen.
 
 
 :::{.callout-note}
@@ -698,7 +699,7 @@ d_bringtnixtin %>%
 ```{r}
 #| echo: false
 #| label: d-bringtnixtin-mean
-#| tbl-cap: "Mittelwerte der Veränderung der Behaltensleistung nach Gruppe"
+#| tbl-cap: "Mittelwerte der Veränderung der fluiden Intelligenz nach Gruppe"
 d_bringtnixtin %>% 
   group_by(g_text) %>%
   summarise(d = mean(d)) %>% 

@@ -636,8 +636,8 @@ Für unsere Frage nach dem direkten Effekt müssen wir diesen DAG aber verloren 
 ### Hintertür
 
 Eine "Hintertür"  ist ein nicht-kausaler Pfad zwischen einer UV und einer AV. 
-Ein Hintertürpfad entsteht, wenn es eine alternative Route über eine oder mehrere Variable gibt, die UV mit der AV verbindet. 
-Dieser Pfad verzerrt die Schätzwerte des kausalen Einflusses, wenn er nicht kontrolliert wird. $\square$
+Ein Hintertürpfad beginnt mit einem Pfeil, der *in die UV hinein* zeigt (UV $\leftarrow$ ...), und führt über eine oder mehrere Variablen zur AV. 
+Ist dieser Pfad offen, so verzerrt er die Schätzwerte des kausalen Einflusses; man muss ihn dann durch Kontrollieren schließen. $\square$
 :::
 
 

@@ -222,7 +222,7 @@ zusätzlich zu den univariaten Statistiken noch Zusammenhangskoeffizienten (Korr
 
 Im Folgenden sind Möglichkeiten aufgezeigt, wie Sie Tabellen mit R für Ihren Bericht erstellen können.
 Bitte behalten Sie im Blick, dass in einem deutschsprachigen Bericht die Variablen- und Kennzahlennamen in deutscher Sprache erscheinen sollten.
-Auf "technisch" anmutenden Abkürzungen (z.B. `mpg_sd`) sollten man verzichten zugunsten "sprechenderer" Formulierengen (z.B. *SD Spritverbrauch*, oder *SD MPG*, wenn "MPG" in der Fußnote der Tabelle definiert ist).
+Auf "technisch" anmutenden Abkürzungen (z.B. `mpg_sd`) sollten man verzichten zugunsten "sprechenderer" Formulierengen (z.B. *SD Reichweite*, oder *SD MPG*, wenn "MPG" in der Fußnote der Tabelle definiert ist).
 Tabellen sollten für sich selber verständlich sein, ohne Bezug zum Text.
 
 Mit gängigen R-Methoden kann man sich deskriptive Statistiken ausgeben lassen, s. @tbl-desk1.
@@ -234,9 +234,9 @@ mtcars %>%
   summarise(mpg_avg = mean(mpg),
             mpg_sd = sd(mpg),
             cor_mpg_hp = cor(mpg, hp)) %>% 
-  rename(`MW Spritverbrauch` = mpg_avg,
-         `SD Spritverbrauch`= mpg_sd,
-         `Korrelation Spritverbrauch mit PS-Zahl` = cor_mpg_hp) |> 
+  rename(`MW Reichweite` = mpg_avg,
+         `SD Reichweite`= mpg_sd,
+         `Korrelation Reichweite mit PS-Zahl` = cor_mpg_hp) |> 
           tt() |> 
           format_tt(digits = 2, num_fmt = "decimal", num_mark_dec = ",")
 ```
@@ -384,19 +384,19 @@ parameters(m1, ci = .95) %>%
 
 
 Wir bekommen ein 95%-Perzentilintervall (PI, kein HDI, ist aber auch ok, allerdings ist das HDI einen Tick besser).
-Es erlaubt uns zu sagen, dass der Unterschied im Spritverbrauch zwischen 3.6 und 11 Meilen (pro Gallone Sprit) liegt,
+Es erlaubt uns zu sagen, dass Autos mit Schaltgetriebe im Mittel zwischen 3.7 und 10.7 Meilen pro Gallone Sprit weiter fahren als Autos mit Automatikgetriebe (also *weniger* verbrauchen),
 laut dem Modell.
 Der Schalter `ci` erlaubt andere CI-Breiten, z.B. 97% zu wählen.
 
 
 Formulierungsvorschlag:
 
->    Der statistische Effekt der Getriebeart auf den Kraftstoffverbrauch wurde vom Modell auf 7.21 geschätzt, 95%-KI [3.72, 10.70]. Da die Null nicht im Intervall liegt, kann die Nullhypothese verworfen werden.
+>    Der statistische Effekt der Getriebeart auf die Reichweite wurde vom Modell auf 7.21 Meilen pro Gallone geschätzt (zugunsten des Schaltgetriebes), 95%-KI [3.72, 10.70]. Da die Null nicht im Intervall liegt, kann die Nullhypothese verworfen werden.
 
 
 Haben Sie *frequentistisch* gerechnet (hier: `m1_frequentistisch`), würde die APA noch den *t*- und den *p*-Wert erwarten:
 
->    Der statistische Effekt der Getriebeart auf den Kraftstoffverbrauch wurde vom Modell auf 7.24 geschätzt, 95%-KI [3.64, 10.85]. Da die Null nicht im Intervall liegt, kann die Nullhypothese verworfen werden, t(30) = 4.11, p < .001.
+>    Der statistische Effekt der Getriebeart auf die Reichweite wurde vom Modell auf 7.24 Meilen pro Gallone geschätzt (zugunsten des Schaltgetriebes), 95%-KI [3.64, 10.85]. Da die Null nicht im Intervall liegt, kann die Nullhypothese verworfen werden, t(30) = 4.11, p < .001.
 
 Vermischen Sie die beiden Ansätze nicht: Zu einem Bayes-Modell gehören kein *t*- und kein *p*-Wert.
 
@@ -432,7 +432,7 @@ r2(m1_frequentistisch)
 r2(m1)
 ```
 
->   Das Modell erklärte 36 Prozent der Varianz (95% CI [0.100, 0.542]).
+>   Das (Bayes-)Modell erklärte 35 Prozent der Varianz (95% CI [0.100, 0.542]).
 
 
 Bei Bayes-Modellen gibt `r2()` das Intervall zum Punktschätzer von $R^2$ gleich mit aus.
@@ -644,7 +644,7 @@ Interessant könnte für Sie auch das Paket `qwraps2` sein,
 das u.a. einen Formulierungsvorschlag erstellt,
 wie man Statistiken im Fließtext anführt.
 Betrachten wir ein Beispiel mit `mtcars`.
-Sagen wir, wir möchten den mittleren Spritverbrauch berichten.
+Sagen wir, wir möchten die mittlere Reichweite (Meilen pro Gallone) berichten.
 
 ```{r}
 library(qwraps2)

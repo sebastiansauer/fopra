@@ -440,7 +440,7 @@ Wissenschaftliche Errungenschaften, die aus dem Alltag nicht wegzudenken sind.
 
 ### Aus der Forschung
 
-Handschriftliche Notizen merkt man sich besser als mit der Tastatur getippte [@mueller_pen_2014].$\square$
+Handschriftliche Notizen merkt man sich besser als mit der Tastatur getippte [@mueller_pen_2014]. Allerdings zeigte sich dieser Effekt in späteren Replikationsstudien nicht durchgängig; gesichert ist er also nicht.$\square$
 :::
 
 
@@ -505,7 +505,7 @@ flowchart LR
 ```
 
 
-- Die Ursache U eines Ereignisses E (Wirkung) ist eine notwendige und/oder hinreichende Bedingung, damit E eintritt.
+- Die Ursache U eines Ereignisses E (Wirkung) trägt dazu bei, dass E eintritt oder wahrscheinlicher wird. Dafür muss U weder notwendig noch hinreichend sein: Rauchen verursacht Lungenkrebs, aber nicht alle Rauchenden erkranken, und auch Nichtrauchende können erkranken.
 
 - Ein Ereignis kann mehrere Ursachen haben.
 

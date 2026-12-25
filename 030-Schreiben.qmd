@@ -331,8 +331,8 @@ Dabei hat der Grad der Untergliederung der einzelnen Gliederungspunkte ausgewoge
 ︎ Unterpunkte eines Kapitels dürfen übergeordnete Punkte nicht wiederholen.
 Gliederungspunkte dürfen nicht zu 100 % identisch formuliert werden.
 
-Gemäß dem Grundsatz der Proportionalität sollten die Hauptkapitel 
-in etwa den gleichen Seitenumfang aufweisen.︎
+Gemäß dem Grundsatz der Proportionalität sollte der Umfang der Hauptkapitel 
+ihrer Bedeutung für die Arbeit entsprechen; eine grobe Richtlinie gibt @tbl-aufteilung.
 Jede Gliederungsstufe muss mindestens zwei Punkte enthalten. 
 Wird also ein Kapitel 3.2.1 eingeführt, muss es auch ein Kapitel 3.2.2 geben; 
 sollte nach 3.2.1 unmittelbar 3.3 folgen, wird die Logik der Gliederung nicht erfüllt.
@@ -818,7 +818,7 @@ Ein Beispiel für eine Tabelle zur Untersuchung von Korrelation, die nach APA (V
 ![Ein Beispiel für eine Korrelationstabelle, formatiert nach APA7](img/tab-corr.jpg){#fig-corr1 width="50%"}
 
 Wenn Sie nach der Bayes-Methode arbeiten, so sind "Sternchen" oder p-Werte nicht nötig. 
-Stattdessen sind Konfidenzintervalle ausreichend (die die Information des p-Werts im Übrigen abdecken).
+Stattdessen sind Kredibilitätsintervalle (Bayes-Schätzbereiche) ausreichend.
 
 Die APA (v7) empfiehlt, die Einträge der Spalten i.d.R. zu zentrieren;
 eine Ausnahme ist die linke Spalte, deren Einträge linksbündig sein sollen.
