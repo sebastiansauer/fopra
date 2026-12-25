@@ -11,7 +11,7 @@ library(dplyr)
 
 
 :::{.xsmall}
-This image and their code are taken from the [phantastic Spiro R package](https://wjschne.github.io/spiro/articles/Gallery/Gallery.html) bei [W. J. Schneider](https://github.com/wjschne). Eine schöne Fraktalsammlung findet sich bei [Flickr](https://www.flickr.com/search/?text=fractal). Eine interessante, aber recht eigenwillige Antwort auf die Frage " Wer bist und wer bin ich?" liefert @hofstadter_ich_2008.
+This image and their code are taken from the [phantastic Spiro R package](https://wjschne.github.io/spiro/articles/Gallery/Gallery.html) by [W. J. Schneider](https://github.com/wjschne). Eine schöne Fraktalsammlung findet sich bei [Flickr](https://www.flickr.com/search/?text=fractal). Eine interessante, aber recht eigenwillige Antwort auf die Frage "Wer bist du und wer bin ich?" liefert @hofstadter_ich_2008.
 :::
 
 
@@ -37,7 +37,7 @@ Wenn Sie es mir nicht glauben, werfen Sie einen Blick auf @fig-ueberblick und @f
 
 >   😈 Welcher Rat führt am sichersten zu einer schlechten Note?
 
->    👹 Ok, hier ist der Monster-Rat: "Lass dir Zeit, ach, dass kannst du nächste oder übernächste Woche auch noch erledigen, oder irgendwann halt!"
+>    👹 Ok, hier ist der Monster-Rat: "Lass dir Zeit, ach, das kannst du nächste oder übernächste Woche auch noch erledigen, oder irgendwann halt!"
 
 
 
@@ -75,7 +75,7 @@ Wissenschaftsmagazine wie [In-Mind](https://de.in-mind.org/), [Alltagsforschung.
 
 Der Nachteil solcher Magazine ist die Oberflächlichkeit der Darstellung: Viele Fragen zu der vorgestellten Forschung wird ein Bericht aus einem solchen Magazin unbeantwortet lassen.
 Der Nutzen solcher Magazine ist in ihrem Inspirationscharakter zu sehen:
-Man liest von faszinierender Forschung, fängt an, Fragen zu stellen und entwickelt Ideen (und Freude) auf eigene Forschung.
+Man liest von faszinierender Forschung, fängt an, Fragen zu stellen, und entwickelt Ideen (und Freude) auf eigene Forschung.
 Grund genug, dass wir uns einmal mit solchen Magazinen beschäftigen.
 
 :::{#exr-inmind}
@@ -151,7 +151,7 @@ Empfehlenswert ist z.B. die Arbeit zum Thema [Selbstwirksamkeit, Selbstregulatio
 ### Einblick in studentische Forschung
 Fassen Sie eine studentische Forschungsarbeit zusammen und präsentieren Sie die wesentlichen Ergebnisse! Nutzen Sie @tbl-studienprofil zur Gliederung Ihrer Analyse. 
 
-Wenn es Lizenz der Arbeit zulässt, können Sie auch einen KI-Dienst zur Zusammenfassung der Artikels nutzen.G
+Wenn es die Lizenz der Arbeit zulässt, können Sie auch einen KI-Dienst zur Zusammenfassung des Artikels nutzen.
 Wichtig: Versuchen Sie die Stichhaltigkeit der Antworten der KI nachzuprüfen.
 
 Teilen Sie sich dabei in Gruppen auf; nutzen Sie verschiedene KI-Dienste, s. @tbl-ki-summ-pdf. $\square$
@@ -169,19 +169,19 @@ Teilen Sie sich dabei in Gruppen auf; nutzen Sie verschiedene KI-Dienste, s. @tb
 
 
 
-: KD-Dienste zur Textzusammenfassung {#tbl-ki-summ-pdf .striped .hover}
+: KI-Dienste zur Textzusammenfassung {#tbl-ki-summ-pdf .striped .hover}
 
 
 :::{#exr-summ-ai}
 ### KI zur Textzusammenfassung
 Es gibt eine Reihe von KI-Tools, die Texte für Sie zusammenfassen.
-Dabei stellt sich naturgemäß die Frage, wie gut bzw. zuverlässig diese Dienste arbeiten?
+Dabei stellt sich naturgemäß die Frage, wie gut bzw. zuverlässig diese Dienste arbeiten.
 
 Vergleichen Sie die Güte der Zusammenfassung verschiedener KI-Dienste.
 Wichtig: Lesen Sie den Text in Auszügen auch selber, um so herauszufinden,
 ob nicht vielleicht alle KI-Dienste einen Sachverhalt nur ungenau treffen.
 
-Vergleichen Sie die dabei verschiedenen KI-Dienste, s. @tbl-ki-summ-pdf.
+Vergleichen Sie dabei die verschiedenen KI-Dienste, s. @tbl-ki-summ-pdf.
 
 Schreiben Sie Ihre Erfahrungen auf [dieser Schreibwand](https://padlet.com/profsebastiansauer/tldr-ki-tools-zur-textzusammenfassung-nhsg6h0jozlay9j0) zusammen. $\square$
 :::
@@ -190,11 +190,11 @@ Schreiben Sie Ihre Erfahrungen auf [dieser Schreibwand](https://padlet.com/profs
 :::{#exr-text-extract}
 ### Text aus PDF extrahieren
 Reiner Text ist für eine KI einfacher zu verarbeiten als ein PDF.
-Daher kann es Ihre Ergebnisse verbessern, wenn Sie einer KI nicht ein PDF zum Zusammenfassen geben (besonders, wenn es sehr lang ist), sondern eine Textdatei, die eben nur den zusammenfassenden Text enthält, s. @lst-extract-pdf. Teilweise haben KI-Dienste auch Obergrenzen für Textmengen,
-die mit einer Textdatei besser steuerbar sind, als mit einer PDF-Datei.
+Daher kann es Ihre Ergebnisse verbessern, wenn Sie einer KI nicht ein PDF zum Zusammenfassen geben (besonders, wenn es sehr lang ist), sondern eine Textdatei, die eben nur den zusammenzufassenden Text enthält, s. @lst-extract-pdf. Teilweise haben KI-Dienste auch Obergrenzen für Textmengen,
+die mit einer Textdatei besser steuerbar sind als mit einer PDF-Datei.
 
 Extrahieren Sie den Text aus einer wissenschaftlichen Arbeit in eine Textdatei.
-Überprüfen Sie dann, ob und inwiefern ein bestimmter KI-Dienst damit besser zurecht kommt. $\square$
+Überprüfen Sie dann, ob und inwiefern ein bestimmter KI-Dienst damit besser zurechtkommt. $\square$
 :::
 
 ```{r}
@@ -273,7 +273,7 @@ Zu den (gewünschten^["Desiderata"]) Eigenschaften von Wissenschaft gehören:
 - *Objektivität*: Ein Befund hängt nicht davon ab, wer Messungen oder einen Versuch durchführt. Die Sprache ist nüchtern und unvoreingenommen.
 - *Offenheit*: Der Leser muss nicht glauben, sondern kann selber nachprüfen.
 - *Abstraktion*: Eine wissenschaftliche Aussage soll möglichst weite Gültigkeit besitzen, Spezifika von Einzelfällen werden auf zugrundeliegende Konstanzen verallgemeinert
-- *Analyse*: Komplexe Probleme werden soweit als möglich in Einzelaspekte aufgebrochen^[<https://www.savagechickens.com/2021/07/big-question.html>]
+- *Analyse*: Komplexe Probleme werden so weit wie möglich in Einzelaspekte aufgebrochen^[<https://www.savagechickens.com/2021/07/big-question.html>]
 - *Evidenzgründung*: Schlüsse werden auf Basis von Daten (Fakten, Messungen, etc.) gezogen. Dabei wird zwischen Fakt und Schluss (und Meinung) klar unterschieden.
 - *Quellen*: Aussagen werden mit Quellenangaben untermauert.
 
@@ -288,7 +288,7 @@ Zitate zu den Eigenschaften von Wissenschaft
 
 >   Der Fortgang der wissenschaftlichen Entwicklung ist im Endeffekt eine ständige Flucht vor dem Staunen.^[Vgl. <https://www.savagechickens.com/2022/04/so-many-questions.html>] – Albert Einstein
 
->    Auf die Frage, was der Nutzen von Grundlagenforschung sei (im Gegensatz zur praktischen Relevanz angewandter Forschung), soll Michael Faraday gesagt haben: „Sir, what is the use of a new-born child“?
+>    Auf die Frage, was der Nutzen von Grundlagenforschung sei (im Gegensatz zur praktischen Relevanz angewandter Forschung), soll Michael Faraday gesagt haben: „Sir, what is the use of a new-born child?“
 
 
 >   Ohne Spekulation gibt es keine neue Beobachtung. – Charles Darwin
@@ -296,7 +296,7 @@ Zitate zu den Eigenschaften von Wissenschaft
 
 >   In Wissenschaft geht es nicht um Wahrheit, sondern darum, auf bessere Art falsch zu sein. – Thomas Schofield
 
->    Wenn alle Experten sich einig sind, ist Vorsicht geboten. – Bertrand Russel
+>    Wenn alle Experten sich einig sind, ist Vorsicht geboten. – Bertrand Russell
 
 
 
@@ -325,22 +325,22 @@ Beziehen Sie Stellung zu dem Cartoon und den damit verbundenen Aussagen!
 
 
 :::{#def-modell}
-Ein wissenschaftliches Modell ist eine vereinfachte (aber kohärente) Auffassung eines Forschungsgegenstands (d.h. ein Auszug der Realität). Häuﬁg spielen Metaphern oder Analogien dabei eine Rolle (z. B. lehnt sich das Atommodell nach Bohr an das Sonnensystem an).$\square$
+Ein wissenschaftliches Modell ist eine vereinfachte (aber kohärente) Auffassung eines Forschungsgegenstands (d.h. ein Auszug der Realität). Häufig spielen Metaphern oder Analogien dabei eine Rolle (z. B. lehnt sich das Atommodell nach Bohr an das Sonnensystem an).$\square$
 :::
 
 
 Modelle können z. B. grafisch, mathematisch oder statistisch ausgebildet sein.
 Modelle erläutern das Zusammenspiel mehrerer Merkmale innerhalb des Modells.
-Der Nutzen von Modellen besteht darin, komplexe Sachverhalte verständlich und „greifbar“ oder „anschaulich“ zu machen. Häuﬁg versucht man, wesentliche Größen (wie Einflussfaktoren) in das Modell aufzunehmen und unwesentliche außen vor zu lassen. Die Güte eines Modell kann man an diesem Spagat bemessen.
+Der Nutzen von Modellen besteht darin, komplexe Sachverhalte verständlich und „greifbar“ oder „anschaulich“ zu machen. Häufig versucht man, wesentliche Größen (wie Einflussfaktoren) in das Modell aufzunehmen und unwesentliche außen vor zu lassen. Die Güte eines Modells kann man an diesem Spagat bemessen.
 
 
 :::{#exm-modell}
 Beispiele für Modelle: Globus, Klimamodelle, Doppelhelix der DNA. $\square$
 :::
 
-Es hat sich herausgestellt, dass viele Phänomene des Universums kompliziert (oder besser: komplex) sind, so dass („richtiges“) Vereinfachen in Form von Modellbildung nützlich ist – tatsächlich der zentrale Weg des wissenschaftlichen Denkens darstellt.
+Es hat sich herausgestellt, dass viele Phänomene des Universums kompliziert (oder besser: komplex) sind, so dass („richtiges“) Vereinfachen in Form von Modellbildung nützlich ist und tatsächlich den zentralen Weg des wissenschaftlichen Denkens darstellt.
 
-Modelle ermöglichen damit die Beschreibung, Erklärung und Vorhersage von Phänomen (und damit auch die Einflussnahme).
+Modelle ermöglichen damit die Beschreibung, Erklärung und Vorhersage von Phänomenen (und damit auch die Einflussnahme).
 Modelle sind ähnlich zu Theorien, aber meist kleiner gefasst und die Analogie oder Metapher steht im Vordergrund.
 
 :::{exm-sciences-types}
@@ -366,7 +366,7 @@ Es gibt nur diese drei!
 Allerdings könnte man auch von Ziel*arten* sprechen.
 
 ```{mermaid}
-%%| fig-cap: Zielarten der empirisichen Wissenschaft
+%%| fig-cap: Zielarten der empirischen Wissenschaft
 %%| label: fig-ziele
 
 graph TD
@@ -381,7 +381,7 @@ graph TD
 Beispiele für die einzelnen Zielarten:
 
 - *Beschreiben*: "Wie groß ist der Gender-Paygap in der Branche X im Zeitraum Y?"
-- *Vorhersagen*: Wenn eine Person X^[z. B. ich] 100 Stunden auf die Statistikklausur lernen, welche Note kann diese Person dann erwarten?
+- *Vorhersagen*: Wenn eine Person X^[z. B. ich] 100 Stunden auf die Statistikklausur lernt, welche Note kann diese Person dann erwarten?
 - *Erklären*: Wie viel bringt das Lernen auf die Statistik-Klausur?
 
 <!-- ### Taxonomie der psychologischen Modalitäten -->
@@ -489,7 +489,7 @@ Wenn ein Befund nicht reproduzierbar ist, ist es dann echtes Wissen?
 ### Ursachensuche
 
 
-Die Suche nach den Ursache ist vielleicht die wichtigste Aufgabe der Forschung.
+Die Suche nach den Ursachen ist vielleicht die wichtigste Aufgabe der Forschung.
 
 
 ![Hey, solange wir das „Warum“ einer Sache, also die Ursache, nicht verstanden haben, wissen wir nichts über ein Ding (Aristotle, Physics 194 b17–20)!](img/Aristotle_Altemps_Inv8575.jpg){width="33%"}
@@ -537,19 +537,19 @@ Bohnen! Die Grundfesten der Wissenschaft!
 
 #### Induktion
 
->   Hm ich habe schon 30 Bohnen aus dem Sack gezogen … . Alle weiß. Noch 30 Bohnen … schon wieder alle weiß. Ich hab’s: Die Bohnen müssen alle weiß sein!
+>   Hm, ich habe schon 30 Bohnen aus dem Sack gezogen … . Alle weiß. Noch 30 Bohnen … schon wieder alle weiß. Ich hab’s: Die Bohnen müssen alle weiß sein!
 
 - Beschreibung: Sammlung vieler Einzelbeobachtungen; atheoretisch bzw. „theorielos“
 - Stärke: Nahe an der „Wirklichkeit“
-- Schwäche: Einzelaussagen können nie sicheres Wissen erzeugen; Die Auswahl von Beobachtungen benötigt eine Theorie
+- Schwäche: Einzelaussagen können nie sicheres Wissen erzeugen; die Auswahl von Beobachtungen benötigt eine Theorie
 
 
 #### Abduktion
 
 
->    Vor mir steht ein Sack; ich sehe, dass Bohnen darin sind. Ich finde eine weiße Bohne irgendwo im Raum auf den Boden. Daraus schließe ich: „Die Bohne muss aus dem Sack sein!
+>    Vor mir steht ein Sack; ich sehe, dass Bohnen darin sind. Ich finde eine weiße Bohne irgendwo im Raum auf dem Boden. Daraus schließe ich: „Die Bohne muss aus dem Sack sein!“
 
-- Beschreibung: Lose verknüpfte Einzel-beobachtungen werden zu einer Theorie verknüpft.
+- Beschreibung: Lose verknüpfte Einzelbeobachtungen werden zu einer Theorie verknüpft.
 - Stärke: Kreativ, schafft neues Wissen im Sinne einer „kühnen Vermutung“
 - Schwäche: Fehleranfällig
 
@@ -569,11 +569,11 @@ Bohnen! Die Grundfesten der Wissenschaft!
 :::{#exm-schlussarten}
 #### Beispiele zu den Schlussarten
 
-*Induktion* „In meiner Studie-Stichprobe war der IQ im Mittel 120. Daraus schließe ich, dass in der Grundgesamtheit aller Studies der IQ im Mittel 120 beträgt“ (Verallgemeinerung).
+*Induktion* „In meiner Studien-Stichprobe war der IQ im Mittel 120. Daraus schließe ich, dass in der Grundgesamtheit aller Studis der IQ im Mittel 120 beträgt“ (Verallgemeinerung).
 
-*Abduktion* "Joachim, Du hast 10 Mal am Stück Kopf geworfen; das passiert selten bei fairen Münzen. Daher schließe ich, dass Deine Münze nicht fair ist“ (Spekulation! Joachim könnte Glück gehabt haben).
+*Abduktion* „Joachim, du hast 10 Mal am Stück Kopf geworfen; das passiert selten bei fairen Münzen. Daher schließe ich, dass deine Münze nicht fair ist“ (Spekulation! Joachim könnte Glück gehabt haben).
 
-*Deduktion* „In einer Normalverteilung liegen 2/3 aller Werte höchstens eine SD-Einheit vom Mittelwert entfernt. Mir liegt ein Messwert aus einer Normalverteilung vor, der nur als eine halbe SD-Einheit vom Mittelwert ist. Daher schließe ich, dass er zu den inneren 2/3 aller Werte gehört“ (wenn die Regel der Normalverteilung wahr ist, dann muss der Schluss richtig sein, mit Sicherheit).$\square$
+*Deduktion* „In einer Normalverteilung liegen 2/3 aller Werte höchstens eine SD-Einheit vom Mittelwert entfernt. Mir liegt ein Messwert aus einer Normalverteilung vor, der nur eine halbe SD-Einheit vom Mittelwert entfernt ist. Daher schließe ich, dass er zu den inneren 2/3 aller Werte gehört“ (wenn die Regel der Normalverteilung wahr ist, dann muss der Schluss richtig sein, mit Sicherheit).$\square$
 :::
 
 
@@ -595,7 +595,7 @@ Albert Einstein ist schlau (richtig!).
 Annahmen:
 
 1. (Alle) Nobelpreisträger sind schlau.
-2. Alber Einstein ist schlau.
+2. Albert Einstein ist schlau.
 
 Folgerung:
 
@@ -615,7 +615,7 @@ Auf der Webseite eines Anbieters für Sicherheitstechnik war zu lesen:
 
 
 
-![Wie oft schlägt er zu?. Bildquelle: Tim Reckmann on flickr, CC-By](img/einbruch.jpg){width="33%"}
+![Wie oft schlägt er zu? Bildquelle: Tim Reckmann on flickr, CC-By](img/einbruch.jpg){width="33%"}
 
 
 :::{#exr-einbruch}
@@ -789,13 +789,13 @@ Wie Sie über den Chatbot hinaus mit KI-Agenten arbeiten, lesen Sie in @sec-ki-h
 
 :::{.callout-caution}
 Prüfen Sie, welche KI-Hilfsmittel für Ihre Qualifizierungsarbeit erlaubt sind. 
-Informieren Sie sich, was einen Plagiatsfall darstellt und stellen Sie sicher, keinen Plagiatsfall zu begehen. $\square$
+Informieren Sie sich, was einen Plagiatsfall darstellt, und stellen Sie sicher, keinen Plagiatsfall zu begehen. $\square$
 :::
 
 
 :::{.callout-caution}
 Prüfen Sie die Nutzungsrechte, die Ihnen der Urheber einräumt.
-Geben Sie keine personenbezogenen Daten Dritter an eine KI weiter. Auch bei den *eigenen* personenbezogenen Daten sollten Sie sparsam ein. $\square$
+Geben Sie keine personenbezogenen Daten Dritter an eine KI weiter. Auch bei den *eigenen* personenbezogenen Daten sollten Sie sparsam sein. $\square$
 :::
 
 
@@ -904,7 +904,7 @@ Empfehlung: Nur im privaten oder universitären Kontext nutzen
 
 ####  Nicht erlaubte Inhalte
 
-- Paywalled Artikel (z. B. Elsevier, Springer PDFs)
+- Paywalled Artikel (z. B. Elsevier, Springer-PDFs)
 - Inhalte aus Uni-Datenbanken ohne Weitergaberecht
 - Gekaufte oder lizenzpflichtige Texte ohne Erlaubnis
 - Vertrauliche oder personenbezogene Daten
@@ -1030,7 +1030,7 @@ Umsetzung: Zum Beispiel: "Erkläre die Ursachen der Französischen Revolution au
 *3. Die genaue Angabe des gewünschten Formats ist wesentlich*
 
 Begründung: KI kann verschiedene Ausgabeformate liefern, von Absätzen bis zu Tabellen oder Code.
-Umsetzung: Anfragen wie "Gib eine Liste mit fünf Schlüsselpunkten" oder "Formatiere die Ausgabe als Tabelle mit den Spalten 'Name', 'Datum' und 'Zusammenfassung'" oder "gebe das Ergebnis im JSON Format zurück" führen zu präziseren Ergebnissen.
+Umsetzung: Anfragen wie "Gib eine Liste mit fünf Schlüsselpunkten" oder "Formatiere die Ausgabe als Tabelle mit den Spalten 'Name', 'Datum' und 'Zusammenfassung'" oder "gib das Ergebnis im JSON-Format zurück" führen zu präziseren Ergebnissen.
 
 *4. Beispiele sind hilfreich*
 
@@ -1098,7 +1098,7 @@ Was ist Wissenschaft? -- Antworten auf diese Frage versucht u.a. @chalmers_wege_
 Einen breiteren Fokus auf die methodologischen Grundlagen der Psychologie liefert @walach_psychologie_2013. 
 Wer sich mit den Grundlagen der Logik befassen möchte - als Fundament vernünftiger Aussagen -, der findet etwa bei @suppes_introduction_1999 eine nützliche Einführung.
 
-Sie zweifeln, ob die Psychologie überhaupt eine Wissenschaft ist? Das ist keine Blasphemie, wie man @galliker_ist_2016 nachlesen kann.
+Sie zweifeln, ob die Psychologie überhaupt eine Wissenschaft ist? Das ist keine Blasphemie, wie man bei @galliker_ist_2016 nachlesen kann.
 Dass Psychologie eine Wissenschaft ist, ist für @dienes_understanding_2008 klar. Übrigens ist dieses Buch weit rezipiert worden, mit positivem Echo.
 Wer Lust hat auf einen Klassiker der Wissenschaftstheorie, der kommt an @popper_logik_2013 nicht vorbei.
 

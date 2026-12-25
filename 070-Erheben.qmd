@@ -58,7 +58,7 @@ Eine kurze Information und Zustimmung zu Beginn genügt; eine umfangreiche Aufkl
 #### „greater than minimal risk research“
 
 Für alle Studien, die mehr als ein minimales Belastungsrisiko bergen,
-ist ︎ein Einverständniserklärung („informed consent“) zwingend notwendig.
+ist eine Einverständniserklärung („informed consent“) zwingend notwendig.
 
 Die Einwilligung jeder VP ist vom Forschenden zu dokumentieren und aufzubewahren.
 
@@ -71,7 +71,7 @@ Die Aufklärung sollte folgende Informationen enthalten: Zweck der Forschung, er
 
 :::{.callout-note}
 ### Unversehrtheit der Teilnehmer
-Die Probanden sollen (mindestens) genauso gut aus der Untersuchung heraus gehen, wie sie hinein gekommen sind.
+Die Probanden sollen (mindestens) genauso gut aus der Untersuchung herausgehen, wie sie hineingekommen sind.
 Das Wohl des Einzelnen geht im Zweifel über den Nutzen für die Forschung. Das Recht zur Selbstbestimmung ist ein sehr hohes Gut.
 :::
 
@@ -84,10 +84,10 @@ Vor der Durchführung der Untersuchung sind die möglichen Einwände und ethisch
 
 Die Versuchsteilnehmer sind über alle Gesichtspunkte der Untersuchung zu informieren, welche die Bereitschaft der Versuchspersonen zur Teilnahme beeinflussen könnten.
 
-Fordern methodologische Grundsätze einer Studien eine Verheimlichung oder gar eine Täuschung über die wahren Ziele der Untersuchung, 
+Fordern methodologische Grundsätze einer Studie eine Verheimlichung oder gar eine Täuschung über die wahren Ziele der Untersuchung, 
 muss sich der Forscher umso mehr seiner persönlichen Verantwortung für das Wohl und die Würde seiner Untersuchungsteilnehmer bewusst sein und zum frühestmöglichen Zeitpunkt für Aufklärung sorgen. 
 Einer Versuchsperson muss immer die Freiheit eingeräumt werden, 
-seine Teilnahmebereitschaft zurückzuziehen oder zu jedem Zeitpunkt der Untersuchung abzubrechen.
+ihre Teilnahmebereitschaft zurückzuziehen oder die Untersuchung zu jedem Zeitpunkt abzubrechen.
 
 Nach Abschluss der Datenerhebung sind die Vpn im vollen Umfang über die tatsächlichen Ziele der Untersuchung aufzuklären. (Ausnahme: wenn dies schmerzhaft oder sehr unangenehm wäre).
 
@@ -96,7 +96,7 @@ Die in einer Untersuchung gewonnenen Informationen über Versuchsteilnehmer sind
 
 :::{#exr-ethikbdp}
 ### Ethik-Richtlinien der Deutschen Gesellschaft für Psychologie (DGPs)
-Lesen und diskutieren Sie die [Ethik-Richtlinien der DGPS](https://www.dgps.de/die-dgps/aufgaben-und-ziele/berufsethische-richtlinien),
+Lesen und diskutieren Sie die [Ethik-Richtlinien der DGPs](https://www.dgps.de/die-dgps/aufgaben-und-ziele/berufsethische-richtlinien),
 speziell Kapitel 7 "7. Psychologie in Forschung und Lehre".
 :::
 
@@ -105,11 +105,11 @@ speziell Kapitel 7 "7. Psychologie in Forschung und Lehre".
 
 Legen Sie Ihr Vorgehen offen, so dass andere Ihre Studie nachprüfen (reproduzieren) und wiederholen (replizieren) können. Alle dazu nötigen Informationen sollten von Ihnen angegeben werden.
 
-Reichen Sie alle Materialien ein, die nötig sind, um Ihre Ergebnisse nachzuvollziehen („reproduzieren"). 
+Reichen Sie alle Materialien ein, die nötig sind, um Ihre Ergebnisse nachzuvollziehen („reproduzieren“). 
 Das sind v.a.
 
 - *anonyme* oder *pseudonymisierte* Daten
-- Codebook^[synonym: Data Dictionnary]
+- Codebook^[synonym: Data Dictionary]
 - Stimuli
 - Syntax der Datenanalyse
 - Beschreibung des Versuchsdesigns
@@ -138,7 +138,7 @@ Daten sollten nicht nur offen, sondern auch *fair* sein:
 
 - **F**indable
 - **A**ccessible
-- **I**nterorable
+- **I**nteroperable
 - **R**eusable
 
 Das *FAIR*-Prinzip ist die Grundlage guten Forschungsdaten-Managements.
@@ -147,9 +147,9 @@ Das *FAIR*-Prinzip ist die Grundlage guten Forschungsdaten-Managements.
 
 ### Datenschutzrecht (DSGVO)
 
-Das Erheben, Speichern und Verarbeiten (kurz: „Einbeziehen“) personenbezogener Daten ist laut europäischem Recht grundsätzlich nicht erlaubt – es sei denn es existieren im Einzelfall andere gesetzliche Regelungen oder die betreffende Person stimmt zu.
+Das Erheben, Speichern und Verarbeiten (kurz: „Einbeziehen“) personenbezogener Daten ist laut europäischem Recht grundsätzlich nicht erlaubt – es sei denn, es existieren im Einzelfall andere gesetzliche Regelungen oder die betreffende Person stimmt zu.
 
-Unter personenbezogenen Daten (vgl. DGSVO Art. 4, Abs. 1) versteht man alle Daten, die einem Menschen beschreiben. Dazu gehören Adressdaten, Kennnummern (z. B. Personalausweis), Online-Daten (IP-Adresse), physische Merkmale (z. B. Geschlecht, Größe), Kundendaten, Zeugnisse, Standortdaten, aber auch genetische oder psychologische Daten (z. B. Ergebnis eines IQ- oder Persönlichkeitstests).
+Unter personenbezogenen Daten (vgl. DSGVO Art. 4, Abs. 1) versteht man alle Daten, die einen Menschen beschreiben. Dazu gehören Adressdaten, Kennnummern (z. B. Personalausweis), Online-Daten (IP-Adresse), physische Merkmale (z. B. Geschlecht, Größe), Kundendaten, Zeugnisse, Standortdaten, aber auch genetische oder psychologische Daten (z. B. Ergebnis eines IQ- oder Persönlichkeitstests).
 
 Besonders schützenswerte personenbezogene Daten sind etwa Daten zum Gesundheitszustand, zum ethnischen Hintergrund sowie zur politischen, religiösen oder sexuellen Einstellung (DSGVO Art. 9). Solche Daten dürfen nur mit erhöhtem Datenschutzaufwand einbezogen werden (vgl. DSGVO Art. 35).
 
@@ -165,7 +165,7 @@ Forschende sind verpflichtet, geeignete Maßnahmen des Datenschutzes zu treffen,
 
 Die Nachweis- und Dokumentationspflicht liegt beim Projektverantwortlichen.
 
-Es liegt eine Informationsbringschuld seitens der Forschenden vor; Informationen müssen transparent, verständlich und umfassend sein – auch im Hinblick auf Rechte und Pflichte der Teilnehmenden (DSGVO Art. 12, 13).
+Es liegt eine Informationsbringschuld seitens der Forschenden vor; Informationen müssen transparent, verständlich und umfassend sein – auch im Hinblick auf Rechte und Pflichten der Teilnehmenden (DSGVO Art. 12, 13).
 
 Personenbezogene Daten dürfen nur unter besonderen Bedingungen in Länder außerhalb der EU und des EWR übermittelt werden. Zulässig ist es vor allem, wenn die EU-Kommission dem Land ein [angemessenes Datenschutzniveau](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en) bescheinigt hat (Stand Dezember 2026 z. B. Schweiz, Japan und Vereinigtes Königreich; nicht z. B. China, Indien und Australien).
 
@@ -204,7 +204,7 @@ Wir erheben keine personenbezogenen Daten. Ihre Antworten sind von Anfang an ano
 
 #### Verwendung der anonymisierten Daten
 
-︎Die Ergebnisse und Primärdaten dieser Studie sind Teil einer Qualifikationsleistung im Rahmen eines Hochschulstudiums. Die Daten können auch Teil einer wissenschaftlichen Publikation werden. Daten werden nur in anonymisierter Form publiziert, d. h. ohne dass die Daten einer spezifischen Person zugeordnet werden können. Die vollständig anonymisierten Daten dieser Studie werden u. U. als open data in einem internetbasierten Repositorium namens Open Science Framework (https://osf.io) zugänglich gemacht. Damit folgt diese Studie den Empfehlungen der Deutschen Forschungsgemeinschaft (DFG) zur Qualitätssicherung in Bezug auf Nachprüfbarkeit und Reproduzierbarkeit wissenschaftlicher Ergebnisse sowie der optimalen Datennachnutzung.
+Die Ergebnisse und Primärdaten dieser Studie sind Teil einer Qualifikationsleistung im Rahmen eines Hochschulstudiums. Die Daten können auch Teil einer wissenschaftlichen Publikation werden. Daten werden nur in anonymisierter Form publiziert, d. h. ohne dass die Daten einer spezifischen Person zugeordnet werden können. Die vollständig anonymisierten Daten dieser Studie werden u. U. als open data in einem internetbasierten Repositorium namens Open Science Framework (https://osf.io) zugänglich gemacht. Damit folgt diese Studie den Empfehlungen der Deutschen Forschungsgemeinschaft (DFG) zur Qualitätssicherung in Bezug auf Nachprüfbarkeit und Reproduzierbarkeit wissenschaftlicher Ergebnisse sowie der optimalen Datennachnutzung.
 
 Studienleitung: [Name der/des Studierenden]
 
@@ -232,11 +232,19 @@ Werben Sie mit einem Steckbrief für Ihre Studie.
 So könnte Ihr Steckbrief aufgebaut sein:
 
 
-*Titel der Studie*: Ansprechend und prägnant Thema: Was ist die Forschungsfrage bzw. wenn Sie weniger präzise sein möchten: Was ist das Thema der Studie? Ansprechpartner: Die Studentis, die die Studie durchführen mit Kontaktdaten (Name und Hochschul-Email-Adresse) Betreuende:r Dozent:in: Dozent:in Ihrer Coachinggruppe mit Emailadresse Zeitaufwand: Wie viel Zeit muss ein:e Proband:in einplanen? Gibt es ggf. mehrere Termine?
+*Titel der Studie*: Ansprechend und prägnant
+
+*Thema*: Was ist die Forschungsfrage bzw. wenn Sie weniger präzise sein möchten: Was ist das Thema der Studie?
+
+*Ansprechpartner*: Die Studentis, die die Studie durchführen, mit Kontaktdaten (Name und Hochschul-E-Mail-Adresse)
+
+*Betreuende:r Dozent:in*: Dozent:in Ihrer Coachinggruppe mit E-Mail-Adresse
+
+*Zeitaufwand*: Wie viel Zeit muss ein:e Proband:in einplanen? Gibt es ggf. mehrere Termine?
 
 *Präsenz vs. Online*: Wo (Ort oder URL) findet die Studie statt?
 
-*Zeitraum*? Ggf. zu welcher Zeit findet die Studie statt? Wann beginnt und wann endet der Zeitraum der Teilnahme? Was ein: Proband:in tun muss? Worin besteht die Teilnahme aus Probandensicht?
+*Zeitraum*? Ggf. zu welcher Zeit findet die Studie statt? Wann beginnt und wann endet der Zeitraum der Teilnahme? Was muss ein:e Proband:in tun? Worin besteht die Teilnahme aus Probandensicht?
 
 *Teilnahmebedingungen*: Was sind Ein- bzw. Ausschlusskriterien für die Teilnahme?
 
@@ -256,7 +264,7 @@ Führen Sie in das Thema ein: Zu genaue Erläuterung der Forschungsfrage kann di
 
 Informieren Sie zu Risiken, Nebenwirkungen und Nutzen: Die Teilnahme an einer Studie kann Vor- und Nachteile nach sich ziehen wie z.B. Vergütung. Alle Teilnehmenden sollten darüber informiert sein.
 
-Fragen Sie die Einwilligung auf informierter Basis ab: Die TeilnehmerInnen sollen die Möglichkeit (und Pflicht) haben, Ihre Einwilligung zu geben oder zu verweigern, bevor die eigentlich Studie beginnt. Die Einwilligung ist nur dann (rechtlich) wirksam, wenn Sie zuvor ausreichend über die Studie informiert haben.
+Fragen Sie die Einwilligung auf informierter Basis ab: Die TeilnehmerInnen sollen die Möglichkeit (und Pflicht) haben, ihre Einwilligung zu geben oder zu verweigern, bevor die eigentliche Studie beginnt. Die Einwilligung ist nur dann (rechtlich) wirksam, wenn Sie zuvor ausreichend über die Studie informiert haben.
 
 Sagen Sie, wie lange es dauert: Geben Sie die ungefähre (möglichst genaue) Dauer (in Minuten) an, denn die Befragten wollen zu Recht wissen, wie lange sie eingespannt sind.
 
@@ -267,16 +275,21 @@ Informieren Sie zum Datenschutz: Geben Sie an, wie Sie mit persönlichen Daten u
 
 Um Daten aus mehreren Versuchen bzw. Versuchsteilen zusammenführen zu können (unter Wahrung der Anonymität), bietet sich die Verwendung eines anonymen Codes an.
 
-Ein “geheimer Code”” ist ein „Deckname“, der die Identität des Nutzers/der Nutzerin verbirgt, also nur dieser Person bekannt ist.
+Ein „geheimer Code“ ist ein „Deckname“, der die Identität des Nutzers/der Nutzerin verbirgt, also nur dieser Person bekannt ist.
 
 Idealerweise sollte ein anonymer Code so kurz wie möglich sein (der Einfachheit halber), aber so lang wie möglich, um Duplikate zu vermeiden.
 
 So könnte eine Anweisung aussehen, um einen anonymen Code zu erstellen:
 
 
->    Bitte erstellen Sie jetzt Ihren “Decknamen”. Wir nutzen diesen Code, um Ihre Daten aus mehreren Studien zusammen zu stellen. Ihre Anonymität bleibt dabei gewährleistet, aber Sie (und nur Sie) wissen, dass es Ihre Daten sind. Bitte erstellen Sie Ihren Code nach folgendem Schema:
+>    Bitte erstellen Sie jetzt Ihren „Decknamen“. Wir nutzen diesen Code, um Ihre Daten aus mehreren Studien zusammenzustellen. Ihre Anonymität bleibt dabei gewährleistet, aber Sie (und nur Sie) wissen, dass es Ihre Daten sind. Bitte erstellen Sie Ihren Code nach folgendem Schema:
 
-Anfangsbuchstabe des Mädchennamen Ihrer Mutter Anfangsbuchstabe des Vornamens Ihres Großvaters (väterlicherseits) Anfangsbuchstabe Ihres Geburtstorts Tag (1-31) im Monat Ihrer Geburt (bitte zweistellig eingeben) Beispiel: Ihre Mutter hat den Mädchenname „Altmann“, Ihr Großvater heißt „Berthold“ und Sie wurden in „Coburg“ geboren, am 1.12., so lautet Ihr Pseudonym: „ABC01“.
+- Anfangsbuchstabe des Mädchennamens Ihrer Mutter
+- Anfangsbuchstabe des Vornamens Ihres Großvaters (väterlicherseits)
+- Anfangsbuchstabe Ihres Geburtsorts
+- Tag (1-31) im Monat Ihrer Geburt (bitte zweistellig eingeben)
+
+Beispiel: Ihre Mutter hat den Mädchennamen „Altmann“, Ihr Großvater heißt „Berthold“ und Sie wurden in „Coburg“ geboren, am 1.12., so lautet Ihr Pseudonym: „ABC01“.
 
 
 
@@ -290,12 +303,12 @@ Mit Hilfe eines Online-Umfragetools können Sie Umfragen online durchführen.
 Schauen Sie sich mal folgendes Beispiel zum Thema Smartphone-Nutzung und mögliche Smartphone-Sucht [@kwon_smartphone_2013]:
 
 
-<iframe  src="https://docs.google.com/forms/d/e/1FAIpQLSe-eVXB9niWYxUBeW6y9tw9o2EUQjYfs40FPWwoE4CNXiF5Jw/viewform?usp=sf_link" width="780" height="500" frameborder="0" marginheight="0" marginwidth="0" title="Umfrage zur Smartphone-Nuzung"></iframe>
+<iframe  src="https://docs.google.com/forms/d/e/1FAIpQLSe-eVXB9niWYxUBeW6y9tw9o2EUQjYfs40FPWwoE4CNXiF5Jw/viewform?usp=sf_link" width="780" height="500" frameborder="0" marginheight="0" marginwidth="0" title="Umfrage zur Smartphone-Nutzung"></iframe>
 
 
 
 
-Auch wenn Sie z.B. ein Experiment durchführen, kann es oft nützlich sein, ihre Studie mit Hilfe eine Online-Umfragetools aufzusetzen:
+Auch wenn Sie z.B. ein Experiment durchführen, kann es oft nützlich sein, Ihre Studie mit Hilfe eines Online-Umfragetools aufzusetzen:
 
 1. Online-Studien sind somit einfach möglich, aber Offline-Studien genauso (sofern Internetanschluss vorhanden)
 2. Umfragetools sind komfortabel
@@ -305,7 +318,7 @@ Es gibt eine Vielzahl an Umfragetools, die sich für eine Studie eignen.
 ### SoSci-Survey
 
 Ein empfehlenswertes Tool für Online-Umfragen ist [SoSci-Survey](https://www.soscisurvey.de/de/index).
-Se hat folgende Vorteile
+Es hat folgende Vorteile:
 
 - Deutsch
 - DSGVO-konform
@@ -316,7 +329,7 @@ Se hat folgende Vorteile
 #### Ein einfacher Fragebogen
 
 
-Ein einfacher Frageobgen [ist in fünf Minuten angelegt](https://www.soscisurvey.de/help/doku.php/de:create:basics).
+Ein einfacher Fragebogen [ist in fünf Minuten angelegt](https://www.soscisurvey.de/help/doku.php/de:create:basics).
 Mit SoSci-Survey ist es auch möglich, Randomisierung durchzuführen.
 
 
@@ -337,7 +350,7 @@ Und [hier](https://youtu.be/piHPPGxvPOg) finden Sie ein Video-Tutorial dazu.
 
 Möchte man Bilder, Videos oder Audio-Dateien als Stimuli randomisieren, muss man diese Medien erst hochladen und dann einbinden. [In dieser Anleitung]() oder [diesem Video](https://youtu.be/RfdQ2TgxzWc) finden Sie eine Hilfestellung dazu.
 
-Eine ganze Liste an Videos findet sich [auf der SoSci-Seite](https://www.soscisurvey.de/de/privacy) und auf YouTube. Außerdem finden sich dort eine Menge Anleitungen inkl. dem [Benutzerhandbuch (aktuell v3.4.14)](https://www.soscisurvey.de/help/sosci.help.3.4.14.zip).
+Eine ganze Liste an Videos findet sich [auf der SoSci-Seite](https://www.soscisurvey.de/de/privacy) und auf YouTube. Außerdem finden sich dort eine Menge Anleitungen inkl. des [Benutzerhandbuchs (aktuell v3.4.14)](https://www.soscisurvey.de/help/sosci.help.3.4.14.zip).
 
 
 
@@ -378,7 +391,7 @@ Das Wichtigste in Kürze:
 
 ## Vertiefung
 
-Praktische Hinweise zur Durchführung einer Fragebogen basierten Erhebung finden sich z.B. bei @porst_fragebogen_2014.
+Praktische Hinweise zur Durchführung einer fragebogenbasierten Erhebung finden sich z.B. bei @porst_fragebogen_2014.
 
 
 ## Aufgaben

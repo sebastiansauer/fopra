@@ -42,21 +42,21 @@ also nicht von anderen Variablen überlagert wird, ist der Effekt der UV *identi
 
 
 :::{#exm-stoerche}
-Der Effekt von Störchen auf Babies ist nicht identifiziert.
-Der Einfluss von Störchen auf Babies ist konfundiert durch den Einfluss der Umwelt.
-Das heißt, dass der Zusammenhang von Störchen und Babies nicht-kausal ist,
-sondern ein Scheinkorrelation, vgl. @fig-stoerche.$\square$
+Der Effekt von Störchen auf Babys ist nicht identifiziert.
+Der Einfluss von Störchen auf Babys ist konfundiert durch den Einfluss der Umwelt.
+Das heißt, dass der Zusammenhang von Störchen und Babys nicht-kausal ist,
+sondern eine Scheinkorrelation, vgl. @fig-stoerche.$\square$
 :::
 
 ```{r}
 #| echo: false
 #| warning: false
 #| label: fig-stoerche
-#| fig-cap: "Kausalmodell für das Lehrbuchbeispiel 'Störche und Babies'"
+#| fig-cap: "Kausalmodell für das Lehrbuchbeispiel 'Störche und Babys'"
 library(ggdag)
 
 km1 <- confounder_triangle(x = "Stoerche",
-                          y = "Babies",
+                          y = "Babys",
                           z = "Umwelt") %>% 
   ggdag_dconnected(text = FALSE, use_labels = "label") +
   theme_dag()
@@ -75,7 +75,7 @@ print(km1)
 ## Kausalanalyse praktisch: dagitty.net
 
 
-[dagitty.net](http://dagitty.net/dags.html) erlaubt, DAGs online zu zeichnen und ihre Identizierbarkeit zu prüfen.
+[dagitty.net](http://dagitty.net/dags.html) erlaubt, DAGs online zu zeichnen und ihre Identifizierbarkeit zu prüfen.
 
 
 ## Kausalanalyse in der Praxis
@@ -94,7 +94,7 @@ Eine Antwort darauf ist, wenn der entsprechende Regressionskoeffizient kleiner i
 :::{.callout-note}
 Nicht jede Forschungsfrage ist identifizierbar. 
 Es ist keine Schande, wenn man erkennt, dass der Kausaleffekt der eigenen Studie nicht identifizierbar ist.
-Im Gegenteil: Sie haben eine wissenschaftlichen Fortschritt erzielt.
+Im Gegenteil: Sie haben einen wissenschaftlichen Fortschritt erzielt.
 Denn vor Ihrer Studie war (evtl.) nicht klar, dass es noch ein Problem zu lösen gibt,
 bevor man die Forschungsfrage beantworten kann. 
 Man war falschen Tatsachen aufgesessen.
@@ -124,12 +124,12 @@ Das Wichtigste in Kürze:
 Einen guten und zugänglichen Einstieg in das Thema bietet @rohrer_thinking_2018.
 @huntington-klein_effect_2022 beschreibt auf anschauliche Weise die Praxis der Versuchsplanung mit einem Schwerpunkt auf die Kausalanalyse. 
 Ein weiteres Plus ist, dass das Buch [frei im Internet zu lesen](https://theeffectbook.net/) ist.
-*Tipp*: Mit dem Übersetzungtool eines jeden Browers kann man sich das Buch schnell auf Deutsch übersetzen lassen.
+*Tipp*: Mit dem Übersetzungstool eines jeden Browsers kann man sich das Buch schnell auf Deutsch übersetzen lassen.
 
 
 ## Aufgaben
 
-Im [Datenwerk](https://datenwerk.netlify.app/) unter dem Tag [causal](https://datenwerk.netlify.app/#category=causal) finden sich eine Reihe von Aufgaben zur Kausalanalyse.
+Im [Datenwerk](https://datenwerk.netlify.app/) unter dem Tag [causal](https://datenwerk.netlify.app/#category=causal) findet sich eine Reihe von Aufgaben zur Kausalanalyse.
 
 
 

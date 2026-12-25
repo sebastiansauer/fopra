@@ -45,7 +45,7 @@ library(palmerpenguins)  # Animation, optional
 
 
 ```{r}
-data("airquality")  # Animination, optional
+data("airquality")  # Animation, optional
 data("gapminder", package = "gapminder")  # Animation, optional
 data("penguins", package = "palmerpenguins")   # Animation, optional
 ```
@@ -71,7 +71,7 @@ In diesem Kapitel lernen Sie, wie man Größen misst, die man nicht direkt sehen
 :::{#def-operat}
 ### Operationalisierung
 Operationalisierung ist der Vorgang des genauen Beschreibens, anhand welcher Operationen ein Konstrukt beobachtbar (im weiteren Sinne) und damit messbar gemacht wird. 
-Da in der Pschologie die Variablen zumeist (per Definition) nicht direkt der Beobachtung 
+Da in der Psychologie die Variablen zumeist (per Definition) nicht direkt der Beobachtung 
 zugänglich sind, kommt der Operationalisierung eine wichtige Rolle im Forschungsprozess zu.$\square$
 :::
 
@@ -80,11 +80,11 @@ zugänglich sind, kommt der Operationalisierung eine wichtige Rolle im Forschung
 
 
 Psychologische Variablen, auch als *Konstrukte* bezeichnet, sind nicht (direkt) messbar,
-mann muss sie *operationalisieren*, dann kann sie erst messen, s. @fig-operat.
+man muss sie *operationalisieren*, erst dann kann man sie messen, s. @fig-operat.
 
 ```{mermaid}
 %%| label: fig-operat
-%%| fig-cap: Vom Kontrukt zum Messmodell
+%%| fig-cap: Vom Konstrukt zum Messmodell
 flowchart LR
   subgraph Konstrukt
      direction LR
@@ -108,8 +108,8 @@ flowchart LR
 :::{#exm-messmodell}
 ### Extraversion bei den "Big Five"
 @satow_b5t_2020 operationalisiert in seinem Instrument *B5T* die Persönlichkeitsvariable *Extraversion* anhand von 10 Items, s. @fig-extra.
-Persönlichkeitsvariable sind Eigenschaften, die zeitlich stabil sind und sich situationsunabhängig auf eine bestimmte Weise im menschlichen Erleben und Verhalten manifestieren.
-Extraversion beschreibt das Ausmaß, in dem eine Person hohe Aktivität in sozialen Interaktionen und anstrebt.
+Persönlichkeitsvariablen sind Eigenschaften, die zeitlich stabil sind und sich situationsunabhängig auf eine bestimmte Weise im menschlichen Erleben und Verhalten manifestieren.
+Extraversion beschreibt das Ausmaß, in dem eine Person hohe Aktivität in sozialen Interaktionen zeigt und anstrebt.
 Hoch extravertierte Menschen sind dominant, gesellig, enthusiastisch und abenteuerlustig.$\square$
 :::
 
@@ -122,7 +122,7 @@ Hoch extravertierte Menschen sind dominant, gesellig, enthusiastisch und abenteu
 Eine (psychometrische) Skala ist eine Operationalisierung eines Konstrukts anhand eines psychometrisch geprüften Messmodells.
 Sie besteht aus mehreren zusammengehörigen Items, vgl. @fig-extra.
 Den Antworten der Versuchspersonen auf die Items werden Zahlen zugeordnet und über die Items aufsummiert.
-Häufig werden die Werte einer Skala als intervallskaliert angenommen ([Quelle](https://lehrbuch-psychologie.springer.com/glossar/psychometrische-skala)].
+Häufig werden die Werte einer Skala als intervallskaliert angenommen ([Quelle](https://lehrbuch-psychologie.springer.com/glossar/psychometrische-skala)).
 Im häufigen Fall eines sog. *reflektiven* Messmodells geht man davon aus,
 dass die latente Variable die (einzige) Ursache der Werte (Streuung) in den Items ist.$\square$
 :::
@@ -131,10 +131,10 @@ dass die latente Variable die (einzige) Ursache der Werte (Streuung) in den Item
 
 :::{#exm-messmodell-dms}
 ### Deutschsprachige Drive for Muscularity Scale (DMS)
-Die DMS [@waldorf_deutschsprachige_2016] sich als Maß für Muskulösitätsstreben etabliert.
+Die DMS [@waldorf_deutschsprachige_2016] hat sich als Maß für Muskulösitätsstreben etabliert.
 Das Instrument besteht aus zwei (korrelierten) Skalen: 
-Muskulatur-bezogene Kognition und Muskulatur-bezogenes Verhalten; der Volltext und weitere Informationen findet sich [hier](https://zis.gesis.org/skala/Waldorf-Cordes-Vocks-McCreary-Deutschsprachige-Drive-for-Muscularity-Scale-(DMS)).
-Jedem der beiden Sckalen sind mehrere Items zugeordnet, s. @fig-dms.
+Muskulatur-bezogene Kognition und Muskulatur-bezogenes Verhalten; der Volltext und weitere Informationen finden sich [hier](https://zis.gesis.org/skala/Waldorf-Cordes-Vocks-McCreary-Deutschsprachige-Drive-for-Muscularity-Scale-(DMS)).
+Jeder der beiden Skalen sind mehrere Items zugeordnet, s. @fig-dms.
 Die Zuordnung der Items zur jeweiligen Skala und ihre psychometrischen (statistischen) Eigenschaften definieren das jeweilige Messmodell.$\square$
 :::
 
@@ -164,7 +164,7 @@ Eine ausführlichere Darstellung des Messens findet sich z.B. bei @Eid2013.
 
 Ein Beispiel für diese "vernünftigen Regeln" ist:
 
-- Misst man zwei Stöcke A und C, wobei C länger ist als A ($C \succ A$), so muss die Zahl, die C zugeordnet wird ($Z(C)$) größer sein, als die Zahl, die Stock C zugeordnet wird ($Z(C)$): $C \succ A \Leftrightarrow Z(C) > Z(A)$, s. @fig-stoecke.
+- Misst man zwei Stöcke A und C, wobei C länger ist als A ($C \succ A$), so muss die Zahl, die C zugeordnet wird ($Z(C)$) größer sein als die Zahl, die Stock A zugeordnet wird ($Z(A)$): $C \succ A \Leftrightarrow Z(C) > Z(A)$, s. @fig-stoecke.
 
 ![Drei Stöcke: A, B und C, wobei A und B gleich lang sind und C länger ist](img/stoekce.png){#fig-stoecke width="50%"}
 
@@ -231,8 +231,8 @@ Dafür gibt es einige Kennzahlen, s. @sec-messguete.
 
 ### Metrisches Niveau psychologischer Variablen
 
-Ob psychologische Variablen überhaupt metrisches Nivea aufweisen, insbesondere die Additivität der Ausprägungen, war (und ist) Gegenstand (angeregter) Debatte [@Michell1997, @Michell2003, Michell2005d].
-Ein Lichtblick ist vielleicht @Labovitz1970, der zeigte, dass eine ordinale Skala mit einer metrischen sehr hoch, $r>.95$ korreliert ist unter einem breiten Feld von Ausgangsbedingungen.
+Ob psychologische Variablen überhaupt metrisches Niveau aufweisen, insbesondere die Additivität der Ausprägungen, war (und ist) Gegenstand (angeregter) Debatten [@Michell1997, @Michell2003, @Michell2005d].
+Ein Lichtblick ist vielleicht @Labovitz1970, der zeigte, dass eine ordinale Skala mit einer metrischen sehr hoch, $r>.95$, korreliert ist unter einem breiten Feld von Ausgangsbedingungen.
 Es scheint also, dass man optimistisch sein darf, dass psychologische Variablen sich (oft) so verhalten *als ob* sie metrisch wären.
 
 
@@ -261,7 +261,7 @@ Ein Test ist ein wissenschaftliches Routineverfahren zur Untersuchung eines oder
 
 Ein (psychologischer) Test besteht aus folgenden Elementen:
 
-- *Item*: Eine Frage, auf die der Proband antworten soll bzw. die er lösen sollen. Ein Item operationalisiert einen Teilaspekt eines Konstrukts.
+- *Item*: Eine Frage, auf die der Proband antworten soll bzw. die er lösen soll. Ein Item operationalisiert einen Teilaspekt eines Konstrukts.
 - *Subtest*: Untertest aus mehreren Items eines Tests, die jeweils zu einem gemeinsamen Punktwert zusammengezogen werden.
 - *Itemantwort*: Antwortmöglichkeiten eines Items.
 - *Skala*: Andere Bezeichnung für einen Subtest oder Bezeichnung für einen Gesamttest, wenn dieser nur aus einem einzelnen Punktwert besteht.
@@ -304,7 +304,7 @@ Es gibt viele verschiedene Antwortformate [vgl. @Buhner2011]; eine gängige Vari
 Eine Rating- oder Beurteilungsskala präsentiert der Versuchsperson  Items mit einem Antwortformat,
 bei dem derjenige Punkte bzw. diejenige Antwortoption gewählt werden soll, die der Beurteilung der Versuchsperson am besten entspricht, vgl. @fig-likert.
 Eine gängige Variante von Ratingskalen sind Likert-Skalen.
-Items von Likert-Skalen sind Aussagen bei denen die Versuchspersonen den Grad Ihrer Zustimmung bzw. Ablehnung ausdrücken, in einem bipolarem Format also^[in diskreten Stufen; bei stufenlos wählbaren Stufen spricht man von einer *visuellen Analogskala*. Visuelle Analogskalen sind entweder gleichwertig zu Likert-Skalen oder denen überlegen, wie einige Forschung konstatiert [@grant_comparison_1999]]. Generell gilt, dass höhere Zustimmung zu einem Item der Likert-Skala auf einen höheren Wert im zugrundeliegenden Konstrukt geschlossen werden kann.$\square$
+Items von Likert-Skalen sind Aussagen, bei denen die Versuchspersonen den Grad ihrer Zustimmung bzw. Ablehnung ausdrücken, in einem bipolaren Format also^[in diskreten Stufen; bei stufenlos wählbaren Stufen spricht man von einer *visuellen Analogskala*. Visuelle Analogskalen sind entweder gleichwertig zu Likert-Skalen oder diesen überlegen, wie einige Forschung konstatiert [@grant_comparison_1999]]. Generell gilt, dass bei höherer Zustimmung zu einem Item der Likert-Skala auf einen höheren Wert im zugrundeliegenden Konstrukt geschlossen werden kann.$\square$
 :::
 
 
@@ -317,7 +317,7 @@ Gängige Antwortformate in Ratingskalen sind:
 
 1. Häufigkeit: z.B. nie -- selten -- gelegentlich -- oft -- immer
 2. Intensität: z.B. gar nicht -- wenig -- mittelmäßig -- überwiegend -- völlig
-3. Bewertung z.B. trifft gar nicht zu -- trifft eher nicht zu -- trifft eher zu -- trifft völlig zu 
+3. Bewertung: z.B. trifft gar nicht zu -- trifft eher nicht zu -- trifft eher zu -- trifft völlig zu 
 
 
 Man kann Antwortformate dahingehend unterscheiden, ob sie *uni- oder bipolar* aufgebaut sind:
@@ -340,9 +340,9 @@ Man kann Antwortformate dahingehend unterscheiden, ob sie *uni- oder bipolar* au
 
 ### Reichhaltige Fundorte
 
-- [Gesis-ZIS](https://zis.gesis.org/): Hier finden sich eine Anzahl an wissenschaftlich untersuchten Fragebögen, z. B. der BFI-10, ein Kurz-Fragebogen zu den Big Five mit nur 10 Items
+- [Gesis-ZIS](https://zis.gesis.org/): Hier findet sich eine Anzahl an wissenschaftlich untersuchten Fragebögen, z. B. der BFI-10, ein Kurz-Fragebogen zu den Big Five mit nur 10 Items
 
-- Der [Psyndex](https://www.psyndex.de/) ist ein Verzeichnis der auf Deutsch publizierten Tests (ca. 7000), davon sind einige zum freien [Download](https://www.testarchiv.eu/) bei Psyndex enthalten. Andere müssen - genaue wie alle übrige Fachliteratur - über einschlägige Quellen bezogen werden.
+- Der [Psyndex](https://www.psyndex.de/) ist ein Verzeichnis der auf Deutsch publizierten Tests (ca. 7000), davon sind einige zum freien [Download](https://www.testarchiv.eu/) bei Psyndex enthalten. Andere müssen - genau wie alle übrige Fachliteratur - über einschlägige Quellen bezogen werden.
 
 - Die [Hogrefe-Testzentrale](https://www.testzentrale.de/) ist der bekannteste kommerzielle Anbieter für psychologische Tests in Deutschland.
 
@@ -367,7 +367,7 @@ Man kann Antwortformate dahingehend unterscheiden, ob sie *uni- oder bipolar* au
 
 - Das [Handbook of Marketing Scales: Multi-Item Measures for Marketing and Consumer Behavior Research](https://books.google.de/books/about/Handbook_of_Marketing_Scales.html?id=AFB2AwAAQBAJ&redir_esc=y) [@netemeyer_handbook_2011] stellt eine große Auswahl an Skalen für Marketing-Forschung bereit; ein Teil ist (via Google Books) einsehbar.
 
-- Bei [Researchgate](https://www.researchgate.net/) (Facebook für Wissenschaftler), [OSF](https://osf.io/) und auf anderen Preprint-Servern sind viele (Preprint-) Paper hochgeladen und kostenlos abrufbar (ggf. Email-Adresse von Hochschule nötig).
+- Bei [Researchgate](https://www.researchgate.net/) (Facebook für Wissenschaftler), [OSF](https://osf.io/) und auf anderen Preprint-Servern sind viele (Preprint-)Papers hochgeladen und kostenlos abrufbar (ggf. E-Mail-Adresse von Hochschule nötig).
 
 - [Testkuratorium der Deutschen Gesellschaft für Psychologie](https://www.bdp-verband.de/publikationen/testrezensionen)
 
@@ -382,7 +382,7 @@ Man kann Antwortformate dahingehend unterscheiden, ob sie *uni- oder bipolar* au
 
 
 Wer in den für die Forschungsfrage einschlägigen Papers stöbert, findet über kurz (oder lang) Ansatzpunkte bzw. Messinstrumente, die sich in anderen Studien bewährt haben.
-So ist ein Beispiel für Messinstrumente um emotionale Reaktionen von Versuchspersonen auf Werbung in @escalas_sympathy_2003 zu finden.
+So ist ein Beispiel für Messinstrumente für emotionale Reaktionen von Versuchspersonen auf Werbung in @escalas_sympathy_2003 zu finden.
 
 
 
@@ -391,9 +391,9 @@ So ist ein Beispiel für Messinstrumente um emotionale Reaktionen von Versuchspe
 >   PSYNDEX - die Datenbank des ZPID für Publikationsnachweise (...) inklusive redaktionell beschriebener Testinstrumente und Interventionsprogramme.^[<https://psyndex.de/> , 2023-05-14]
 
 
-So lieferte ein Suche bei Psyndex mit dem Suchterm *Usability* zu 683 Treffern.[Datum: 2023-05-14]
+So lieferte eine Suche bei Psyndex mit dem Suchterm *Usability* 683 Treffer.^[Datum: 2023-05-14]
 
-Die ersten fünf Treffer waren folgende Fachbeiträgen:
+Die ersten fünf Treffer waren folgende Fachbeiträge:
 
 1. [The influence of design aesthetics in usability testing: Effects on user performance and perceived usability](https://www.sciencedirect.com/science/article/abs/pii/S0003687009001148?via%3Dihub)^[Der Einfluss von ästhetischem Design beim Usability-Testing: Auswirkungen auf Benutzerverhalten und wahrgenommene Usability]
 2. [Perceived software usability and usability-related stress in German craft enterprises](https://doi.org/10.3233/WOR-211257)^[Wahrgenommene Software-Usability und Usability-bezogener Stress in deutschen Handwerksbetrieben]
@@ -413,7 +413,7 @@ Insgesamt lieferte diese kurze Recherche bereits einen vielversprechenden Einsti
 >   🧑‍🎓 Welche Tests darf ich wie benutzen?
 
 :::{.callout-important}
-Kommerzielle Tests müssen von Ihnen käuflich erworben werden oder eine schriftliche Nutzungsgenehmigung durch den Verlag vorliegen, sonst ist die Nutzung nicht erlaubt. Andere, nicht-kommerzielle Tests (z. B. von Gesis) dürfen Sie ohne Rückfrage und ohne Gebühr verwenden. Die Zitationspflicht bleibt davon unberührt.$\square
+Kommerzielle Tests müssen von Ihnen käuflich erworben werden oder es muss eine schriftliche Nutzungsgenehmigung durch den Verlag vorliegen, sonst ist die Nutzung nicht erlaubt. Andere, nicht-kommerzielle Tests (z. B. von Gesis) dürfen Sie ohne Rückfrage und ohne Gebühr verwenden. Die Zitationspflicht bleibt davon unberührt.$\square$
 :::
 
 
@@ -422,7 +422,7 @@ Kommerzielle Tests müssen von Ihnen käuflich erworben werden oder eine schrift
 
 >    🧑‍🎓 Wieso der ganze Stress? Ich denk mir ein paar Fragen aus, und fertig ist der Lack!
 
->    👩‍🏫 Bei nicht-psychologischen Variablen, die einfach zu beboachten sind, so wie z.B. Schuhgröße, ist das vollkommen ok. Bei psychologischen Variablen sollte man besser auf geprüfte Qualität zurückgreifen.
+>    👩‍🏫 Bei nicht-psychologischen Variablen, die einfach zu beobachten sind, so wie z.B. Schuhgröße, ist das vollkommen ok. Bei psychologischen Variablen sollte man besser auf geprüfte Qualität zurückgreifen.
 
 :::{.callout-note}
 Selbst gestrickte (psychologische) Fragebögen sind meist problematisch, man sollte besser auf Instrumente mit geprüfter Qualität zurückgreifen.$\square$
@@ -430,7 +430,7 @@ Selbst gestrickte (psychologische) Fragebögen sind meist problematisch, man sol
 
 
 Verwenden Sie möglichst keine selbst gestrickten Fragebögen/Items für psychologische Persönlichkeitskonstrukte: Gütekriterien eines Tests aus selbst gestrickten Items sind unbekannt oder fragwürdig.
-Verwendet man eigene Messinstrumente (z. B. Fragebögen) so ist man für den Nachweise der Güte selber verantwortlich. Bei publizierten Verfahren kann man sich einfacher auf die Ergebnisse des publizierten Berichts berufen.
+Verwendet man eigene Messinstrumente (z. B. Fragebögen), so ist man für den Nachweis der Güte selber verantwortlich. Bei publizierten Verfahren kann man sich einfacher auf die Ergebnisse des publizierten Berichts berufen.
 
 Es ist z. B. fraglich, ob es sinnvoll/„erlaubt“ ist, einen Mittelwert von selbst gestrickten Items zu bilden: Item 1: „Meine Füße fühlen sich groß an“; Item 2: „Die letzten 10 Filme waren echt cool und die nächsten 10 Songs werden halb-cool sein oder spitze“. Was sagt der Mittelwert dieser beiden Items aus? Schwer zu sagen (nichts?!).
 
@@ -438,7 +438,7 @@ Das Item „Ich glaube, ich habe zwei Arme“ wird sehr „leicht“ sein (d.h. 
 
 Insgesamt ist die Erstellung eines Fragebogens für ein psychologisches Konstrukt ein aufwändiges Unterfangen. In der Regel ist man besser beraten, ein existierendes Verfahren zu suchen/zu verwenden.
 
-Nicht-psychologische Variablen bzw. beobachtbare Dinge sind viel einfacher zu verwenden; hier sind selbst gestrickte Verfahren id.R. kein Problem (z. B. „Welche Automarke fahren Sie?“, „Wie viele Facebook-Freunde haben Sie?“, „Wie viele Kinder haben Sie?“)
+Nicht-psychologische Variablen bzw. beobachtbare Dinge sind viel einfacher zu verwenden; hier sind selbst gestrickte Verfahren i.d.R. kein Problem (z. B. „Welche Automarke fahren Sie?“, „Wie viele Facebook-Freunde haben Sie?“, „Wie viele Kinder haben Sie?“)
 
 
 ### Neue Messinstrumente selber entwickeln
@@ -448,15 +448,15 @@ Hier sind Beispiele für Variablen, die *einfach zu messen* sind, und daher für
 Wissenstests sind ebenfalls häufig gut selber entwickelbar.
 
 
-Die Qualität eines neuen, selbstentwickelten Messinstrument ist zu prüfen.
+Die Qualität eines neuen, selbstentwickelten Messinstruments ist zu prüfen.
 Beispielhaft für einen Wissenstest seien folgende naheliegende Fragen genannt,
 die die Qualität eines Messverfahrens betreffen:
 
-- “Waren die Fragen auch nicht zu schwer? Vielleicht konnte ja niemand, in keiner Gruppe, die Fragen beantworten?"
--  “Waren die Fragen auch nicht zu leicht? Vielleicht haben ja alle Versuchspersonen alle Fragen korrekt beantwortet?”
-- “Wenn alle Fragen auf ein und dasselbe Wissensgebiet abzielen, so sollten die Fragenantworten korrelieren. Tun sie das? Alle? Wie sehr?”
+- „Waren die Fragen auch nicht zu schwer? Vielleicht konnte ja niemand, in keiner Gruppe, die Fragen beantworten?“
+-  „Waren die Fragen auch nicht zu leicht? Vielleicht haben ja alle Versuchspersonen alle Fragen korrekt beantwortet?“
+- „Wenn alle Fragen auf ein und dasselbe Wissensgebiet abzielen, so sollten die Fragenantworten korrelieren. Tun sie das? Alle? Wie sehr?“
 
-Letztlich sind an Wissenstest die gleichen Qualitätsanforderungen zu stellen wie an andere Messinstrumentwe auch, s. @sec-messguete.
+Letztlich sind an Wissenstests die gleichen Qualitätsanforderungen zu stellen wie an andere Messinstrumente auch, s. @sec-messguete.
 
 
 
@@ -482,42 +482,42 @@ und diesen ohne weitere Validierung in der eigenen Studie zu verwenden.
 
 ### ... or translate?
 
-Ein Mittelweg zwischen "Make" (Selber ein neues Instrument entwickeln) und "Buy" (ein existierendes Instrument verwenden) ist "Translate", 
+Ein Mittelweg zwischen "Make" (selber ein neues Instrument entwickeln) und "Buy" (ein existierendes Instrument verwenden) ist "Translate", 
 also ein Instrument in eine andere Sprache zu übersetzen bzw. für diese neue Sprache anzupassen.
-Bei @gudmundsson_guidelines_2009-1 finden sich Hinweise, 
-zum Übersetzen mit hohen Qualitätsstandards eines Instruments in eine andere Sprache übersetzt.
+Bei @gudmundsson_guidelines_2009-1 finden sich Hinweise 
+zum Übersetzen eines Instruments in eine andere Sprache mit hohen Qualitätsstandards.
 
 :::{.callout-note}
-Für die Zwecke einer Seminararbeit ist es ausreichend, Items (z.B. aus dem Englischen) zu übersetzen (z.B. ins Deutsche) und anhang einer Rückübersetzung die Qualität der Übersetzung zu überprüfen.$\square$
+Für die Zwecke einer Seminararbeit ist es ausreichend, Items (z.B. aus dem Englischen) zu übersetzen (z.B. ins Deutsche) und anhand einer Rückübersetzung die Qualität der Übersetzung zu überprüfen.$\square$
 :::
 
 ### Einzelne Items einer Skala entnehmen
 
-Entnimmt man beispielsweise aus einem Extraversionstest ein einzelnen Item, etwa "Ich bin ein Team-Player", lässt man dabei wesentliche Facetten des Konstrukts außen vor.
-Denn die weiteren Facetten von Extraversion würden etwa mit den 10 Items wie "Ich kann schnell gute Stimmung verbreiten" oder " Wenn nichts los ist, langweile ich mich schnell" [@satow_b5t_2011].^[Quelle: <https://www.testarchiv.eu/de/test/9006357>]
+Entnimmt man beispielsweise aus einem Extraversionstest ein einzelnes Item, etwa "Ich bin ein Team-Player", so lässt man dabei wesentliche Facetten des Konstrukts außen vor.
+Denn die weiteren Facetten von Extraversion würden etwa mit Items wie "Ich kann schnell gute Stimmung verbreiten" oder "Wenn nichts los ist, langweile ich mich schnell" erfasst [@satow_b5t_2011].^[Quelle: <https://www.testarchiv.eu/de/test/9006357>]
 
 Daher ist es problematisch, aus einer Skala nur einen Teil der Items zu entnehmen, um das Konstrukt, auf das die komplette Skala abzielt, zu messen.
 Entnimmt man nur einen Teil der Items,
-so ist die Messgüte dieser Adhoc- oder Teilskala unbekannt.
+so ist die Messgüte dieser Ad-hoc- oder Teilskala unbekannt.
 
 Ein (Behelfs-)Ausweg kann darin bestehen,
-Studien zu zitieren, die diese Adhoc-Skala verwendet haben, und damit einen Effekt finden konnten.
+Studien zu zitieren, die diese Ad-hoc-Skala verwendet haben und damit einen Effekt finden konnten.
 
 
 
 
-### Tipps wie man ein Messinstrument findet
+### Tipps, wie man ein Messinstrument findet
 
 
 Anstelle eines Fazits folgt hier eine kurze Zusammenfassung in Form von Tipps,
 wie man ein geeignetes Messinstrument finden kann:
 
 
-1. Nicht immer sind Messinstrumente für Ihren Zweck eigenständig publiziert. Stattdessen sind sie Teil einer Studie. Lesen Sie daher *einschlägige Fachartikel* und übernehmen Sie die Messmethode der Autoren
+1. Nicht immer sind Messinstrumente für Ihren Zweck eigenständig publiziert. Stattdessen sind sie Teil einer Studie. Lesen Sie daher *einschlägige Fachartikel* und übernehmen Sie die Messmethode der Autoren.
 
 2. Recherchieren Sie bei einschlägigen wissenschaftlichen *Suchmaschinen* wie Google Scholar, Psyndex oder Elicit nach Instrumenten und Fachartikeln.
 
-3. Überlegen Sie, ob Sie einen Fragebogen durch *Verhaltensbeobachtung* ersetzen: Reaktionszeit bei der Wahl einer Alternative, akzeptabler subjektive Kaufpreis, Wissenstest, implizite Verfahren ... Solche Maße können Sie (für die Zwecke der Seminararbeit) ohne Prüfung der Validität einsetzen.
+3. Überlegen Sie, ob Sie einen Fragebogen durch *Verhaltensbeobachtung* ersetzen: Reaktionszeit bei der Wahl einer Alternative, akzeptabler subjektiver Kaufpreis, Wissenstest, implizite Verfahren ... Solche Maße können Sie (für die Zwecke der Seminararbeit) ohne Prüfung der Validität einsetzen.
 
 
 
@@ -537,8 +537,9 @@ Die Güte einer Messung wird in der Psychologie zumeist anhand dreier Kennzahlen
 
 Die Reliabilität von psychologischen (quantitativen) Skalen wird häufig über die sog. *interne Konsistenz* ermittelt.
 
-Es gibt mehrere Formeln zur Schätzung von Konsistenzkoeffizienten Hier sollen nur die am häufigsten verwendete dargestellt werden: Cronbachs Alpha Höhe des Koeffizienten hängt vom Verhältnis der Summe der einzelnen Itemvarianzen ($\sigma_i^2$) zur Gesamtvarianz ($\sigma^2$) des Tests ab.
-Zwei denkbare Extrem-Szenarien sind︎
+Es gibt mehrere Formeln zur Schätzung von Konsistenzkoeffizienten. Hier soll nur die am häufigsten verwendete dargestellt werden: Cronbachs Alpha. Die Höhe des Koeffizienten hängt vom Verhältnis der Summe der einzelnen Itemvarianzen ($\sigma_i^2$) zur Gesamtvarianz ($\sigma^2$) des Tests ab.
+Zwei denkbare Extrem-Szenarien sind:
+
 - Itemvarianzen hoch und Itemkovarianzen gering: Cronbach-alpha-Koeffizient *niedrig* ︎
 - Itemvarianzen niedrig und die Itemkovarianzen hoch: Cronbach-alpha-Koeffizient *hoch*.
 
@@ -548,13 +549,13 @@ Zwei denkbare Extrem-Szenarien sind︎
 ### Cronbachs Alpha
 Cronbachs Alpha ist ein gebräuchliches Maß der Reliabilität einer Skala,
 genauer der internen Konsistenz [@Buhner2011].
-Der Kennwert hat einen Wertebereich von 0 bis 1, wobei höhere Werte eine hörere Reliabilität anzeigen.
+Der Kennwert hat einen Wertebereich von 0 bis 1, wobei höhere Werte eine höhere Reliabilität anzeigen.
 Einfach ausgedrückt kann man den Kennwert als ein Maß der mittleren Korrelation der Items untereinander verstehen.
 Werte ab .7 werden mitunter als akzeptabel und ab .8 als gut eingeschätzt [@tavakol_making_2011].$\square$
 :::
 
 In der Regel macht es *wenig* Sinn, Cronbachs Alpha in der eigenen Stichprobe zu berechnen.
-Der Grund liegt in der kleineren Stichprobe Ihrer Studie im Vergleich zur Validierungsstichprobe des Messintruments.
+Der Grund liegt in der kleineren Stichprobe Ihrer Studie im Vergleich zur Validierungsstichprobe des Messinstruments.
 Würde man diesen (oder jeden beliebigen anderen) Kennwert in einer kleineren anstelle einer größeren Stichprobe berechnen, so erhielte man einen ungenaueren ("verrauschten") Kennwert.
 
 Eine Ausnahme von dieser Regel ist, wenn Ihre Stichprobe groß ist oder wenn Sie ein bisher ungeprüftes Instrument verwenden.
@@ -571,7 +572,7 @@ entsprechende Koeffizienten zu berechnen (mit dem Befehl `alpha`); s. [hier](htt
 
 Für die Objektivität wird meist keine Kennzahl angegeben.
 Man geht davon aus, dass die Objektivität hinreichend gegeben ist.
-Die Beschreibung des Vorgehens während der Datenerhebung kann dazu weiter Aufschluss geben.
+Die Beschreibung des Vorgehens während der Datenerhebung kann dazu weiteren Aufschluss geben.
 
 
 
@@ -594,7 +595,7 @@ Bei einem Wissenstest wird - wie in einer Klausur in der Schule - die Richtigkei
 
 ### Implizites Messen
 
-Zur Messung von sozialpsychologischen oder persönlichkeitspsychologischen Konstrukten wird häufig auf eines von zwei Operationalisierungsarten zurückgegriffen:
+Zur Messung von sozialpsychologischen oder persönlichkeitspsychologischen Konstrukten wird häufig auf eine von zwei Operationalisierungsarten zurückgegriffen:
 
 1. Selbsteinschätzung via (psychometrisch fundiertem) Fragebogen (explizite Messung)
 2. Leistungstests oft in Form von reaktionszeitbasierten Tests (implizite Messung)
@@ -618,7 +619,7 @@ Typische Anwendung ist die Messung von Vorurteilen.
 
 [Psytoolkit](https://www.psytoolkit.org/) erlaubt es, psychologische Experimente inkl. Reaktionszeit-Messungen zu entwickeln, kostenlos. Die Studien können direkt über die Plattform online gestellt werden.
 
-Die Reaktionszeitsmessungen müssen mit einer Skriptsprache geschrieben werden, aber es gibt von viele Beispiele (inkl. deren Skripte), die man einfach kopieren kann. Die Experimente können im Browser durchgeführt werden.
+Die Reaktionszeitmessungen müssen mit einer Skriptsprache geschrieben werden, aber es gibt viele Beispiele (inkl. deren Skripte), die man einfach kopieren kann. Die Experimente können im Browser durchgeführt werden.
 
 
 [Hier gibt’s ein Tutorial](https://www.psytoolkit.org/lessons/project.html).
@@ -626,7 +627,7 @@ Die Reaktionszeitsmessungen müssen mit einer Skriptsprache geschrieben werden, 
 
 
 :::{#exr-implizit}
-1. Wählen Sie ein Instrument zur Messung Reaktionszeit aus der [Liste von PsyToolkit](https://www.psytoolkit.org/experimentlibrary/#exps).
+1. Wählen Sie ein Instrument zur Messung der Reaktionszeit aus der [Liste von PsyToolkit](https://www.psytoolkit.org/experimentlibrary/#exps).
 
 2. Probieren Sie das Instrument aus.
 
@@ -640,7 +641,7 @@ Die Reaktionszeitsmessungen müssen mit einer Skriptsprache geschrieben werden, 
     
     d. Korrelate
     
-    e. Forschungstand (z.B. Anzahl und Qualität der Befunde zu(un)gunsten des Instruments)
+    e. Forschungsstand (z.B. Anzahl und Qualität der Befunde zu(un)gunsten des Instruments)
     
     f. Beispielhafte Hypothese für dieses Instrument
     
@@ -653,13 +654,13 @@ Die Reaktionszeitsmessungen müssen mit einer Skriptsprache geschrieben werden, 
 
 :::{#def-stimulus}
 ### Stimulus
-Ein Stimulus (Plural: Stimuli) ist ein Objekt oder ein Ereignis für das die Reaktion (einer Versuchsperson) gemessen wird.$\square$
+Ein Stimulus (Plural: Stimuli) ist ein Objekt oder ein Ereignis, für das die Reaktion (einer Versuchsperson) gemessen wird.$\square$
 :::
 
 Stimuli werden nicht gemessen, sind aber (u.U.) auch  *Operationalisierungen* eines Konstrukts (das ist die Verbindung zu Messungen).
 
 :::{#exm-stimulus}
-Im Rahmen einer Studis soll positive Stimmung (in den Versuchspersonen) induziert werden. Dazu werden die Versuchspersonen instruiert, 6 Erlebnisse aufzuschreiben, in denen ihnen etwas gut gelungen ist.$\square$
+Im Rahmen einer Studie soll positive Stimmung (in den Versuchspersonen) induziert werden. Dazu werden die Versuchspersonen instruiert, 6 Erlebnisse aufzuschreiben, in denen ihnen etwas gut gelungen ist.$\square$
 :::
 
 In @exm-stimulus dient die Instruktion als Operationalisierung für das Konstrukt "positive Stimmung".
@@ -669,7 +670,7 @@ Beispiele für Stimuli sind Bilder, Töne oder Instruktionen.
 
 ### Bilder und Töne
 
-Eine in der experimentellen Psychologie häufig eingesetzte Sammlung an Bildern ist der *International affective picture system (IAPS)*  [@Lang1997] oder, neuer, die *Open Affective Standardized Image Set (OASIS)*  [@kurdi_introducing_2017].
+Eine in der experimentellen Psychologie häufig eingesetzte Sammlung an Bildern ist das *International Affective Picture System (IAPS)*  [@Lang1997] oder, neuer, das *Open Affective Standardized Image Set (OASIS)*  [@kurdi_introducing_2017].
 [Hier](https://psychology.stackexchange.com/questions/7736/is-there-any-good-alternative-to-the-international-affective-picture-system-iap) werden Alternativen zum IAPS vorgestellt.
 
 Für Töne gibt es ähnliche Sammlungen [@redondo_affective_2008, @yang_affective_2018];
@@ -731,8 +732,8 @@ Quelle: Jana Kahr und Tanja Beck
 ::::
 ### Animationen
 
-Für einige Forschungszwecke eignen sich Anminationen, etwa von Datenvisualisierung.
-Online finden sich viele Beispiele für animierte Diagramme, sowohl in Form von GIF-Bildern oder Web-Diagrammen^[zumeist auf Basis von JavaScript], die im Browser dynamisch bzw. animiert laufen.^[Das ist praktisch, weil es keine zusätzliche Software erfordert.] 
+Für einige Forschungszwecke eignen sich Animationen, etwa von Datenvisualisierungen.
+Online finden sich viele Beispiele für animierte Diagramme, sowohl in Form von GIF-Bildern als auch Web-Diagrammen^[zumeist auf Basis von JavaScript], die im Browser dynamisch bzw. animiert laufen.^[Das ist praktisch, weil es keine zusätzliche Software erfordert.] 
 
 Zeitverläufe eignen sich vergleichsweise gut für Animationen.
 
@@ -742,7 +743,7 @@ Man kann sich aber selber Animationen erstellen.
 
 Visualisieren wir den Verlauf der Temperatur in New York (Datensatz `airquality`).
 
-Das R-Paket `gganimate` erstellt eine große Zahl von `ggplot`-Diagrammen, von denen jeweils eines als Bild im "Film" einer Animation gezeigt wird. Man kann die Bildern dann als GIF-Bild speichern.
+Das R-Paket `gganimate` erstellt eine große Zahl von `ggplot`-Diagrammen, von denen jeweils eines als Bild im "Film" einer Animation gezeigt wird. Man kann die Bilder dann als GIF-Bild speichern.
 
 
 Zuerst die statische Variante des Diagramms, das wir mit `ggplot` erstellen:
@@ -816,7 +817,7 @@ diagram2
 Für jeden Wert von `frame` wird ein eigenes Bild - ähnlich zu einem Video - erstellt.
 
 
-Das ggplot-Objekt können wir jetzt einfach in ein Plotly-Objekt übersetzen lassen, s. @ fig-plotly2.
+Das ggplot-Objekt können wir jetzt einfach in ein Plotly-Objekt übersetzen lassen, s. @fig-plotly2.
 
 ```{r}
 #| label: fig-plotly2
@@ -829,7 +830,7 @@ was auch nicht so schwierig ist, s. @fig-plotly3.
 
 ```{r}
 #| label: fig-plotly3
-#| fig-cap: Plotly-Diagramm mit Ploty-Syntax, ohne Ggplot
+#| fig-cap: Plotly-Diagramm mit Plotly-Syntax, ohne ggplot
 gapminder %>%
   plot_ly(
     x = ~gdpPercap, 
@@ -857,7 +858,7 @@ So bietet das R-Paket `dygraphs` interaktive - aber nicht animierte - Diagramme,
 
 ```{r}
 #| label: fig-dygraph
-#| fig-cap: Animation mit dygraph
+#| fig-cap: Animation mit dygraphs
 airquality %>% 
   select(Day, Temp, Month) %>% 
   pivot_wider(values_from = Temp, names_from = Month) %>% 
@@ -866,7 +867,7 @@ airquality %>%
 ```
 
 
-Neu dabei ist [Observable](https://observablehq.com/@slopp/observable-for-r-users), womit auch browserbasierte Diagramme erstellt werden können. Eigentlich ist es ein JavaScript-Tool, aber es gibt eine R-Anbindung, [RObservalbe](https://cran.r-project.org/web/packages/robservable/vignettes/introduction.html), s. @fig-robs.
+Neu dabei ist [Observable](https://observablehq.com/@slopp/observable-for-r-users), womit auch browserbasierte Diagramme erstellt werden können. Eigentlich ist es ein JavaScript-Tool, aber es gibt eine R-Anbindung, [robservable](https://cran.r-project.org/web/packages/robservable/vignettes/introduction.html), s. @fig-robs.
 
 ```{r}
 #| label: fig-robs
@@ -919,8 +920,8 @@ Eine statische Version dieser Quellen kann hier heruntergeladen werden.
 Sehen Sie sich die [Online-Zotero-Gruppe für psychometrisch fundierte Skalen an](https://www.zotero.org/groups/5127475/psychometric-scales). 
 Prüfen Sie, ob Skalen für Sie nützlich sind (und nutzen Sie sie). 
 Diese Liste an Skalen ist ein *kollaboratives Projekt*: 
-Sie können Sie kostenlos nutzen, aber es funktioniert nur, wenn auch Skalen beigetragen  (hochgeladen) werden.
-Tragen Sie also Ihrerseits weitere psychmetrische Skalen in diese Zotero-Grupp ein.
+Sie können sie kostenlos nutzen, aber es funktioniert nur, wenn auch Skalen beigetragen  (hochgeladen) werden.
+Tragen Sie also Ihrerseits weitere psychometrische Skalen in diese Zotero-Gruppe ein.
 :::
 
 
@@ -928,10 +929,10 @@ Tragen Sie also Ihrerseits weitere psychmetrische Skalen in diese Zotero-Grupp e
 ### Konsumentenforschung
 
 
-So ist ein Beispiel für Messinstrumente um emotionale Reaktionen von Versuchspersonen auf Werbung in @escalas_sympathy_2003 zu finden.
+So ist ein Beispiel für Messinstrumente für emotionale Reaktionen von Versuchspersonen auf Werbung in @escalas_sympathy_2003 zu finden.
 Skalen für Kundenzufriedenheit und Kaufabsicht finden sich etwa bei @maxham_longitudinal_2002 oder bei @grewal_effects_1998.
 @graf_measuring_2018 messen *cognitive fluency*, das sie als ein "subjective feeling of easy or difficulty associated with any type of mental processing" definieren (S. 394).
-So könnte etwa die "kognitive Leichtigkeit" mit der ein (Werbe-)Diagramm mental verarbeitet wird,
+So könnte man etwa die "kognitive Leichtigkeit", mit der ein (Werbe-)Diagramm mental verarbeitet wird,
 mit der Subskala *Perceptual Fluency* messen, die als semantisches Differenzial mit 5 Items aufgebaut ist (vgl. S. 400).
 
 
@@ -943,10 +944,10 @@ Die Evaluation technischer Geräte beleuchtet in der psychologischen Forschung h
 
 
 Ein verbreitetes Verfahren, um die Usability von technischen Geräten oder Systemen zu quantifizieren,
-ist die *System Usability Scale* (SUS) [@bangor_empirical_2008; lewis_system_2018].
+ist die *System Usability Scale* (SUS) [@bangor_empirical_2008; @lewis_system_2018].
 Die SUS ist technologieunabhängig und daher breit einsetzbar.
 
-Eine Version der SUS-Items lauten:
+Eine Version der SUS-Items lautet:
 
 
 1. Ich kann mir sehr gut vorstellen, das System regelmäßig zu nutzen.
@@ -980,8 +981,8 @@ Um die Items für ein bestimmtes System anzupassen, sind (geringfügige) Änderu
 ### Wissenstest bei Instruktionssystemen
 
 
-Präsentiert man den Versuchspersonen ein System, das Ihnen helfen soll, etwas zu lernen,
-so sind Wissenstest eine einfache und sinnvolle Art, die AV zu operationalisieren.
+Präsentiert man den Versuchspersonen ein System, das ihnen helfen soll, etwas zu lernen,
+so sind Wissenstests eine einfache und sinnvolle Art, die AV zu operationalisieren.
 
 
 
@@ -990,18 +991,18 @@ so sind Wissenstest eine einfache und sinnvolle Art, die AV zu operationalisiere
 
 
 Um Messinstrumente für eine eigene Studie zu finden, ist es häufig nützlich,
-ähnliche, bereits veröffentlichte Studien zu begutachten, und die Messverfahren, 
+ähnliche, bereits veröffentlichte Studien zu begutachten und die Messverfahren, 
 die sich in diesen Studien bewährt haben, zu verwenden.
 So berichten @song_uncanny_2022 in [Abschnitt 4.5, Messinstrumente](https://www.tandfonline.com/doi/full/10.1080/10447318.2022.2121038?src=) 
 über folgende Instrumente zur Messung der AV:
 
 
 Um die "*Unheimlichkeit*" (eeriness) des Umgangs mit dem Roboter zu messen,
-wurden das entsprechende Semantische Differenzial aus der Studie von @ho_revisiting_2010 übernommen.
-In letzter Studie finden sich weitere Messinstrumente [vgl. Volltext hier](http://macdorman.com/kfm/writings/pubs/Ho2010UncannyValleyIndices.pdf):
+wurde das entsprechende semantische Differenzial aus der Studie von @ho_revisiting_2010 übernommen.
+In letzterer Studie finden sich weitere Messinstrumente [vgl. Volltext hier](http://macdorman.com/kfm/writings/pubs/Ho2010UncannyValleyIndices.pdf):
 *perceived humanness*, *warmth*, *eeriness* und *attractiveness.*
 
-Zweitens wurde das *Vertrauen* in den Robotern mittels vier Items (Likert-Skala mit  7 Stufen) gemessen.
+Zweitens wurde das *Vertrauen* in den Roboter mittels vier Items (Likert-Skala mit  7 Stufen) gemessen.
 Ein Beispiel-Item lautet: "I find the chatbot to be benevolent" mit den Polen 1 = completely disagree  und 7 = completely agree.
 Die Skala stammt wiederum aus der Studie von @al-natour_adoption_2011 [Volltext hier](https://www.researchgate.net/profile/Sameh-Al-Natour/publication/220580434_The_Adoption_of_Online_Shopping_Assistants_Perceived_Similarity_as_an_Antecedent_to_Evaluative_Beliefs/links/0deec521a214ec8489000000/The-Adoption-of-Online-Shopping-Assistants-Perceived-Similarity-as-an-Antecedent-to-Evaluative-Beliefs.pdf?_sg%5B0%5D=started_experiment_milestone&origin=journalDetail&_rtd=e30%3D).
 Auch in dem Paper finden sich noch einige nützliche weiterführende Hinweise.
@@ -1009,7 +1010,7 @@ Auch in dem Paper finden sich noch einige nützliche weiterführende Hinweise.
 Drittens wurde die *Bereitschaft, den Roboter weiter zu verwenden* mit einem Single-Item-Ansatz gemessen:
 "I would be willing to use the virtual assistant again" (7 Stufen von "stimme überhaupt nicht zu" bis "stimme voll und ganz zu", auf Englisch).
 
-Die Autoren berichten, dass sie die Instrumente vorab auf psychometrische Qualität hin untersucht haben und bereichten akzeptable Ergebnisse.
+Die Autoren berichten, dass sie die Instrumente vorab auf psychometrische Qualität hin untersucht haben und berichteten akzeptable Ergebnisse.
 
 
 
@@ -1036,11 +1037,11 @@ Die Items sind in [Tabelle 1 des Papers](https://www.tandfonline.com/doi/full/10
 
 Sucht man bei [elicit](elicit.org) nach Artikeln mit dem Prompt *how to measure to attitude of people towards artificial intelligence?* so findet man eine [nützliche Auswahl an Papers](https://elicit.org/search?q=how+to+measure+to+attitude+of+people+towards+artificial+intelligence%3F&token=01H1AD687NN72CS75C1QHMWBZW).
 
-@suh_development_2022 listen etwa eine Reihe von Instrumten auf ([Tabelle 1](https://journals.sagepub.com/doi/10.1177/21582440221100463)), die die Einstellung gegenüber KI messen.
-Im Anhang des Papers listen Sie die Items, geordnet nach Subskalen, auf.
+@suh_development_2022 listen etwa eine Reihe von Instrumenten auf ([Tabelle 1](https://journals.sagepub.com/doi/10.1177/21582440221100463)), die die Einstellung gegenüber KI messen.
+Im Anhang des Papers listen sie die Items, geordnet nach Subskalen, auf.
 
 
-@venkatesh_technology_2008 stellen eine überarbeitete Version des *Technology Acceptance Models* bereit (inkl. items im [Anhang](https://zenodo.org/record/895412)).
+@venkatesh_technology_2008 stellen eine überarbeitete Version des *Technology Acceptance Models* bereit (inkl. Items im [Anhang](https://zenodo.org/record/895412)).
 
 
 Eine weitere Möglichkeit stellt der *Computer Attitude Questionnaire (CAQ)* dar, 
@@ -1056,15 +1057,15 @@ tests_tab <-
   tibble::tribble(
     ~Nr,   ~Kürzel,                                                        ~Name,           ~Bezugsquelle,                                                                            ~Beschreibung,
      1L,    "MAAS",                  "Mindfulness Attention and Awareness Skala", "zpid, online, Journal",                                          "Fragebogen zu „mindlessness“ bzw. Achtsamkeit",
-     2L, "BIS/BAS",                "Behavioral Inhibition/ Activition System FB",         "zpid, Journal",                                                "Ein alternatives Persönlichkeits-System",
-     3L,      "AQ",                            "Deutscher Aggressionsfragebogen",                 "gesis",                                                                 "Messung von Aggresison",
+     2L, "BIS/BAS",                "Behavioral Inhibition/ Activation System FB",         "zpid, Journal",                                                "Ein alternatives Persönlichkeits-System",
+     3L,      "AQ",                            "Deutscher Aggressionsfragebogen",                 "gesis",                                                                 "Messung von Aggression",
      4L,     "B5T",                                              "Big Five Test",                  "zpid",                                       "Das am besten untersuchte Persönlichkeits-System",
      5L,   "BDI-S",                      "Becks Depressions-Inventar-Simplified",    "zpid, ResearchGate",                      "Einer der bekanntesten Depressions-Tests in vereinfachter Version",
-     6L,    "DISG",                           "Psycholog-Persönlichkeits-System",            "Buchhandel", "Einer in der dt. Wirtschaft am häufigsten eingesetzten Verfahren; Qualität zweifelhaft",
+     6L,    "DISG",                           "Psycholog-Persönlichkeits-System",            "Buchhandel", "Eines der in der dt. Wirtschaft am häufigsten eingesetzten Verfahren; Qualität zweifelhaft",
      7L,     "EI4",                      "Emotionale Intelligenz in 4 Bereichen",                "Online",                                                "Das „Mode-Thema“ Emotionale Intelligenz",
      8L,      "I8",                            "Impulsives Verhalten in 8 Items",                 "gesis",                 "Impulskontrolle etc. sind zentrale Forschungsthemen im Moment (immer?)",
      9L,     "Pos",                                         "Positivitäts-Skala",                "Online",                                         "Metakonstrukt zu Wohlbefinden, Optimismus etc.",
-    10L,     "SES",                                           "Selbstwertkskala",          "Researchgate",                                                       "Zentrale Persönlichkeitsvariable",
+    10L,     "SES",                                           "Selbstwertskala",          "Researchgate",                                                       "Zentrale Persönlichkeitsvariable",
     11L,     "SWE",                        "Selbstwirksamkeits-Erwartungs-Skala",                  "zpid",                                                       "Zentrale Persönlichkeitsvariable",
     12L,  "AISS-d", "Deutsche Version des Arnett Inventory of Sensation Seeking",                 "gesis",                                                        "Warum suchen manche den „Kick“?",
     13L,     "NFA",                                            "Need for Affect",                "online",                                                                       "Some like it hot",
@@ -1077,7 +1078,7 @@ tests_tab
 
 ### State-Tests
 
-Tests, die Zustände, also kurzzeitige Befindlichkeiten, messen bezeichnet man als Tests für *States*.
+Tests, die Zustände, also kurzzeitige Befindlichkeiten, messen, bezeichnet man als Tests für *States*.
 
 Beispiele für solche Tests sind:
 
