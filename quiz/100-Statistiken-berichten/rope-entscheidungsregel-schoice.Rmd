@@ -12,7 +12,7 @@ Answerlist
 
 Solution
 ========
-Die Merkregel im Kapitel lautet: "Schneidet ROPE mit dem Berg, dem roten, dann Verwerfen ist verboten!" Im Umkehrschluss gilt: Schneidet ROPE die Posteriori-Verteilung (den "Berg") *nicht* - wie hier, bei 0% Überlappung -, dann ist das Verwerfen der Praktischnullhypothese erlaubt. Das Kapitel zieht genau diesen Schluss: "Die Nullhypothese ist also für praktische Zwecke auszuschließen."
+Die Merkregel im Kapitel lautet: "Schneidet ROPE den Berg, den blauen, ist dem Verwerfen nicht zu trauen!" Im Umkehrschluss gilt: Schneidet ROPE die Posteriori-Verteilung (den "Berg") *nicht* - wie hier, bei 0% Überlappung -, dann ist das Verwerfen der Praktischnullhypothese erlaubt. Das Kapitel zieht genau diesen Schluss: "Die Nullhypothese ist also für praktische Zwecke auszuschließen."
 
 Zu den Distraktoren:
 

@@ -575,7 +575,7 @@ Wobei man schon im Methodenteil ROPE definieren sollte, dann müsste man das hie
 Merkhilfe zur Entscheidung mit ROPE:
 
 
->   Schneidet sich ROPE mit dem Berg, dem roten, dann Verwerfen ist verboten!
+>   Schneidet ROPE den Berg, den blauen, ist dem Verwerfen nicht zu trauen!
 
 
 Mit "Verwerfen" ist das Verwerfen der "Praktisch-Null-Hypothese" gemeint.
