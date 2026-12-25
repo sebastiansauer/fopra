@@ -169,7 +169,8 @@ diese Streuung nennt man Rauschen oder Fehlerstreuung.$\square$
 ```{r}
 #| echo: false
 #| label: fig-signal-noise
-#| fig-cap: Signal (Mittelwertsdifferenz, Dreieck) und Rauschen (Streuung innerhalb der Geschlechter, Streuung der Punkte)
+#| fig-cap: "Signal (Mittelwertsdifferenz, senkrechter Strich zwischen den Rauten) und Rauschen (Streuung innerhalb der Geschlechter, Streuung der Punkte)"
+#| fig-alt: "Zwei Punktwolken nebeneinander, Körpergröße von Männern und Frauen. Rauten markieren die Mittelwerte; der Mittelwert der Männer liegt gut 16 cm höher. Die Punkte streuen in beiden Gruppen deutlich."
 
 library(pradadata)
 data("wo_men")
@@ -184,29 +185,33 @@ w2_summ <-
   group_by(sex) %>% 
   summarise(height = mean(height))
 
-effsize <- round(w2_summ$height[1] - w2_summ$height[2], 2)
+effsize <- w2_summ$height[1] - w2_summ$height[2]
 
 w2 %>% 
-  ggplot(aes(x = sex, y = height, color = sex)) +
-  geom_hline(aes(yintercept = height), data = w2_summ, linetype = "dashed",
-             color = mittelgrau) +
-  geom_jitter(width = 0.2) +
+  ggplot(aes(x = sex, y = height)) +
+  referenzlinie(yintercept = w2_summ$height) +
+  geom_jitter(aes(color = sex, shape = sex), width = 0.2) +
   stat_summary(
     geom = "point",
-    fun.y = "mean",
-    shape = 24,
-    size = 7,
-    color = "black"
+    fun = "mean",
+    shape = 23,
+    size = 6,
+    fill = "white",
+    color = fast_schwarz
   ) +
   annotate("segment",
            x = 1.5,
            xend = 1.5,
            y = w2_summ$height[1],
            yend = w2_summ$height[2],
-           size = 2) +
-  theme(legend.position = "none") +  # Gruppen stehen schon an der x-Achse
-  labs(title = paste0("Die Größe des Effekts beträgt ", effsize, " cm."),
-       caption = "Die Dreiecke zeigen die Mittelwerte pro Gruppe.")
+           color = fast_schwarz,
+           linewidth = 1.5) +
+  referenz_text(x = 1.53, y = mean(w2_summ$height), hjust = 0, fontface = "bold",
+                label = sprintf("%.1f cm", effsize)) +
+  scale_x_discrete(labels = c(man = "Männer", woman = "Frauen")) +
+  scale_shape_manual(values = gruppen_formen[1:2]) +
+  labs(x = NULL, y = "Körpergröße (cm)") +
+  theme(legend.position = "none")  # Gruppen stehen schon an der x-Achse
 
 ```
 

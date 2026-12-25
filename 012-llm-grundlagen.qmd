@@ -70,7 +70,7 @@ Die Ausgabe des Modells ist also zunächst kein Satz, sondern eine Wahrscheinlic
 #| code-summary: "R-Code zum Diagramm"
 #| fig-width: 8
 #| fig-height: 3.5
-#| fig-cap: "Wahrscheinlichkeiten für das nächste Token nach \"Die Versuchsperson drückte auf den ...\" (erfundene Zahlen, Auswahl von fünf Tokens)"
+#| fig-cap: "\"Knopf\" ist am wahrscheinlichsten, aber nicht sicher: Wahrscheinlichkeiten für das nächste Token nach \"Die Versuchsperson drückte auf den ...\" (erfundene Zahlen, Auswahl von fünf Tokens)"
 #| fig-alt: "Balkendiagramm mit fünf möglichen nächsten Tokens. Knopf hat mit 60 Prozent die höchste Wahrscheinlichkeit, es folgen Schalter mit 22, Button mit 13, Hebel mit 5 und Mond mit unter 1 Prozent."
 # Rohwerte ("Logits"), die das Modell den Tokens gibt:
 logits <- c(Knopf = 3, Schalter = 2, Button = 1.5, Hebel = 0.5, Mond = -2)
@@ -86,12 +86,11 @@ d <- data.frame(
 )
 
 ggplot(d, aes(x = p, y = token)) +
-  geom_col(fill = mittelgrau, width = 0.7) +
+  geom_col(width = 0.7) +
   geom_text(aes(label = prozent(p)), hjust = -0.2) +
-  scale_x_continuous(labels = prozent, limits = c(0, 0.7)) +
-  labs(title = "\"Knopf\" ist am wahrscheinlichsten, aber nicht sicher",
-       x = "Wahrscheinlichkeit", y = NULL) +
-  theme_med(plot_medium(), grid = "v")
+  scale_x_continuous(limits = c(0, 0.7)) +
+  labs(x = "Wahrscheinlichkeit", y = NULL) +
+  theme_balken(liegend = TRUE)
 ```
 
 Intern vergibt das Modell zunächst Rohwerte, die *Logits*: je höher, desto passender das Token.
@@ -177,7 +176,7 @@ Echte Karten haben nicht zwei, sondern Hunderte bis Tausende von Dimensionen.
 #| code-summary: "R-Code zum Diagramm"
 #| fig-width: 8
 #| fig-height: 4.5
-#| fig-cap: "Eine Landkarte der Bedeutungen mit nur zwei Dimensionen (erfundene Koordinaten)"
+#| fig-cap: "Verwandte Wörter liegen nahe beieinander: eine Landkarte der Bedeutungen mit nur zwei Dimensionen (erfundene Koordinaten)"
 #| fig-alt: "Streudiagramm mit neun Wörtern in drei Haufen: Angst, Furcht und Panik liegen beieinander, ebenso Stuhl, Tisch und Sofa sowie Hund, Katze und Pferd."
 karte <- data.frame(
   wort   = c("Angst", "Furcht", "Panik", "Stuhl", "Tisch", "Sofa",
@@ -193,9 +192,7 @@ ggplot(karte, aes(x, y, color = gruppe, shape = gruppe)) +
   scale_color_manual(values = okabe_text[1:3]) +
   scale_x_continuous(limits = c(0, 10), breaks = c(0, 5, 10)) +
   scale_y_continuous(limits = c(0, 10), breaks = c(0, 5, 10)) +
-  labs(title = "Verwandte Wörter liegen nahe beieinander",
-       x = "Dimension 1", y = "Dimension 2") +
-  theme_med(plot_medium()) +
+  labs(x = "Dimension 1", y = "Dimension 2") +
   theme(legend.position = "none")
 ```
 
@@ -387,28 +384,25 @@ Eine hohe Temperatur gibt auch unwahrscheinlichen Tokens eine Chance, die Texte 
 #| code-summary: "R-Code zum Diagramm"
 #| fig-width: 8
 #| fig-height: 3.8
-#| fig-cap: "Dieselben Rohwerte bei drei Temperaturen (erfundene Zahlen)"
-#| fig-alt: "Drei Balkendiagramme nebeneinander. Bei Temperatur 0,5 hat Knopf 84 Prozent, bei Temperatur 1 sind es 60 Prozent, bei Temperatur 2 nur noch 41 Prozent, und die anderen Tokens holen auf."
+#| fig-cap: "Je höher die Temperatur, desto flacher die Verteilung: dieselben Rohwerte bei drei Temperaturen (erfundene Zahlen)"
+#| fig-alt: "Drei Balkendiagramme nebeneinander. Bei Temperatur 0.5 hat Knopf 84 Prozent, bei Temperatur 1 sind es 60 Prozent, bei Temperatur 2 nur noch 41 Prozent, und die anderen Tokens holen auf."
 temperaturen <- c(0.5, 1, 2)
 
 d_temp <- do.call(rbind, lapply(temperaturen, function(t) {
   data.frame(
     token = factor(names(logits), levels = rev(names(logits))),
     p = softmax(logits, temperatur = t),
-    temperatur = paste("Temperatur", format(t, decimal.mark = ","))
+    temperatur = paste("Temperatur", format(t))
   )
 }))
 
 ggplot(d_temp, aes(x = p, y = token)) +
-  geom_col(fill = mittelgrau, width = 0.7) +
-  geom_text(aes(label = prozent(p)), hjust = -0.15, size = 3.5) +
+  geom_col(width = 0.7) +
+  geom_text(aes(label = prozent(p)), hjust = -0.15) +
   facet_wrap(~ temperatur) +
-  scale_x_continuous(labels = prozent, limits = c(0, 1.05),
-                     breaks = c(0, 0.5, 1)) +
-  labs(title = "Je höher die Temperatur, desto flacher die Verteilung",
-       x = "Wahrscheinlichkeit", y = NULL) +
-  theme_med(plot_medium(), grid = "v") +
-  theme(panel.spacing = unit(2, "lines"))
+  scale_x_continuous(limits = c(0, 1.15)) +
+  labs(x = "Wahrscheinlichkeit", y = NULL) +
+  theme_balken(liegend = TRUE)
 ```
 
 In Chatbots können Sie die Temperatur meist nicht einstellen, der Anbieter legt sie fest.

@@ -212,6 +212,7 @@ y_label_nach_oben <- function(plot) {
 
 tufte_streu <- function(plot) {
   if (!isTRUE(getOption("tufte_streu", TRUE))) return(plot)
+  if (isTRUE(plot@meta$tufte_aus)) return(plot)  # Opt-out: "+ tufte_aus()"
   if (inherits(plot@coordinates, "CoordFlip")) return(plot)
   # Achse ohne Beschriftung (theme_void() bei DAGs und Schemazeichnungen,
   # Intervall-Diagramm mit laufender Nummer): kein Streudiagramm
@@ -238,9 +239,7 @@ tufte_streu <- function(plot) {
   rug_seiten <- if (hex) "" else "bl"
   # (graue Fuellskala fuer Hex-Fliesen: globale Default-Skala, s. "Standard-Skalen")
   # Liniendiagramm nur ohne Flaechen-Layer (Flaechen/Dichten = berechnete Formen)
-  # und ohne Opt-out per "+ tufte_aus()"
   linie_ok <- isTRUE(getOption("tufte_linie", TRUE)) &&
-    !isTRUE(plot@meta$tufte_aus) &&
     !any(gtypes %in% c("GeomArea", "GeomRibbon", "GeomDensity", "GeomPolygon"))
   if (is.null(res) && linie_ok) {
     res <- .tufte_layer_daten(plot, c("GeomLine", "GeomPath"))
@@ -575,7 +574,82 @@ if (requireNamespace("ggpubr", quietly = TRUE)) {
                                       identical(fun, gghistogram_core))
                                     "white" else .(dunkelgrau)),
                    fill = mittelgrau)
+  # Mittelwertslinie im Histogramm (add = "mean"): sonst weiss wie der Balkenrand
+  .hist <- get("gghistogram", envir = asNamespace("ggpubr"))
+  formals(.hist)$add.params <- list(color = fast_schwarz, linetype = "dashed")
+  utils::assignInNamespace("gghistogram", .hist, ns = "ggpubr")
 }
+
+# --- Ergaenzung dieses Buchs: weitere Pakete mit eigenen Farben und Themes ---
+# see (plot(parameters()), plot(hdi()), ...), ggstatsplot und bayesplot nutzen
+# hier dieselben Farben und dasselbe Theme wie alle Abbildungen; der sichtbare
+# Lehrcode bleibt dabei unveraendert. Greift erst, wenn das Paket geladen wird.
+.beim_laden <- function(paket, f) {
+  if (isNamespaceLoaded(paket)) f()
+  else setHook(packageEvent(paket, "onLoad"), function(...) f(), action = "replace")
+}
+.formals_setzen <- function(paket, fn, werte) {
+  f <- get(fn, envir = asNamespace(paket))
+  formals(f)[names(werte)] <- werte
+  utils::assignInNamespace(fn, f, ns = paket)
+}
+
+.beim_laden("see", function() {
+  # Buch-Theme statt theme_modern(); nur die Legendenposition wird durchgereicht
+  utils::assignInNamespace("theme_modern", function(..., legend.position = NULL) {
+    if (is.null(legend.position)) ggplot2::theme()
+    else ggplot2::theme(legend.position = legend.position)
+  }, ns = "see")
+  # plot(parameters()): das Vorzeichen zeigt schon die Lage zur Null, also grau
+  utils::assignInNamespace("scale_color_material", function(...)
+    ggplot2::scale_colour_manual(values = rep(dunkelgrau, 20)), ns = "see")
+  # plot(rope()): ROPE als graue Flaeche, damit sie sich vom Intervall abhebt
+  .formals_setzen("see", "plot.see_rope", list(color_rope = mittelgrau))
+})
+
+# plot(summary(correlation())): Orange (negativ) bis Blau (positiv) statt Rot/Blau
+.beim_laden("correlation", function() {
+  fn <- ".visualisation_easycormatrix_scale_fill"
+  original <- get(fn, envir = asNamespace("correlation"))
+  if (!is.null(attr(original, "buchfarben"))) return(invisible())
+  neu <- function(...) utils::modifyList(original(...), list(low = orange, high = blue))
+  attr(neu, "buchfarben") <- TRUE
+  utils::assignInNamespace(fn, neu, ns = "correlation")
+})
+
+.beim_laden("bayesplot", function() {
+  bayesplot::color_scheme_set("gray")
+  bayesplot::bayesplot_theme_set(theme_med(plot_medium()))
+})
+
+.beim_laden("ggstatsplot", function() {
+  punkt <- list(size = 5, color = fast_schwarz)
+  leeres_theme <- quote(ggplot2::theme())
+  .formals_setzen("ggstatsplot", "ggbetweenstats",
+                  list(ggtheme = leeres_theme, centrality.point.args = punkt))
+  .formals_setzen("ggstatsplot", "ggwithinstats",
+                  list(ggtheme = leeres_theme, centrality.point.args = punkt,
+                       centrality.path.args = list(linewidth = trend_linienbreite,
+                                                   color = trendfarbe)))
+  .formals_setzen("ggstatsplot", "gghistostats",
+                  list(ggtheme = leeres_theme,
+                       bin.args = list(color = "white", fill = mittelgrau),
+                       centrality.line.args = list(color = trendfarbe, linetype = "dashed",
+                                                   linewidth = trend_linienbreite)))
+  # Gruppenfarben: Okabe-Ito statt der Palette "gdoc" (Rot, Gelb)
+  if (is.null(attr(ggstatsplot:::.aesthetic_addon, "buchfarben"))) {
+    original <- ggstatsplot:::.aesthetic_addon
+    neu <- function(plot, x, ...) {
+      p <- original(plot, x, ...)
+      skalen <- p@scales$clone()
+      skalen$scales <- Filter(function(s) !"colour" %in% s$aesthetics, skalen$scales)
+      p@scales <- skalen
+      p + scale_colour_gruppen()
+    }
+    attr(neu, "buchfarben") <- TRUE
+    utils::assignInNamespace(".aesthetic_addon", neu, ns = "ggstatsplot")
+  }
+})
 
 # Intervall-Plots von see/bayestestR (plot(hdi()), plot(eti()), plot(rope())):
 # Blau/Orange statt Orange/Blau -- einheitlich fuer alle Intervall-Abbildungen
@@ -646,11 +720,13 @@ achsentext_gross <- function(faktor = 1.4) {
 
 # --- Balkendiagramme (Skill Abschnitt 6) ---
 # Werte stehen am Balken: keine y-Achsenbeschriftung, kein Gitter, keine
-# Legende (der y-Titel bleibt, falls gesetzt)
-theme_balken <- function() {
+# Legende (der y-Titel bleibt, falls gesetzt). Liegende Balken: liegend = TRUE
+# (dann entfaellt die x-Achsenbeschriftung).
+theme_balken <- function(liegend = FALSE) {
   off <- ggplot2::element_blank()
+  (if (liegend) ggplot2::theme(axis.text.x = off)
+   else ggplot2::theme(axis.text.y = off)) +
   ggplot2::theme(legend.position = "none",
-                 axis.text.y = off,
                  panel.grid.major.x = off, panel.grid.major.y = off,
                  panel.grid.minor = off)
 }

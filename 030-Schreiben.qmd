@@ -537,31 +537,15 @@ z.B. so, s. @fig-dagmodell1.
 
 ```{r out.width = "100%", fig.asp = .5}
 #| label: fig-dagmodell1
+#| fig-alt: "DAG mit drei Knoten: Pfeile von mot zu lern, von mot zu erfolg und von lern zu erfolg."
 #| fig-cap: Beispielhafter DAG
 #| echo: false
-library(dagitty)
+source("funs/zeichne_dag.R")
 
-mein_dag <- 'dag {
-A [pos="-2.200,-1.520"]
-B [pos="1.400,-1.460"]
-D [outcome,pos="1.400,1.621"]
-E [exposure,pos="-2.200,1.597"]
-Z [pos="-0.300,-0.082"]
-A -> E
-A -> Z [pos="-0.791,-1.045"]
-B -> D
-B -> Z [pos="0.680,-0.496"]
-E -> D
-}'
-
-
-mein_modell <- "dag{
-lern -> erfolg
-mot -> erfolg
-mot -> lern
-}"
-
-plot(graphLayout(mein_modell))
+zeichne_dag(
+  tibble::tibble(name = c("mot", "lern", "erfolg"), x = c(1, 0, 2), y = c(1, 0, 0)),
+  tibble::tibble(von = c("lern", "mot", "mot"), nach = c("erfolg", "erfolg", "lern"))
+)
 ```
 
 

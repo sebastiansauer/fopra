@@ -325,10 +325,10 @@ bind_rows(
 ) |>
   mutate(probe = fct_rev(fct_inorder(probe)), wahrheit = c(0.5, 0, 0.5)) |>
   ggplot(aes(y = probe)) +
-  geom_vline(xintercept = 0, color = "grey40") +
-  geom_segment(aes(x = unten, xend = oben, yend = probe), color = "#0072B2", linewidth = 1) +
-  geom_point(aes(x = schaetzung), color = "#0072B2", size = 3) +
-  geom_point(aes(x = wahrheit), shape = 18, color = "#E69F00", size = 4,
+  referenzlinie(xintercept = 0, linetype = "solid", linewidth = 0.8) +
+  geom_segment(aes(x = unten, xend = oben, yend = probe), color = blue, linewidth = 1) +
+  geom_point(aes(x = schaetzung), color = blue, size = 3) +
+  geom_point(aes(x = wahrheit), shape = 18, color = orange, size = 4,
              position = position_nudge(y = 0.28)) +
   labs(x = "Nebenraum minus Schreibtisch (Punkte)", y = NULL)
 ```

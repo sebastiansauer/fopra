@@ -10,41 +10,7 @@ execute:
 #| include: false
 library(tidyverse)
 
-# DAG zeichnen: knoten (name, x, y), kanten (von, nach, optional: label, art);
-# eine Spalte "bild" in beiden Tabellen erzeugt Teilbilder.
-zeichne_dag <- function(knoten, kanten, groesse = 5, kuerzen = 0.2, wort = TRUE) {
-  if (!"label" %in% names(kanten)) kanten$label <- ""
-  if (!"art" %in% names(kanten)) kanten$art <- "solid"
-  schluessel <- intersect("bild", names(knoten))
-  e <- kanten |>
-    left_join(knoten, by = c(von = "name", schluessel)) |>
-    left_join(knoten, by = c(nach = "name", schluessel), suffix = c("", "2")) |>
-    mutate(dx = x2 - x, dy = y2 - y,
-           xa = x + kuerzen * dx, xe = x2 - kuerzen * dx,
-           ya = y + kuerzen * dy, ye = y2 - kuerzen * dy)
-  p <- ggplot(knoten, aes(x, y)) +
-    geom_segment(data = e, aes(x = xa, y = ya, xend = xe, yend = ye, linetype = I(art)),
-                 arrow = arrow(length = unit(0.3, "cm"), type = "closed"), linewidth = 0.6) +
-    geom_text(data = e, aes(x = (xa + xe) / 2, y = (ya + ye) / 2 + 0.1, label = label),
-              size = groesse, fontface = "bold") +
-    theme_void(base_size = 14) +
-    theme(strip.text = element_text(size = 14, margin = margin(b = 8)),
-          panel.spacing = unit(1.5, "lines")) +
-    coord_cartesian(clip = "off")
-  if (wort) {
-    p <- p + geom_label(aes(label = name), fill = "#80B9D9", color = "#1A1A1A",
-                        size = groesse, fontface = "bold", linewidth = 0,
-                        label.padding = unit(0.4, "lines")) +
-      scale_x_continuous(expand = expansion(mult = 0.3))
-  } else {
-    p <- p + geom_point(size = 10, color = "#80B9D9") +
-      geom_text(aes(label = name), size = groesse, fontface = "bold", color = "#1A1A1A") +
-      scale_x_continuous(expand = expansion(mult = 0.1))
-  }
-  p <- p + scale_y_continuous(expand = expansion(mult = 0.2))
-  if (length(schluessel)) p <- p + facet_wrap(~bild, ncol = 2)
-  p
-}
+source("funs/zeichne_dag.R")  # zeichne_dag()
 
 zwei <- function(x) sprintf("%.2f", x)
 ```
@@ -278,12 +244,10 @@ bind_rows(
   d_raum |> filter(besuch == "ja") |> mutate(bild = "Nur Personen im Lernraum")
 ) |>
   ggplot(aes(x = handyzeit, y = konz)) +
-  geom_point(color = "#4D4D4D", alpha = 0.35) +
-  geom_smooth(method = "lm", se = FALSE, formula = y ~ x, color = "#0072B2", linewidth = 1.3) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE, formula = y ~ x) +
   facet_wrap(~bild) +
-  labs(x = "Handyzeit (Stunden pro Tag)", y = "Konzentration") +
-  theme(panel.grid = element_blank(), text = element_text(size = 13),
-        strip.text = element_text(face = "bold"), panel.spacing = unit(1.5, "lines"))
+  labs(x = "Handyzeit (Stunden pro Tag)", y = "Konzentration")
 ```
 
 Wie kommt das?
@@ -571,21 +535,25 @@ enden <-
 
 ende_alle <- tibble(gedanken = 7, erinnerung = predict(m_ohne, tibble(gedanken = 7)))
 
+farben_muede <- c("müde" = orange, "wach" = blue)
+formen_muede <- c("müde" = 17, "wach" = 16)
+
 set.seed(1)
 ggplot(d_plot, aes(x = gedanken, y = erinnerung)) +
   geom_jitter(aes(color = muede, shape = muede), width = 0.2, height = 0.2, alpha = 0.35) +
   geom_smooth(method = "lm", se = FALSE, formula = y ~ x,
-              color = "#4D4D4D", linetype = "dashed", linewidth = 1) +
-  geom_smooth(aes(color = muede), method = "lm", se = FALSE, formula = y ~ x, linewidth = 1.3) +
-  geom_text(data = enden, aes(label = muede), color = c("#B36B00", "#0072B2"),
+              color = dunkelgrau, linetype = "dashed") +
+  geom_smooth(aes(color = muede), method = "lm", se = FALSE, formula = y ~ x) +
+  geom_text(data = enden, aes(label = muede), color = textfarbe(farben_muede),
             hjust = 0, nudge_x = 0.3, vjust = 0, fontface = "bold", size = 4.5) +
-  geom_text(data = ende_alle, label = "alle zusammen", color = "#4D4D4D",
+  geom_text(data = ende_alle, label = "alle zusammen", color = dunkelgrau,
             hjust = 0, nudge_x = 0.3, vjust = 1, fontface = "bold", size = 4.5) +
-  scale_color_manual(values = c("müde" = "#E69F00", "wach" = "#0072B2"), guide = "none") +
-  scale_shape_manual(values = c("müde" = 17, "wach" = 16), guide = "none") +
+  scale_color_manual(values = farben_muede, guide = "none") +
+  scale_shape_manual(values = formen_muede, guide = "none") +
   scale_x_continuous(breaks = 1:7, limits = c(0.7, 8.8)) +
-  labs(x = "Gedanken ans Handy (1 = nie, 7 = sehr oft)", y = "Erinnerung (Punkte)") +
-  theme(panel.grid = element_blank(), text = element_text(size = 13))
+  labs(x = "Gedanken ans Handy (1 = nie, 7 = sehr oft)", 
+       y = paste0("Erinnerung (Punkte); ",
+                  gruppen_schluessel(names(farben_muede), farben_muede, formen_muede)))
 ```
 
 So gut klappt das nur, weil wir den einzigen Konfundierer *kannten* und fehlerfrei gemessen hatten.

@@ -343,7 +343,11 @@ Genau das macht die Inferenzstatistik!
 ```{r}
 #| echo: false
 #| warning: false
-#| label: fig-samples-for-inference 
+#| label: fig-samples-for-inference
+#| fig-alt: "Links zehn Stichproben von je 30 Körpergrößen als Violinen mit Punkten; ein oranger Punkt markiert den Mittelwert. Ein Pfeil führt nach rechts zum Histogramm der Mittelwerte aller Stichproben, das glockenförmig um den Populationswert 172.5 cm liegt."
+#| out-width: "100%"
+#| fig-asp: 0.5
+#| fig-width: 9
 #| fig-cap: "Inferenzstatistik veranschaulicht: Einzelne Stichproben schätzen den Mittelwert der Populationswert (mu) nur ungenau. Daher brauchen eine Quantifizierung der Schätz(un)genauigkeit des Mittelwerts der Population."
 source("img/samples-for-inference.R")
 p_infence_with_samples
@@ -548,7 +552,7 @@ Mit `help(ggpubr)` bekommen Sie Einblick in die Hilfeseite von [ggpubr](https://
 gghistogram(extra, x = "extra_mean", add = "mean") +
   labs(x = "Extraversion (Mittelwert)",
        y = "Häufigkeit",
-       caption = "Die gestrichelte horizontale Linie zeigt den Mittelwert der Verteilung.")
+       caption = "Die gestrichelte vertikale Linie zeigt den Mittelwert der Verteilung.")
 ```
 
 
@@ -569,14 +573,15 @@ extra_no_na <-
 gghistogram(extra_no_na, x = "extra_mean", add = "mean", facet.by = "sex") +
   labs(x = "Extraversion (Mittelwert)",
        y = "Häufigkeit",
-       caption = "Die gestrichelte horizontale Linie zeigt den Mittelwert der Verteilung.")
+       caption = "Die gestrichelte vertikale Linie zeigt den Mittelwert der Verteilung.")
 ```
 
 Gerade bei vielen Gruppen kann aber ein Boxplot übersichtlicher sein.
 
 ```{r}
 extra_no_na |> 
-  ggboxplot(y = "extra_mean", x = "sex")
+  ggboxplot(y = "extra_mean", x = "sex") +
+  labs(x = "Geschlecht", y = "Extraversion (Mittelwert)")
 ```
 
 
@@ -618,7 +623,8 @@ extra_no_na |>
 ```{r}
 extra_no_na |> 
   count(sex) |> 
-  ggbarplot(x = "sex", y = "n")
+  ggbarplot(x = "sex", y = "n", label = TRUE) +  # Werte an die Balken schreiben
+  labs(x = "Geschlecht", y = "Anzahl")
 ```
 
 
@@ -677,7 +683,7 @@ extra |>
   count(party_tiger = n_party > 5, sex) |> 
   ggbarplot(x = "party_tiger", y = "n", fill = "sex", 
             position = position_fill()) +
-  labs(title = "Schwacher Zusammenhang zwischen Geschlecht und 'Party_Tiger'")
+  labs(title = "Schwacher Zusammenhang zwischen\nGeschlecht und 'Party_Tiger'")
 ```
 
 

@@ -7,6 +7,7 @@
 #| cache: false
 # Farben, Theme und Hilfsfunktionen, übernommen aus "Start:Bayes!"
 source("funs/start-bayes-stil.R")
+source("funs/zeichne_dag.R")   # zeichne_dag()
 ```
 
 ## Lernsteuerung
@@ -167,24 +168,10 @@ ist in @fig-dag-studie-a dargestellt.
 #| fig-cap: "Zwei direkte Effekte (gender, drug) und ein indirekter Effekt (gender über drug) auf recovery"
 #| fig-alt: "DAG mit drei Knoten: Pfeile von gender zu drug, von gender zu recovery und von drug zu recovery. gender ist damit eine gemeinsame Ursache von drug und recovery (Konfundierer)."
 #| out-width: "50%"
-
-
-
-dag_studie_a <-
-  dagitty("dag{
-          gender -> drug
-          drug -> recovery
-          gender -> recovery
-          }
-      ")
-
-coordinates(dag_studie_a) <-
-  list(x = c(gender = 0, drug = 0, recovery  = 1),
-       y = c(gender = 0, drug = 1, recovery = 0.5))
-
-
-par(cex = 1.5)
-plot(dag_studie_a)
+zeichne_dag(
+  tibble(name = c("gender", "drug", "recovery"), x = c(0, 0, 1), y = c(1, 0, 0.5)),
+  tibble(von = c("gender", "drug", "gender"), nach = c("drug", "recovery", "recovery"))
+)
 ```
 
 
@@ -256,23 +243,12 @@ Das Kausalmodell von Studie B ist in @fig-dag-studie-b dargestellt.
 #| fig-cap: "Drug hat keinen direkten, aber zwei indirekte Effekt auf recovery, einer davon ist heilsam, einer schädlich"
 #| fig-alt: "DAG mit vier Knoten: Von drug führen Pfeile zu pressure und zu toxic, von pressure und von toxic jeweils ein Pfeil zu recovery. Zwischen drug und recovery gibt es keinen direkten Pfeil."
 #| out-width: "50%"
-dag_studie_b <-
-  dagitty("dag{
-          drug -> pressure
-          drug -> toxic
-          pressure -> recovery
-          toxic -> recovery
-          }
-      ")
-
-
-coordinates(dag_studie_b) <-
-  list(x = c(drug = 0, pressure = 1, toxic = 1, recovery  = 2),
-       y = c(drug = 1, pressure = 0, toxic = 2, recovery = 1))
-
-
-par(cex = 1.5)
-plot(dag_studie_b)
+zeichne_dag(
+  tibble(name = c("drug", "pressure", "toxic", "recovery"),
+         x = c(0, 1, 1, 2), y = c(0.5, 1, 0, 0.5)),
+  tibble(von = c("drug", "drug", "pressure", "toxic"),
+         nach = c("pressure", "toxic", "recovery", "recovery"))
+)
 ```
 
 Betrachtung der Teildaten zeigt nur den toxischen Effekt des Medikaments, nicht den nützlichen (Reduktion des Blutdrucks).
@@ -363,21 +339,13 @@ Oder lieber nicht kontrollieren?
 #| fig-alt: "DAG mit drei Knoten: Pfeile von size zu treatment, von size zu recovery und von treatment zu recovery; size steht links oben, treatment links unten, recovery rechts."
 #| out-width: "50%"
 #| label: fig-dag-studie-c
-dag_studie_c <-
-  dagitty("dag{
-         size -> recovery
-         size -> treatment
-         treatment -> recovery
-          }
-      ")
+kanten_studie_c <- tibble(von = c("size", "size", "treatment"),
+                          nach = c("recovery", "treatment", "recovery"))
 
-coordinates(dag_studie_c) <-
-  list(x = c(size = 0, treatment = 0, recovery  = 1),
-       y = c(size = 0, treatment = 1, recovery = 0.5))
-par(cex = 1.5)
-plot(dag_studie_c)
-
-
+zeichne_dag(
+  tibble(name = c("size", "treatment", "recovery"), x = c(0, 0, 1), y = c(1, 0, 0.5)),
+  kanten_studie_c
+)
 ```
 
 ### DAG oben-unten
@@ -388,11 +356,10 @@ plot(dag_studie_c)
 #| fig-alt: "Derselbe DAG wie zuvor, anders angeordnet: size steht oben in der Mitte, treatment links unten, recovery rechts unten; Pfeile von size zu treatment, von size zu recovery und von treatment zu recovery."
 #| out-width: "50%"
 #| label: fig-dag-studie-c2
-coordinates(dag_studie_c) <-
-  list(x = c(size = 0.5, treatment = 0, recovery  = 1),
-       y = c(size = 0, treatment = 1, recovery = 1))
-par(cex = 1.5)
-plot(dag_studie_c)
+zeichne_dag(
+  tibble(name = c("size", "treatment", "recovery"), x = c(0.5, 0, 1), y = c(1, 0, 0)),
+  kanten_studie_c
+)
 ```
 
 :::
@@ -516,6 +483,7 @@ d |>
   aes(x = bedrooms, y = price) +
   geom_jitter(alpha = .15, color = dunkelgrau) +
   geom_smooth(method = "lm") +
+  scale_y_continuous(labels = scales::label_number(big.mark = " ")) +
   labs(x = "Anzahl Schlafzimmer (bedrooms)", y = "Hauspreis [USD] (price)")
 ```
 
@@ -729,6 +697,7 @@ estimate_means(m2, by = "bedrooms", length = 7) |>
   aes(x = bedrooms, y = Median) +
   geom_line() +
   geom_point(alpha = .7, color = dunkelgrau) +
+  scale_y_continuous(labels = scales::label_number(big.mark = " ")) +
   labs(x = "Anzahl Schlafzimmer (bedrooms)", y = "Hauspreis [USD] (price)")
 ```
 
@@ -862,6 +831,7 @@ d_size_group |>
               color = trendfarbe,
               linewidth = trend_linienbreite) +
   facet_wrap(~ size_group, nrow = 1, labeller = as_labeller(size_group_labs)) +
+  scale_y_continuous(labels = scales::label_number(big.mark = " ")) +
   labs(x = "Schlafzimmer (bedrooms)", y = "Hauspreis [USD] (price)",
        caption = "Facetten zeigen Quartile der Variable 'Wohnfläche'")
 ```
@@ -944,19 +914,17 @@ A true hypothesis will pass and fail many statistical "tests" on its way to acce
 Das Kausalmodell `km1` ist in @fig-km1 dargestellt; vgl. [@fig-m2-negativ]{.content-visible when-format="html"}[@fig-m2-negativ-pdf]{.content-visible unless-format="html"}.
 
 
-```{r fig.asp = .33, fig.width=9}
+```{r fig.asp = .4, fig.width=6}
 #| echo: false
 #| warning: false
 #| label: fig-km1
 #| fig-cap: "Kausalmodell km1 -- Eine Erklärung (von mehreren) für m1 bzw. die Daten, die m1 zugrunde liegen"
-#| fig-alt: "DAG mit drei Knoten: living area oben in der Mitte mit Pfeilen zu bedrooms (links unten) und zu price (rechts unten); zwischen bedrooms und price kein Pfeil. Eine Legende kennzeichnet die Knoten als d-verbunden."
-km1 <- confounder_triangle(x = "bedrooms",
-                          y = "price",
-                          z = "living area") |> 
-  ggdag_dconnected(text = FALSE, use_labels = "label") +
-  theme_dag()
+#| fig-alt: "DAG mit drei Knoten: living area oben in der Mitte mit Pfeilen zu bedrooms (links unten) und zu price (rechts unten); zwischen bedrooms und price kein Pfeil."
+km1_knoten <- tibble(name = c("living area", "bedrooms", "price"),
+                     x = c(1, 0, 2), y = c(1, 0, 0))
+km1_kanten <- tibble(von = "living area", nach = c("bedrooms", "price"))
 
-print(km1) 
+zeichne_dag(km1_knoten, km1_kanten)
 ```
 
 Wenn dieses Kausalmodell stimmt, findet man eine *Scheinkorrelation* zwischen `price` und `bedrooms`.
@@ -988,18 +956,15 @@ Angie 👩:   Wir müssen die Konfundierungsvariable kontrollieren.
 
 @fig-km1-controlled zeigt, dass `bedrooms` und `price` *unkorreliert* werden (`d_separated`), wenn man `living area` kontrolliert.
 
-```{r fig.asp = 0.45, fig.width=9, dpi=300}
+```{r fig.asp = .4, fig.width=6}
 #| echo: false
 #| warning: false
 #| label: fig-km1-controlled
-#| fig-cap: "Durch Kontrolle von living area wird die Assoziation von price und bedrooms aufgehoben."
-#| fig-alt: "Derselbe Konfundierungs-DAG: living area mit Pfeilen zu bedrooms und zu price. living area ist als adjustiert markiert (Quadrat statt Kreis); bedrooms und price sind farblich als d-separiert gekennzeichnet."
-confounder_triangle(x = "bedrooms",
-                          y = "price",
-                          z = "living area") |> 
- ggdag_dconnected(text = FALSE, use_labels = "label", 
-                  controlling_for = "z") +
-  theme_dag()
+#| fig-cap: "Durch Kontrolle von living area (grau) wird die Assoziation von price und bedrooms aufgehoben."
+#| fig-alt: "Derselbe Konfundierungs-DAG: living area mit Pfeilen zu bedrooms und zu price. Der Knoten living area ist grau statt blau, weil er kontrolliert wird."
+km1_knoten |>
+  mutate(kontrolliert = name == "living area") |>
+  zeichne_dag(km1_kanten)
 ```
 
 
@@ -1103,21 +1068,10 @@ Man nennt die mittlere Variable einer Wirkkette auch einen *Mediator* und den Pf
 #| fig-cap: "Der Effekt von livingArea wird über den Mediator bedrooms auf price vermittelt."
 #| fig-alt: "DAG mit drei Knoten: Pfeile von area zu bedrooms, von bedrooms zu price und von area direkt zu price. area wirkt also direkt und über den Mediator bedrooms auf price."
 #| label: fig-m1-mediation
-km_med <-
-  dagitty("dag{
-          bedrooms -> price
-          area -> price
-          area -> bedrooms
-          }
-      ")
-
-coordinates(km_med) <-
-  list(x = c(area = 0, bedrooms = 1, price  = 2),
-       y = c(area = 0, bedrooms = -1, price = 0))
-
-
-par(cex = 1.5)
-plot(km_med)
+zeichne_dag(
+  tibble(name = c("area", "bedrooms", "price"), x = c(0, 1, 2), y = c(0, 1, 0)),
+  tibble(von = c("bedrooms", "area", "area"), nach = c("price", "price", "bedrooms"))
+)
 ```
 
 
@@ -1126,19 +1080,16 @@ plot(km_med)
 So sieht Dons Kausalmodell aus, s. @fig-km3.
 
 
-```{r fig.width=9}
+```{r fig.asp = .4, fig.width=6}
 #| echo: false
 #| out-width: "75%"
 #| label: fig-km3
 #| fig-cap: "Dons Kausalmodell"
 #| fig-alt: "DAG mit drei Knoten: Pfeile von bedrooms und von livingArea jeweils zu price; zwischen bedrooms und livingArea kein Pfeil. price ist also gemeinsame Wirkung (Kollider) der beiden anderen Variablen."
-km3 <- collider_triangle(x = "bedrooms",
-                          y = "livingArea",
-                          m = "price") |> 
-  ggdag_dconnected(text = FALSE, use_labels = "label") +
-  theme_dag()
-
-print(km3)
+zeichne_dag(
+  tibble(name = c("bedrooms", "livingArea", "price"), x = c(0, 2, 1), y = c(1, 1, 0)),
+  tibble(von = c("bedrooms", "livingArea"), nach = "price")
+)
 ```
 
 
@@ -1258,39 +1209,21 @@ Aber wenn es einfach wäre, die Kausalstruktur der Phänomene zu entdecken,
 wären sie längst erkannt, und alle Probleme der Menschheit gelöst.
 
 
-```{r fig.width=9}
+```{r fig.asp = .5, fig.width=7}
 #| echo: false
 #| label: fig-kms
 #| fig-cap: "Kausalmodelle, die potenziell geeignet sind für Dons Fragestellung"
 #| fig-alt: "Drei nummerierte DAGs mit den Knoten a, b und p nebeneinander. 1: a ist Ursache von b und p. 2: p wirkt auf a, a wirkt auf b. 3: b wirkt auf a, a wirkt auf p. In allen dreien gibt es keinen Pfeil zwischen b und p."
-
-# dag_coords <-
-#   tibble(name = c("A", "D", "M", "S", "W"),
-#          x    = c(1, 3, 2, 1, 3),
-#          y    = c(1, 1, 2, 3, 3))
-# 
-# dagify(A ~ S,
-#        D ~ A + M + W,
-#        M ~ A + S,
-#        W ~ S,
-#        coords = dag_coords) |>
-#   gg_simple_dag()
-
-dag_km1 <-
-  dagitty("dag{
-         a -> b
-         a -> p
-         }
-         ")
-
-
-coordinates(dag_km1) <- list(
-  x = list(a = 0, b = 1, p = 1),
-  y = list(a = 0.5, b= 1, p = 0 )
+zeichne_dag(
+  tidyr::crossing(bild = 1:3, tibble(name = c("a", "b", "p"), x = c(0, 1, 1), y = c(0.5, 1, 0))),
+  tribble(
+    ~bild, ~von, ~nach,
+    1L, "a", "b",  1L, "a", "p",
+    2L, "p", "a",  2L, "a", "b",
+    3L, "b", "a",  3L, "a", "p"
+  ),
+  wort = FALSE, ncol = 3
 )
-
-ggdag_equivalent_dags(dag_km1) +
-  theme_dag()
 ```
 
 
@@ -1325,16 +1258,16 @@ Schauen Sie sich dazu einmal den Comic 552 von xkcd an [@munroe2009xkcd552; Erkl
 Der "Schoki-DAG" in @fig-schoki-dag zeigt den DAG für das Schokoloaden-Nobelpreis-Modell. $\square$
 :::
 
-```{r fig.width=7}
+```{r fig.asp = .4, fig.width=6}
 #| echo: false
 #| label: fig-schoki-dag
 #| fig-cap: "Macht Schokolade Nobelpreise?"
 #| fig-alt: "DAG mit drei Knoten: Entwicklungsstand mit Pfeilen zu Schoki und zu Nobelpreise; zwischen Schoki und Nobelpreise kein Pfeil. Der Entwicklungsstand eines Landes konfundiert also den Zusammenhang."
-confounder_triangle(x = "Schoki",
-                          y = "Nobelpreise",
-                          z = "Entwicklungsstand") |> 
-  ggdag_dconnected(text = FALSE, use_labels = "label") +
-  theme_dag()
+zeichne_dag(
+  tibble(name = c("Entwicklungsstand", "Schoki", "Nobelpreise"),
+         x = c(1, 0, 2), y = c(1, 0, 0)),
+  tibble(von = "Entwicklungsstand", nach = c("Schoki", "Nobelpreise"))
+)
 ```
 
 

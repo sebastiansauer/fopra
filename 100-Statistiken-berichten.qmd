@@ -471,7 +471,7 @@ wenn man möchte:
 
 ```{r}
 #| eval: false
-plot(hdi(m1))
+plot(hdi(m1)) + scale_fill_okabeito(order = c(5, 1))
 ```
 
 
@@ -481,11 +481,12 @@ man kann also mit bekannten (ggplot-)Methoden nachpolieren, z.B s. @fig-m1-hdi.
 
 ```{r}
 #| label: fig-m1-hdi
+#| message: false
 #| fig-cap: "Die Postverteilung als Berg visualisiert, nicht als Seil."
 
 plot(hdi(m1)) +
-  labs(title ="Hier steht mein Titel",
-       y = "",
+  scale_fill_okabeito(order = c(5, 1)) +  # Farben nach Okabe und Ito
+  labs(title = "Hier steht mein Titel",
        y = "",
        x = "Parameterwert") +
   theme(axis.text.y = element_blank())  # keine Achsenlabels auf Y ("am" weg)
@@ -537,7 +538,7 @@ Die Nullhypothese ist also für praktische Zwecke auszuschließen.
 Das kann man sich auch plotten lassen:
 
 ```{r out.width="100%", fig.asp = .3}
-plot(rope(m1))
+plot(rope(m1)) + scale_fill_okabeito(order = c(5, 1))
 ```
 
 Die Hilfeseite von `rope` sagt uns:

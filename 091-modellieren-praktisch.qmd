@@ -269,8 +269,8 @@ Wir brauchen dafür zwei Marken: die 0 und die 0.5, den kleinsten Unterschied, d
 #| fig-height: 3.8
 #| fig-alt: "Glockenförmige Verteilung des Unterschieds Nebenraum minus Schreibtisch mit der Mitte bei etwa 0.2 Punkten. Darunter liegt das 95%-Intervall von etwa minus 0.3 bis 0.8. Zwei gestrichelte Linien bei 0 und 0.5 liegen beide darin."
 ggplot(tibble(vorteil), aes(x = vorteil)) +
-  geom_density(fill = "#999999", color = NA, alpha = 0.7) +
-  geom_vline(xintercept = c(0, 0.5), linetype = "dashed") +
+  geom_density(fill = mittelgrau, color = NA, alpha = 0.7) +
+  referenzlinie(xintercept = c(0, 0.5), colour = dunkelgrau) +
   annotate("text", x = c(-0.03, 0.53), y = 1.75, hjust = c(1, 0), size = 4,
            label = c("kein Unterschied", "kleinster Unterschied,\nder uns interessiert")) +
   annotate("segment", x = ergebnis$unten, xend = ergebnis$oben, y = 0, yend = 0,

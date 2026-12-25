@@ -59,6 +59,7 @@ Wie Sie aber im Folgenden sehen werden, ist nicht das Thema, sondern die Forschu
 ```{r}
 #| echo: false
 #| label: fig-hyp-exp
+#| fig-alt: "Kurve, die erst flach und dann immer steiler ansteigt. Auf ihr liegen von links nach rechts: kein Plan, Thema, Forschungsfrage, Sachhypothese, O-Hypothese und Statistik-Hypothese. Die Exaktheit nimmt also zu."
 #| fig-cap: "Die Exaktheit verschiedener Varianten Ihres Themas"
 d <- tibble(
   x = 0:5,
@@ -71,7 +72,7 @@ ggplot() +
   # ylim(-50, 200) +
   geom_function(fun = function(x) exp(x)) +
   geom_label(data = d, aes(x = x, y = y, label = text)) +
-  labs(x = "",
+  labs(x = NULL,
        y = "Exaktheit",
        caption = "O-Hypothese: Operationalisierte Hypothese") +
   scale_x_continuous(labels = NULL) +
@@ -613,7 +614,8 @@ Lassen Sie uns mal Ihre Tätigkeiten in dieser Phase der Studie zusammenfassen, 
 ```{r}
 #| echo: false
 #| label: fig-todos
-#| fig-cap: "Das sind Ihre Todos, und wie wichtig jedes ist, am Anfang der Studie."
+#| fig-cap: "Am Anfang der Studie sind Suchen und Lesen viel wichtiger als Schreiben: Ihre Todos und ihre Relevanz (0 bis 100)."
+#| fig-alt: "Balkendiagramm der Relevanz von fünf Tätigkeiten: Suchen 100, Lesen 90, Denken 80, Skribbeln 70, Schreiben 20."
 
 
 d <- tribble(
@@ -628,7 +630,10 @@ d <- tribble(
 d %>% 
   ggplot(aes(x = reorder(Tätigkeit, -Relevanz), y = Relevanz)) +
   geom_col() +
-  labs(x = "Tätigkeit")
+  geom_text(aes(label = Relevanz), vjust = -0.4, fontface = "bold") +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
+  labs(x = NULL, y = "Relevanz") +
+  theme_balken()
 
 ```
 

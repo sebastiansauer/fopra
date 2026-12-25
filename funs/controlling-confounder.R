@@ -23,8 +23,7 @@ p_konf1 <-
   d_sim %>%
   ggplot(aes(x = x, y = y)) +
   geom_point() +
-  geom_smooth(method = "lm") +
-  labs(title = "Ohne Kontrolle der Konfundierungsvariablen")
+  geom_smooth(method = "lm")
 
 d_sim <- add_farben(d_sim, group)
 

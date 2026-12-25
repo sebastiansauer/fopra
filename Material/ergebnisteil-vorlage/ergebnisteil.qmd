@@ -128,11 +128,12 @@ Mittelwerte und Streuungen stehen in @tbl-gruppen, die einzelnen Werte zeigt @fi
 #| fig-height: 4
 d |>
   filter(!is.na(konz)) |>
-  ggplot(aes(x = handy, y = konz, color = handy)) +
+  ggplot(aes(x = handy, y = konz, color = handy, shape = handy)) +
   geom_point(position = position_jitter(width = 0.12, height = 0, seed = 42),
              size = 2.5, alpha = 0.7) +
   stat_summary(fun = mean, geom = "crossbar", width = 0.4, color = "black") +
   scale_color_manual(values = c("#0072B2", "#E69F00"), guide = "none") +
+  scale_shape_manual(values = c(16, 17), guide = "none") +
   scale_y_continuous(limits = c(1, 7), breaks = 1:7) +
   labs(x = "Ort des Handys", y = "Konzentration (1 bis 7)") +
   theme_minimal(base_size = 13)

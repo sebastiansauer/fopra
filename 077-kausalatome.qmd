@@ -6,6 +6,7 @@
 #| cache: false
 # Farben, Theme und Hilfsfunktionen, übernommen aus "Start:Bayes!"
 source("funs/start-bayes-stil.R")
+source("funs/zeichne_dag.R")   # zeichne_dag()
 ```
 
 ## Lernsteuerung
@@ -227,33 +228,26 @@ Der DAG in @fig-coll1-dag bietet eine rettende Erklärung.
 coll1_dag <-
   dagify(date ~ Looks + Talent)
 
-p_coll_dag1 <-
-coll1_dag |>
-  ggdag(text_size = 4.5) +
-  theme_dag()
-
-p_coll_dag1
+zeichne_dag(
+  tibble(name = c("Looks", "Talent", "date"), x = c(0, 2, 1), y = c(1, 1, 0)),
+  tibble(von = c("Looks", "Talent"), nach = "date")
+)
 ```
 
 
 Eine ähnliche Visualisierung des gleichen Sachverhalts zeigt @fig-coll2-dag.
 
-```{r fig.width=9}
+```{r fig.asp = .4, fig.width=6}
 #| echo: false
 #| label: fig-coll2-dag
-#| fig-cap: "Durch Kontrolle der gemeinsamen Wirkung entsteht eine Scheinkorrelation zwischen den Ursachen"
-#| fig-alt: "Kollider-DAG: Pfeile von Looks und von Talent zu date. date ist als adjustiert markiert (Quadrat); eine gestrichelte Bogenlinie zwischen Looks und Talent zeigt die durch die Adjustierung des Kolliders aktivierte Verbindung, beide Knoten sind als d-verbunden eingefärbt."
-p_coll_dag2 <-
-  collider_triangle(x = "Looks",
-                  y = "Talent",
-                  m = "date") |> 
-  ggdag_dseparated(controlling_for = "m",
-                   text = TRUE,
-                   use_labels = "label",
-                   text_size = 4.5) +
-  theme_dag()
-
-p_coll_dag2
+#| fig-cap: "Durch Kontrolle der gemeinsamen Wirkung (grau) entsteht eine Scheinkorrelation zwischen den Ursachen (gestrichelt)"
+#| fig-alt: "Kollider-DAG: Pfeile von Looks und von Talent zu date. date ist grau, weil es kontrolliert wird; eine gestrichelte Linie ohne Pfeilspitze zwischen Looks und Talent zeigt die durch die Adjustierung des Kolliders aktivierte Verbindung, beide Knoten sind als d-verbunden eingefärbt."
+zeichne_dag(
+  tibble(name = c("Looks", "Talent", "date"), x = c(0, 2, 1), y = c(1, 1, 0),
+         kontrolliert = name == "date"),
+  tibble(von = c("Looks", "Talent", "Looks"), nach = c("date", "date", "Talent"),
+         art = c("solid", "solid", "dashed"), pfeil = c(TRUE, TRUE, FALSE))
+)
 ```
 
 
@@ -352,24 +346,10 @@ Sagen wir, über die *Eignung* für ein Studium würden nur (die individuellen A
 #| label: fig-coll3-dag
 #| fig-cap: Kollisionsstruktur im Dag zur Studiumseignung
 #| fig-alt: "DAG mit drei Knoten: Pfeile von Fleiss zu Studium und von Intelligenz zu Studium; zwischen Fleiss und Intelligenz kein Pfeil."
-coll2_dag <- ggdag::dagify(s ~ d + iq,
-                      outcome = "s",
-                      labels = c("s" = "Studium",
-                                 "iq" = "Intelligenz",
-                                 "d" = "Fleiss"))
-
-p_coll_dag2 <- ggdag(coll2_dag, use_labels = "label", text_size = 4.5)  + theme_dag_blank()
-p_coll_dag2
-
-# coll2_dag <-
-#   dagify(eignung ~ fleiss + iq)
-# 
-# p_coll_dag2 <- 
-# coll2_dag |> 
-#   ggdag() +
-#   theme_dag()
-# 
-# p_coll_dag2
+zeichne_dag(
+  tibble(name = c("Fleiss", "Intelligenz", "Studium"), x = c(0, 2, 1), y = c(1, 1, 0)),
+  tibble(von = c("Fleiss", "Intelligenz"), nach = "Studium")
+)
 ```
 
 Bei positiver `eignung` wird ein Studium aufgenommen (`studium = 1`), ansonsten nicht (`studium = 0`).
@@ -432,7 +412,7 @@ hdi(m_eignung) |> display()
 ```{r}
 #| echo: false
 #| label: fig-eignung
-#| fig-cap: "Der Zusammenhang von Fleiss und IQ"
+#| fig-cap: "Macht Fleiss blöd? Negativer Zusammenhang von Fleiss und IQ bei Studentis"
 #| fig-alt: "Streudiagramm nur der Studierenden mit Fleiss auf der x-Achse und IQ auf der y-Achse. Die blaue Regressionsgerade fällt deutlich: Bei Studierenden geht mehr Fleiß mit geringerem IQ einher."
 
 d_eignung |>
@@ -440,8 +420,7 @@ d_eignung |>
   ggplot(aes(x = fleiss, y = iq)) +
   geom_point(alpha = .3, color = dunkelgrau) +
   geom_smooth(method = "lm") +
-  labs(title = "Negativer Zusammenhang von Fleiss und IQ bei Studentis",
-       subtitle = "Macht Fleiss blöd?")
+  labs(x = "Fleiss (z-Wert)", y = "IQ (z-Wert)")
 ```
 
 
@@ -473,11 +452,15 @@ Nur durch das Stratifizieren (Aufteilen in Subgruppen, Kontrollieren, Adjustiere
 #| echo: false
 #| fig-cap: "Stratifizierung und Scheinkorrelation. A: Keine Stratifizierung und keine Scheinkorrelation. B: Stratifizierung und Scheinkorrelation"
 #| label: fig-eignung-strat
+#| out-width: "100%"
+#| fig-asp: 0.5
+#| fig-width: 9
 #| fig-alt: "Zwei Streudiagramme von IQ gegen Fleiss. A: alle Personen als runde Punktwolke mit flacher Regressionsgerade, also kein Zusammenhang. B: dieselben Daten nach kein Studium und Studium durch Farbe und Symbol getrennt; die Gruppen liegen links unten bzw. rechts oben einer Diagonale, und in beiden Gruppen fällt die Regressionsgerade."
 p1 <- d_eignung |>
  ggplot(aes(x = fleiss, y = iq)) +
   geom_point(alpha = .15, color = dunkelgrau) +
-  geom_smooth(method = "lm")
+  geom_smooth(method = "lm") +
+  labs(x = "Fleiss (z-Wert)", y = "IQ (z-Wert)")
 
 d_eignung2 <-
   d_eignung |>
@@ -507,21 +490,21 @@ d_eignung2 |>
                    aes(label = studium,
                        color = I(textfarbe(farben_studium[as.character(studium)]))),
                    fontface = "bold", direction = "y", hjust = 0,
-                   nudge_x = .3, segment.color = NA) +
+                   nudge_x = .3, segment.color = NA,
+                   fill = alpha("white", 0.85), linewidth = 0) +
   # Blau/Orange statt Orange/Hellblau, da Letztere im
   # Graustufendruck fast identisch hell sind (schlechter S/W-Kontrast);
   # Gruppen zusätzlich per Symbol, Schlüssel im y-Titel
   scale_color_manual(values = farben_studium) +
   scale_shape_manual(values = formen_studium) +
-  labs(y = paste0("iq; ", gruppen_schluessel(names(farben_studium),
+  labs(x = "Fleiss (z-Wert)",
+       y = paste0("IQ (z-Wert); ", gruppen_schluessel(names(farben_studium),
                                              farben_studium, formen_studium))) +
   theme(legend.position = "none")
 
 
 plots(p1, p2,
-      tags = "A",
-      title = c("Keine Stratifizierung, keine Scheinkorrelation",
-               "Mit Stratifizierung gibt es Scheinkorrelation"))
+      tags = "A")
 ```
 
 
@@ -557,16 +540,11 @@ Wir sind v. a. interessiert an $G \rightarrow K$, dem *direkten kausalen* Effe
 #| label: fig-dag-grannies
 #| fig-cap: "Der kausale Effekt von Großeltern auf Enkel. Ein verlorener Fall, zumindest was den DAG betrifft"
 #| fig-alt: "DAG mit drei Knoten: G links oben, E rechts oben, K rechts unten. Pfeile von G zu E, von E zu K und von G direkt zu K."
-dag_coords <-
-  tibble(name = c("G", "E", "K"),
-         x    = c(1, 2, 2),
-         y    = c(2, 2, 1))
-
-dagify(E ~ G,
-       K ~ E + G,
-       coords = dag_coords) |>
-  ggdag(text_size = 4.5) +
-  theme_dag()
+zeichne_dag(
+  tibble(name = c("G", "E", "K"), x = c(1, 2, 2), y = c(2, 2, 1)),
+  tibble(von = c("G", "E", "G"), nach = c("E", "K", "K")),
+  wort = FALSE, kuerzen = 0.1
+)
 ```
 
 

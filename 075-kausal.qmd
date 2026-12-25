@@ -52,16 +52,14 @@ sondern ein Scheinkorrelation, vgl. @fig-stoerche.$\square$
 #| echo: false
 #| warning: false
 #| label: fig-stoerche
+#| fig-alt: "DAG mit drei Knoten: Pfeile von Umwelt zu Störche und von Umwelt zu Babies; zwischen Störche und Babies kein Pfeil."
 #| fig-cap: "Kausalmodell für das Lehrbuchbeispiel 'Störche und Babies'"
-library(ggdag)
+source("funs/zeichne_dag.R")
 
-km1 <- confounder_triangle(x = "Stoerche",
-                          y = "Babies",
-                          z = "Umwelt") %>% 
-  ggdag_dconnected(text = FALSE, use_labels = "label") +
-  theme_dag()
-
-print(km1)
+zeichne_dag(
+  tibble::tibble(name = c("Umwelt", "Störche", "Babies"), x = c(1, 0, 2), y = c(1, 0, 0)),
+  tibble::tibble(von = "Umwelt", nach = c("Störche", "Babies"))
+)
 ```
 
 

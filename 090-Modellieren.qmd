@@ -6,6 +6,7 @@
 library(tidyverse)
 library(dagitty)
 library(easystats)
+source("funs/zeichne_dag.R")  # zeichne_dag()
 ```
 
 
@@ -141,15 +142,13 @@ Der DAG des Experiments ist in @fig-bringtnixtin-dag dargestellt.
 
 ```{r out.width = "100%", fig.asp = .5}
 #| label: fig-bringtnixtin-dag
+#| fig-alt: "DAG mit drei Knoten: Pfeile von g zu y2 und von u zu y2; zwischen g und u kein Pfeil."
 #| fig-cap: "DAG für der Bringtnixtin-Studie"
 #| echo: false
-
-mein_modell <- "dag{
-g -> y2
-u -> y2
-}"
-
-plot(graphLayout(mein_modell))
+zeichne_dag(
+  tibble(name = c("g", "u", "y2"), x = c(0, 2, 1), y = c(1, 1, 0)),
+  tibble(von = c("g", "u"), nach = c("y2", "y2"))
+)
 ```
 
 
@@ -268,8 +267,8 @@ ggbetweenstats(
       angle = 30,
       length = unit(0.3, "cm")
     ),
-    color = "#0072B2", 
-    size = 1
+    color = blue,
+    linewidth = 1
   ) +
   labs(y = "fluide Intelligenz",
        x = "Gruppe") +
@@ -315,10 +314,11 @@ ggboxplot(
       angle = 30,
       length = unit(0.3, "cm")
     ),
-    color = "#0072B2", 
-    size = 1
+    color = blue,
+    linewidth = 1
   ) +
-  labs(caption = "Die Punkte stellen den Mittelwert pro Gruppe dar.") +
+  labs(x = NULL, y = "fluide Intelligenz",
+       caption = "Die Punkte stellen den Mittelwert pro Gruppe dar.") +
     scale_x_discrete(labels = c("0" = "Kontrollgruppe", 
                               "1" = "Experimentalgruppe")) 
 ```
@@ -335,13 +335,13 @@ ggboxplot(
 
 ggplot(data = d_bringtnixtin,
        aes(x = factor(g), y = y2)) +
-  geom_violindot(fill_dots = "black") +
+  geom_violindot(fill = hellgrau, color_dots = dunkelgrau, fill_dots = dunkelgrau) +
   #geom_jitter2(width = 0.1, alpha = .7) +
-  stat_summary(fun = "mean", geom = "point", shape = 18, size = 7, color = "#0072B2") +
-  stat_summary(aes(group = 1), geom = "line") +
+  stat_summary(fun = "mean", geom = "point", shape = 18, size = 7, color = blue) +
+  stat_summary(aes(group = 1), fun = "mean", geom = "line", color = blue) +
   scale_x_discrete(labels = c("0" = "Kontrollgruppe", 
                               "1" = "Experimentalgruppe")) +
-  labs(x = "",
+  labs(x = NULL,
        y = "fluide Intelligenz")
 
 ```
@@ -427,7 +427,7 @@ parameters(m_bringtnixtin) %>% plot(show_intercept = TRUE)
 #| fig-cap: "Parameter des Modells `m_bringtnixtin (95%-ETI)`; der ROPE ist als vertikaler blauer Balken markiert"
 parameters(m_bringtnixtin) %>% plot(show_intercept = TRUE) +
   geom_rect(aes(xmin = -.13, xmax = 0+.13, ymin = -Inf, ymax = Inf), 
-              fill = "#56B4E9", alpha = .3, color = NA)
+              fill = himmelblau, alpha = .3, color = NA)
 ```
 
 
@@ -481,7 +481,7 @@ Das gleiche Ergebnis zeigt uns anschaulicher @fig-m1-rope.
 
 ```{r}
 #| eval: false
-rope(m_bringtnixtin) %>% plot()
+plot(rope(m_bringtnixtin)) + scale_fill_okabeito(order = c(5, 1))
 ```
 
 
@@ -491,7 +491,7 @@ rope(m_bringtnixtin) %>% plot()
 #| echo: false
 #| fig-cap: "ROPE für Modell `m_bringtnixtin`"
 
-plot(rope(m_bringtnixtin)) + scale_fill_okabeito() 
+plot(rope(m_bringtnixtin)) + scale_fill_okabeito(order = c(5, 1))
 ```
 
 [`scale_fill_okabeito()`](https://malcolmbarrett.github.io/ggokabeito/reference/scale_okabe_ito.html) ist eine Funktion aus dem Metapaket `{easystats}`.^[Genauer gesagt aus dem Paket `{see}`, das ein Teil des Metapakets `{easystasts}` ist.]
@@ -536,8 +536,8 @@ Aber eine kleine Chance, dass der Effekt von `g` doch (ungefähr) Null oder soga
  
 @fig-mpg-rope illustriert ein Rope für die Forschungsfrage "Hat die Zylinderzahl einen Praktisch-Null-Effekt auf den Spritverbrauch". Anders formuliert "Ist der Effekt der Zylinderzahl (auf den Spritverbrauch) vernachlässigbar klein?"
 Genauer gesagt ist die Posteriori-Verteilung für den (Regressions-)Effekt, $\beta$, des Parameters `cyl` gezeigt (Datensatz `mtcars`).
-Wie man sieht, ist die Posteriori-Verteilung (roter Bereich; glockenförmige Verteilung) komplett außerhalb des
-Bereichs "sehr kleiner" Werte (ROPE; blaues Rechteck rechts).
+Wie man sieht, ist die Posteriori-Verteilung (blauer Bereich; glockenförmige Verteilung) komplett außerhalb des
+Bereichs "sehr kleiner" Werte (ROPE; graues Rechteck rechts).
 Wir resümieren: "Es ist auszuschließen, dass der Effekt der Variable Zylinder auf den Spritverbrauch praktisch Null (sehr klein) ist". $\square$
 :::
 
@@ -546,12 +546,12 @@ Wir resümieren: "Es ist auszuschließen, dass der Effekt der Variable Zylinder 
 
 ```{r echo = FALSE}
 #| label: fig-mpg-rope
-#| fig-cap: "ROPE (blauer Balken) und 95%-KI (roter Bereich) überlappen sich nicht: Die ROPE-Hypothese wird verworfen."
+#| fig-cap: "ROPE (grauer Balken) und 95%-KI (blauer Bereich) überlappen sich nicht: Die ROPE-Hypothese wird verworfen."
 library(easystats)
 library(rstanarm)
 m1 <- stan_glm(mpg ~ cyl, data = mtcars)
 
-plot(rope(m1))
+plot(rope(m1)) + scale_fill_intervall()
 ```
 
 
@@ -633,15 +633,13 @@ DAG des Experiments ist in @fig-bringtnixtin-dag2 dargestellt.
 
 ```{r out.width = "100%", fig.asp = .5}
 #| label: fig-bringtnixtin-dag2
+#| fig-alt: "DAG mit drei Knoten: Pfeile von g zu d und von u zu d; zwischen g und u kein Pfeil."
 #| fig-cap: "DAG für der Bringtnixtin-Studie"
 #| echo: false
-
-mein_modell <- "dag{
-g -> d
-u -> d
-}"
-
-plot(graphLayout(mein_modell))
+zeichne_dag(
+  tibble(name = c("g", "u", "d"), x = c(0, 2, 1), y = c(1, 1, 0)),
+  tibble(von = c("g", "u"), nach = c("d", "d"))
+)
 ```
 
 ### Deskriptive Analyse
@@ -746,12 +744,12 @@ parameters(m_bringtnixtin2) %>%
 @fig-bringtnixtin2-params zeigt die Parameterwerte für `m_bringtnixtin2`,
 
 ```{r}
-#| fig-cap: "Parameterwerte von m_bringtnixtin2 (Intercept ist nicht dargestellt), 95%-ETI; die Null ist nicht enthalten, der Mittelwert ist negativ. ROPE ist als blaues Balken eingezeichnet. Wir können die exakte und die praktische Nullhypothese ausschließen."
+#| fig-cap: "Parameterwerte von m_bringtnixtin2 (Intercept ist nicht dargestellt), 95%-ETI; die Null ist nicht enthalten, der Mittelwert ist negativ. ROPE ist als blauer Balken eingezeichnet. Wir können die exakte und die praktische Nullhypothese ausschließen."
 #| label: fig-bringtnixtin2-params
 #| echo: false
 plot(parameters(m_bringtnixtin2)) +
   geom_rect(aes(xmin = -.023, xmax = 0+.023, ymin = -Inf, ymax = Inf), 
-              fill = "#56B4E9", color = NA)
+              fill = himmelblau, alpha = .3, color = NA)
 ```
 
 
@@ -773,7 +771,7 @@ Null Prozent des 95%-HDI liegt im ROPE.
 ```{r}
 #| label: fig-rope-m_bringtnixtin2
 #| fig-cap: "95%-HDI und ROPE überlappt nicht: Wir verwerfen die ROPE Hypothese"
-plot(rope(m_bringtnixtin2)) + scale_fill_okabeito()
+plot(rope(m_bringtnixtin2)) + scale_fill_okabeito(order = c(5, 1))
 ```
 
 
@@ -847,15 +845,13 @@ Der DAG des Experiments ist in @fig-diagrammarten-dag dargestellt.
 
 ```{r out.width = "100%", fig.asp = .5}
 #| label: fig-diagrammarten-dag 
+#| fig-alt: "DAG mit drei Knoten: Pfeile von V zu y und von u zu y; zwischen V und u kein Pfeil."
 #| fig-cap: "DAG für die Studie zur Behaltensleistung y2 in Abhängigkeit des Visualiserungstyp V"
 #| echo: false
-
-mein_modell <- "dag{
-V -> y
-u -> y
-}"
-
-plot(graphLayout(mein_modell))
+zeichne_dag(
+  tibble(name = c("V", "u", "y"), x = c(0, 2, 1), y = c(1, 1, 0)),
+  tibble(von = c("V", "u"), nach = c("y", "y"))
+)
 ```
 
 ### Deskriptive Analyse
@@ -1042,16 +1038,13 @@ Der DAG des Experiments ist in @fig-within2-dag dargestellt.
 
 ```{r out.width = "100%", fig.asp = .5}
 #| label: fig-within2-dag
+#| fig-alt: "DAG mit vier Knoten: Pfeile von V zu y und von u zu y; g steht ohne Pfeil daneben."
 #| fig-cap: "DAG für die Studie mit der Modellgleichung mit einem Within- und einem Between-Faktor. Es wird kein Effekt für g erwartet (daher kein Pfeil von g auf y), wohl aber ein Effekt für V"
 #| echo: false
-
-mein_modell <- "dag{
-V -> y
-g 
-u -> y
-}"
-
-plot(graphLayout(mein_modell))
+zeichne_dag(
+  tibble(name = c("V", "u", "y", "g"), x = c(0, 2, 1, 0), y = c(1, 1, 0, 0)),
+  tibble(von = c("V", "u"), nach = c("y", "y"))
+)
 ```
 
 
@@ -1299,7 +1292,7 @@ mlm_summary(med_depress_mlm)
 - `pme`: Anteil indirekter Effekt am Gesamteffekt ("proportion mediated effect")
 
 ```{r}
-mlm_pars_plot(med_depress_mlm, pars = "me")
+mlm_pars_plot(med_depress_mlm, pars = "me", color = "#999999")
 ```
 
 
@@ -1354,7 +1347,8 @@ hdi(post$indirect)
 ```
 
 ```{r}
-hdi(post$indirect) |> plot()
+#| message: false
+plot(hdi(post$indirect)) + scale_fill_okabeito(order = c(5, 1))
 ```
 
 Wie man sieht, ist die Null im Intervall enthalten.
@@ -1444,17 +1438,17 @@ ggplot() +
   # Moderatorpfeil: W zielt auf die Mitte des a-Pfads (X->M)
   geom_segment(aes(x = 1, y = -1.1, xend = 1, yend = 0.6),
                arrow = arrow(length = unit(0.22, "cm"), type = "closed"),
-               linewidth = 0.6, colour = "#E69F00") +
+               linewidth = 0.6, colour = orange) +
   # Pfadbeschriftungen
   annotate("text", x = 0.9, y = 0.85, label = "a", fontface = "italic") +
   annotate("text", x = 3.1, y = 0.85, label = "b", fontface = "italic") +
   annotate("text", x = 2,   y = -0.12, label = "c'", fontface = "italic") +
   # Knoten als Boxen mit Beschriftung
   geom_label(data = knoten, aes(x = x, y = y, label = name),
-             size = 6, label.size = 0.4, label.r = unit(0.15, "cm"),
+             size = 6, linewidth = 0.4, label.r = unit(0.15, "cm"),
              label.padding = unit(0.4, "cm")) +
   coord_equal(clip = "off") +
-  theme_void() +
+  theme_leer() +
   theme(plot.margin = margin(10, 10, 10, 10))
 ```
 
@@ -1555,6 +1549,12 @@ unmittelbar sichtbar, *wo* der Mediationsmechanismus stark ist und wo er
 verschwindet:
 
 ```{r}
+#| include: false
+#| cache: false
+options(tufte_streu = FALSE)  # berechnete Gerade, keine Rohdaten: kein Rug
+```
+
+```{r}
 #| label: fig-bedingt-indirekt
 #| message: false
 #| fig-cap: "Bedingter indirekter Effekt von $X$ auf $Y$ über den Wertebereich des Moderators $W$. Die Steigung der Geraden entspricht dem Index der moderierten Mediation ($a_3 \\cdot b$)."
@@ -1571,9 +1571,15 @@ plot_df <- data.frame(
 
 ggplot(plot_df, aes(x = W, y = effekt)) +
   geom_hline(yintercept = 0, linetype = "dashed", colour = "#999999") +
-  geom_line(linewidth = 0.8, colour = "#0072B2") +
+  geom_line(linewidth = 1.2, colour = "#0072B2") +
   labs(x = "Moderator W",
        y = "Bedingter indirekter Effekt")
+```
+
+```{r}
+#| include: false
+#| cache: false
+options(tufte_streu = TRUE)
 ```
 
 Ist die Gerade waagerecht ($a_3 = 0$), hängt der indirekte Effekt nicht von $W$
