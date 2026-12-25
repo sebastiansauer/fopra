@@ -432,6 +432,58 @@ Das Wichtigste in Kürze:
 - Mehr zur Textgestaltung steht in @sec-formatierung, mehr zum Berichten von Statistiken in @sec-reportstats.
 
 
+## Projekt im Unterricht: Drei Entwürfe, zehn Sekunden {#sec-projekt-posterentwurf}
+
+Bevor Sie am Bildschirm gestalten, entwerfen Sie Ihr Poster von Hand, und zwar dreimal.
+Der Kurs entscheidet, welcher Entwurf wirkt.
+Das Projekt gehört in Woche 13; in Woche 14 folgt der Probelauf, s. @sec-probelauf.
+
+:::{.callout-note}
+### Auf einen Blick
+- *Dauer*: etwa 75 Minuten
+- *Team*: 4 Personen
+- *Material*: leere A3-Blätter, dicke Stifte, Klebezettel, Ihr wichtigstes Diagramm ausgedruckt, Stoppuhr
+- *Ergebnis*: ein getesteter Papierentwurf und eine Kernaussage, die andere richtig wiedergeben
+:::
+
+*1. Kernaussage (10 Minuten)*
+
+- Jede Person schreibt *allein* eine Kernaussage. Legen Sie die vier Sätze nebeneinander.
+- Vergleichen Sie jeden Satz mit Ihrem Intervall und Ihrem Design. Streichen Sie, was zu viel behauptet.
+- Einigen Sie sich auf eine Fassung und einen Ersatz.
+
+*2. Drei Entwürfe (20 Minuten)*
+
+Zeichnen Sie drei *verschiedene* Aufteilungen, auf jedem Blatt eine. Text deuten Sie nur mit Linien an:
+
+- *Entwurf A*: Die Kernaussage beherrscht das Poster.
+- *Entwurf B*: Das Diagramm beherrscht das Poster.
+- *Entwurf C*: Ihre eigene Idee.
+
+Alle Pflichtteile müssen einen Platz haben: Frage, Methode, Ergebnis, Schluss, Grenzen, Quellen und KI-Einsatz.
+
+*3. Der Zehn-Sekunden-Test (20 Minuten)*
+
+- Zwei Personen bleiben bei den Entwürfen, zwei gehen zu anderen Teams. Nach der Hälfte der Zeit wechseln Sie.
+- Zeigen Sie jeder Testperson nur *einen* Entwurf, zehn Sekunden lang. Danach drehen Sie ihn um.
+- Fragen Sie: "Was hat die Studie herausgefunden?" und "Was haben Sie zuerst gesehen?" Schreiben Sie die Antworten wörtlich auf.
+- Testen Sie jeden Entwurf mit mindestens zwei Personen.
+
+*4. Entscheiden (15 Minuten)*
+
+- Bei welchem Entwurf gaben die Testpersonen die Kernaussage *richtig* wieder? Das zählt mehr als "Der gefällt mir".
+- Verbinden Sie das Beste aus den drei Entwürfen zu einem vierten.
+- Schreiben Sie auf Klebezettel, wer welchen Baustein liefert, und kleben Sie sie an die passende Stelle.
+
+*5. Besprechen (10 Minuten)*
+
+- Jedes Team zeigt den besten Entwurf und die überraschendste falsche Antwort.
+- Welche Aufteilung hat im Kurs am besten abgeschnitten? Bedenken Sie dabei: Das waren wenige Testpersonen, und niemand hat sie zugelost.
+
+Bauen Sie danach mit Weg A oder Weg B das richtige Poster.
+Der Papierentwurf bleibt daneben liegen.
+
+
 ## Aufgaben
 
 :::{#exr-kernaussage}

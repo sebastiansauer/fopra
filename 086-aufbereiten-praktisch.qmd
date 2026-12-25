@@ -483,6 +483,137 @@ Das Wichtigste in Kürze:
 - Eine Checkliste für die ganze Analyse steht in @sec-checkdaten.
 
 
+## Projekt im Unterricht: Die Datenklinik {#sec-projekt-datenklinik}
+
+Ein Patient wird eingeliefert: der Export eines anderen Teams zur Handy-Studie (ausgedacht).
+Zwei Personen haben Teile davon von Hand bearbeitet, und niemand hat aufgeschrieben, was.
+Stellen Sie die Diagnose, und behandeln Sie ihn.
+
+:::{.callout-note}
+### Auf einen Blick
+- *Dauer*: etwa 80 Minuten
+- *Team*: 4 Personen, je zwei an einem Bildschirm
+- *Material*: der Datensatz [`datenklinik.csv`](Material/datenklinik.csv){download="datenklinik.csv"} und die Regeln unten
+- *Ergebnis*: ein Aufbereitungsskript, ein Behandlungsprotokoll und eine Zahl, die Sie mit den anderen Teams vergleichen
+:::
+
+*Was Sie über den Patienten wissen*
+
+| Spalte | Inhalt |
+|:-----|:-----------------|
+| `CASE` | Laufende Nummer, eine pro Person |
+| `MODE` | `interview` oder `pretest` (Testlauf) |
+| `ZG01` | Zugeteilte Gruppe: 1 = Nebenraum, 2 = Schreibtisch |
+| `KO01_01` bis `KO01_03` | Drei Items zur Konzentration, 1 bis 7; `KO01_02` ist umgepolt; -9 = nicht beantwortet |
+| `AL01` | Alter in Jahren, frei eingetippt |
+| `TIME_SUM` | Bearbeitungszeit in Sekunden |
+| `FINISHED` | 1 = bis zum Ende gekommen, 0 = nicht |
+
+: Codebook zur Datenklinik {#tbl-projekt-klinik-codebook tbl-colwidths="[30,70]"}
+
+*Diese Regeln standen in der Präregistrierung*
+
+- Ausgewertet werden alle zugeteilten Personen mit mindestens zwei gültigen Items. Die Konzentration ist der Mittelwert der gültigen Items.
+- Testläufe gehören nicht zur Studie.
+- Weitere Ausschlüsse gibt es nicht. Das Alter dient nur der Beschreibung.
+
+*1. Anamnese (15 Minuten)*
+
+- Ändern Sie noch *nichts*. Sehen Sie sich jede Spalte an: Wertebereich, Datentyp, Zahl der fehlenden Werte, doppelte Nummern.
+- Schreiben Sie jede Auffälligkeit auf. Es sind mindestens sieben.
+
+*2. Diagnose (15 Minuten)*
+
+- Entscheiden Sie bei jeder Auffälligkeit: *Fehler*, *fehlender Wert* oder nur *ungewöhnlich*?
+- Legen Sie die Behandlung fest, und nennen Sie den Grund. Was nicht aus Codebook oder Regeln folgt, ist Ihre Entscheidung und wird als solche gekennzeichnet.
+
+*3. Behandlung (25 Minuten)*
+
+- Schreiben Sie das Skript. Die CSV-Datei selbst bleibt unverändert.
+- Zählen Sie nach jedem Schritt, wie viele Zeilen und wie viele gültige Werte es noch gibt.
+- Beenden Sie das Skript mit einer Selbstprüfung aus `stopifnot()`.
+
+*4. Befund (10 Minuten)*
+
+- Schreiben Sie drei Zahlen an die Tafel: ausgewertete Personen je Gruppe und den Unterschied der Mittelwerte, *Nebenraum minus Schreibtisch*.
+- Rechnen Sie zum Vergleich einmal ganz ohne Behandlung.
+
+*5. Visite (15 Minuten)*
+
+- Weichen Teams voneinander ab? Suchen Sie gemeinsam die Entscheidung, an der es liegt.
+- Welche Auffälligkeit haben die wenigsten gefunden, und welche Prüfung hätte sie gezeigt?
+
+:::{.callout-tip collapse="true"}
+### Lösung
+```{r}
+#| include: false
+klinik <- read_csv("Material/datenklinik.csv", show_col_types = FALSE)
+naiv <- klinik |>
+  filter(!is.na(ZG01)) |>
+  mutate(konz = (KO01_01 + KO01_02 + KO01_03) / 3) |>
+  summarise(m = mean(konz, na.rm = TRUE), .by = ZG01) |>
+  arrange(ZG01)
+diff_naiv <- naiv$m[1] - naiv$m[2]
+```
+
+| Auffälligkeit | Behandlung |
+|:--------------|:-----------------|
+| Drei Zeilen mit `MODE` = `pretest` | Entfernen; Regel aus der Präregistrierung |
+| Zwei Personen stehen doppelt in der Datei | Je eine Zeile behalten; vorher prüfen, ob die Zeilen wirklich gleich sind |
+| Eine 55 bei `KO01_01` | Auf `NA` setzen. Vermutlich war es eine 5, aber das wissen Sie nicht |
+| -9 bei mehreren Items | Auf `NA` setzen; eine Person behält nur ein gültiges Item und wird nicht ausgewertet |
+| `KO01_02` umgepolt | Genau einmal umpolen |
+| Alter als "23 Jahre", "zweiundzwanzig", "2004" | Die ersten beiden umwandeln. "2004" ist wohl ein Geburtsjahr; das genaue Alter ist unklar, also `NA` und notieren |
+| Zwei Abbrüche, einer davon ohne Gruppe | Ohne Gruppe: nicht zugeteilt. Mit Gruppe: zählt als zugeteilt, aber nicht ausgewertet |
+| Eine Person war in gut zwei Minuten fertig | Bleibt drin. Ungewöhnlich ist kein Ausschlussgrund |
+
+: Was dem Patienten fehlt {#tbl-projekt-klinik-loesung tbl-colwidths="[42,58]"}
+
+```{r}
+#| echo: true
+klinik_sauber <-
+  read_csv("Material/datenklinik.csv", show_col_types = FALSE) |>
+  filter(MODE == "interview", !is.na(ZG01)) |>
+  distinct() |>                                        # doppelte Zeilen
+  mutate(
+    across(KO01_01:KO01_03, \(x) if_else(x %in% 1:7, x, NA)),
+    KO01_02 = 8 - KO01_02,
+    gueltig = rowSums(!is.na(pick(KO01_01:KO01_03))),
+    konz = if_else(gueltig >= 2,
+                   rowMeans(pick(KO01_01:KO01_03), na.rm = TRUE), NA)
+  )
+
+stopifnot(!anyDuplicated(klinik_sauber$CASE),
+          all(between(klinik_sauber$konz, 1, 7), na.rm = TRUE))
+
+befund <-
+  klinik_sauber |>
+  summarise(zugeteilt = n(), ausgewertet = sum(!is.na(konz)),
+            konz_mw = mean(konz, na.rm = TRUE), .by = ZG01) |>
+  arrange(ZG01)
+befund
+```
+
+```{r}
+#| include: false
+diff_sauber <- befund$konz_mw[1] - befund$konz_mw[2]
+stopifnot(
+  nrow(klinik) == 86, sum(klinik$MODE == "pretest") == 3,
+  sum(duplicated(klinik$CASE)) == 2, sum(duplicated(klinik)) == 2,
+  sum(klinik$KO01_01 == 55, na.rm = TRUE) == 1,
+  sum(klinik$FINISHED == 0) == 2, sum(is.na(klinik$ZG01)) == 1,
+  sum(klinik_sauber$gueltig == 1) == 1, diff_naiv < 0, diff_sauber > 0.5
+)
+```
+
+Nach der Behandlung liegt der Nebenraum um `r formatC(diff_sauber, digits = 2, format = "f")` Punkte vorn.
+Ohne Behandlung wären es `r formatC(diff_naiv, digits = 2, format = "f")` Punkte: Das Ergebnis zeigt in die falsche Richtung.
+Eingebaut waren 0.8 Punkte Vorteil für den Nebenraum.
+:::
+
+Führen Sie dieselbe Anamnese danach mit Ihrem *eigenen* Datensatz durch, mit echten Daten natürlich ohne KI.
+
+
 ## Aufgaben
 
 :::{#exr-anderer-ort}

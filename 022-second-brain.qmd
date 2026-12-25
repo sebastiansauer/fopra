@@ -211,6 +211,51 @@ Das Wichtigste in Kürze:
 - Nächste Woche beurteilen Sie eines Ihrer drei Papers genauer, s. @sec-paper-pruefen.
 
 
+## Projekt im Unterricht: Literatursprint {#sec-projekt-literatursprint}
+
+In einer Sitzung kommen Sie vom Thema zur ersten Forschungsfrage.
+Jede Person liest *ein* Paper, und erst das Team macht daraus ein Netz.
+
+:::{.callout-note}
+### Auf einen Blick
+- *Dauer*: etwa 75 Minuten
+- *Team*: 4 Personen
+- *Material*: Obsidian mit der Vorlage aus Schritt 1, Zotero, ein großes Blatt Papier, Klebezettel
+- *Ergebnis*: vier Paper-Notizen, ein Notiznetz, eine Forschungsfrage in mindestens drei Fassungen
+:::
+
+*1. Thema und Suche (15 Minuten)*
+
+- Einigen Sie sich auf ein Thema. Dauert das länger als fünf Minuten, losen Sie.
+- Suchen Sie gemeinsam, bis *vier* Papers auf der Liste stehen, zu denen Sie den Volltext haben. Mindestens zwei sollen zu unterschiedlichen Ergebnissen kommen.
+- Verteilen Sie die Papers: eines pro Person.
+
+*2. Lesen und notieren (20 Minuten)*
+
+- Lesen Sie Abstract, Methode und die wichtigste Abbildung oder Tabelle. Mehr schaffen Sie heute nicht, und das ist in Ordnung.
+- Schließen Sie das PDF, und beantworten Sie die fünf Fragen aus @tbl-paper-notiz. Markieren Sie mit "?", was Sie zu Hause nachlesen müssen.
+- In dieser Phase nutzen Sie *keine* KI.
+
+*3. Vorstellen und verknüpfen (20 Minuten)*
+
+- Jede Person stellt ihr Paper in zwei Minuten vor, ohne abzulesen. Schreiben Sie die Kernaussage auf einen Klebezettel, und kleben Sie ihn auf das Blatt.
+- Verbinden Sie die Zettel mit Linien. An jeder Linie steht ein Verb: "widerspricht", "wiederholt", "misst anders als", "erklärt".
+- Formulieren Sie zwei *Gedanken-Notizen* zu den Linien, die Sie am meisten überraschen. Der Titel ist eine Aussage.
+
+*4. Die Frage finden (10 Minuten)*
+
+- Wo ist im Netz eine Lücke oder ein Widerspruch? Schreiben Sie dazu eine Forschungsfrage.
+- Prüfen Sie die Frage mit den vier Punkten aus Schritt 5, und verbessern Sie sie *zweimal*. Heben Sie alle Fassungen auf.
+
+*5. Rundgang (10 Minuten)*
+
+- Hängen Sie Netz und Frage auf. Eine Person bleibt und erklärt, die anderen gehen herum.
+- Hinterlassen Sie bei zwei fremden Teams je einen Zettel: "Dazu müsste man noch wissen, ..."
+
+Übertragen Sie das Netz danach nach Obsidian.
+Zu Hause liest jede Person ihr Paper zu Ende und ein zweites aus dem Team dazu, denn für die Prüfung müssen alle die ganze Studie kennen.
+
+
 ## Aufgaben
 
 :::{#exr-titel-aussage}

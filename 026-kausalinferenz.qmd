@@ -641,6 +641,66 @@ Das geht auch ohne dagitty:
 - Das [Kapitel zur Kausalinferenz](075-kausal.qmd) zum Nachschlagen nennt weitere Literatur, und warum das Experiment als Königsweg gilt, steht in @sec-exp.
 
 
+## Projekt im Unterricht: Eine Schlagzeile vor Gericht {#sec-projekt-schlagzeile}
+
+Eine Zeitung meldet (ausgedacht):
+
+> *Frühstücken macht schlau!*
+> Wer regelmäßig frühstückt, hat bessere Noten. Das zeigt eine Umfrage unter 800 Studierenden, die morgens um acht vor der Vorlesung befragt wurden. Die Hochschule sollte deshalb ein kostenloses Frühstück anbieten.
+
+Trägt die Studie diesen Schluss? Darüber verhandeln Sie heute.
+
+:::{.callout-note}
+### Auf einen Blick
+- *Dauer*: etwa 75 Minuten
+- *Team*: 4 Personen; je zwei Teams verhandeln gegeneinander, ein drittes urteilt
+- *Material*: großes Blatt Papier, Stifte in zwei Farben, dagitty
+- *Ergebnis*: ein begründeter DAG, ein Urteil und ein Vorschlag für eine bessere Studie
+:::
+
+*1. Den DAG zeichnen (20 Minuten)*
+
+- UV ist das Frühstück, AV sind die Noten. Ergänzen Sie *mindestens fünf* weitere Variablen.
+- Finden Sie darunter mindestens einen Konfundierer, einen Mediator und eine Kollision. Tipp: *Wer* wurde befragt, und wo?
+- Zeichnen Sie Pfeile, die Sie gut begründen können, durchgezogen und Vermutungen gestrichelt.
+
+*2. Prüfen (10 Minuten)*
+
+- Geben Sie den DAG in dagitty ein. Welche Variablen müsste man kontrollieren?
+- Wurden sie in der Studie überhaupt erhoben? Die Meldung sagt dazu nichts. Was folgt daraus?
+
+*3. Plädoyers vorbereiten (10 Minuten)*
+
+- Losen Sie: Die *Verteidigung* vertritt "Das Frühstück ist die Ursache", die *Anklage* "Der Zusammenhang hat andere Gründe".
+- Beide Seiten stützen sich auf ihren DAG. Bereiten Sie zwei Minuten Redezeit vor, und überlegen Sie, was die andere Seite sagen wird.
+- Das dritte Team, das *Gericht*, legt fest, woran es ein gutes Argument erkennt.
+
+*4. Verhandeln (20 Minuten)*
+
+- Jede Seite trägt vor und antwortet einmal auf die andere. Das Gericht darf nachfragen.
+- Das Gericht urteilt in drei Sätzen: Was zeigt die Studie? Was zeigt sie nicht? Welches Argument war das stärkste?
+
+*5. Besser machen (15 Minuten)*
+
+- Entwerfen Sie als Team eine Studie, die der Frage gerecht wird. Was könnten Sie auslosen, was nicht?
+- Zeichnen Sie den DAG noch einmal, diesmal mit Zufallszuteilung. Welche Pfeile fallen weg?
+- Schreiben Sie die Schlagzeile so um, dass sie stimmt.
+
+:::{.callout-tip collapse="true"}
+### Lösungsskizze
+- *Konfundierer*: zum Beispiel Schlaf oder Geld. Wer ausgeschlafen ist oder weniger nebenbei arbeiten muss, frühstückt vielleicht eher und lernt besser.
+- *Mediator*: die Konzentration am Vormittag. Sie gehört zum Effekt, also nicht kontrollieren.
+- *Kollision*: die Anwesenheit um acht Uhr. Zum Beispiel stehen Frühstückende ohnehin früher auf, und wer gute Noten anstrebt, kommt eher zur Vorlesung. Befragt wurden aber *nur* Anwesende, und auswählen heißt kontrollieren.
+- *Umgekehrte Richtung*: Wer gute Noten hat, schläft vielleicht ruhiger und hat morgens Zeit.
+- *Bessere Studie*: Man lost zu, wer ein Semester lang ein Frühstück *angeboten* bekommt, und vergleicht alle Zugelosten. Ob jemand frühstückt, kann man nicht erzwingen.
+- *Schlagzeile*: "Wer frühstückt, hat bessere Noten. Woran das liegt, ist offen."
+
+Andere DAGs sind möglich, wenn Sie die Pfeile gut begründen.
+:::
+
+Stellen Sie zum Schluss Ihre *eigene* Forschungsfrage vor dasselbe Gericht: Was wäre das stärkste Argument der Anklage?
+
+
 ## Aufgaben
 
 :::{#exr-dag-rollen}
